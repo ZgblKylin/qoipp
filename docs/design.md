@@ -310,19 +310,21 @@ run 不得仅因 `append` 边界而写出；除遇到不同像素时按原算法
 
 ### 3.4 核心复用与容量策略
 
-三个入口共享同一套编码算法与解码算法，各自只负责输入适配、输出策略、容量检查与流生命周期：
+三个入口保留各自的输入循环，共享逐像素编码决策和完整 chunk 的解码逻辑。
 
 ```text
 encode()            容量预检查 ──┐
-encode_range()      迭代器适配 ──┼──> encode_core<Input, Output, Channels>
+encode_range()      迭代器适配 ──┼──> encode_one<Channels>
 encoder::append()   流状态管理 ──┘
 
 decode()            容量预检查 ──┐
-decode_range()      迭代器适配 ──┼──> decode_core<Input, Output, Channels>
-decoder::append()   分片解析与状态管理 ──┘
+decode_range()      迭代器适配 ──┼──> decode_chunk<Channels> ──> emit_chunk<Channels>
+decoder::append()   跨片拼接   ──┘
 ```
 
-`Input`、`Output` 是编译期策略类型，`Channels` 是编译期通道数；核心不进行运行时类型分派，也不做堆分配。编码核心负责像素读取、run、索引和 chunk 选择；解码核心负责 chunk 解析、RGBA 状态、索引更新和像素输出。输入访问策略覆盖连续指针、通用迭代器与流式分片输入，输出策略覆盖直接指针、输出迭代器和 Sink。
+通道数 `Channels`、输入访问方式和输出策略在编译期确定。核心不进行运行时类型分派，也不做堆分配。批量读取的像素和跨片拼成的像素都交给 `encode_one` 处理 run、索引和 chunk 选择。
+
+解码时，能确认至少有 5 字节可读的循环直接调用 `decode_chunk`。其余情况先按标签长度收齐当前 chunk，再用指向残片缓冲区的游标调用同一函数。`emit_chunk` 负责在输出前检查 RUN 的长度，写入成功后扣减剩余像素数并更新一次索引表。
 
 容量策略由核心外的适配器独立决定：`encode()` 在入口按 `encode_bound` 检查一次容量，`decode()` 在 header 解析后按 `decode_size` 检查一次容量，两者失败返回 `buffer_too_small`；range 接口不检查输出容量，由调用方保证输出迭代器的空间；流式接口通过 Sink 处理容量，`buffer_sink` 获得公开的直接写入特化，其他 Sink 只通过 `write` 写入，拒绝时返回 `sink_error`。核心函数不检查缓冲区容量，也不主动扩容。
 

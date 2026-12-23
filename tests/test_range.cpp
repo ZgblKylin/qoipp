@@ -690,6 +690,7 @@ QOIPP_TEST(range_error_priorities) {
         QOIPP_CHECK_EQ(image.channels, static_cast<std::uint8_t>(3));
         // Wrong marker byte.
         std::vector<std::uint8_t> bad_marker = full;
+        QOIPP_CHECK(!bad_marker.empty());
         bad_marker.back() = 0;
         rr = qoipp::decode_range(bad_marker.begin(), bad_marker.end(), out.data(), 0, &image);
         QOIPP_CHECK_EC(rr.ec, qoipp::error::invalid_data);

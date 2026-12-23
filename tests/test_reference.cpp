@@ -261,6 +261,34 @@ QOIPP_TEST(manual_unusual_valid_streams) {
     });
 }
 
+QOIPP_TEST(index_updates_across_chunk_boundaries) {
+    const auto encoded = make_stream(12, 1, 4, 0, {
+        0xc0, 0xff, 0, 0, 0, 0, 0x35,  // RUN stores opaque black in slot 53.
+        0x7f, 0x80, 0x00, 0x04, 0x14,  // DIFF and wrapping LUMA populate slots 4 and 20.
+        0xfe, 1, 1, 8, 0x35,           // RGB replaces slot 53, retaining alpha.
+        0xff, 1, 1, 8, 0, 0x01, 0x00  // An unused INDEX slot clears slot 0.
+    });
+    for (unsigned channels : {3u, 4u}) {
+        ref_desc desc;
+        std::vector<std::uint8_t> expected;
+        QOIPP_CHECK(ref_decode(encoded.data(), encoded.size(), static_cast<int>(channels),
+                               &desc, &expected));
+        check_decode_all_entry_points(encoded, channels, expected, desc);
+
+        // Move the boundary between direct and buffered decoding through every chunk.
+        for (std::size_t split = 14; split <= encoded.size() - 8; ++split) {
+            std::vector<std::uint8_t> out(expected.size());
+            auto dec = qoipp::decode_begin(qoipp::buffer_sink{mutable_buffer(out)}, channels);
+            QOIPP_CHECK_EC(dec.append(encoded.data(), split), qoipp::error::ok);
+            QOIPP_CHECK_EC(dec.append(encoded.data() + split, encoded.size() - split), qoipp::error::ok);
+            const auto result = dec.end();
+            QOIPP_CHECK_EC(result.ec, qoipp::error::ok);
+            QOIPP_CHECK_EQ(result.size, expected.size());
+            QOIPP_CHECK_MSG(out == expected, first_difference(expected, out));
+        }
+    }
+}
+
 QOIPP_TEST(all_first_byte_tag_values_are_legal) {
     int tested = 0;
     for (int tag = 0; tag < 256; ++tag) {
@@ -299,18 +327,7 @@ QOIPP_TEST(all_first_byte_tag_values_are_legal) {
                             QOIPP_CHECK(ref_decode(stream.data(), stream.size(),
                                                    static_cast<int>(channels), &expected_desc,
                                                    &expected_pixels));
-                            qoipp::desc d = make_desc(0, 0, 0, 0);
-                            const qoipp::result sz = qoipp::decode_size(view(stream), channels);
-                            QOIPP_CHECK_EC(sz.ec, qoipp::error::ok);
-                            std::vector<std::uint8_t> out(static_cast<std::size_t>(sz.size));
-                            const qoipp::result r =
-                                qoipp::decode(view(stream), d, mutable_buffer(out), channels);
-                            QOIPP_CHECK_EC(r.ec, qoipp::error::ok);
-                            QOIPP_CHECK_EQ(r.size, static_cast<std::uint64_t>(expected_pixels.size()));
-                            out.resize(static_cast<std::size_t>(r.size));
-                            QOIPP_CHECK_MSG(out == expected_pixels,
-                                            first_difference(expected_pixels, out));
-                            check_desc_matches(d, expected_desc);
+                            check_decode_all_entry_points(stream, channels, expected_pixels, expected_desc);
                         }
                         ++tested;
                     });

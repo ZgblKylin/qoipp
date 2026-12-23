@@ -237,9 +237,17 @@ template <class It>
 struct iterator_cursor<It, true> {
     It cur;
     It last;
-    QOIPP_DETAIL_FORCE_INLINE std::size_t remaining() const { return static_cast<std::size_t>(last - cur); }
-    QOIPP_DETAIL_FORCE_INLINE bool empty() const { return cur == last; }
-    QOIPP_DETAIL_FORCE_INLINE std::uint8_t next() { std::uint8_t b = static_cast<std::uint8_t>(*cur); ++cur; return b; }
+    QOIPP_DETAIL_FORCE_INLINE std::size_t remaining() const noexcept(noexcept(static_cast<std::size_t>(last - cur))) {
+        return static_cast<std::size_t>(last - cur);
+    }
+    QOIPP_DETAIL_FORCE_INLINE bool empty() const noexcept(noexcept(static_cast<bool>(cur == last))) {
+        return static_cast<bool>(cur == last);
+    }
+    QOIPP_DETAIL_FORCE_INLINE std::uint8_t next() noexcept(noexcept(static_cast<std::uint8_t>(*cur)) && noexcept(++cur)) {
+        std::uint8_t b = static_cast<std::uint8_t>(*cur);
+        ++cur;
+        return b;
+    }
 };
 
 template <class It>
@@ -288,28 +296,6 @@ QOIPP_DETAIL_FORCE_INLINE unsigned color_hash(const pixel& p) noexcept {
             static_cast<unsigned>(p.b) * 7u +
             static_cast<unsigned>(p.a) * 11u) & 63u;
 }
-QOIPP_DETAIL_FORCE_INLINE unsigned color_hash_bytes(const std::uint8_t* p) noexcept {
-    return (static_cast<unsigned>(p[0]) * 3u +
-            static_cast<unsigned>(p[1]) * 5u +
-            static_cast<unsigned>(p[2]) * 7u +
-            static_cast<unsigned>(p[3]) * 11u) & 63u;
-}
-QOIPP_DETAIL_FORCE_INLINE unsigned color_hash4(std::uint8_t r, std::uint8_t g, std::uint8_t b, std::uint8_t a) noexcept {
-    return (static_cast<unsigned>(r) * 3u + static_cast<unsigned>(g) * 5u +
-            static_cast<unsigned>(b) * 7u + static_cast<unsigned>(a) * 11u) & 63u;
-}
-QOIPP_DETAIL_FORCE_INLINE std::uint32_t bytes_to_bits(std::uint8_t r, std::uint8_t g, std::uint8_t b,
-                                                       std::uint8_t a) noexcept {
-    const std::uint8_t t[4] = {r, g, b, a};
-    std::uint32_t v;
-    std::memcpy(&v, t, 4);
-    return v;
-}
-template <int Channels>
-QOIPP_DETAIL_FORCE_INLINE std::uint32_t make_key(std::uint8_t r, std::uint8_t g, std::uint8_t b,
-                                                 std::uint8_t a) noexcept {
-    return Channels == 4 ? bytes_to_bits(r, g, b, a) : bytes_to_bits(r, g, b, 255);
-}
 QOIPP_DETAIL_FORCE_INLINE int wrap8(int v) noexcept {
     const unsigned u = static_cast<unsigned>(v) & 0xffu;
     return static_cast<int>(u ^ 0x80u) - 128;
@@ -322,37 +308,27 @@ QOIPP_DETAIL_FORCE_INLINE void copy_frag(std::uint8_t* dst, const std::uint8_t* 
 }
 
 template <int Channels>
-QOIPP_DETAIL_FORCE_INLINE void load_pixel(const std::uint8_t* src, pixel& px, std::uint32_t& bits) noexcept;
-
-template <>
-QOIPP_DETAIL_FORCE_INLINE void load_pixel<4>(const std::uint8_t* src, pixel& px, std::uint32_t& bits) noexcept {
-    std::memcpy(&bits, src, 4);
-    std::memcpy(&px, &bits, 4);
-}
-
-template <>
-QOIPP_DETAIL_FORCE_INLINE void load_pixel<3>(const std::uint8_t* src, pixel& px, std::uint32_t& bits) noexcept {
-    px.r = src[0];
-    px.g = src[1];
-    px.b = src[2];
-    px.a = 255;
-    std::memcpy(&bits, &px, 4);
+QOIPP_DETAIL_FORCE_INLINE pixel load_pixel(const std::uint8_t* src) noexcept {
+    if (Channels == 4) {
+        pixel px;
+        std::memcpy(&px, src, 4);
+        return px;
+    }
+    return pixel{src[0], src[1], src[2], 255};
 }
 
 template <int Channels, class InIt>
-QOIPP_DETAIL_FORCE_INLINE void load_pixel_iter(InIt& it, pixel& px, std::uint32_t& bits) {
+QOIPP_DETAIL_FORCE_INLINE pixel load_pixel_iter(InIt& it) {
+    pixel px;
+    px.r = static_cast<std::uint8_t>(*it); ++it;
+    px.g = static_cast<std::uint8_t>(*it); ++it;
+    px.b = static_cast<std::uint8_t>(*it); ++it;
     if (Channels == 4) {
-        px.r = static_cast<std::uint8_t>(*it); ++it;
-        px.g = static_cast<std::uint8_t>(*it); ++it;
-        px.b = static_cast<std::uint8_t>(*it); ++it;
         px.a = static_cast<std::uint8_t>(*it); ++it;
     } else {
-        px.r = static_cast<std::uint8_t>(*it); ++it;
-        px.g = static_cast<std::uint8_t>(*it); ++it;
-        px.b = static_cast<std::uint8_t>(*it); ++it;
         px.a = 255;
     }
-    bits = make_key<Channels>(px.r, px.g, px.b, px.a);
+    return px;
 }
 
 struct ptr_writer {
@@ -398,8 +374,10 @@ struct ptr_writer {
     template <int Channels>
     QOIPP_DETAIL_FORCE_INLINE bool put_run(const pixel& px, unsigned n) noexcept {
         if (Channels == 4) {
+            const std::uint32_t bits = pixel_bits(px);
             for (unsigned i = 0; i < n; ++i) {
-                p[0] = px.r; p[1] = px.g; p[2] = px.b; p[3] = px.a; p += 4;
+                std::memcpy(p, &bits, 4);
+                p += 4;
             }
             count += static_cast<std::uint64_t>(n) * 4u;
         } else {
@@ -731,23 +709,19 @@ inline error parse_header(const std::uint8_t* h, desc& d) noexcept {
 struct encode_state {
     std::uint32_t index[64];
     std::uint32_t prev_bits;
-    pixel prev;
     unsigned run;
-    void init(bool four_channel) noexcept {
-        (void)four_channel;
+    void init() noexcept {
         std::memset(index, 0, sizeof(index));
-        prev.r = 0; prev.g = 0; prev.b = 0; prev.a = 255;
-        prev_bits = bytes_to_bits(0, 0, 0, 255);
+        prev_bits = pixel_bits(pixel{0, 0, 0, 255});
         run = 0;
     }
 };
 
 template <class Out>
-QOIPP_DETAIL_FORCE_INLINE bool encode_rgb_chunk(Out& out, std::uint8_t r, std::uint8_t g, std::uint8_t b,
-                                                std::uint8_t pr, std::uint8_t pg, std::uint8_t pb) {
-    const int vr = wrap8(static_cast<int>(r) - static_cast<int>(pr));
-    const int vg = wrap8(static_cast<int>(g) - static_cast<int>(pg));
-    const int vb = wrap8(static_cast<int>(b) - static_cast<int>(pb));
+QOIPP_DETAIL_FORCE_INLINE bool encode_rgb_chunk(Out& out, const pixel& px, const pixel& prev) {
+    const int vr = wrap8(px.r - prev.r);
+    const int vg = wrap8(px.g - prev.g);
+    const int vb = wrap8(px.b - prev.b);
     if (vr > -3 && vr < 2 && vg > -3 && vg < 2 && vb > -3 && vb < 2) {
         return out.put1(static_cast<std::uint8_t>(0x40u | ((vr + 2) << 4) | ((vg + 2) << 2) | (vb + 2)));
     }
@@ -757,201 +731,81 @@ QOIPP_DETAIL_FORCE_INLINE bool encode_rgb_chunk(Out& out, std::uint8_t r, std::u
         return out.put2(static_cast<std::uint8_t>(0x80u | (vg + 32)),
                         static_cast<std::uint8_t>(((vgr + 8) << 4) | (vgb + 8)));
     }
-    return out.put4(0xfe, r, g, b);
+    return out.put4(0xfe, px.r, px.g, px.b);
 }
 
 template <class Writer>
-QOIPP_DETAIL_FORCE_INLINE bool encode_one(encode_state& st, const pixel& px, std::uint32_t bits, Writer& w) {
+QOIPP_DETAIL_FORCE_INLINE bool flush_run(encode_state& st, Writer& w) {
+    if (st.run == 0) return true;
+    const std::uint8_t tag = static_cast<std::uint8_t>(0xc0u | (st.run - 1u));
+    st.run = 0;
+    return w.put1(tag);
+}
+
+template <int Channels, class Writer>
+QOIPP_DETAIL_FORCE_INLINE bool encode_one(encode_state& st, const pixel& px, Writer& w) {
+    const std::uint32_t bits = pixel_bits(px);
     if (bits == st.prev_bits) {
         ++st.run;
-        if (st.run == 62u) {
-            const std::uint8_t b = static_cast<std::uint8_t>(0xc0u | (st.run - 1u));
-            st.run = 0;
-            if (!w.put1(b)) return false;
-        }
+        return st.run < 62u || flush_run(st, w);
+    }
+    if (!flush_run(st, w)) return false;
+
+    const unsigned h = color_hash(px);
+    if (st.index[h] == bits) {
+        if (!w.put1(static_cast<std::uint8_t>(h))) return false;
     } else {
-        if (st.run > 0) {
-            const std::uint8_t b = static_cast<std::uint8_t>(0xc0u | (st.run - 1u));
-            st.run = 0;
-            if (!w.put1(b)) return false;
-        }
-        const unsigned h = color_hash(px);
-        if (st.index[h] == bits) {
-            if (!w.put1(static_cast<std::uint8_t>(h))) return false;
-        } else {
-            st.index[h] = bits;
-            if (px.a == st.prev.a) {
-                if (!encode_rgb_chunk(w, px.r, px.g, px.b, st.prev.r, st.prev.g, st.prev.b)) return false;
-            } else {
-                if (!w.put5(0xff, px.r, px.g, px.b, px.a)) return false;
-            }
+        st.index[h] = bits;
+        const pixel prev = pixel_from_bits(st.prev_bits);
+        if (Channels == 4 && px.a != prev.a) {
+            if (!w.put5(0xff, px.r, px.g, px.b, px.a)) return false;
+        } else if (!encode_rgb_chunk(w, px, prev)) {
+            return false;
         }
     }
-    st.prev = px;
     st.prev_bits = bits;
     return true;
 }
 
-struct raw_encode_output {
-    std::uint8_t* p;
-    QOIPP_DETAIL_FORCE_INLINE std::uint8_t* position() const noexcept { return p; }
-    QOIPP_DETAIL_FORCE_INLINE bool put1(std::uint8_t b0) noexcept { p[0] = b0; p += 1; return true; }
-    QOIPP_DETAIL_FORCE_INLINE bool put2(std::uint8_t b0, std::uint8_t b1) noexcept {
-        p[0] = b0; p[1] = b1; p += 2; return true;
-    }
-    QOIPP_DETAIL_FORCE_INLINE bool put3(std::uint8_t b0, std::uint8_t b1, std::uint8_t b2) noexcept {
-        p[0] = b0; p[1] = b1; p[2] = b2; p += 3; return true;
-    }
-    QOIPP_DETAIL_FORCE_INLINE bool put4(std::uint8_t b0, std::uint8_t b1, std::uint8_t b2, std::uint8_t b3) noexcept {
-        p[0] = b0; p[1] = b1; p[2] = b2; p[3] = b3; p += 4; return true;
-    }
-    QOIPP_DETAIL_FORCE_INLINE bool put5(std::uint8_t b0, std::uint8_t b1, std::uint8_t b2,
-                                       std::uint8_t b3, std::uint8_t b4) noexcept {
-        p[0] = b0; p[1] = b1; p[2] = b2; p[3] = b3; p[4] = b4; p += 5; return true;
-    }
-    QOIPP_DETAIL_FORCE_INLINE void put_bytes(const std::uint8_t* data, std::size_t n) noexcept {
-        std::memcpy(p, data, n);
-        p += n;
-    }
-};
-
-template <class OutIt>
-struct iter_encode_output {
-    OutIt it;
-    QOIPP_DETAIL_FORCE_INLINE OutIt position() const { return it; }
-    QOIPP_DETAIL_FORCE_INLINE bool put1(std::uint8_t b0) { *it = b0; ++it; return true; }
-    QOIPP_DETAIL_FORCE_INLINE bool put2(std::uint8_t b0, std::uint8_t b1) {
-        *it = b0; ++it; *it = b1; ++it; return true;
-    }
-    QOIPP_DETAIL_FORCE_INLINE bool put3(std::uint8_t b0, std::uint8_t b1, std::uint8_t b2) {
-        *it = b0; ++it; *it = b1; ++it; *it = b2; ++it; return true;
-    }
-    QOIPP_DETAIL_FORCE_INLINE bool put4(std::uint8_t b0, std::uint8_t b1, std::uint8_t b2, std::uint8_t b3) {
-        *it = b0; ++it; *it = b1; ++it; *it = b2; ++it; *it = b3; ++it; return true;
-    }
-    QOIPP_DETAIL_FORCE_INLINE bool put5(std::uint8_t b0, std::uint8_t b1, std::uint8_t b2,
-                                       std::uint8_t b3, std::uint8_t b4) {
-        *it = b0; ++it; *it = b1; ++it; *it = b2; ++it; *it = b3; ++it; *it = b4; ++it; return true;
-    }
-    QOIPP_DETAIL_FORCE_INLINE void put_bytes(const std::uint8_t* data, std::size_t n) {
-        for (std::size_t i = 0; i < n; ++i) {
-            *it = data[i];
-            ++it;
-        }
-    }
-};
-
 template <int Channels>
 struct ptr_encode_input {
     const std::uint8_t* p;
-    QOIPP_DETAIL_FORCE_INLINE void load(std::uint8_t& r, std::uint8_t& g, std::uint8_t& b, std::uint8_t& a,
-                                        std::uint32_t& bits) noexcept {
-        if (Channels == 4) {
-            r = p[0]; g = p[1]; b = p[2]; a = p[3];
-            std::memcpy(&bits, p, 4);
-        } else {
-            r = p[0]; g = p[1]; b = p[2]; a = 255;
-            bits = bytes_to_bits(r, g, b, 255);
-        }
+    QOIPP_DETAIL_FORCE_INLINE pixel load() noexcept {
+        const pixel px = load_pixel<Channels>(p);
         p += Channels;
+        return px;
     }
 };
 
 template <int Channels, class InIt>
 struct iter_encode_input {
     InIt it;
-    QOIPP_DETAIL_FORCE_INLINE void load(std::uint8_t& r, std::uint8_t& g, std::uint8_t& b, std::uint8_t& a,
-                                        std::uint32_t& bits) {
-        r = static_cast<std::uint8_t>(*it); ++it;
-        g = static_cast<std::uint8_t>(*it); ++it;
-        b = static_cast<std::uint8_t>(*it); ++it;
-        if (Channels == 4) { a = static_cast<std::uint8_t>(*it); ++it; }
-        else { a = 255; }
-        bits = make_key<Channels>(r, g, b, a);
+    QOIPP_DETAIL_FORCE_INLINE pixel load() {
+        return load_pixel_iter<Channels>(it);
     }
 };
 
 template <int Channels, class In, class Out>
-QOIPP_DETAIL_FORCE_INLINE void encode_kernel(encode_state& st, In& in, std::uint64_t npixels, Out& out) {
-    std::uint32_t index[64];
-    std::memcpy(index, st.index, sizeof(index));
-    std::uint8_t prev[4];
-    prev[0] = st.prev.r; prev[1] = st.prev.g; prev[2] = st.prev.b; prev[3] = st.prev.a;
-    std::uint32_t prev_bits = st.prev_bits;
-    unsigned run = st.run;
+QOIPP_DETAIL_FORCE_INLINE bool encode_kernel(encode_state& st, In& in, std::uint64_t npixels, Out& out) {
     for (std::uint64_t i = 0; i < npixels; ++i) {
-        std::uint8_t r, g, b, a;
-        std::uint32_t bits;
-        in.load(r, g, b, a, bits);
-        if (bits == prev_bits) {
-            ++run;
-            if (run == 62u) {
-                const std::uint8_t ch = static_cast<std::uint8_t>(0xc0u | (run - 1u));
-                out.put1(ch);
-                run = 0;
-            }
-        } else {
-            if (run > 0) {
-                const std::uint8_t ch = static_cast<std::uint8_t>(0xc0u | (run - 1u));
-                out.put1(ch);
-                run = 0;
-            }
-            const unsigned h = (static_cast<unsigned>(r) * 3u + static_cast<unsigned>(g) * 5u +
-                                static_cast<unsigned>(b) * 7u + static_cast<unsigned>(a) * 11u) & 63u;
-            if (index[h] == bits) {
-                out.put1(static_cast<std::uint8_t>(h));
-            } else {
-                index[h] = bits;
-                if (Channels == 4 && a != prev[3]) {
-                    out.put5(0xff, r, g, b, a);
-                } else {
-                    (void)encode_rgb_chunk(out, r, g, b, prev[0], prev[1], prev[2]);
-                }
-            }
-        }
-        std::memcpy(prev, &bits, 4);
-        prev_bits = bits;
+        if (!encode_one<Channels>(st, in.load(), out)) return false;
     }
-    std::memcpy(st.index, index, sizeof(index));
-    st.prev.r = prev[0]; st.prev.g = prev[1]; st.prev.b = prev[2]; st.prev.a = prev[3];
-    st.prev_bits = prev_bits;
-    st.run = run;
+    return true;
 }
 
 template <int Channels>
 QOIPP_DETAIL_NOINLINE void encode_ptr_to_raw(encode_state& st, const std::uint8_t*& p,
-                                              std::uint64_t npix, std::uint8_t*& out_p) {
-    raw_encode_output out = {out_p};
+                                             std::uint64_t npix, std::uint8_t*& out_p) {
+    ptr_writer out = {out_p, 0};
     ptr_encode_input<Channels> in = {p};
-    encode_kernel<Channels>(st, in, npix, out);
+    // Keep the state local so writes through the byte pointer cannot alias it.
+    encode_state local = st;
+    encode_kernel<Channels>(local, in, npix, out);
+    st = local;
     out_p = out.p;
     p = in.p;
 }
 
-template <int Channels, class InIt>
-QOIPP_DETAIL_NOINLINE void encode_iter_to_raw(encode_state& st, InIt& first, std::uint64_t npix,
-                                              raw_encode_output& out) {
-    iter_encode_input<Channels, InIt> in = {first};
-    encode_kernel<Channels>(st, in, npix, out);
-    first = in.it;
-}
-
-template <class Out>
-QOIPP_DETAIL_FORCE_INLINE void encode_write_header(const desc& d, Out& out) {
-    std::uint8_t h[14];
-    pack_header(d, h);
-    out.put_bytes(h, 14);
-}
-
-template <class Out>
-QOIPP_DETAIL_FORCE_INLINE void encode_finish(encode_state& st, Out& out) {
-    if (st.run > 0) {
-        out.put1(static_cast<std::uint8_t>(0xc0u | (st.run - 1u)));
-        st.run = 0;
-    }
-    const std::uint8_t pad[8] = {0, 0, 0, 0, 0, 0, 0, 1};
-    out.put_bytes(pad, 8);
-}
 template <class Writer>
 QOIPP_DETAIL_FORCE_INLINE bool write_header(const desc& d, Writer& w) {
     std::uint8_t h[14];
@@ -961,59 +815,49 @@ QOIPP_DETAIL_FORCE_INLINE bool write_header(const desc& d, Writer& w) {
 
 template <class Writer>
 QOIPP_DETAIL_FORCE_INLINE bool write_trailer(encode_state& st, Writer& w) {
-    if (st.run > 0) {
-        std::uint8_t b = static_cast<std::uint8_t>(0xc0u | (st.run - 1u));
-        st.run = 0;
-        if (!w.write(&b, 1)) return false;
-    }
-    std::uint8_t pad[8] = {0, 0, 0, 0, 0, 0, 0, 1};
+    if (!flush_run(st, w)) return false;
+    const std::uint8_t pad[8] = {0, 0, 0, 0, 0, 0, 0, 1};
     return w.write(pad, 8);
 }
 
 template <int Channels, class Writer>
 QOIPP_DETAIL_FORCE_INLINE bool encode_ptr_pixels(encode_state& st, const std::uint8_t* p, std::uint64_t npixels, Writer& w) {
-    for (std::uint64_t i = 0; i < npixels; ++i) {
-        pixel px;
-        std::uint32_t bits;
-        load_pixel<Channels>(p, px, bits);
-        p += Channels;
-        if (!encode_one(st, px, bits, w)) return false;
-    }
-    return true;
+    ptr_encode_input<Channels> in = {p};
+    return encode_kernel<Channels>(st, in, npixels, w);
 }
 
 template <int Channels>
 inline result encode_whole(const desc& image, const std::uint8_t* pixels, std::uint8_t* out) noexcept {
-    raw_encode_output o = {out};
-    encode_write_header(image, o);
+    ptr_writer o = {out, 0};
+    write_header(image, o);
     encode_state st;
-    st.init(Channels == 4);
+    st.init();
     const std::uint64_t npixels =
         static_cast<std::uint64_t>(image.width) * static_cast<std::uint64_t>(image.height);
-    const std::uint8_t* p = pixels;
-    std::uint8_t* out_p = o.p;
-    encode_ptr_to_raw<Channels>(st, p, npixels, out_p);
-    o.p = out_p;
-    encode_finish(st, o);
+    encode_ptr_to_raw<Channels>(st, pixels, npixels, o.p);
+    write_trailer(st, o);
     return result{error::ok, static_cast<std::uint64_t>(o.p - out)};
 }
 
+struct decode_progress {
+    std::uint64_t pixels_left;
+    pixel px = {0, 0, 0, 255};
+};
+
+struct decode_buffer {
+    std::uint8_t frag[5] = {};
+    unsigned frag_len = 0;
+    unsigned pad_pos = 0;
+};
+
 struct decode_state {
     std::uint32_t index[64];
-    pixel px;
-    std::uint32_t px_bits;
-    std::uint64_t pixels_left;
-    std::uint8_t frag[5];
-    std::uint8_t frag_len;
-    std::uint8_t pad_pos;
+    decode_progress progress;
+    decode_buffer buffer;
     void init(std::uint64_t total_pixels) noexcept {
         std::memset(index, 0, sizeof(index));
-        px.r = 0; px.g = 0; px.b = 0; px.a = 255;
-        px_bits = pixel_bits(px);
-        pixels_left = total_pixels;
-        std::memset(frag, 0, sizeof(frag));
-        frag_len = 0;
-        pad_pos = 0;
+        progress = decode_progress{total_pixels};
+        buffer = decode_buffer{};
     }
 };
 
@@ -1024,539 +868,151 @@ inline unsigned chunk_length(std::uint8_t b1) noexcept {
     return 1;
 }
 
-struct raw_pixel_out {
-    std::uint8_t* p;
-    template <int Channels>
-    QOIPP_DETAIL_FORCE_INLINE void put(std::uint8_t r, std::uint8_t g, std::uint8_t b, std::uint8_t a,
-                                       std::uint32_t bits) noexcept {
-        if (Channels == 4) {
-            (void)r; (void)g; (void)b; (void)a;
-            std::memcpy(p, &bits, 4);
-            p += 4;
-        } else {
-            (void)a; (void)bits;
-            p[0] = r; p[1] = g; p[2] = b;
-            p += 3;
-        }
-    }
-    template <int Channels>
-    QOIPP_DETAIL_FORCE_INLINE void put_run(std::uint8_t r, std::uint8_t g, std::uint8_t b, std::uint8_t a,
-                                           std::uint32_t bits, unsigned n) noexcept {
-        if (Channels == 4) {
-            (void)r; (void)g; (void)b; (void)a;
-            for (unsigned i = 0; i < n; ++i) {
-                std::memcpy(p, &bits, 4);
-                p += 4;
-            }
-        } else {
-            (void)a; (void)bits;
-            for (unsigned i = 0; i < n; ++i) {
-                p[0] = r; p[1] = g; p[2] = b;
-                p += 3;
-            }
-        }
-    }
-};
+QOIPP_DETAIL_FORCE_INLINE void decode_diff(pixel& px, std::uint8_t tag) noexcept {
+    px.r = static_cast<std::uint8_t>(px.r + ((tag >> 4) & 3) - 2);
+    px.g = static_cast<std::uint8_t>(px.g + ((tag >> 2) & 3) - 2);
+    px.b = static_cast<std::uint8_t>(px.b + (tag & 3) - 2);
+}
 
-template <class OutIt>
-struct iter_pixel_out {
-    OutIt it;
-    template <int Channels>
-    QOIPP_DETAIL_FORCE_INLINE void put(std::uint8_t r, std::uint8_t g, std::uint8_t b, std::uint8_t a,
-                                       std::uint32_t bits) {
-        (void)bits;
-        if (Channels == 4) {
-            *it = r; ++it; *it = g; ++it; *it = b; ++it; *it = a; ++it;
-        } else {
-            (void)a;
-            *it = r; ++it; *it = g; ++it; *it = b; ++it;
-        }
+QOIPP_DETAIL_FORCE_INLINE void decode_luma(pixel& px, std::uint8_t tag, std::uint8_t b2) noexcept {
+    const int dg = (tag & 63) - 32;
+    px.r = static_cast<std::uint8_t>(px.r + dg + (b2 >> 4) - 8);
+    px.g = static_cast<std::uint8_t>(px.g + dg);
+    px.b = static_cast<std::uint8_t>(px.b + dg + (b2 & 15) - 8);
+}
+
+template <int Channels, class Writer>
+QOIPP_DETAIL_FORCE_INLINE error emit_chunk(std::uint32_t* index, decode_progress& st, Writer& out, unsigned run = 0) {
+    // Keep the running channels separate from the packed value used for output and indexing.
+    const pixel px = {st.px.r, st.px.g, st.px.b, st.px.a};
+    if (run) {
+        if (run > st.pixels_left) return error::invalid_data;
+        if (!out.template put_run<Channels>(px, run)) return error::sink_error;
+        st.pixels_left -= run;
+    } else {
+        if (!out.template put_pixel<Channels>(px)) return error::sink_error;
+        --st.pixels_left;
     }
-    template <int Channels>
-    QOIPP_DETAIL_FORCE_INLINE void put_run(std::uint8_t r, std::uint8_t g, std::uint8_t b, std::uint8_t a,
-                                           std::uint32_t bits, unsigned n) {
-        for (unsigned i = 0; i < n; ++i) put<Channels>(r, g, b, a, bits);
-    }
-};
-template <int OutChannels, class Cursor, class OutPolicy>
-QOIPP_DETAIL_FORCE_INLINE error decode_final_kernel(std::uint64_t pixels, Cursor& cur, OutPolicy& out) {
-    std::uint32_t index[64];
-    std::memset(index, 0, sizeof(index));
-    std::uint8_t px0 = 0, px1 = 0, px2 = 0, px3 = 255;
-    std::uint32_t px_bits = bytes_to_bits(px0, px1, px2, px3);
-    std::uint64_t left = pixels;
-    while (left > 0) {
-        if (cur.remaining() >= 5u) {
-            const std::uint8_t b1 = cur.next();
-            if (b1 == 0xfe) {
-                px0 = cur.next(); px1 = cur.next(); px2 = cur.next();
-                px_bits = bytes_to_bits(px0, px1, px2, px3);
-                out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-                index[color_hash4(px0, px1, px2, px3)] = px_bits;
-                --left;
-            } else if (b1 == 0xff) {
-                px0 = cur.next(); px1 = cur.next(); px2 = cur.next(); px3 = cur.next();
-                px_bits = bytes_to_bits(px0, px1, px2, px3);
-                out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-                index[color_hash4(px0, px1, px2, px3)] = px_bits;
-                --left;
-            } else if ((b1 & 0xc0u) == 0x00u) {
-                px_bits = index[b1 & 63u];
-                {
-                    std::uint8_t t[4];
-                    std::memcpy(t, &px_bits, 4);
-                    px0 = t[0]; px1 = t[1]; px2 = t[2]; px3 = t[3];
-                }
-                out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-                index[color_hash4(px0, px1, px2, px3)] = px_bits;
-                --left;
-            } else if ((b1 & 0xc0u) == 0x40u) {
-                px0 = static_cast<std::uint8_t>(px0 + ((b1 >> 4) & 0x03) - 2);
-                px1 = static_cast<std::uint8_t>(px1 + ((b1 >> 2) & 0x03) - 2);
-                px2 = static_cast<std::uint8_t>(px2 + (b1 & 0x03) - 2);
-                px_bits = bytes_to_bits(px0, px1, px2, px3);
-                out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-                index[color_hash4(px0, px1, px2, px3)] = px_bits;
-                --left;
-            } else if ((b1 & 0xc0u) == 0x80u) {
-                const std::uint8_t b2 = cur.next();
-                const int vg = static_cast<int>(b1 & 0x3fu) - 32;
-                px0 = static_cast<std::uint8_t>(px0 + vg - 8 + ((b2 >> 4) & 0x0f));
-                px1 = static_cast<std::uint8_t>(px1 + vg);
-                px2 = static_cast<std::uint8_t>(px2 + vg - 8 + (b2 & 0x0f));
-                px_bits = bytes_to_bits(px0, px1, px2, px3);
-                out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-                index[color_hash4(px0, px1, px2, px3)] = px_bits;
-                --left;
-            } else {
-                const unsigned n = static_cast<unsigned>(b1 & 0x3fu) + 1u;
-                if (static_cast<std::uint64_t>(n) > left) return error::invalid_data;
-                out.template put_run<OutChannels>(px0, px1, px2, px3, px_bits, n);
-                left -= n;
-                index[color_hash4(px0, px1, px2, px3)] = px_bits;
-            }
-            continue;
-        }
-        if (cur.empty()) return error::truncated;
-        const std::uint8_t b1 = cur.next();
-        if (b1 == 0xfe) {
-            if (cur.empty()) return error::truncated;
-            px0 = cur.next();
-            if (cur.empty()) return error::truncated;
-            px1 = cur.next();
-            if (cur.empty()) return error::truncated;
-            px2 = cur.next();
-            px_bits = bytes_to_bits(px0, px1, px2, px3);
-            out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-            index[color_hash4(px0, px1, px2, px3)] = px_bits;
-            --left;
-        } else if (b1 == 0xff) {
-            if (cur.empty()) return error::truncated;
-            px0 = cur.next();
-            if (cur.empty()) return error::truncated;
-            px1 = cur.next();
-            if (cur.empty()) return error::truncated;
-            px2 = cur.next();
-            if (cur.empty()) return error::truncated;
-            px3 = cur.next();
-            px_bits = bytes_to_bits(px0, px1, px2, px3);
-            out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-            index[color_hash4(px0, px1, px2, px3)] = px_bits;
-            --left;
-        } else if ((b1 & 0xc0u) == 0x00u) {
-            px_bits = index[b1 & 63u];
-            {
-                std::uint8_t t[4];
-                std::memcpy(t, &px_bits, 4);
-                px0 = t[0]; px1 = t[1]; px2 = t[2]; px3 = t[3];
-            }
-            out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-            index[color_hash4(px0, px1, px2, px3)] = px_bits;
-            --left;
-        } else if ((b1 & 0xc0u) == 0x40u) {
-            px0 = static_cast<std::uint8_t>(px0 + ((b1 >> 4) & 0x03) - 2);
-            px1 = static_cast<std::uint8_t>(px1 + ((b1 >> 2) & 0x03) - 2);
-            px2 = static_cast<std::uint8_t>(px2 + (b1 & 0x03) - 2);
-            px_bits = bytes_to_bits(px0, px1, px2, px3);
-            out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-            index[color_hash4(px0, px1, px2, px3)] = px_bits;
-            --left;
-        } else if ((b1 & 0xc0u) == 0x80u) {
-            if (cur.empty()) return error::truncated;
-            const std::uint8_t b2 = cur.next();
-            const int vg = static_cast<int>(b1 & 0x3fu) - 32;
-            px0 = static_cast<std::uint8_t>(px0 + vg - 8 + ((b2 >> 4) & 0x0f));
-            px1 = static_cast<std::uint8_t>(px1 + vg);
-            px2 = static_cast<std::uint8_t>(px2 + vg - 8 + (b2 & 0x0f));
-            px_bits = bytes_to_bits(px0, px1, px2, px3);
-            out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-            index[color_hash4(px0, px1, px2, px3)] = px_bits;
-            --left;
-        } else {
-            const unsigned n = static_cast<unsigned>(b1 & 0x3fu) + 1u;
-            if (static_cast<std::uint64_t>(n) > left) return error::invalid_data;
-            out.template put_run<OutChannels>(px0, px1, px2, px3, px_bits, n);
-            left -= n;
-            index[color_hash4(px0, px1, px2, px3)] = px_bits;
-        }
-    }
-    for (unsigned i = 0; i < 8u; ++i) {
-        if (cur.empty()) return error::truncated;
-        const std::uint8_t b = cur.next();
-        if (b != padding_byte(i)) return error::invalid_data;
-    }
-    if (!cur.empty()) return error::invalid_data;
+    index[color_hash(px)] = pixel_bits(px);
     return error::ok;
 }
-QOIPP_DETAIL_FORCE_INLINE error finish_decode_state(decode_state& st, const std::uint32_t* index,
-                                                      std::uint8_t px0, std::uint8_t px1, std::uint8_t px2,
-                                                      std::uint8_t px3, std::uint32_t px_bits, std::uint64_t left,
-                                                      const std::uint8_t* frag, unsigned frag_len,
-                                                      unsigned pad_pos, error e) noexcept {
-    std::memcpy(st.index, index, sizeof(st.index));
-    st.px.r = px0; st.px.g = px1; st.px.b = px2; st.px.a = px3;
-    st.px_bits = px_bits;
-    st.pixels_left = left;
-    st.frag_len = static_cast<std::uint8_t>(frag_len);
-    std::memcpy(st.frag, frag, 5);
-    st.pad_pos = static_cast<std::uint8_t>(pad_pos);
+
+// The caller has either checked for five available bytes or assembled a complete chunk.
+template <int Channels, class Cursor, class Writer>
+QOIPP_DETAIL_FORCE_INLINE error decode_chunk(std::uint32_t* index, decode_progress& st, Cursor& cur, Writer& out) {
+    pixel& px = st.px;
+    const std::uint8_t tag = cur.next();
+    if (tag >= 0xfe) {
+        px.r = cur.next(); px.g = cur.next(); px.b = cur.next();
+        if (tag == 0xff) px.a = cur.next();
+        return emit_chunk<Channels>(index, st, out);
+    }
+    if ((tag & 0xc0u) == 0x00u) {
+        const pixel indexed = pixel_from_bits(index[tag]);
+        px.r = indexed.r; px.g = indexed.g; px.b = indexed.b; px.a = indexed.a;
+        return emit_chunk<Channels>(index, st, out);
+    }
+    if ((tag & 0xc0u) == 0x40u) {
+        decode_diff(px, tag);
+        return emit_chunk<Channels>(index, st, out);
+    }
+    if ((tag & 0xc0u) == 0x80u) {
+        decode_luma(px, tag, cur.next());
+        return emit_chunk<Channels>(index, st, out);
+    }
+    return emit_chunk<Channels>(index, st, out, (tag & 63u) + 1u);
+}
+
+template <class Cursor>
+QOIPP_DETAIL_FORCE_INLINE bool fill_chunk(decode_buffer& st, Cursor& cur) {
+    if (st.frag_len == 0) {
+        if (cur.empty()) return false;
+        st.frag[st.frag_len++] = cur.next();
+    }
+    const unsigned needed = chunk_length(st.frag[0]);
+    while (st.frag_len < needed && !cur.empty()) st.frag[st.frag_len++] = cur.next();
+    return st.frag_len == needed;
+}
+
+template <int Channels, class Writer>
+QOIPP_DETAIL_FORCE_INLINE error decode_fragment(std::uint32_t* index, decode_progress& st,
+                                                decode_buffer& buf, Writer& out) {
+    pointer_cursor frag = {buf.frag, buf.frag + buf.frag_len};
+    buf.frag_len = 0;
+    return decode_chunk<Channels>(index, st, frag, out);
+}
+
+template <class Cursor>
+QOIPP_DETAIL_FORCE_INLINE error decode_padding(decode_buffer& st, Cursor& cur, bool final) {
+    while (st.pad_pos < 8u) {
+        if (cur.empty()) return final ? error::truncated : error::ok;
+        if (cur.next() != padding_byte(st.pad_pos)) return error::invalid_data;
+        ++st.pad_pos;
+    }
+    return cur.empty() ? error::ok : error::invalid_data;
+}
+
+template <int Channels, class Cursor, class Writer>
+QOIPP_DETAIL_FORCE_INLINE error decode_final_kernel(std::uint64_t pixels, Cursor& cur, Writer& out) {
+    std::uint32_t index[64] = {};
+    decode_progress st{pixels};
+    decode_buffer buf;
+    while (st.pixels_left && cur.remaining() >= sizeof(buf.frag)) {
+        const error e = decode_chunk<Channels>(index, st, cur, out);
+        if (e != error::ok) return e;
+    }
+    // Short input or a single-pass iterator. Only complete chunks may produce output.
+    while (st.pixels_left) {
+        if (!fill_chunk(buf, cur)) return error::truncated;
+        const error e = decode_fragment<Channels>(index, st, buf, out);
+        if (e != error::ok) return e;
+    }
+    return decode_padding(buf, cur, true);
+}
+
+template <int Channels, class Cursor>
+QOIPP_DETAIL_FORCE_INLINE error decode_stream_kernel(decode_state& state, Cursor& cur, ptr_writer& out) {
+    decode_buffer buf = state.buffer;
+    if (buf.frag_len && !fill_chunk(buf, cur)) {
+        state.buffer = buf;
+        return error::ok;
+    }
+    // Direct output cannot throw. Only throwing cursors need a private table until commit.
+    constexpr bool in_place = noexcept(cur.next()) && noexcept(cur.empty()) && noexcept(cur.remaining());
+    std::uint32_t local[64];
+    std::uint32_t* index = in_place ? state.index : local;
+    if (!in_place) std::memcpy(local, state.index, sizeof(local));
+    decode_progress st = state.progress;
+    error e = buf.frag_len ? decode_fragment<Channels>(index, st, buf, out) : error::ok;
+    while (e == error::ok && st.pixels_left && cur.remaining() >= sizeof(buf.frag)) {
+        e = decode_chunk<Channels>(index, st, cur, out);
+    }
+    while (e == error::ok && st.pixels_left && fill_chunk(buf, cur)) {
+        e = decode_fragment<Channels>(index, st, buf, out);
+    }
+    if (e == error::ok && !st.pixels_left) e = decode_padding(buf, cur, false);
+    if (!in_place) std::memcpy(state.index, local, sizeof(local));
+    state.progress = st;
+    state.buffer = buf;
     return e;
 }
 
-template <int OutChannels, class OutPolicy>
-QOIPP_DETAIL_FORCE_INLINE error apply_decode_chunk_buf(std::uint32_t* index,
-                                                        std::uint8_t& px0, std::uint8_t& px1,
-                                                        std::uint8_t& px2, std::uint8_t& px3,
-                                                        std::uint32_t& px_bits, std::uint64_t& left,
-                                                        const std::uint8_t* c, OutPolicy& out) {
-    const std::uint8_t b1 = c[0];
-    if (b1 == 0xfe) {
-        px0 = c[1]; px1 = c[2]; px2 = c[3];
-        px_bits = bytes_to_bits(px0, px1, px2, px3);
-        out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-        index[color_hash4(px0, px1, px2, px3)] = px_bits;
-        --left;
-        return error::ok;
-    }
-    if (b1 == 0xff) {
-        px0 = c[1]; px1 = c[2]; px2 = c[3]; px3 = c[4];
-        px_bits = bytes_to_bits(px0, px1, px2, px3);
-        out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-        index[color_hash4(px0, px1, px2, px3)] = px_bits;
-        --left;
-        return error::ok;
-    }
-    if ((b1 & 0xc0u) == 0x00u) {
-        px_bits = index[b1 & 63u];
-        {
-            std::uint8_t t[4];
-            std::memcpy(t, &px_bits, 4);
-            px0 = t[0]; px1 = t[1]; px2 = t[2]; px3 = t[3];
+template <int Channels, class Cursor, class Writer>
+QOIPP_DETAIL_FORCE_INLINE error decode_segment(decode_state& state, Cursor& cur, Writer& out, bool final) {
+    decode_progress& st = state.progress;
+    decode_buffer& buf = state.buffer;
+    std::uint32_t* index = state.index;
+    while (st.pixels_left) {
+        error e;
+        if (buf.frag_len == 0 && cur.remaining() >= sizeof(buf.frag)) {
+            e = decode_chunk<Channels>(index, st, cur, out);
+        } else {
+            if (!fill_chunk(buf, cur)) return final ? error::truncated : error::ok;
+            e = decode_fragment<Channels>(index, st, buf, out);
         }
-        out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-        index[color_hash4(px0, px1, px2, px3)] = px_bits;
-        --left;
-        return error::ok;
-    }
-    if ((b1 & 0xc0u) == 0x40u) {
-        px0 = static_cast<std::uint8_t>(px0 + ((b1 >> 4) & 0x03) - 2);
-        px1 = static_cast<std::uint8_t>(px1 + ((b1 >> 2) & 0x03) - 2);
-        px2 = static_cast<std::uint8_t>(px2 + (b1 & 0x03) - 2);
-        px_bits = bytes_to_bits(px0, px1, px2, px3);
-        out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-        index[color_hash4(px0, px1, px2, px3)] = px_bits;
-        --left;
-        return error::ok;
-    }
-    if ((b1 & 0xc0u) == 0x80u) {
-        const std::uint8_t b2 = c[1];
-        const int vg = static_cast<int>(b1 & 0x3fu) - 32;
-        px0 = static_cast<std::uint8_t>(px0 + vg - 8 + ((b2 >> 4) & 0x0f));
-        px1 = static_cast<std::uint8_t>(px1 + vg);
-        px2 = static_cast<std::uint8_t>(px2 + vg - 8 + (b2 & 0x0f));
-        px_bits = bytes_to_bits(px0, px1, px2, px3);
-        out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-        index[color_hash4(px0, px1, px2, px3)] = px_bits;
-        --left;
-        return error::ok;
-    }
-    const unsigned n = static_cast<unsigned>(b1 & 0x3fu) + 1u;
-    if (static_cast<std::uint64_t>(n) > left) return error::invalid_data;
-    out.template put_run<OutChannels>(px0, px1, px2, px3, px_bits, n);
-    left -= n;
-    index[color_hash4(px0, px1, px2, px3)] = px_bits;
-    return error::ok;
-}
-
-template <int OutChannels, class Cursor, class OutPolicy>
-QOIPP_DETAIL_FORCE_INLINE error decode_stream_kernel(decode_state& st, Cursor& cur, OutPolicy& out) {
-    std::uint32_t index[64];
-    std::memcpy(index, st.index, sizeof(index));
-    std::uint8_t px0 = st.px.r;
-    std::uint8_t px1 = st.px.g;
-    std::uint8_t px2 = st.px.b;
-    std::uint8_t px3 = st.px.a;
-    std::uint32_t px_bits = st.px_bits;
-    std::uint64_t left = st.pixels_left;
-    std::uint8_t frag[5] = {0, 0, 0, 0, 0};
-    std::memcpy(frag, st.frag, 5);
-    unsigned frag_len = st.frag_len;
-    unsigned pad_pos = st.pad_pos;
-    if (frag_len > 0) {
-        const unsigned needed = chunk_length(frag[0]);
-        while (frag_len < needed && !cur.empty()) frag[frag_len++] = cur.next();
-        if (frag_len < needed) {
-            return finish_decode_state(st, index, px0, px1, px2, px3, px_bits, left, frag, frag_len, pad_pos, error::ok);
-        }
-        const error e = apply_decode_chunk_buf<OutChannels>(index, px0, px1, px2, px3, px_bits, left, frag, out);
-        frag_len = 0;
-        if (e != error::ok) {
-            return finish_decode_state(st, index, px0, px1, px2, px3, px_bits, left, frag, frag_len, pad_pos, e);
-        }
-    }
-    while (left > 0) {
-        if (cur.remaining() >= 5u) {
-            const std::uint8_t b1 = cur.next();
-            if (b1 == 0xfe) {
-                px0 = cur.next(); px1 = cur.next(); px2 = cur.next();
-                px_bits = bytes_to_bits(px0, px1, px2, px3);
-                out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-                index[color_hash4(px0, px1, px2, px3)] = px_bits;
-                --left;
-            } else if (b1 == 0xff) {
-                px0 = cur.next(); px1 = cur.next(); px2 = cur.next(); px3 = cur.next();
-                px_bits = bytes_to_bits(px0, px1, px2, px3);
-                out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-                index[color_hash4(px0, px1, px2, px3)] = px_bits;
-                --left;
-            } else if ((b1 & 0xc0u) == 0x00u) {
-                px_bits = index[b1 & 63u];
-                {
-                    std::uint8_t t[4];
-                    std::memcpy(t, &px_bits, 4);
-                    px0 = t[0]; px1 = t[1]; px2 = t[2]; px3 = t[3];
-                }
-                out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-                index[color_hash4(px0, px1, px2, px3)] = px_bits;
-                --left;
-            } else if ((b1 & 0xc0u) == 0x40u) {
-                px0 = static_cast<std::uint8_t>(px0 + ((b1 >> 4) & 0x03) - 2);
-                px1 = static_cast<std::uint8_t>(px1 + ((b1 >> 2) & 0x03) - 2);
-                px2 = static_cast<std::uint8_t>(px2 + (b1 & 0x03) - 2);
-                px_bits = bytes_to_bits(px0, px1, px2, px3);
-                out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-                index[color_hash4(px0, px1, px2, px3)] = px_bits;
-                --left;
-            } else if ((b1 & 0xc0u) == 0x80u) {
-                const std::uint8_t b2 = cur.next();
-                const int vg = static_cast<int>(b1 & 0x3fu) - 32;
-                px0 = static_cast<std::uint8_t>(px0 + vg - 8 + ((b2 >> 4) & 0x0f));
-                px1 = static_cast<std::uint8_t>(px1 + vg);
-                px2 = static_cast<std::uint8_t>(px2 + vg - 8 + (b2 & 0x0f));
-                px_bits = bytes_to_bits(px0, px1, px2, px3);
-                out.template put<OutChannels>(px0, px1, px2, px3, px_bits);
-                index[color_hash4(px0, px1, px2, px3)] = px_bits;
-                --left;
-            } else {
-                const unsigned n = static_cast<unsigned>(b1 & 0x3fu) + 1u;
-                if (static_cast<std::uint64_t>(n) > left) {
-                    return finish_decode_state(st, index, px0, px1, px2, px3, px_bits, left, frag, frag_len, pad_pos, error::invalid_data);
-                }
-                out.template put_run<OutChannels>(px0, px1, px2, px3, px_bits, n);
-                left -= n;
-                index[color_hash4(px0, px1, px2, px3)] = px_bits;
-            }
-            continue;
-        }
-        if (cur.empty()) {
-            return finish_decode_state(st, index, px0, px1, px2, px3, px_bits, left, frag, frag_len, pad_pos, error::ok);
-        }
-        frag[0] = cur.next();
-        frag_len = 1;
-        const unsigned needed = chunk_length(frag[0]);
-        while (frag_len < needed && !cur.empty()) frag[frag_len++] = cur.next();
-        if (frag_len < needed) {
-            return finish_decode_state(st, index, px0, px1, px2, px3, px_bits, left, frag, frag_len, pad_pos, error::ok);
-        }
-        const error e = apply_decode_chunk_buf<OutChannels>(index, px0, px1, px2, px3, px_bits, left, frag, out);
-        frag_len = 0;
-        if (e != error::ok) {
-            return finish_decode_state(st, index, px0, px1, px2, px3, px_bits, left, frag, frag_len, pad_pos, e);
-        }
-    }
-    while (pad_pos < 8u && !cur.empty()) {
-        const std::uint8_t b = cur.next();
-        if (b != padding_byte(pad_pos)) {
-            return finish_decode_state(st, index, px0, px1, px2, px3, px_bits, left, frag, frag_len, pad_pos, error::invalid_data);
-        }
-        ++pad_pos;
-    }
-    if (pad_pos < 8u) {
-        return finish_decode_state(st, index, px0, px1, px2, px3, px_bits, left, frag, frag_len, pad_pos, error::ok);
-    }
-    if (!cur.empty()) {
-        return finish_decode_state(st, index, px0, px1, px2, px3, px_bits, left, frag, frag_len, pad_pos, error::invalid_data);
-    }
-    return finish_decode_state(st, index, px0, px1, px2, px3, px_bits, left, frag, frag_len, pad_pos, error::ok);
-}
-template <int Channels, class Writer>
-struct pixel_out {
-    Writer* w;
-    QOIPP_DETAIL_FORCE_INLINE bool put(const pixel& px) {
-        return w->template put_pixel<Channels>(px);
-    }
-    QOIPP_DETAIL_FORCE_INLINE bool put_run(const pixel& px, unsigned n) {
-        return w->template put_run<Channels>(px, n);
-    }
-};
-
-template <class Out>
-QOIPP_DETAIL_FORCE_INLINE error emit_pixel(decode_state& st, Out& out) {
-    if (!out.put(st.px)) return error::sink_error;
-    st.pixels_left -= 1;
-    st.index[color_hash(st.px)] = pixel_bits(st.px);
-    return error::ok;
-}
-
-template <class Out>
-QOIPP_DETAIL_FORCE_INLINE error emit_run(decode_state& st, unsigned n, Out& out) {
-    if (static_cast<std::uint64_t>(n) > st.pixels_left) return error::invalid_data;
-    if (!out.put_run(st.px, n)) return error::sink_error;
-    st.pixels_left -= n;
-    st.index[color_hash(st.px)] = pixel_bits(st.px);
-    return error::ok;
-}
-
-template <class Out>
-QOIPP_DETAIL_FORCE_INLINE error decode_chunk_buf(decode_state& st, const std::uint8_t* c, Out& out) {
-    const std::uint8_t b1 = c[0];
-    if (b1 == 0xfe) {
-        st.px.r = c[1];
-        st.px.g = c[2];
-        st.px.b = c[3];
-        return emit_pixel(st, out);
-    }
-    if (b1 == 0xff) {
-        st.px.r = c[1];
-        st.px.g = c[2];
-        st.px.b = c[3];
-        st.px.a = c[4];
-        return emit_pixel(st, out);
-    }
-    if ((b1 & 0xc0u) == 0x00u) {
-        st.px = pixel_from_bits(st.index[b1 & 63u]);
-        return emit_pixel(st, out);
-    }
-    if ((b1 & 0xc0u) == 0x40u) {
-        st.px.r = static_cast<std::uint8_t>(st.px.r + ((b1 >> 4) & 0x03) - 2);
-        st.px.g = static_cast<std::uint8_t>(st.px.g + ((b1 >> 2) & 0x03) - 2);
-        st.px.b = static_cast<std::uint8_t>(st.px.b + (b1 & 0x03) - 2);
-        return emit_pixel(st, out);
-    }
-    if ((b1 & 0xc0u) == 0x80u) {
-        const std::uint8_t b2 = c[1];
-        const int vg = static_cast<int>(b1 & 0x3fu) - 32;
-        st.px.r = static_cast<std::uint8_t>(st.px.r + vg - 8 + ((b2 >> 4) & 0x0f));
-        st.px.g = static_cast<std::uint8_t>(st.px.g + vg);
-        st.px.b = static_cast<std::uint8_t>(st.px.b + vg - 8 + (b2 & 0x0f));
-        return emit_pixel(st, out);
-    }
-    return emit_run(st, static_cast<unsigned>(b1 & 0x3fu) + 1u, out);
-}
-
-template <class Cursor, class Out>
-QOIPP_DETAIL_FORCE_INLINE error decode_chunk_fast(decode_state& st, std::uint8_t b1, Cursor& cur, Out& out) {
-    if (b1 == 0xfe) {
-        st.px.r = cur.next();
-        st.px.g = cur.next();
-        st.px.b = cur.next();
-        return emit_pixel(st, out);
-    }
-    if (b1 == 0xff) {
-        st.px.r = cur.next();
-        st.px.g = cur.next();
-        st.px.b = cur.next();
-        st.px.a = cur.next();
-        return emit_pixel(st, out);
-    }
-    if ((b1 & 0xc0u) == 0x00u) {
-        st.px = pixel_from_bits(st.index[b1 & 63u]);
-        return emit_pixel(st, out);
-    }
-    if ((b1 & 0xc0u) == 0x40u) {
-        st.px.r = static_cast<std::uint8_t>(st.px.r + ((b1 >> 4) & 0x03) - 2);
-        st.px.g = static_cast<std::uint8_t>(st.px.g + ((b1 >> 2) & 0x03) - 2);
-        st.px.b = static_cast<std::uint8_t>(st.px.b + (b1 & 0x03) - 2);
-        return emit_pixel(st, out);
-    }
-    if ((b1 & 0xc0u) == 0x80u) {
-        const std::uint8_t b2 = cur.next();
-        const int vg = static_cast<int>(b1 & 0x3fu) - 32;
-        st.px.r = static_cast<std::uint8_t>(st.px.r + vg - 8 + ((b2 >> 4) & 0x0f));
-        st.px.g = static_cast<std::uint8_t>(st.px.g + vg);
-        st.px.b = static_cast<std::uint8_t>(st.px.b + vg - 8 + (b2 & 0x0f));
-        return emit_pixel(st, out);
-    }
-    return emit_run(st, static_cast<unsigned>(b1 & 0x3fu) + 1u, out);
-}
-
-template <class Cursor, class Out>
-QOIPP_DETAIL_FORCE_INLINE error decode_segment(decode_state& st, Cursor& cur, Out& out, bool final) {
-    while (st.frag_len > 0) {
-        const unsigned needed = chunk_length(st.frag[0]);
-        while (st.frag_len < needed && !cur.empty()) {
-            st.frag[st.frag_len++] = cur.next();
-        }
-        if (st.frag_len < needed) {
-            return final ? error::truncated : error::ok;
-        }
-        error e = decode_chunk_buf(st, st.frag, out);
-        st.frag_len = 0;
         if (e != error::ok) return e;
     }
-    while (st.pixels_left > 0) {
-        if (cur.remaining() >= 5u) {
-            const std::uint8_t b1 = cur.next();
-            error e = decode_chunk_fast(st, b1, cur, out);
-            if (e != error::ok) return e;
-            continue;
-        }
-        if (cur.empty()) {
-            return final ? error::truncated : error::ok;
-        }
-        st.frag[0] = cur.next();
-        st.frag_len = 1;
-        const unsigned needed = chunk_length(st.frag[0]);
-        while (st.frag_len < needed && !cur.empty()) {
-            st.frag[st.frag_len++] = cur.next();
-        }
-        if (st.frag_len < needed) {
-            return final ? error::truncated : error::ok;
-        }
-        error e = decode_chunk_buf(st, st.frag, out);
-        st.frag_len = 0;
-        if (e != error::ok) return e;
-    }
-    while (st.pad_pos < 8u && !cur.empty()) {
-        const std::uint8_t b = cur.next();
-        if (b != padding_byte(st.pad_pos)) return error::invalid_data;
-        ++st.pad_pos;
-    }
-    if (st.pad_pos < 8u) {
-        return final ? error::truncated : error::ok;
-    }
-    if (!cur.empty()) return error::invalid_data;
-    return error::ok;
-}
-
-template <class Cursor, class Writer>
-QOIPP_DETAIL_FORCE_INLINE error decode_dispatch(unsigned out_channels, decode_state& st, Cursor& cur, Writer& w, bool final) {
-    if (out_channels == 4) {
-        pixel_out<4, Writer> po = {&w};
-        return decode_segment(st, cur, po, final);
-    }
-    pixel_out<3, Writer> po = {&w};
-    return decode_segment(st, cur, po, final);
+    return decode_padding(buf, cur, final);
 }
 
 template <int Channels, class InIt, class OutIt>
@@ -1571,13 +1027,13 @@ template <int Channels, class InIt, class OutIt>
 inline range_result<OutIt> encode_range_pointer_dispatch(const desc& image, InIt first, OutIt out,
                                                          std::uint64_t expected, std::integral_constant<int, 1>) {
     const OutIt start = out;
-    iter_encode_output<OutIt> o = {out};
-    encode_write_header(image, o);
+    iter_writer<OutIt> o = {out, 0};
+    write_header(image, o);
     encode_state st;
-    st.init(Channels == 4);
+    st.init();
     ptr_encode_input<Channels> in = {static_cast<const std::uint8_t*>(first)};
     encode_kernel<Channels>(st, in, expected / static_cast<std::uint64_t>(Channels), o);
-    encode_finish(st, o);
+    write_trailer(st, o);
     return range_result<OutIt>{error::ok, static_cast<std::uint64_t>(o.it - start), o.it};
 }
 
@@ -1588,7 +1044,7 @@ inline range_result<OutIt> encode_range_pointer_dispatch(const desc& image, InIt
     typename sel::type w = sel::make(out);
     write_header(image, w);
     encode_state st;
-    st.init(Channels == 4);
+    st.init();
     encode_ptr_pixels<Channels>(st, static_cast<const std::uint8_t*>(first),
                                 expected / static_cast<std::uint64_t>(Channels), w);
     write_trailer(st, w);
@@ -1609,13 +1065,13 @@ inline range_result<OutIt> encode_range_input(const desc& image, InIt first, InI
 template <int Channels, class InIt, class OutIt>
 inline range_result<OutIt> encode_range_ra_dispatch(const desc& image, InIt first, OutIt out,
                                                     std::uint64_t expected, std::integral_constant<int, 0>) {
-    raw_encode_output o = {out};
-    encode_write_header(image, o);
+    ptr_writer o = {out, 0};
+    write_header(image, o);
     encode_state st;
-    st.init(Channels == 4);
+    st.init();
     iter_encode_input<Channels, InIt> in = {first};
     encode_kernel<Channels>(st, in, expected / static_cast<std::uint64_t>(Channels), o);
-    encode_finish(st, o);
+    write_trailer(st, o);
     return range_result<OutIt>{error::ok, static_cast<std::uint64_t>(o.p - out), o.p};
 }
 
@@ -1623,13 +1079,13 @@ template <int Channels, class InIt, class OutIt>
 inline range_result<OutIt> encode_range_ra_dispatch(const desc& image, InIt first, OutIt out,
                                                     std::uint64_t expected, std::integral_constant<int, 1>) {
     const OutIt start = out;
-    iter_encode_output<OutIt> o = {out};
-    encode_write_header(image, o);
+    iter_writer<OutIt> o = {out, 0};
+    write_header(image, o);
     encode_state st;
-    st.init(Channels == 4);
+    st.init();
     iter_encode_input<Channels, InIt> in = {first};
     encode_kernel<Channels>(st, in, expected / static_cast<std::uint64_t>(Channels), o);
-    encode_finish(st, o);
+    write_trailer(st, o);
     return range_result<OutIt>{error::ok, static_cast<std::uint64_t>(o.it - start), o.it};
 }
 
@@ -1640,13 +1096,11 @@ inline range_result<OutIt> encode_range_ra_dispatch(const desc& image, InIt firs
     typename sel::type w = sel::make(out);
     write_header(image, w);
     encode_state st;
-    st.init(Channels == 4);
+    st.init();
     const std::uint64_t npixels = expected / static_cast<std::uint64_t>(Channels);
     for (std::uint64_t i = 0; i < npixels; ++i) {
-        pixel px;
-        std::uint32_t bits;
-        load_pixel_iter<Channels>(first, px, bits);
-        encode_one(st, px, bits, w);
+        const pixel px = load_pixel_iter<Channels>(first);
+        encode_one<Channels>(st, px, w);
     }
     write_trailer(st, w);
     return range_result<OutIt>{error::ok, w.count, sel::pos(w)};
@@ -1670,7 +1124,7 @@ inline range_result<OutIt> encode_range_input(const desc& image, InIt first, InI
     typename sel::type w = sel::make(out);
     write_header(image, w);
     encode_state st;
-    st.init(Channels == 4);
+    st.init();
     std::uint8_t frag[4] = {0, 0, 0, 0};
     unsigned flen = 0;
     std::uint64_t read = 0;
@@ -1681,10 +1135,8 @@ inline range_result<OutIt> encode_range_input(const desc& image, InIt first, InI
         ++read;
         frag[flen++] = b;
         if (flen == static_cast<unsigned>(Channels)) {
-            pixel px;
-            std::uint32_t bits;
-            load_pixel<Channels>(frag, px, bits);
-            encode_one(st, px, bits, w);
+            const pixel px = load_pixel<Channels>(frag);
+            encode_one<Channels>(st, px, w);
             flen = 0;
         }
     }
@@ -1705,7 +1157,7 @@ inline range_result<OutIt> encode_range_impl(const desc& image, InIt first, InIt
 template <int OutCh, class Cursor, class OutIt>
 inline range_result<OutIt> decode_range_content(Cursor& cur, OutIt out, std::uint64_t pixels,
                                                 std::integral_constant<int, 0>) {
-    raw_pixel_out po = {out};
+    ptr_writer po = {out, 0};
     const error e = decode_final_kernel<OutCh>(pixels, cur, po);
     return range_result<OutIt>{e, static_cast<std::uint64_t>(po.p - out), po.p};
 }
@@ -1714,7 +1166,7 @@ template <int OutCh, class Cursor, class OutIt>
 inline range_result<OutIt> decode_range_content(Cursor& cur, OutIt out, std::uint64_t pixels,
                                                 std::integral_constant<int, 1>) {
     const OutIt start = out;
-    iter_pixel_out<OutIt> po = {out};
+    iter_writer<OutIt> po = {out, 0};
     const error e = decode_final_kernel<OutCh>(pixels, cur, po);
     return range_result<OutIt>{e, static_cast<std::uint64_t>(po.it - start), po.it};
 }
@@ -1726,7 +1178,7 @@ inline range_result<OutIt> decode_range_content(Cursor& cur, OutIt out, std::uin
     typename sel::type w = sel::make(out);
     decode_state st;
     st.init(pixels);
-    const error e = decode_dispatch(static_cast<unsigned>(OutCh), st, cur, w, true);
+    const error e = decode_segment<OutCh>(st, cur, w, true);
     return range_result<OutIt>{e, w.count, sel::pos(w)};
 }
 
@@ -1765,7 +1217,7 @@ QOIPP_DETAIL_NOINLINE inline raw_decode_result decode_ptr_to_raw(
     std::uint64_t pixels, unsigned out_ch, const std::uint8_t* first,
     const std::uint8_t* last, std::uint8_t* out) noexcept {
     pointer_cursor cur = {first, last};
-    raw_pixel_out po = {out};
+    ptr_writer po = {out, 0};
     error e;
     if (out_ch == 4) {
         e = decode_final_kernel<4>(pixels, cur, po);
@@ -2029,8 +1481,8 @@ private:
     result end_finish(std::true_type) noexcept {
         if (direct_) {
             std::uint8_t* const start = detail::direct_sink_for<Sink>::tail(sink_);
-            detail::raw_encode_output out = {start};
-            detail::encode_finish(st_, out);
+            detail::ptr_writer out = {start, 0};
+            detail::write_trailer(st_, out);
             const std::size_t delta = static_cast<std::size_t>(out.p - start);
             if (delta != 0) detail::direct_sink_for<Sink>::advance(sink_, delta);
             output_written_ += static_cast<std::uint64_t>(delta);
@@ -2062,7 +1514,7 @@ private:
     friend struct detail::stream_access;
 
     encoder(const desc& image_spec, Sink&& sink) : sink_(std::move(sink)) {
-        st_.init(false);
+        st_.init();
         if (!detail::valid_desc(image_spec)) {
             state_ = stream_state::failed;
             first_error_ = error::invalid_argument;
@@ -2077,7 +1529,6 @@ private:
         }
         direct_ = detail::direct_sink_for<Sink>::available(sink_, bound);
         channels_ = static_cast<unsigned>(image_spec.channels);
-        st_.init(channels_ == 4);
         expected_bytes_ = static_cast<std::uint64_t>(image_spec.width) *
                           static_cast<std::uint64_t>(image_spec.height) *
                           static_cast<std::uint64_t>(image_spec.channels);
@@ -2150,7 +1601,7 @@ private:
     template <int Channels>
     error append_ptr_direct(const std::uint8_t* data, std::size_t size) noexcept {
         std::uint8_t* const start = detail::direct_sink_for<Sink>::tail(sink_);
-        detail::raw_encode_output out = {start};
+        detail::ptr_writer out = {start, 0};
         encode_state st = st_;
         std::uint8_t frag[4] = {0, 0, 0, 0};
         detail::copy_frag(frag, frag_, frag_len_);
@@ -2165,17 +1616,13 @@ private:
                 input_bytes_ += static_cast<std::uint64_t>(size);
                 return error::ok;
             }
-            pixel px;
-            std::uint32_t bits;
-            detail::load_pixel<Channels>(frag, px, bits);
-            detail::encode_one(st, px, bits, out);
+            const pixel px = detail::load_pixel<Channels>(frag);
+            detail::encode_one<Channels>(st, px, out);
             flen = 0;
         }
         const std::size_t rem = static_cast<std::size_t>(end - p);
         const std::size_t npix = rem / static_cast<std::size_t>(Channels);
-        std::uint8_t* out_p = out.p;
-        detail::encode_ptr_to_raw<Channels>(st, p, npix, out_p);
-        out.p = out_p;
+        detail::encode_ptr_to_raw<Channels>(st, p, npix, out.p);
         while (p != end) frag[flen++] = *p++;
         st_ = st;
         detail::copy_frag(frag_, frag, flen);
@@ -2213,21 +1660,14 @@ private:
                 input_bytes_ += static_cast<std::uint64_t>(size);
                 return error::ok;
             }
-            pixel px;
-            std::uint32_t bits;
-            detail::load_pixel<Channels>(frag, px, bits);
-            if (!detail::encode_one(st, px, bits, w)) return error::sink_error;
+            const pixel px = detail::load_pixel<Channels>(frag);
+            if (!detail::encode_one<Channels>(st, px, w)) return error::sink_error;
             flen = 0;
         }
         const std::size_t rem = static_cast<std::size_t>(end - p);
         const std::size_t npix = rem / static_cast<std::size_t>(Channels);
-        for (std::size_t i = 0; i < npix; ++i) {
-            pixel px;
-            std::uint32_t bits;
-            detail::load_pixel<Channels>(p, px, bits);
-            p += Channels;
-            if (!detail::encode_one(st, px, bits, w)) return error::sink_error;
-        }
+        if (!detail::encode_ptr_pixels<Channels>(st, p, npix, w)) return error::sink_error;
+        p += npix * Channels;
         while (p != end) frag[flen++] = *p++;
         st_ = st;
         detail::copy_frag(frag_, frag, flen);
@@ -2294,7 +1734,7 @@ private:
     template <class InIt>
     QOIPP_DETAIL_FORCE_INLINE error append_iter_direct(InIt first, InIt last) {
         std::uint8_t* const start = detail::direct_sink_for<Sink>::tail(sink_);
-        detail::raw_encode_output out = {start};
+        detail::ptr_writer out = {start, 0};
         direct_guard g(this, output_written_, start, &out.p);
         if (first == last) {
             g.disarm();
@@ -2317,7 +1757,7 @@ private:
     }
 
     template <int Channels, class InIt>
-    QOIPP_DETAIL_FORCE_INLINE void append_iter_direct_impl(InIt first, std::uint64_t n, detail::raw_encode_output& out) {
+    QOIPP_DETAIL_FORCE_INLINE void append_iter_direct_impl(InIt first, std::uint64_t n, detail::ptr_writer& out) {
         encode_state st = st_;
         std::uint8_t frag[4] = {0, 0, 0, 0};
         detail::copy_frag(frag, frag_, frag_len_);
@@ -2335,14 +1775,14 @@ private:
                 input_bytes_ += n;
                 return;
             }
-            pixel px;
-            std::uint32_t bits;
-            detail::load_pixel<Channels>(frag, px, bits);
-            detail::encode_one(st, px, bits, out);
+            const pixel px = detail::load_pixel<Channels>(frag);
+            detail::encode_one<Channels>(st, px, out);
             flen = 0;
         }
         const std::uint64_t npix = remaining / static_cast<std::uint64_t>(Channels);
-        detail::encode_iter_to_raw<Channels>(st, first, npix, out);
+        detail::iter_encode_input<Channels, InIt> in = {first};
+        detail::encode_kernel<Channels>(st, in, npix, out);
+        first = in.it;
         const unsigned tail = static_cast<unsigned>(remaining % static_cast<std::uint64_t>(Channels));
         for (unsigned i = 0; i < tail; ++i) {
             frag[flen++] = static_cast<std::uint8_t>(*first);
@@ -2388,18 +1828,14 @@ private:
                 input_bytes_ += n;
                 return error::ok;
             }
-            pixel px;
-            std::uint32_t bits;
-            detail::load_pixel<Channels>(frag, px, bits);
-            if (!detail::encode_one(st, px, bits, w)) return error::sink_error;
+            const pixel px = detail::load_pixel<Channels>(frag);
+            if (!detail::encode_one<Channels>(st, px, w)) return error::sink_error;
             flen = 0;
         }
         const std::uint64_t npix = remaining / static_cast<std::uint64_t>(Channels);
         for (std::uint64_t i = 0; i < npix; ++i) {
-            pixel px;
-            std::uint32_t bits;
-            detail::load_pixel_iter<Channels>(first, px, bits);
-            if (!detail::encode_one(st, px, bits, w)) return error::sink_error;
+            const pixel px = detail::load_pixel_iter<Channels>(first);
+            if (!detail::encode_one<Channels>(st, px, w)) return error::sink_error;
         }
         const unsigned tail = static_cast<unsigned>(remaining % static_cast<std::uint64_t>(Channels));
         for (unsigned i = 0; i < tail; ++i) {
@@ -2428,10 +1864,8 @@ private:
             ++accepted;
             frag[flen++] = b;
             if (flen == static_cast<unsigned>(Channels)) {
-                pixel px;
-                std::uint32_t bits;
-                detail::load_pixel<Channels>(frag, px, bits);
-                if (!detail::encode_one(st, px, bits, w)) return error::sink_error;
+                const pixel px = detail::load_pixel<Channels>(frag);
+                if (!detail::encode_one<Channels>(st, px, w)) return error::sink_error;
                 flen = 0;
             }
         }
@@ -2561,7 +1995,7 @@ public:
             first_error_ = error::truncated;
             return result{error::truncated, output_written_};
         }
-        if (st_.pixels_left != 0 || st_.frag_len != 0 || st_.pad_pos != 8u) {
+        if (st_.progress.pixels_left != 0 || st_.buffer.frag_len != 0 || st_.buffer.pad_pos != 8u) {
             state_ = stream_state::failed;
             first_error_ = error::truncated;
             return result{error::truncated, output_written_};
@@ -2663,7 +2097,7 @@ private:
                              std::true_type) noexcept {
         if (direct_) {
             std::uint8_t* const start = detail::direct_sink_for<Sink>::tail(sink_);
-            detail::raw_pixel_out po = {start};
+            detail::ptr_writer po = {start, 0};
             detail::pointer_cursor cur = {p, end};
             error e;
             if (out_channels_ == 4) e = detail::decode_stream_kernel<4>(st_, cur, po);
@@ -2687,7 +2121,8 @@ private:
     error append_ptr_writer(const std::uint8_t* p, const std::uint8_t* end, writer_type& w) noexcept {
         decode_state st = st_;
         detail::pointer_cursor cur = {p, end};
-        error e = detail::decode_dispatch(out_channels_, st, cur, w, false);
+        const error e = out_channels_ == 4 ? detail::decode_segment<4>(st, cur, w, false)
+                                           : detail::decode_segment<3>(st, cur, w, false);
         if (e != error::ok) return e;
         st_ = st;
         return error::ok;
@@ -2773,7 +2208,7 @@ private:
     template <class InIt>
     QOIPP_DETAIL_FORCE_INLINE error append_iter_direct(InIt first, InIt last) {
         std::uint8_t* const start = detail::direct_sink_for<Sink>::tail(sink_);
-        detail::raw_pixel_out po = {start};
+        detail::ptr_writer po = {start, 0};
         direct_guard g(this, output_written_, start, &po.p);
         typedef detail::iterator_cursor<InIt, detail::is_random_access_iterator<InIt>::value> cursor_t;
         cursor_t cur = {first, last};
@@ -2800,7 +2235,7 @@ private:
         typedef detail::iterator_cursor<InIt, detail::is_random_access_iterator<InIt>::value> cursor_t;
         cursor_t cur = {first, last};
         decode_state st = st_;
-        error e = detail::decode_dispatch(static_cast<unsigned>(Channels), st, cur, w, false);
+        error e = detail::decode_segment<Channels>(st, cur, w, false);
         if (e != error::ok) return e;
         st_ = st;
         return error::ok;

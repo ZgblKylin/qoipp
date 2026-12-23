@@ -1191,6 +1191,28 @@ QOIPP_TEST(stream_exceptions) {
         }
     });
 
+    subtest("decoder random access iterator throws inside a chunk after direct writes", [&]() {
+        const auto stream = make_stream(2, 1, 4, 0, {0x7f, 0xff, 2, 3, 4, 5});
+        std::vector<std::uint8_t> out(8, 0xee);
+        auto dec = qoipp::decode_begin(qoipp::buffer_sink{mutable_buffer(out)}, 4);
+        // Throw on the green channel of the second pixel, after the DIFF was emitted.
+        throwing_source src(stream.data(), stream.size(), 17);
+        bool threw = false;
+        try {
+            dec.append(throwing_random_access_iterator(&src, 0),
+                       throwing_random_access_iterator(&src, stream.size()));
+        } catch (const test_exception& error) {
+            QOIPP_CHECK_EQ(error.code, 7);
+            threw = true;
+        }
+        QOIPP_CHECK(threw);
+        const auto result = dec.end();
+        QOIPP_CHECK_EC(result.ec, qoipp::error::caller_exception);
+        QOIPP_CHECK_EQ(result.size, 4u);
+        const std::vector<std::uint8_t> expected = {1, 1, 1, 255, 0xee, 0xee, 0xee, 0xee};
+        QOIPP_CHECK(out == expected);
+    });
+
     subtest("iterator copy failure is guarded by public append", [&]() {
         image pix;
         pix.width = 1;
