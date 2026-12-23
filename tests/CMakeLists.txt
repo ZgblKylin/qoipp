@@ -1,4 +1,17 @@
 # Support library shared by all test executables: test runner, reference qoi.h wrapper, data helpers.
+enable_language(C)
+
+add_library(qoypp_test_ref STATIC
+  support/qoy_reference.c
+)
+target_include_directories(qoypp_test_ref PUBLIC
+  "${CMAKE_CURRENT_SOURCE_DIR}/support"
+  "${PROJECT_SOURCE_DIR}/third_party"
+)
+if(QOIPP_SANITIZE AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(qoypp_test_ref PRIVATE -fno-sanitize=address -fno-sanitize=undefined)
+endif()
+
 add_library(qoipp_test_support STATIC
   support/test_main.cpp
   support/qoi_reference.cpp
@@ -55,6 +68,57 @@ set_tests_properties(qoipp.stream PROPERTIES LABELS "quick" TIMEOUT 90)
 set_tests_properties(qoipp.range PROPERTIES LABELS "quick" TIMEOUT 90)
 set_tests_properties(qoipp.odr PROPERTIES LABELS "quick;odr" TIMEOUT 60)
 set_tests_properties(qoipp.fuzz PROPERTIES LABELS "fuzz" TIMEOUT 180)
+
+function(qoypp_add_unit_test name source)
+  add_executable(${name} ${source})
+  target_link_libraries(${name} PRIVATE qoipp_test_support qoypp_test_ref qoipp)
+  target_include_directories(${name} PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support"
+    "${PROJECT_SOURCE_DIR}/include"
+  )
+  target_compile_options(${name} PRIVATE ${QOIPP_TEST_WARNINGS})
+endfunction()
+
+qoypp_add_unit_test(qoypp_test_reference qoypp_test_reference.cpp)
+add_test(NAME qoypp.reference COMMAND qoypp_test_reference)
+qoypp_add_unit_test(qoypp_test_errors qoypp_test_errors.cpp)
+add_test(NAME qoypp.errors COMMAND qoypp_test_errors)
+qoypp_add_unit_test(qoypp_test_stream qoypp_test_stream.cpp)
+add_test(NAME qoypp.stream COMMAND qoypp_test_stream)
+qoypp_add_unit_test(qoypp_test_range qoypp_test_range.cpp)
+add_test(NAME qoypp.range COMMAND qoypp_test_range)
+qoypp_add_unit_test(qoypp_test_alloc qoypp_test_alloc.cpp)
+add_test(NAME qoypp.alloc COMMAND qoypp_test_alloc)
+
+add_executable(qoypp_test_odr qoypp_test_odr_a.cpp qoypp_test_odr_b.cpp)
+target_link_libraries(qoypp_test_odr PRIVATE qoipp_test_support qoipp)
+target_include_directories(qoypp_test_odr PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/support"
+  "${PROJECT_SOURCE_DIR}/include"
+)
+target_compile_options(qoypp_test_odr PRIVATE ${QOIPP_TEST_WARNINGS})
+add_test(NAME qoypp.odr COMMAND qoypp_test_odr)
+
+if(UNIX AND NOT WIN32)
+  find_program(QOIPP_BASH_EXECUTABLE bash)
+  if(QOIPP_BASH_EXECUTABLE)
+    add_test(NAME qoypp.compile_fail
+      COMMAND ${QOIPP_BASH_EXECUTABLE}
+        "${CMAKE_CURRENT_SOURCE_DIR}/qoypp_compile_fail/run_compile_fail.sh"
+        "${CMAKE_CXX_COMPILER}"
+        "${PROJECT_SOURCE_DIR}/include"
+        "${CMAKE_CURRENT_SOURCE_DIR}/qoypp_compile_fail"
+    )
+    set_tests_properties(qoypp.compile_fail PROPERTIES LABELS "compile_fail" TIMEOUT 240)
+  endif()
+endif()
+
+set_tests_properties(qoypp.reference PROPERTIES LABELS "quick" TIMEOUT 120)
+set_tests_properties(qoypp.errors PROPERTIES LABELS "quick" TIMEOUT 90)
+set_tests_properties(qoypp.stream PROPERTIES LABELS "quick" TIMEOUT 120)
+set_tests_properties(qoypp.range PROPERTIES LABELS "quick" TIMEOUT 120)
+set_tests_properties(qoypp.alloc PROPERTIES LABELS "memory" TIMEOUT 60)
+set_tests_properties(qoypp.odr PROPERTIES LABELS "quick;odr" TIMEOUT 60)
 
 # Allocation interception test: global operator new counting always; malloc/calloc/realloc
 # wrapping via GNU ld --wrap when the linker supports it and sanitizers are not active.

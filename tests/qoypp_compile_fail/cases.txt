@@ -1,0 +1,22 @@
+# name|source|expected diagnostic regex (empty = any compile failure)
+encode_range_list_input|encode_range_list_input.cpp|qoypp::encode_range Y iterator must be a random-access byte input iterator
+encode_range_input_u32|encode_range_input_u32.cpp|qoypp::encode_range Y iterator must be a random-access byte input iterator
+encode_range_volatile_input|encode_range_volatile_input.cpp|qoypp::encode_range Y iterator must be a random-access byte input iterator
+encode_range_const_output|encode_range_const_output.cpp|qoypp::encode_range output iterator must accept std::uint8_t
+encode_range_back_insert_u32|encode_range_back_insert_u32.cpp|qoypp::encode_range output iterator must accept std::uint8_t
+encode_range_container|encode_range_container.cpp|
+decode_range_input_u32|decode_range_input_u32.cpp|qoypp::decode_range input iterator must be a byte input iterator
+decode_range_output_back_insert|decode_range_output_back_insert.cpp|qoypp::decode_range Y output iterator must be a random-access byte output iterator
+decode_range_output_u32|decode_range_output_u32.cpp|qoypp::decode_range Y output iterator must be a random-access byte output iterator
+decode_range_const_output|decode_range_const_output.cpp|qoypp::decode_range Y output iterator must be a random-access byte output iterator
+decode_range_no_image|decode_range_no_image.cpp|
+encoder_append_list|encoder_append_list.cpp|qoypp::encoder::append Y iterator must be a random-access byte input iterator
+encoder_append_u32|encoder_append_u32.cpp|qoypp::encoder::append Y iterator must be a random-access byte input iterator
+encoder_append_integer_zero|encoder_append_integer_zero.cpp|
+encoder_bad_sink_non_noexcept|encoder_bad_sink_non_noexcept.cpp|qoypp::encoder Sink must provide bool write
+encoder_bad_sink_int|encoder_bad_sink_int.cpp|qoypp::encoder Sink must provide bool write
+encoder_default_construct|encoder_default_construct.cpp|
+decoder_default_construct|decoder_default_construct.cpp|
+encoder_copy|encoder_copy.cpp|
+decoder_copy|decoder_copy.cpp|
+decoder_append_integer_zero|decoder_append_integer_zero.cpp|
