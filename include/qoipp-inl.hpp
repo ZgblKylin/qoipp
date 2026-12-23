@@ -208,9 +208,17 @@ struct pixel { std::uint8_t r, g, b, a; };
 static_assert(sizeof(pixel) == 4, "qoipp internal pixel must be four bytes");
 
 QOIPP_DETAIL_FORCE_INLINE std::uint32_t pixel_bits(const pixel& p) noexcept {
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) \
+    && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+    return static_cast<std::uint32_t>(p.r)
+         | (static_cast<std::uint32_t>(p.g) << 8)
+         | (static_cast<std::uint32_t>(p.b) << 16)
+         | (static_cast<std::uint32_t>(p.a) << 24);
+#else
     std::uint32_t v;
     std::memcpy(&v, &p, sizeof(v));
     return v;
+#endif
 }
 QOIPP_DETAIL_FORCE_INLINE pixel pixel_from_bits(std::uint32_t v) noexcept {
     pixel p;
