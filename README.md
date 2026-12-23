@@ -1,6 +1,6 @@
 # qoipp
 
-qoipp 是 QOI 图像格式的 C++14 单头文件实现，提供纯内存的编码与解码接口，不包含文件读写或 `stdio` 支持。整图、流式与 range 三种入口共享同一套编码决策与解码状态机。
+qoipp 是 QOI 图像格式的 C++14 头文件库，提供纯内存的编码与解码接口，不包含文件读写或 `stdio` 支持。整图、流式与 range 三种入口共享同一套编码决策与解码状态机。
 
 对合法输入，编码输出与 `qoi_encode` 逐字节一致，解码像素与 `qoi_decode` 一致。核心接口不进行堆分配，也不建立整图或整行中间缓冲区；输入直接读取自调用方缓冲区或迭代器，输出直接写入调用方缓冲区、`Sink` 或输出迭代器。
 
@@ -14,7 +14,7 @@ qoipp 是 QOI 图像格式的 C++14 单头文件实现，提供纯内存的编�
 
 ## 快速使用
 
-头文件位于 `include/qoipp.hpp`，将 `include` 目录加入包含路径即可使用。
+入口头文件为 `include/qoipp.hpp`，它在末尾包含 `include/qoipp-inl.hpp`；将 `include` 目录加入包含路径即可使用，两个头文件需放在同一目录。
 
 ### 整图编码
 
@@ -156,7 +156,8 @@ bash benchmark/check_codegen.sh --compiler g++ --opt -O2 --out build-benchmark/c
 
 ## 目录结构
 
-- `include/qoipp.hpp`：公共接口与实现。
+- `include/qoipp.hpp`：公共接口与类型的声明。
+- `include/qoipp-inl.hpp`：具体实现，由 `qoipp.hpp` 在末尾包含。
 - `tests/`：正确性、约束、内存、fuzz 与多翻译单元测试。
 - `benchmark/`：性能基准与生成代码检查。
 - `third_party/qoi.h`：原版 QOI 参考实现，仅用于测试与基准。
