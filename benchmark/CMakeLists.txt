@@ -1,10 +1,13 @@
 cmake_minimum_required(VERSION 3.16)
 
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-    project(qoipp_bench CXX)
+    project(qoipp_bench C CXX)
+else()
+    enable_language(C)
 endif()
 
 set(QOIPP_BENCH_OPT_LEVEL "-O2" CACHE STRING "Optimization flag for the qoipp_bench target")
+set(QOYPP_BENCH_OPT_LEVEL "-O2" CACHE STRING "Optimization flag for the qoypp_bench target")
 
 add_executable(qoipp_bench
     bench_main.cpp
@@ -26,13 +29,53 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     string(REPLACE " " "_" QOIPP_BENCH_BUILD_TYPE_TOKEN "${CMAKE_BUILD_TYPE}")
     target_compile_definitions(qoipp_bench PRIVATE
         QOIPP_BENCH_BUILD_FLAGS=${CMAKE_CXX_COMPILER_ID}-${CMAKE_CXX_COMPILER_VERSION}_opt=${QOIPP_BENCH_OPT_TOKEN}_build=${QOIPP_BENCH_BUILD_TYPE_TOKEN})
-    if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT QOIPP_SANITIZE)
         target_compile_definitions(qoipp_bench PRIVATE QOIPP_BENCH_MALLOC_WRAP=1)
         target_link_options(qoipp_bench PRIVATE
             -Wl,--wrap=malloc -Wl,--wrap=calloc -Wl,--wrap=realloc -Wl,--wrap=free)
     endif()
 endif()
 
+add_executable(qoypp_bench
+    qoypp_bench_main.cpp
+    qoypp_bench_image.cpp
+    bench_alloc_counter.cpp
+    qoy_ref.c
+    qoy_ref_default.c)
+
+target_include_directories(qoypp_bench PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include)
+target_include_directories(qoypp_bench SYSTEM PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/../third_party)
+
+target_compile_features(qoypp_bench PRIVATE cxx_std_14 c_std_11)
+
+if(QOIPP_SANITIZE)
+    if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+        set_source_files_properties(qoy_ref.c qoy_ref_default.c PROPERTIES COMPILE_OPTIONS "-fno-sanitize=bounds")
+    elseif(CMAKE_C_COMPILER_ID MATCHES "Clang")
+        set_source_files_properties(qoy_ref.c qoy_ref_default.c PROPERTIES COMPILE_OPTIONS "-fno-sanitize=array-bounds")
+    endif()
+endif()
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(qoypp_bench PRIVATE ${QOYPP_BENCH_OPT_LEVEL} -Wall -Wextra -Wpedantic)
+    target_compile_definitions(qoypp_bench PRIVATE NDEBUG)
+    string(REPLACE " " "_" QOYPP_BENCH_OPT_TOKEN "${QOYPP_BENCH_OPT_LEVEL}")
+    string(REPLACE " " "_" QOYPP_BENCH_BUILD_TYPE_TOKEN "${CMAKE_BUILD_TYPE}")
+    target_compile_definitions(qoypp_bench PRIVATE
+        QOYPP_BENCH_BUILD_FLAGS=${CMAKE_CXX_COMPILER_ID}-${CMAKE_CXX_COMPILER_VERSION}_opt=${QOYPP_BENCH_OPT_TOKEN}_build=${QOYPP_BENCH_BUILD_TYPE_TOKEN})
+    if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT QOIPP_SANITIZE)
+        target_compile_definitions(qoypp_bench PRIVATE QOIPP_BENCH_MALLOC_WRAP=1)
+        target_link_options(qoypp_bench PRIVATE
+            -Wl,--wrap=malloc -Wl,--wrap=calloc -Wl,--wrap=realloc -Wl,--wrap=free)
+    endif()
+endif()
+
 if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../include/qoipp.hpp)
     message(STATUS "qoipp_bench: ../include/qoipp.hpp not found; the benchmark will build a reference-only placeholder until the header appears")
+endif()
+if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../include/qoypp.hpp)
+    message(FATAL_ERROR "qoypp_bench: ../include/qoypp.hpp not found")
 endif()

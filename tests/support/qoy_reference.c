@@ -20,7 +20,20 @@ int qoy_ref_encode_block(const unsigned char* block, unsigned width, unsigned he
     d.channels = (unsigned char)channels;
     d.colorspace = (unsigned char)colorspace;
     int len = 0;
-    void* p = qoy_encode(block, &d, &len, (int)channels, QOY_FORMAT_YCBCR420A);
+    void* p = NULL;
+    if (channels == 3u) {
+        const int logical_size = qoy_ycbcra_size((int)width, (int)height, 3);
+        if (block == NULL || logical_size < 0) return -1;
+        const size_t copy_size = (size_t)logical_size;
+        unsigned char* padded = (unsigned char*)malloc(copy_size + 4u);
+        if (padded == NULL) return -1;
+        memcpy(padded, block, copy_size);
+        memset(padded + copy_size, 0, 4u);
+        p = qoy_encode(padded, &d, &len, (int)channels, QOY_FORMAT_YCBCR420A);
+        free(padded);
+    } else {
+        p = qoy_encode(block, &d, &len, (int)channels, QOY_FORMAT_YCBCR420A);
+    }
     if (p == NULL) return -1;
     if (len <= 0 || len > out_cap) {
         free(p);

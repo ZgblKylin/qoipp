@@ -6,10 +6,12 @@ qoipp 是 QOI 图像格式的 C++14 头文件库，提供纯内存的编码与�
 
 完整接口、错误码、校验顺序、状态机与性能验收规则见 [docs/design.md](docs/design.md)。
 
+仓库同时提供 QOY 4:2:0 纯 YUV 头文件库 `qoypp`（`include/qoypp.hpp`），支持 `yuv420p`、`yuva420p` 与 `nv12` 平面布局，接口、行为与性能验收见 [docs/qoypp-design.md](docs/qoypp-design.md)，码流语法与校验规则见 [docs/qoy420-spec.md](docs/qoy420-spec.md)。
+
 ## 环境要求
 
 - 库本身只需要支持 C++14 的标准 C++ 编译器与标准库头文件，不依赖第三方库；头文件可被多个翻译单元包含，无需实现宏。
-- 测试、基准与代码生成检查在 Linux 下使用 CMake 3.16 及更高版本、GCC 或 Clang 验证；编译失败测试与 sanitizer 脚本使用 bash。
+- 测试、基准与代码生成检查在 Linux 下使用 CMake 3.16 及更高版本、GCC 或 Clang 验证；qoypp 测试与基准另需 C 编译器编译参照 `third_party/qoy.h`，编译失败测试与 sanitizer 脚本使用 bash。
 - 测试与基准需要 CMake、Ninja 或 Make；生成代码检查还需要 GNU `objdump` 与 `nm`。
 
 ## 快速使用
@@ -122,7 +124,7 @@ cmake --build build -j
 (cd build && ctest --output-on-failure)
 ```
 
-测试覆盖原版 `qoi.h` 差分、手工构造的合法非典型流、错误与优先级、流式切分与生命周期、迭代器约束、编译失败诊断、分配拦截、多翻译单元 ODR、随机输入与随机切分 fuzz。
+测试覆盖原版 `qoi.h` 差分、手工构造的合法非典型流、错误与优先级、流式切分与生命周期、迭代器约束、编译失败诊断、分配拦截、多翻译单元 ODR、随机输入与随机切分 fuzz。qoypp 测试另外覆盖原版 `qoy.h` 差分与参考实现 ASan 检查、结束标记错误优先级与写入计数、混合类型平面迭代器以及畸形码流 fuzz。
 
 可选检查：
 
@@ -148,20 +150,34 @@ cmake --build build-benchmark -j
 
 基准以 `third_party/qoi.h` 为参照，采用配对样本、交替测量顺序、95% 置信区间与自动复测。验收路径 `range` 使用设计 5.3 节允许的裸指针迭代器对；`range_vec` 使用 `std::vector` 迭代器作为无阈值诊断项；`whole_e2e` 记录与原版默认分配实现的端到端对比。完整方法、阈值与生成代码检查见 [benchmark/README.md](benchmark/README.md)。
 
+同一构建同时产出 qoypp 基准 `qoypp_bench`：
+
+```sh
+./build-benchmark/benchmark/qoypp_bench --samples 25 --size 1024 --cpu 0 \
+  --paths whole,range,single,chunk1m,chunk64k,chunk4k,chunk1to16 \
+  --report build-benchmark/qoypp_report.txt --json build-benchmark/qoypp_results.json
+```
+
+`qoypp_bench` 以 `third_party/qoy.h` 纯 YCbCr420A 预分配路径为参照，覆盖三种布局、噪声/渐变/长 RUN/照片/alpha/奇数尺寸用例、整图/range/流式分块路径以及端到端分配与布局转换开销；方法与阈值见 [benchmark/README.md](benchmark/README.md) 的 qoypp 章节。
+
 生成代码检查：
 
 ```sh
 bash benchmark/check_codegen.sh --compiler g++ --opt -O2 --out build-benchmark/codegen
+bash benchmark/check_qoypp_codegen.sh --compiler g++ --opt -O2 --out build-benchmark/codegen-qoypp
 ```
 
 ## 目录结构
 
 - `include/qoipp.hpp`：公共接口与类型的声明。
 - `include/qoipp-inl.hpp`：具体实现，由 `qoipp.hpp` 在末尾包含。
+- `include/qoypp.hpp`、`include/qoypp-inl.hpp`：QOY 4:2:0 纯 YUV 库的声明与实现。
 - `tests/`：正确性、约束、内存、fuzz 与多翻译单元测试。
 - `benchmark/`：性能基准与生成代码检查。
 - `third_party/qoi.h`：原版 QOI 参考实现，仅用于测试与基准。
+- `third_party/qoy.h`：原版 QOY 参考实现，仅用于测试与基准。
 - `docs/design.md`：接口、状态机、错误语义与验证方案。
+- `docs/qoypp-design.md`、`docs/qoy420-spec.md`：qoypp 设计与 QOY 4:2:0 码流规范。
 
 ## 许可
 

@@ -8,8 +8,14 @@ target_include_directories(qoypp_test_ref PUBLIC
   "${CMAKE_CURRENT_SOURCE_DIR}/support"
   "${PROJECT_SOURCE_DIR}/third_party"
 )
-if(QOIPP_SANITIZE AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-  target_compile_options(qoypp_test_ref PRIVATE -fno-sanitize=address -fno-sanitize=undefined)
+# Upstream qoy.h:932 reads px_diff.y[4] from a 4-element array (known
+# array-bounds violation in the reference implementation, also present in the
+# benchmark reference). Keep ASan and the remaining UBSan checks enabled for
+# the reference adapter.
+if(QOIPP_SANITIZE AND CMAKE_C_COMPILER_ID STREQUAL "GNU")
+  target_compile_options(qoypp_test_ref PRIVATE -fno-sanitize=bounds)
+elseif(QOIPP_SANITIZE AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+  target_compile_options(qoypp_test_ref PRIVATE -fno-sanitize=array-bounds)
 endif()
 
 add_library(qoipp_test_support STATIC
@@ -89,6 +95,12 @@ qoypp_add_unit_test(qoypp_test_range qoypp_test_range.cpp)
 add_test(NAME qoypp.range COMMAND qoypp_test_range)
 qoypp_add_unit_test(qoypp_test_alloc qoypp_test_alloc.cpp)
 add_test(NAME qoypp.alloc COMMAND qoypp_test_alloc)
+qoypp_add_unit_test(qoypp_test_marker qoypp_test_marker.cpp)
+add_test(NAME qoypp.marker COMMAND qoypp_test_marker)
+qoypp_add_unit_test(qoypp_test_iterators qoypp_test_iterators.cpp)
+add_test(NAME qoypp.iterators COMMAND qoypp_test_iterators)
+qoypp_add_unit_test(qoypp_test_fuzz qoypp_test_fuzz.cpp)
+add_test(NAME qoypp.fuzz COMMAND qoypp_test_fuzz)
 
 add_executable(qoypp_test_odr qoypp_test_odr_a.cpp qoypp_test_odr_b.cpp)
 target_link_libraries(qoypp_test_odr PRIVATE qoipp_test_support qoipp)
@@ -118,6 +130,9 @@ set_tests_properties(qoypp.errors PROPERTIES LABELS "quick" TIMEOUT 90)
 set_tests_properties(qoypp.stream PROPERTIES LABELS "quick" TIMEOUT 120)
 set_tests_properties(qoypp.range PROPERTIES LABELS "quick" TIMEOUT 120)
 set_tests_properties(qoypp.alloc PROPERTIES LABELS "memory" TIMEOUT 60)
+set_tests_properties(qoypp.marker PROPERTIES LABELS "quick" TIMEOUT 120)
+set_tests_properties(qoypp.iterators PROPERTIES LABELS "quick" TIMEOUT 120)
+set_tests_properties(qoypp.fuzz PROPERTIES LABELS "fuzz" TIMEOUT 300)
 set_tests_properties(qoypp.odr PROPERTIES LABELS "quick;odr" TIMEOUT 60)
 
 # Allocation interception test: global operator new counting always; malloc/calloc/realloc

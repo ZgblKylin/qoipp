@@ -1,6 +1,6 @@
-# qoipp 性能基准与生成代码检查
+# qoipp / qoypp 性能基准与生成代码检查
 
-本目录提供 `qoipp_bench` 与 `check_codegen.sh`。基准以 [third_party/qoi.h](../third_party/qoi.h) 为参照，采用配对样本、交替测量顺序与非劣效区间判定，参数与阈值见 [docs/design.md](../docs/design.md) 5.1–5.3 节。
+本目录提供 qoipp 的 `qoipp_bench`、`check_codegen.sh` 与 qoypp 的 `qoypp_bench`、`check_qoypp_codegen.sh`。qoipp 基准以 [third_party/qoi.h](../third_party/qoi.h) 为参照，参数与阈值见 [docs/design.md](../docs/design.md) 5.1–5.3 节；qoypp 基准以 [third_party/qoy.h](../third_party/qoy.h) 的纯 YCbCr420A 路径为参照，参数与阈值见 [docs/qoypp-design.md](../docs/qoypp-design.md) 5.3 节与 [review.md](../review.md)。
 
 ## 构建与运行
 
@@ -11,7 +11,9 @@ cmake -S benchmark -B build-benchmark -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build-benchmark -j
 ```
 
-根 `CMakeLists.txt` 提供 `QOIPP_BUILD_BENCHMARKS` 开关，开启时构建同一目标。基准目标使用 `-O2`，可通过 `-DQOIPP_BENCH_OPT_LEVEL=-O3` 覆盖；参照实现与被测实现使用相同编译器、优化参数与输入。
+根 `CMakeLists.txt` 提供 `QOIPP_BUILD_BENCHMARKS` 开关，开启时构建 `qoipp_bench` 与 `qoypp_bench` 两个目标。两个基准目标默认使用 `-O2`，可分别通过 `-DQOIPP_BENCH_OPT_LEVEL=-O3` 与 `-DQOYPP_BENCH_OPT_LEVEL=-O3` 覆盖；参照实现与被测实现使用相同编译器、优化参数与输入。
+
+同时开启 `-DQOIPP_SANITIZE=ON` 时，基准目标自动关闭 `malloc`/`free` 的 `--wrap` 拦截，并仅对上游 `qoy_ref.c`/`qoy_ref_default.c` 关闭 bounds 类 UBSan 检查，使 `qoypp_bench` 可在 ASan+UBSan 下直接运行。
 
 运行核心验收路径：
 
@@ -83,3 +85,67 @@ bash benchmark/check_codegen.sh --compiler g++ --opt -O2 --out build-benchmark/c
 5. 输出目录包含 `codegen_report_<tag>.txt`、`.calls.txt`、`.disasm.txt`、`.symbols.txt`、`.o`、`.s`，以及命中时的 `forbidden_calls`、`forbidden_symbols`、`indirect_calls` 文件；检查通过时退出码为 0。
 
 `--compiler` 可指向 PATH 中的编译器或本机 Clang 包装器，`--opt` 可切换为 `-O3`。
+
+## qoypp 基准
+
+### 运行
+
+根构建开启 `QOIPP_BUILD_BENCHMARKS=ON` 后同样可直接运行独立构建：
+
+```sh
+cmake -S benchmark -B build-benchmark -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build-benchmark -j
+./build-benchmark/qoypp_bench \
+  --samples 25 --repeats 1 --warmup 3 --prewarm-ms 200 --cpu 0 --size 1024 \
+  --bootstrap 10000 --directions both \
+  --paths whole,range,single,chunk1m,chunk64k,chunk4k,chunk1to16 \
+  --report build-benchmark/qoypp_report.txt --json build-benchmark/qoypp_results.json
+```
+
+`--help` 列出全部选项，包括 `--cases`、`--layouts`、`--filter`、`--paths`、`--directions`、`--size`、`--cpu`、`--bootstrap`、`--seed`、`--frame-file`、`--frame-width`、`--frame-height`、`--report`、`--json`、`--no-retest`、`--retest-rounds`、`--retest-scale`、`--retest-samples-mult`、`--retest-repeats-mult`、`--max-retest-dim`、`--list` 与调试用的 `--allow-few-samples`。
+
+### 参照、被测与输入
+
+- 核心参照：`third_party/qoy.h` 的纯 YCbCr420A 路径。`qoy_ref.c` 把 `QOY_MALLOC`/`QOY_FREE` 指向预分配 arena；参照输入输出为块交错布局，计时排除分配、颜色转换与布局转换。三通道块输入在准备阶段额外保留 4 字节可读空间，避免上游在最后一块读取 `qoy_ycbcr420a_t` 时越界（review P1），该操作不计时。
+- 端到端参照：`qoy_ref_default.c` 使用原版默认 `malloc`/`free`，`whole_e2e` 计时包含平面布局到块交错的转换（编码）或反向转换（解码）以及默认分配成本；其三通道块缓冲同样额外保留 4 字节可读空间（上游 qoy.h 按 10 字节读取最后一个 6 字节块）。
+- 被测：`whole`/`range` 使用调用方预分配的平面缓冲区；流式编码输入为连续指针（`single`）或 `std::vector<std::uint8_t>::iterator` 完整块行切片（分块路径），输出使用公开 `qoypp::buffer_sink`；流式解码输入按压缩字节切分（`std::vector` 迭代器），输出直接写入调用方平面缓冲区。
+- 用例：`noise`、`gradient`、`ui`（长 RUN/界面）、`photo`（类相机）、`alpha`、`odd_gradient`、`odd_ui` 与外部帧诊断 `frame_file`；每个用例与 `yuv420p`、`yuva420p`、`nv12` 三种布局组合。图像由 `qoypp_bench_image.cpp` 确定性生成；奇数用例取不超过 `--size` 的最大奇数边长；`frame_file` 需通过 `--frame-file` 与 `--frame-width/--frame-height` 提供原始 NV12 帧，不参与默认文件输入。
+- 计时前对每个用例、布局、路径与方向逐字节校验：编码输出与原版 `qoy_encode` 一致，解码平面与输入一致，参照解码块缓冲区与 `qoy_decode` 输出一致，流式长度与内容一致。
+
+### 路径与阈值
+
+| 路径 id | 说明 | 参照路径 | 验收下界 |
+| --- | --- | --- | --- |
+| `whole` | 整图裸指针（三布局） | 原版纯 YCbCr420A 核心（预分配 arena） | 0.98 |
+| `range` | 连续 range（裸指针迭代器对） | qoypp 整图裸指针 | 0.98 |
+| `range_vec` | 连续 range（`std::vector` 迭代器，诊断项） | qoypp 整图裸指针 | 不设阈值 |
+| `single` | 单次流式 append（指针加长度重载） | 原版核心 | 0.98 |
+| `chunk1m` | 1 MiB 分块流式 append（迭代器对） | 原版核心 | 0.98 |
+| `chunk64k` | 64 KiB 分块流式 append（迭代器对） | 原版核心 | 0.97 |
+| `chunk4k` | 4 KiB 分块流式 append（迭代器对） | 原版核心 | 0.95 |
+| `chunk1to16` | 1–16 字节分块流式输入（仅解码方向） | 无 | 不设阈值 |
+| `whole_e2e` | 整图端到端（补充项） | 原版默认 `malloc`/`free` 与布局转换 | 不设阈值 |
+| `chunk4k_ptr` | 4 KiB 指针分块流式（诊断项） | 原版核心 | 不设阈值 |
+
+编码流式主验收路径按完整块行切片（目标字节数取最接近的完整块行数；4 KiB 目标下若单块行超过目标则按单块行），解码流式路径按压缩字节切片。`chunk1to16` 的解码输入依次按 1、2、…、16 字节循环切分。
+
+### 报告与补充指标
+
+统计判定与 qoipp 相同：固定 CPU、预热、交替顺序配对样本、95% bootstrap 置信区间、`pass`/`fail`/`retest`/`info` 判定与自动复测。报告与 JSON 还记录每项的像素吞吐（MPix/s）、原始平面字节吞吐（MiB/s）、压缩码流吞吐（MB/s）、bits/pixel、每帧 P50/P95、IQR、MAD/median 与 cycles/pixel（按运行时记录的 sysfs 主频换算）。`whole_e2e` 额外记录原版默认分配与被测路径每次操作的分配/释放次数（全局 `operator new`/`delete` 拦截，Linux 下通过 `--wrap` 统计 `malloc`/`calloc`/`realloc`/`free`）。
+
+### 生成代码检查
+
+```sh
+bash benchmark/check_qoypp_codegen.sh --compiler g++ --opt -O2 --out build-benchmark/codegen-qoypp
+```
+
+`qoypp_codegen_probe.cpp` 强制实例化三种布局的 `encode_range`/`decode_range` 裸指针与 `std::vector` 迭代器形式，以及流式 `encode_begin`/`decode_begin` 的指针重载与迭代器对分块 `append`；`check_qoypp_codegen.sh` 反汇编目标文件并拒绝 `__normal_iterator<...>::`、`iterator_traits<...>::`、`std::distance`、`std::advance`、`__iterator_category` 等逐元素迭代器调用/符号以及间接调用，输出报告、调用列表、汇编与符号表。
+
+脚本同时解析 x86-64（`call`、`R_X86_64_*`）与 AArch64（`bl`/`blr`、`R_AARCH64_*`）反汇编；交叉检查时用 `--objdump` 与 `--nm` 指定目标平台的 binutils，例如：
+
+```sh
+bash benchmark/check_qoypp_codegen.sh \
+  --compiler /path/to/aarch64-none-linux-gnu-g++ \
+  --objdump /path/to/aarch64-none-linux-gnu-objdump \
+  --nm /path/to/aarch64-none-linux-gnu-nm --opt -O2 --out build-codegen-arm
+```

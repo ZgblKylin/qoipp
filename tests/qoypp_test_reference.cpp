@@ -251,3 +251,49 @@ QOIPP_TEST(reference_manual_chunks) {
         decode_all_entries(s, exp, false);
     }
 }
+
+QOIPP_TEST(reference_three_channel_odd_block_buffers) {
+    {
+        const std::uint8_t exact_block[6] = {1u, 2u, 3u, 4u, 10u, 20u};
+        std::uint8_t out[64];
+        const int len = qoy_ref_encode_block(exact_block, 2u, 2u, 3u, 0u, out, static_cast<int>(sizeof(out)));
+        QOIPP_CHECK(len > 0);
+    }
+    const std::uint32_t sizes[][2] = {
+        {2,2}, {4,2}, {2,4}, {4,4}, {6,4},
+        {1,1}, {1,2}, {2,1}, {3,1}, {1,3}, {3,3}, {5,4}, {7,6}, {9,7}, {17,13}
+    };
+    const std::uint8_t formats[2] = {qoypp::yuv420p, qoypp::nv12};
+    for (int fi = 0; fi < 2; ++fi) {
+        for (std::size_t si = 0; si < sizeof(sizes) / sizeof(sizes[0]); ++si) {
+            for (int pattern = 0; pattern < 4; ++pattern) {
+                const image im = make_image(sizes[si][0], sizes[si][1], formats[fi], pattern,
+                                            static_cast<std::uint32_t>(fi * 97 + si * 7 + pattern + 3));
+                const std::vector<std::uint8_t> block = make_qoy_block_buffer(im);
+                QOIPP_CHECK_EQ(block.size(),
+                               static_cast<std::size_t>(qoy_ref_block_size(im.width, im.height, 3u)));
+                std::vector<std::uint8_t> enc;
+                const qoypp::result er = encode_whole(im, enc);
+                QOIPP_CHECK_EQ(static_cast<int>(er.ec), static_cast<int>(qoypp::error::ok));
+                enc.resize(static_cast<std::size_t>(er.size));
+                std::vector<std::uint8_t> ref(
+                    static_cast<std::size_t>(qoypp::encode_bound(im.desc()).size));
+                const int ref_len = qoy_ref_encode_block(block.data(), im.width, im.height, 3u,
+                                                         im.colorspace, ref.data(),
+                                                         static_cast<int>(ref.size()));
+                QOIPP_CHECK(ref_len > 0);
+                ref.resize(static_cast<std::size_t>(ref_len));
+                QOIPP_CHECK(enc == ref);
+                std::vector<std::uint8_t> decoded(
+                    static_cast<std::size_t>(qoy_ref_block_size(im.width, im.height, 3u)));
+                const int dec_len = qoy_ref_decode_block(enc.data(), static_cast<int>(enc.size()),
+                                                        3u, decoded.data(),
+                                                        static_cast<int>(decoded.size()));
+                QOIPP_CHECK_EQ(dec_len, static_cast<int>(decoded.size()));
+                const image back = extract_qoy_block(decoded, im.width, im.height,
+                                                     qoypp::yuv420p, im.colorspace);
+                QOIPP_CHECK(compare_planes(back, im, false));
+            }
+        }
+    }
+}
