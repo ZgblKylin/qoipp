@@ -1,0 +1,32 @@
+# name|source|expected diagnostic regex (empty = any compile failure is accepted)
+# Cases that enter the function template body must fail on the specific static_assert message.
+input_u32_decode_range|input_u32_decode_range.cpp|qoipp::decode_range: input must be a byte pointer
+input_u32_encode_range|input_u32_encode_range.cpp|qoipp::encode_range: input must be a byte pointer
+output_u32_encode_range|output_u32_encode_range.cpp|qoipp::encode_range: output must be std::uint8_t
+output_u32_decode_range|output_u32_decode_range.cpp|qoipp::decode_range: output must be std::uint8_t
+volatile_input_encode_range|volatile_input_encode_range.cpp|qoipp::encode_range: input must be a byte pointer
+const_volatile_input_decode_range|const_volatile_input_decode_range.cpp|qoipp::decode_range: input must be a byte pointer
+volatile_output_encode_range|volatile_output_encode_range.cpp|qoipp::encode_range: output must be std::uint8_t
+const_output_encode_range|const_output_encode_range.cpp|qoipp::encode_range: output must be std::uint8_t
+const_output_decode_range|const_output_decode_range.cpp|qoipp::decode_range: output must be std::uint8_t
+container_object_encode_range|container_object_encode_range.cpp|
+container_object_decode_range|container_object_decode_range.cpp|qoipp::decode_range: input must be a byte pointer
+container_object_decode_range_overload|container_object_decode_range_overload.cpp|
+fake_container_value_type|fake_container_value_type.cpp|qoipp::decode_range: input must be a byte pointer
+back_insert_u32_encode_range|back_insert_u32_encode_range.cpp|qoipp::encode_range: output must be std::uint8_t
+back_insert_u32_decode_range|back_insert_u32_decode_range.cpp|qoipp::decode_range: output must be std::uint8_t
+append_zero_zero_encode|append_zero_zero_encode.cpp|qoipp::encoder::append: input must be a byte pointer
+append_zero_zero_decode|append_zero_zero_decode.cpp|qoipp::decoder::append: input must be a byte pointer
+append_container_object|append_container_object.cpp|qoipp::encoder::append: input must be a byte pointer
+sink_non_noexcept_encode|sink_non_noexcept_encode.cpp|qoipp::encoder: Sink must provide bool write
+sink_non_noexcept_decode|sink_non_noexcept_decode.cpp|qoipp::decoder: Sink must provide bool write
+sink_void_return_decode|sink_void_return_decode.cpp|qoipp::decoder: Sink must provide bool write
+sink_wrong_const_encode|sink_wrong_const_encode.cpp|qoipp::encoder: Sink must provide bool write
+sink_missing_write_encode|sink_missing_write_encode.cpp|qoipp::encoder: Sink must provide bool write
+sink_non_convertible_return_encode|sink_non_convertible_return_encode.cpp|qoipp::encoder: Sink must provide bool write
+sink_int_return_encode|sink_int_return_encode.cpp|qoipp::encoder: Sink must provide bool write
+sink_int_return_decode|sink_int_return_decode.cpp|qoipp::decoder: Sink must provide bool write
+sink_throwing_bool_conversion_encode|sink_throwing_bool_conversion_encode.cpp|qoipp::encoder: Sink must provide bool write
+encoder_end_finish_private|encoder_end_finish_private.cpp|
+input_iterator_u32_value_type|input_iterator_u32_value_type.cpp|qoipp::decode_range: input must be a byte pointer
+output_iterator_u32_value_type|output_iterator_u32_value_type.cpp|qoipp::encode_range: output must be std::uint8_t

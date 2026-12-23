@@ -1,0 +1,137 @@
+# Support library shared by all test executables: test runner, reference qoi.h wrapper, data helpers.
+add_library(qoipp_test_support STATIC
+  support/test_main.cpp
+  support/qoi_reference.cpp
+  support/test_data.cpp
+)
+target_link_libraries(qoipp_test_support PUBLIC qoipp)
+target_include_directories(qoipp_test_support PUBLIC
+  "${CMAKE_CURRENT_SOURCE_DIR}/support"
+  "${CMAKE_CURRENT_SOURCE_DIR}"
+  "${PROJECT_SOURCE_DIR}/third_party"
+)
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  set(QOIPP_TEST_WARNINGS -Wall -Wextra -Wpedantic)
+else()
+  set(QOIPP_TEST_WARNINGS "")
+endif()
+target_compile_options(qoipp_test_support PRIVATE ${QOIPP_TEST_WARNINGS})
+
+function(qoipp_add_unit_test name source)
+  add_executable(${name} ${source})
+  target_link_libraries(${name} PRIVATE qoipp_test_support qoipp)
+  target_include_directories(${name} PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/support"
+    "${CMAKE_CURRENT_SOURCE_DIR}"
+  )
+  target_compile_options(${name} PRIVATE ${QOIPP_TEST_WARNINGS})
+endfunction()
+
+qoipp_add_unit_test(qoipp_test_reference test_reference.cpp)
+qoipp_add_unit_test(qoipp_test_errors test_errors.cpp)
+qoipp_add_unit_test(qoipp_test_stream test_stream.cpp)
+qoipp_add_unit_test(qoipp_test_range test_range.cpp)
+qoipp_add_unit_test(qoipp_test_fuzz test_fuzz.cpp)
+
+add_executable(qoipp_test_odr test_odr_a.cpp test_odr_b.cpp)
+target_link_libraries(qoipp_test_odr PRIVATE qoipp_test_support qoipp)
+target_include_directories(qoipp_test_odr PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/support"
+  "${CMAKE_CURRENT_SOURCE_DIR}"
+)
+target_compile_options(qoipp_test_odr PRIVATE ${QOIPP_TEST_WARNINGS})
+
+add_test(NAME qoipp.reference COMMAND qoipp_test_reference)
+add_test(NAME qoipp.errors COMMAND qoipp_test_errors)
+add_test(NAME qoipp.stream COMMAND qoipp_test_stream)
+add_test(NAME qoipp.range COMMAND qoipp_test_range)
+add_test(NAME qoipp.odr COMMAND qoipp_test_odr)
+add_test(NAME qoipp.fuzz COMMAND qoipp_test_fuzz)
+
+set_tests_properties(qoipp.reference PROPERTIES LABELS "quick" TIMEOUT 60)
+set_tests_properties(qoipp.errors PROPERTIES LABELS "quick" TIMEOUT 60)
+set_tests_properties(qoipp.stream PROPERTIES LABELS "quick" TIMEOUT 90)
+set_tests_properties(qoipp.range PROPERTIES LABELS "quick" TIMEOUT 90)
+set_tests_properties(qoipp.odr PROPERTIES LABELS "quick;odr" TIMEOUT 60)
+set_tests_properties(qoipp.fuzz PROPERTIES LABELS "fuzz" TIMEOUT 180)
+
+# Allocation interception test: global operator new counting always; malloc/calloc/realloc
+# wrapping via GNU ld --wrap when the linker supports it and sanitizers are not active.
+set(QOIPP_TEST_ALLOC_WRAP OFF)
+if(NOT QOIPP_ALLOC_WRAP STREQUAL "OFF")
+  include(CheckCXXSourceCompiles)
+  set(CMAKE_REQUIRED_LINK_OPTIONS "-Wl,--wrap=malloc")
+  check_cxx_source_compiles("
+#include <cstddef>
+extern \"C\" void* __real_malloc(std::size_t);
+extern \"C\" void* qoipp_wrap_probe(std::size_t n) { return __real_malloc(n); }
+int main() { void* p = qoipp_wrap_probe(8); return p == 0; }
+" QOIPP_LINKER_SUPPORTS_WRAP_MALLOC)
+  unset(CMAKE_REQUIRED_LINK_OPTIONS)
+  if(QOIPP_LINKER_SUPPORTS_WRAP_MALLOC)
+    set(QOIPP_TEST_ALLOC_WRAP ON)
+  elseif(QOIPP_ALLOC_WRAP STREQUAL "ON")
+    message(WARNING "qoipp: QOIPP_ALLOC_WRAP=ON but the linker does not support -Wl,--wrap=malloc; malloc interception disabled")
+  endif()
+endif()
+
+if(QOIPP_TEST_ALLOC_WRAP AND QOIPP_SANITIZE)
+  message(STATUS "qoipp: QOIPP_SANITIZE is enabled; malloc wrap interception is disabled because it is incompatible with the sanitizer runtime")
+  set(QOIPP_TEST_ALLOC_WRAP OFF)
+endif()
+
+add_executable(qoipp_test_alloc test_alloc.cpp)
+target_link_libraries(qoipp_test_alloc PRIVATE qoipp_test_support qoipp)
+target_include_directories(qoipp_test_alloc PRIVATE
+  "${CMAKE_CURRENT_SOURCE_DIR}/support"
+  "${CMAKE_CURRENT_SOURCE_DIR}"
+)
+target_compile_options(qoipp_test_alloc PRIVATE ${QOIPP_TEST_WARNINGS})
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  # Keep direct malloc/calloc/realloc calls observable so the --wrap counter sanity check is not optimized away.
+  target_compile_options(qoipp_test_alloc PRIVATE
+    -fno-builtin-malloc -fno-builtin-calloc -fno-builtin-realloc -fno-builtin-free)
+endif()
+if(QOIPP_TEST_ALLOC_WRAP)
+  target_compile_definitions(qoipp_test_alloc PRIVATE QOIPP_HAVE_WRAP_MALLOC=1)
+  target_link_options(qoipp_test_alloc PRIVATE
+    "-Wl,--wrap=malloc"
+    "-Wl,--wrap=calloc"
+    "-Wl,--wrap=realloc"
+  )
+  message(STATUS "qoipp: allocation test counts operator new and wraps malloc/calloc/realloc")
+else()
+  target_compile_definitions(qoipp_test_alloc PRIVATE QOIPP_HAVE_WRAP_MALLOC=0)
+  message(STATUS "qoipp: malloc interception disabled; allocation test checks global operator new only (malloc/calloc/realloc portion skipped)")
+endif()
+
+add_test(NAME qoipp.alloc COMMAND qoipp_test_alloc)
+set_tests_properties(qoipp.alloc PROPERTIES LABELS "memory" TIMEOUT 60)
+
+# Negative compilation and static_assert diagnostics.
+if(UNIX AND NOT WIN32)
+  find_program(QOIPP_BASH_EXECUTABLE bash)
+  if(QOIPP_BASH_EXECUTABLE)
+    add_test(NAME qoipp.compile_fail
+      COMMAND ${QOIPP_BASH_EXECUTABLE}
+        "${CMAKE_CURRENT_SOURCE_DIR}/compile_fail/run_compile_fail.sh"
+        "${CMAKE_CXX_COMPILER}"
+        "${PROJECT_SOURCE_DIR}/include"
+        "${CMAKE_CURRENT_SOURCE_DIR}/compile_fail"
+    )
+    set_tests_properties(qoipp.compile_fail PROPERTIES LABELS "compile_fail" TIMEOUT 240)
+  else()
+    message(WARNING "qoipp: bash not found; compile-fail tests are disabled")
+  endif()
+endif()
+
+if(QOIPP_ENABLE_COMPILE_MATRIX AND UNIX)
+  find_program(QOIPP_BASH_EXECUTABLE bash)
+  if(QOIPP_BASH_EXECUTABLE)
+    add_test(NAME qoipp.matrix
+      COMMAND ${QOIPP_BASH_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/compile_matrix.sh"
+    )
+    set_tests_properties(qoipp.matrix PROPERTIES LABELS "matrix" TIMEOUT 900)
+  endif()
+endif()
