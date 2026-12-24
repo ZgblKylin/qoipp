@@ -1,0 +1,9 @@
+image,bench_scenario,qoi_bpp,qoi_enc_mpps,qoi_dec_mpps,block_proto_bpp,block_proto_enc_mpps,block_proto_dec_mpps,lz4_bpp,lz4_dec_mpps,fastpath_scenario,fast_qoipp_dec_mpps,fast_simd_none_dec_mpps,fast_simd_fifo_dec_mpps,fast_simd_direct_dec_mpps
+gen/rgb/photo_3ch,gen/photo/rgb24,18.0102,80.7846,159.9634,15.1572,34.3198,41.0371,24.0015,2097.5715,photo/rgb24,182.5642,642.5886,600.4558,312.383
+gen/rgb/ui_3ch,gen/ui/rgb24,0.1952,539.7241,2587.1601,2.4402,51.242,77.6591,0.1127,3900.9524,ui/rgb24,3340.4779,688.2226,681.8676,667.6702
+gen/rgb/gradient_3ch,gen/gradient/rgb24,5.0216,323.385,365.9057,5.4129,35.6746,49.5783,7.7936,661.6874,,,,,
+gen/rgb/noise_3ch,gen/noise/rgb24,31.9837,184.1481,298.7907,25.5002,40.5476,61.8618,24.0015,2240.547,noise/rgb24,351.6234,653.8888,601.6272,321.7873
+gen/rgb/alpha_4ch,gen/alpha/rgba32,22.3034,155.9267,181.3737,12.6276,23.2202,29.64,29.7511,912.5194,,,,,
+real/win_img0/rgb24,real/win_img0/rgb24,5.795,166.0409,201.1617,9.5775,32.7017,41.5021,8.7113,765.2006,,,,,
+real/win_img28/rgb24,real/win_img28/rgb24,8.2949,145.923,163.5373,13.9876,33.0703,42.448,12.6895,845.9081,real/win_img28/rgb24,182.4423,457.9424,429.9249,263.085
+real/win_img50/rgb24,real/win_img50/rgb24,13.9291,123.5813,165.2614,19.1094,42.3546,59.3867,19.8478,1142.1911,,,,,

@@ -8,7 +8,7 @@
 
 ## 1. 仓库内基线与直接约束
 
-已阅读的材料如下：[qoi-next-plan.md](../../../qoi-next-plan.md)、[docs/qoi-next-spec.md](../../../docs/qoi-next-spec.md)、[PLAN.md](../PLAN.md)、[progress.md](../progress.md)、[third_party/qoi.h](../../../third_party/qoi.h)、[third_party/qoy.h](../../../third_party/qoy.h)、[docs/design.md](../../../docs/design.md)、[docs/qoypp-design.md](../../../docs/qoypp-design.md)、[benchmark/README.md](../../../benchmark/README.md) 与 [README.md](../../../README.md)。
+已阅读的材料如下：[qoi-next-plan.md](../../../qoi-next-plan.md)、[docs/qoi-next-spec.md](../../../docs/qoi-next-spec.md)、[PLAN.md](../PLAN.md)、[third_party/qoi.h](../../../third_party/qoi.h)、[third_party/qoy.h](../../../third_party/qoy.h)、[docs/design.md](../../../docs/design.md)、[docs/qoypp-design.md](../../../docs/qoypp-design.md)、[benchmark/README.md](../../../benchmark/README.md) 与 [README.md](../../../README.md)。
 
 ### 1.1 QOI 的逐像素机制
 
@@ -255,7 +255,7 @@
 
 ## 7. 来源索引
 
-本地来源：[qoi-next-plan.md](../../../qoi-next-plan.md)、[docs/qoi-next-spec.md](../../../docs/qoi-next-spec.md)、[PLAN.md](../PLAN.md)、[progress.md](../progress.md)、[third_party/qoi.h](../../../third_party/qoi.h)、[third_party/qoy.h](../../../third_party/qoy.h)、[docs/design.md](../../../docs/design.md)、[docs/qoypp-design.md](../../../docs/qoypp-design.md)、[benchmark/README.md](../../../benchmark/README.md)、[README.md](../../../README.md)。
+本地来源：[qoi-next-plan.md](../../../qoi-next-plan.md)、[docs/qoi-next-spec.md](../../../docs/qoi-next-spec.md)、[PLAN.md](../PLAN.md)、[third_party/qoi.h](../../../third_party/qoi.h)、[third_party/qoy.h](../../../third_party/qoy.h)、[docs/design.md](../../../docs/design.md)、[docs/qoypp-design.md](../../../docs/qoypp-design.md)、[benchmark/README.md](../../../benchmark/README.md)、[README.md](../../../README.md)。
 
 外部来源：
 

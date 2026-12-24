@@ -247,5 +247,5 @@ python3 research/qoi-next/fastpath/make_tables.py
 - 解码器：`qn_fast_decode.hpp`；编码器：`qn_fast_encode.hpp`；
 - 基准：`fastpath_bench.cpp`；验证：`fastpath_test.cpp`；
 - 构建/运行/汇总：`build.sh`、`run_all.sh`、`summarize.py`、`make_tables.py`；
-- 原始 JSON/日志：`results/bench_o2_sse2.json`、`results/bench_o2_sse2_photo_repeat.json`、`results/bench_o2_ssse3_photo.json`、`results/bench_o2_avx2_photo.json` 及对应 `.log`；自动表：`results/SUMMARY.md`；测试日志：`results/fastpath_test.log`（若运行 run_all.sh 生成）。
+- 原始 JSON：`results/bench_o2_sse2.json`、`results/bench_o2_sse2_photo_repeat.json`、`results/bench_o2_ssse3_photo.json`、`results/bench_o2_avx2_photo.json`；自动表：`results/SUMMARY.md`。运行日志为临时产物，不纳入版本控制，可由脚本重定向重建。
 - 编译产物（不入库）：`bin/qoi-next-research/build-fastpath/{fastpath_test,fastpath_bench,qoi_next_proto.o}` 与 `ssse3/`、`avx2/` 子目录。

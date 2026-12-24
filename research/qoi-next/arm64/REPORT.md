@@ -9,11 +9,11 @@
 - 所有构建、链接均无警告（5 个 `compile-*.log` 均为空）；4 个最终二进制均为 `ELF 64-bit LSB executable, ARM aarch64, statically linked`、`no PT_INTERP`。
 - 覆盖 94 种规范合法格式（RGB 60 + YUV 34）的 256 值枚举、全格式默认往返、跨布局互转、代表格式的选项矩阵、字典/预测器/变换/变体、Slice 独立解码、整幅合成图与真实图比对，以及非法输入/容量/截断/损坏码流错误路径。
 - 集成期间发现并由原型工作流修复的 3 类问题（保留 alpha+packed 格式校验、SWAR=1 进位错误、非 Slice 尾随字节错码）均已在本报告快照中复测通过；最终运行无失败项。详见第 6 节。
-- 未覆盖项与限制见第 7 节；逐项原始证据见 `logs/`（入口 `logs/build.log`、`logs/functional.log`、`logs/errors.log`、`logs/cxx.log`、`logs/proto-selftest.log`）。
+- 未覆盖项与限制见第 7 节；逐项原始证据可由 `run_all.sh` 重建到 `logs/`（入口 `logs/build.log`、`logs/functional.log`、`logs/errors.log`、`logs/cxx.log`、`logs/proto-selftest.log`）；该目录为运行产物，未纳入版本控制。
 
 ## 2. 环境探测结论
 
-由 [probe_env.sh](probe_env.sh) 自动探测并保存至 [logs/env-probe.log](logs/env-probe.log)，关键事实：
+由 [probe_env.sh](probe_env.sh) 自动探测并保存至 `logs/env-probe.log`，关键事实：
 
 | 项目 | 结果 |
 |---|---|
@@ -67,7 +67,7 @@ wsl.exe -- bash -lc "cd /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next && bash
 | [tests/arm64_error_test.c](tests/arm64_error_test.c) | 错误路径驱动：NULL/参数/选项/容量/stride/头部/载荷/标签/INDEX/尾随/Slice 目录 |
 | [tests/arm64_cxx_test.cpp](tests/arm64_cxx_test.cpp) | C++14 驱动：C 头 `extern "C"` + gcc 编译的 C 对象 + g++ 静态链接 + 整图往返 |
 
-编译命令（完整路径版本见 [logs/build.log](logs/build.log)）：
+编译命令（完整路径版本见 `logs/build.log`）：
 
 ```text
 aarch64-linux-gnu-gcc -std=c99 -O2 -DNDEBUG -mcpu=cortex-a76 -static -Wall -Wextra -Wpedantic -I research/qoi-next/prototype -I research/qoi-next/arm64/tests -c ...
@@ -89,7 +89,7 @@ aarch64-linux-gnu-g++ -std=c++14 -O2 -DNDEBUG -mcpu=cortex-a76 -static -Wall -We
 
 ### 4.2 功能驱动（`arm64_test`）
 
-最终：`SUMMARY pass=73081 fail=0 skip=0`，进程 exit 0（见 [logs/functional.log](logs/functional.log) 末行）。分组与代表性证据：
+最终：`SUMMARY pass=73081 fail=0 skip=0`，进程 exit 0（见 `logs/functional.log` 末行）。分组与代表性证据：
 
 | 分组 | 规模 | 结果 / 说明 |
 |---|---:|---|
@@ -117,7 +117,7 @@ aarch64-linux-gnu-g++ -std=c++14 -O2 -DNDEBUG -mcpu=cortex-a76 -static -Wall -We
 
 ### 4.3 错误路径驱动（`arm64_error_test`）
 
-最终：`ERROR-SUMMARY pass=1085 fail=0`，进程 exit 0（[logs/errors.log](logs/errors.log)）。主要断言类别：
+最终：`ERROR-SUMMARY pass=1085 fail=0`，进程 exit 0（`logs/errors.log`）。主要断言类别：
 
 - **NULL/参数**：`qn_encode_bound(NULL)=0`；`qn_encode` / `qn_decode_info` / `qn_decode` / `qn_decode_slice` 的空指针返回 `QN_ERR_ARGUMENT`；`qn_options_default(NULL)` 不崩溃；`qn_error_str` 0..13 均非 `unknown`，未知值返回 `unknown`。
 - **编码描述符**：宽高 0 / 65536 → `QN_ERR_DIMENSION`；非法/高位 format → `QN_ERR_FORMAT`；YUYV 奇宽、packed420 奇宽/奇高 → `QN_ERR_DIMENSION`；data=NULL → `ARGUMENT`；stride 小于行字节数 → `STRIDE`；capacity < 需要字节 → `CAPACITY`；覆盖 10 个格式（RGB24、planar RGBA 0x44、I420、NV12、packed420 0x90、YUYV、YUVA420、semi-planar alpha 0xB4、NV16、AYUV）逐平面验证。
@@ -132,7 +132,7 @@ aarch64-linux-gnu-g++ -std=c++14 -O2 -DNDEBUG -mcpu=cortex-a76 -static -Wall -We
 
 ### 4.4 C++14 驱动（`arm64_cxx_test`）
 
-最终 `CXX-SUMMARY pass=16 fail=0`，exit 0（[logs/cxx.log](logs/cxx.log)）：
+最终 `CXX-SUMMARY pass=16 fail=0`，exit 0（`logs/cxx.log`）：
 
 - `qoi_next_proto.h` 在 `g++ -std=c++14 -static` 下包含成功，C 对象由 gcc 编译后由 g++ 链接（验证 `extern "C"` 与静态 libstdc++ 链接）。
 - 从 C++ 调 `qn_format_check` 统计恰好 94 个合法格式；`qn_error_str` 可调用。
@@ -141,7 +141,7 @@ aarch64-linux-gnu-g++ -std=c++14 -O2 -DNDEBUG -mcpu=cortex-a76 -static -Wall -We
 
 ### 4.5 原型自带测试的 AArch64 交叉运行
 
-`prototype/test_proto.c` 与 `qoi_next_proto.o` 用相同的 `-std=c99 -O2 -DNDEBUG -mcpu=cortex-a76 -static -Wall -Wextra -Wpedantic` 交叉链接为 `proto_selftest`，在 QEMU 下 exit 0：`37911 checks, 0 failures`。其自身输出包括：`format table: 94 valid formats`、`basic roundtrips: 94 formats`、`layout matrix: 8 groups x 2 option sets, all formats compared`、`variants: 3792 roundtrip cases (24 option sets)`、`dict: none=644 direct=324 fifo=164 bytes (96x2 periodic)`（见 [logs/proto-selftest.log](logs/proto-selftest.log)）。
+`prototype/test_proto.c` 与 `qoi_next_proto.o` 用相同的 `-std=c99 -O2 -DNDEBUG -mcpu=cortex-a76 -static -Wall -Wextra -Wpedantic` 交叉链接为 `proto_selftest`，在 QEMU 下 exit 0：`37911 checks, 0 failures`。其自身输出包括：`format table: 94 valid formats`、`basic roundtrips: 94 formats`、`layout matrix: 8 groups x 2 option sets, all formats compared`、`variants: 3792 roundtrip cases (24 option sets)`、`dict: none=644 direct=324 fifo=164 bytes (96x2 periodic)`（见 `logs/proto-selftest.log`）。
 
 ### 4.6 对 prototype/README.md 声明的核对
 
@@ -171,7 +171,7 @@ README 声称的 `build.sh` 目标（test/san/lib/all/count）由原型工作流
 
 ## 5. 二进制信息（本次快照）
 
-完整输出见 [logs/binaries.txt](logs/binaries.txt)（构建目录 `bin/qoi-next-research/build-arm64`）：
+完整输出见 `logs/binaries.txt`（构建目录 `bin/qoi-next-research/build-arm64`）：
 
 | 二进制 | 字节数 | SHA-256 | file / ELF |
 |---|---:|---|---|
@@ -180,7 +180,7 @@ README 声称的 `build.sh` 目标（test/san/lib/all/count）由原型工作流
 | `arm64_cxx_test` | 2,280,128 | `d6a1043760633573ac78e908e4a5dca42d8104710c56091b2bcefff4ed9cb09e` | 同上 |
 | `proto_selftest` | 948,520 | `cff7c5e1d818e975c72d8bdffe7368cf8cf7627209e52c463984b36501bf4fcd` | 同上 |
 
-说明：这些哈希对应上述报告快照的源码与编译选项；若原型源码或测试驱动更新，需重新执行 `build_and_test.sh`，`logs/binaries.txt` 和 `logs/build.log` 会刷新为新的哈希。链接后的二进制位于被 `.gitignore` 忽略的 `bin/` 下，不纳入版本控制；日志中保留了对应的 `file`、SHA-256、大小与 ELF 静态链接证据。
+说明：这些哈希对应上述报告快照的源码与编译选项；若原型源码或测试驱动更新，需重新执行 `build_and_test.sh`，`logs/binaries.txt` 和 `logs/build.log` 会刷新为新的哈希；`logs/` 为运行产物，未纳入版本控制。链接后的二进制位于被 `.gitignore` 忽略的 `bin/` 下，不纳入版本控制；日志中保留了对应的 `file`、SHA-256、大小与 ELF 静态链接证据。
 
 ## 6. 集成期间发现并修复的问题
 
@@ -215,13 +215,13 @@ README 声称的 `build.sh` 目标（test/san/lib/all/count）由原型工作流
 
 | 产物 | 说明 |
 |---|---|
-| [probe_env.log](logs/env-probe.log) | 环境探测完整输出（工具链/static 库/binfmt/QEMU 版本/最小程序） |
-| [build.log](logs/build.log) | 构建与运行总日志：时间、源码 SHA-256、编译/链接命令与结果、汇总、结论标记 |
-| [binaries.txt](logs/binaries.txt) | 4 个二进制的 file、SHA-256、字节数、ELF 头与静态链接证据 |
-| [functional.log](logs/functional.log) | 功能驱动完整逐用例日志（73081 pass 断言、0 fail、0 skip；含每例格式/尺寸/模式/选项/压缩字节/bound/FNV） |
-| [errors.log](logs/errors.log) | 错误路径驱动结果（1085 pass/0 fail；含 848 截断前缀摘要） |
-| [cxx.log](logs/cxx.log) | C++14 驱动结果（16 pass/0 fail） |
-| [proto-selftest.log](logs/proto-selftest.log) | 原型自带 `test_proto` 的 AArch64 运行输出（37911 checks/0 failures） |
+| `logs/env-probe.log` | 环境探测完整输出（工具链/static 库/binfmt/QEMU 版本/最小程序） |
+| `logs/build.log` | 构建与运行总日志：时间、源码 SHA-256、编译/链接命令与结果、汇总、结论标记 |
+| `logs/binaries.txt` | 4 个二进制的 file、SHA-256、字节数、ELF 头与静态链接证据 |
+| `logs/functional.log` | 功能驱动完整逐用例日志（73081 pass 断言、0 fail、0 skip；含每例格式/尺寸/模式/选项/压缩字节/bound/FNV） |
+| `logs/errors.log` | 错误路径驱动结果（1085 pass/0 fail；含 848 截断前缀摘要） |
+| `logs/cxx.log` | C++14 驱动结果（16 pass/0 fail） |
+| `logs/proto-selftest.log` | 原型自带 `test_proto` 的 AArch64 运行输出（37911 checks/0 failures） |
 | `logs/compile-*.log`、`logs/link-*.log` | 各目标编译/链接输出（本快照全部为空，表示无警告/错误） |
 | `logs/exit-codes.txt` | 四个运行程序的退出码与耗时摘要 |
 | `logs/*.stderr.log` | 各运行 stderr（本快照全部为空） |

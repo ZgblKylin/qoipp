@@ -1,0 +1,12 @@
+image,source,qoi_bpp,block_baseline_bpp,block_best_b_measured_bpp,block_best_b_combo,block_best_c_bpp,block_best_c_combo,block_best_d_bpp,block_best_d_combo,qoi_vs_best_b_pct,qoi_vs_best_d_pct,best_measured_codec,best_codec
+gen/rgb/photo_4ch,generated,18.0102005,15.6882324,15.6867676,identity/direct_fmix,14.56073,identity/direct_fmix,14.5587311,identity/direct_fmix,14.811419147944793,23.707213055126775,block,block
+gen/rgb/photo_3ch,generated,18.0102005,15.1569824,15.1569824,identity/none,14.0309448,identity/none,14.0289459,identity/none,18.824446876708123,28.378857744401166,block,block
+gen/rgb/ui_4ch,generated,0.195220947,4.0637207,2.002533,cross/fifo,2.0023346,cross/fifo,2.0023041,cross/fifo,-90.25129937933607,-90.25018492445778,QOI,QOI
+gen/rgb/ui_3ch,generated,0.195220947,3.5324707,1.5025024,cross/fifo,1.5023041,cross/fifo,1.5022736,cross/fifo,-87.006946078755,-87.0049672043761,QOI,QOI
+gen/rgb/gradient_3ch,generated,5.0216217,5.7103271,5.4281921,identity/direct_fmix,5.4143372,identity/direct_fmix,5.4069061,identity/direct_fmix,-7.489978108917706,-7.125783079532299,QOI,QOI
+gen/rgb/noise_4ch,generated,39.9691391,34.0,34.0,identity/none,34.0,identity/none,33.9999084,cross/none,17.556291470588235,17.556608181920865,block,block
+gen/rgb/noise_3ch,generated,31.9837112,25.5,25.5,identity/none,25.5,identity/none,25.4999237,cross/none,25.42631843137255,25.426693727714955,block,block
+gen/rgb/alpha_4ch,generated,22.3033829,12.6816101,12.6322021,identity/direct_fmix,12.3763885,identity/direct_fmix,12.0526276,identity/direct_fmix,76.55973775150413,85.04996288112312,block,block
+real/win_img0/rgb24,real,5.79501302,9.5920104,7.9881285,cross/fifo,7.0470382,cross/fifo,6.9956632,cross/fifo,-27.45468453593355,-17.162778505403175,QOI,QOI
+real/win_img28/rgb24,real,8.29489757,14.0252604,8.9434618,cross/fifo,7.6278663,cross/fifo,7.5874757,cross/fifo,-7.251825350224006,9.323547092216721,QOI,block
+real/win_img50/rgb24,real,13.9291429,19.1381224,16.2045714,cross/fifo,13.8362449,cross/fifo,13.6556735,cross/fifo,-14.041892524229294,2.0026064624348194,QOI,block

@@ -1,0 +1,100 @@
+check,image,model_bpp,reference_bpp,passed
+E2 block none b_2_4,gen/rgb/photo_4ch,15.6882324,15.6882324,yes
+E2b tiers c,gen/rgb/photo_4ch,14.5621948,14.5621948,yes
+E2b tiers d,gen/rgb/photo_4ch,14.5601959,14.5601959,yes
+E3 direct_fmix b_2_4,gen/rgb/photo_4ch,15.6867676,15.6867676,yes
+E3 fifo b_2_4,gen/rgb/photo_4ch,15.6882324,15.6882324,yes
+E4 identity none b_2_4,gen/rgb/photo_4ch,15.6882324,15.6882324,yes
+E4 cross none b_2_4,gen/rgb/photo_4ch,20.6820679,20.6820679,yes
+E4 cross direct_fmix b_2_4,gen/rgb/photo_4ch,20.6804810,20.6804810,yes
+E4 cross fifo b_2_4,gen/rgb/photo_4ch,20.6820679,20.6820679,yes
+E2 block none b_2_4,gen/rgb/photo_3ch,15.1569824,15.1569824,yes
+E2b tiers c,gen/rgb/photo_3ch,14.0309448,14.0309448,yes
+E2b tiers d,gen/rgb/photo_3ch,14.0289459,14.0289459,yes
+E3 direct_fmix b_2_4,gen/rgb/photo_3ch,15.1569824,15.1569824,yes
+E3 fifo b_2_4,gen/rgb/photo_3ch,15.1569824,15.1569824,yes
+E4 identity none b_2_4,gen/rgb/photo_3ch,15.1569824,15.1569824,yes
+E4 cross none b_2_4,gen/rgb/photo_3ch,20.1508179,20.1508179,yes
+E4 cross direct_fmix b_2_4,gen/rgb/photo_3ch,20.1508179,20.1508179,yes
+E4 cross fifo b_2_4,gen/rgb/photo_3ch,20.1508179,20.1508179,yes
+E2 block none b_2_4,gen/rgb/ui_4ch,4.0637207,4.0637207,yes
+E2b tiers c,gen/rgb/ui_4ch,3.8715210,3.8715210,yes
+E2b tiers d,gen/rgb/ui_4ch,3.8556519,3.8556519,yes
+E3 direct_fmix b_2_4,gen/rgb/ui_4ch,2.1587830,2.1587830,yes
+E3 fifo b_2_4,gen/rgb/ui_4ch,2.0036926,2.0036926,yes
+E4 identity none b_2_4,gen/rgb/ui_4ch,4.0637207,4.0637207,yes
+E4 cross none b_2_4,gen/rgb/ui_4ch,3.1083984,3.1083984,yes
+E4 cross direct_fmix b_2_4,gen/rgb/ui_4ch,2.0201111,2.0201111,yes
+E4 cross fifo b_2_4,gen/rgb/ui_4ch,2.0025330,2.0025330,yes
+E2 block none b_2_4,gen/rgb/ui_3ch,3.5324707,3.5324707,yes
+E2b tiers c,gen/rgb/ui_3ch,3.3402710,3.3402710,yes
+E2b tiers d,gen/rgb/ui_3ch,3.3244019,3.3244019,yes
+E3 direct_fmix b_2_4,gen/rgb/ui_3ch,1.5150757,1.5150757,yes
+E3 fifo b_2_4,gen/rgb/ui_3ch,1.5036621,1.5036621,yes
+E4 identity none b_2_4,gen/rgb/ui_3ch,3.5324707,3.5324707,yes
+E4 cross none b_2_4,gen/rgb/ui_3ch,2.5771484,2.5771484,yes
+E4 cross direct_fmix b_2_4,gen/rgb/ui_3ch,1.5095825,1.5095825,yes
+E4 cross fifo b_2_4,gen/rgb/ui_3ch,1.5025024,1.5025024,yes
+E2 block none b_2_4,gen/rgb/gradient_3ch,5.7103271,5.7103272,yes
+E2b tiers c,gen/rgb/gradient_3ch,5.6961670,5.6961670,yes
+E2b tiers d,gen/rgb/gradient_3ch,5.6883392,5.6883392,yes
+E3 direct_fmix b_2_4,gen/rgb/gradient_3ch,5.4281921,5.4281921,yes
+E3 fifo b_2_4,gen/rgb/gradient_3ch,5.7103271,5.7103272,yes
+E4 identity none b_2_4,gen/rgb/gradient_3ch,5.7103271,5.7103272,yes
+E4 cross none b_2_4,gen/rgb/gradient_3ch,5.7991333,5.7991333,yes
+E4 cross direct_fmix b_2_4,gen/rgb/gradient_3ch,5.5817566,5.5817566,yes
+E4 cross fifo b_2_4,gen/rgb/gradient_3ch,5.7991333,5.7991333,yes
+E2 block none b_2_4,gen/rgb/noise_4ch,34.0000000,34.0000000,yes
+E2b tiers c,gen/rgb/noise_4ch,34.0000000,34.0000000,yes
+E2b tiers d,gen/rgb/noise_4ch,33.9999695,33.9999695,yes
+E3 direct_fmix b_2_4,gen/rgb/noise_4ch,34.0000000,34.0000000,yes
+E3 fifo b_2_4,gen/rgb/noise_4ch,34.0000000,34.0000000,yes
+E4 identity none b_2_4,gen/rgb/noise_4ch,34.0000000,34.0000000,yes
+E4 cross none b_2_4,gen/rgb/noise_4ch,34.0000000,34.0000000,yes
+E4 cross direct_fmix b_2_4,gen/rgb/noise_4ch,34.0000000,34.0000000,yes
+E4 cross fifo b_2_4,gen/rgb/noise_4ch,34.0000000,34.0000000,yes
+E2 block none b_2_4,gen/rgb/noise_3ch,25.5000000,25.5000000,yes
+E2b tiers c,gen/rgb/noise_3ch,25.5000000,25.5000000,yes
+E2b tiers d,gen/rgb/noise_3ch,25.4999695,25.4999695,yes
+E3 direct_fmix b_2_4,gen/rgb/noise_3ch,25.5000000,25.5000000,yes
+E3 fifo b_2_4,gen/rgb/noise_3ch,25.5000000,25.5000000,yes
+E4 identity none b_2_4,gen/rgb/noise_3ch,25.5000000,25.5000000,yes
+E4 cross none b_2_4,gen/rgb/noise_3ch,25.5000000,25.5000000,yes
+E4 cross direct_fmix b_2_4,gen/rgb/noise_3ch,25.5000000,25.5000000,yes
+E4 cross fifo b_2_4,gen/rgb/noise_3ch,25.5000000,25.5000000,yes
+E2 block none b_2_4,gen/rgb/alpha_4ch,12.6816101,12.6816101,yes
+E2b tiers c,gen/rgb/alpha_4ch,12.4255676,12.4255676,yes
+E2b tiers d,gen/rgb/alpha_4ch,12.0974426,12.0974426,yes
+E3 direct_fmix b_2_4,gen/rgb/alpha_4ch,12.6322021,12.6322021,yes
+E3 fifo b_2_4,gen/rgb/alpha_4ch,12.6568298,12.6568298,yes
+E4 identity none b_2_4,gen/rgb/alpha_4ch,12.6816101,12.6816101,yes
+E4 cross none b_2_4,gen/rgb/alpha_4ch,13.6116028,13.6116028,yes
+E4 cross direct_fmix b_2_4,gen/rgb/alpha_4ch,13.5657654,13.5657654,yes
+E4 cross fifo b_2_4,gen/rgb/alpha_4ch,13.5892639,13.5892639,yes
+E2 block none b_2_4,real/win_img0/rgb24,9.5920104,9.5920104,yes
+E2b tiers c,real/win_img0/rgb24,8.8294167,8.8294167,yes
+E2b tiers d,real/win_img0/rgb24,8.7704201,8.7704201,yes
+E3 direct_fmix b_2_4,real/win_img0/rgb24,9.5775972,9.5775972,yes
+E3 fifo b_2_4,real/win_img0/rgb24,9.5752187,9.5752187,yes
+E4 identity none b_2_4,real/win_img0/rgb24,9.5920104,9.5920104,yes
+E4 cross none b_2_4,real/win_img0/rgb24,8.0864097,8.0864097,yes
+E4 cross direct_fmix b_2_4,real/win_img0/rgb24,8.0035417,8.0035417,yes
+E4 cross fifo b_2_4,real/win_img0/rgb24,7.9881285,7.9881285,yes
+E2 block none b_2_4,real/win_img28/rgb24,14.0252604,14.0252604,yes
+E2b tiers c,real/win_img28/rgb24,11.9209028,11.9209028,yes
+E2b tiers d,real/win_img28/rgb24,11.8222865,11.8222865,yes
+E3 direct_fmix b_2_4,real/win_img28/rgb24,13.9876910,13.9876910,yes
+E3 fifo b_2_4,real/win_img28/rgb24,13.9870278,13.9870278,yes
+E4 identity none b_2_4,real/win_img28/rgb24,14.0252604,14.0252604,yes
+E4 cross none b_2_4,real/win_img28/rgb24,9.6566042,9.6566042,yes
+E4 cross direct_fmix b_2_4,real/win_img28/rgb24,9.0218403,9.0218403,yes
+E4 cross fifo b_2_4,real/win_img28/rgb24,8.9434618,8.9434618,yes
+E2 block none b_2_4,real/win_img50/rgb24,19.1381224,19.1381224,yes
+E2b tiers c,real/win_img50/rgb24,17.2902857,17.2902857,yes
+E2b tiers d,real/win_img50/rgb24,16.8974694,16.8974694,yes
+E3 direct_fmix b_2_4,real/win_img50/rgb24,19.1054694,19.1054694,yes
+E3 fifo b_2_4,real/win_img50/rgb24,19.0800000,19.0800000,yes
+E4 identity none b_2_4,real/win_img50/rgb24,19.1381224,19.1381224,yes
+E4 cross none b_2_4,real/win_img50/rgb24,16.7178776,16.7178776,yes
+E4 cross direct_fmix b_2_4,real/win_img50/rgb24,16.4161633,16.4161633,yes
+E4 cross fifo b_2_4,real/win_img50/rgb24,16.2045714,16.2045714,yes

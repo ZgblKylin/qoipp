@@ -1,0 +1,26 @@
+# WSL CUDA environment
+2026-12-25T00:54:31+08:00
+Linux Desktop-ZgblKylin 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+
+## nvcc/toolkit
+NO_NVCC
+ls: cannot access '/usr/local/cuda*': No such file or directory
+
+## device nodes and driver library
+crw-rw-rw- 1 root root 10, 258 Dec  9 21:25 /dev/dxg
+-r-xr-xr-x 4 root root 188048 Nov  8 05:41 /usr/lib/wsl/lib/libcuda.so.1
+NAME="Arch Linux"
+PRETTY_NAME="Arch Linux"
+
+## python3 / gcc / g++
+Python 3.14.10
+gcc (GCC) 16.2.1 20260810
+g++ (GCC) 16.2.1 20260810
+
+## ctypes driver API probe + PTX kernel
+cuInit=0 driver_version=13050 (=13.5)
+device_count=1
+device 0: name=NVIDIA GeForce RTX 2080 Ti cc=7.5 SMs=68 total_mem=11810701312
+primary_ctx retained, free_mem=10595860480 total_mem=11810701312
+cuModuleLoadData(wsl_smoke.ptx, 972 bytes): ok
+PTX kernel wsl_smoke_kernel(n=1024): mismatches=0 -> PASS

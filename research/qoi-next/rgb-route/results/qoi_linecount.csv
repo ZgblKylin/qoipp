@@ -1,0 +1,7 @@
+section,raw_lines,code_lines
+header/docs,300,23
+defs+helpers,55,41
+qoi_encode,131,111
+qoi_decode,103,90
+stdio,59,47
+whole,649,312

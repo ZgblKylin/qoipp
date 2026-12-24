@@ -1,0 +1,43 @@
+# Windows native CUDA environment
+date: 2026-12-25 00:54:59 +08:00
+os: Microsoft Windows 11 专业工作站版 Insider Preview 10.0.28120
+cpu: Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz (8C/16T)
+
+## nvidia-smi
+name, driver_version, memory.total [MiB], compute_cap
+NVIDIA GeForce RTX 2080 Ti, 621.24, 11264 MiB, 7.5
+clocks.current.sm [MHz], clocks.max.sm [MHz], clocks.current.memory [MHz], power.draw [W], pstate
+1350 MHz, 2190 MHz, 7000 MHz, 76.92 W, P2
+
+## nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Jun__9_14:30:19_Pacific_Daylight_Time_2026
+Cuda compilation tools, release 13.3, V13.3.73
+Build cuda_13.3.r13.3/compiler.38244171_0
+
+## clang++ --version
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+Target: x86_64-pc-windows-msvc
+Thread model: posix
+InstalledDir: C:\Program Files\LLVM\bin
+
+## MSVC cl (via vcvars64)
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64
+
+## nvcc 13.3 attempt on smoke_kernel.cu (cudafe++ ACCESS_VIOLATION, expected failure)
+#$ CUDAFE_FLAGS=
+#$ cudafe++ --ms_c++14 --static-host-stub --device-hidden-visibility --microsoft_version=1952 --msvc_target_version=1952 --compiler_bindir "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/HostX64/x64/../../../../../../.." --sdk_dir "C:/Program Files (x86)/Windows Kits/10/" --display_error_number --orig_src_file_name "E:/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/cuda/smoke_kernel.cu" --orig_src_path_name "E:\Git\qoipp\.agents\worktrees\feat-qoi-next\research\qoi-next\cuda\smoke_kernel.cu" --allow_managed --m64 --parse_templates --gen_c_file_name "E:/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/cuda/windows/tmp/tmpxft_0001eed0_00000000-7_smoke_kernel.cudafe1.cpp" --stub_file_name "tmpxft_0001eed0_00000000-7_smoke_kernel.cudafe1.stub.c" --gen_module_id_file --module_id_file_name "E:/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/cuda/windows/tmp/tmpxft_0001eed0_00000000-5_smoke_kernel.module_id" --simt-only "E:/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/cuda/windows/tmp/tmpxft_0001eed0_00000000-6_smoke_kernel.cpp4.ii"
+nvcc error   : 'cudafe++' died with status 0xC0000005 (ACCESS_VIOLATION)
+# --error 0xc0000005 --
+
+## nvcc 13.1 attempt (unsupported MSVC 1952)
+C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.1\include\crt/host_config.h(164): fatal error C1189: #error:  -- unsupported Microsoft Visual Studio version! Only the versions between 2019 and 2022 (inclusive) are supported! The nvcc flag '-allow-unsupported-compiler' can be used to override this version check; however, using an unsupported host compiler may cause compilation failure or incorrect run time execution. Use at your own risk.
+
+## smoke kernel run (clang++ CUDA, sm_75, cudart 13.5)
+cuda driver version: 13050
+cuda runtime version: 13050
+device count: 1
+device 0: NVIDIA GeForce RTX 2080 Ti sm_75 SMs=68 global_mem=11810701312 free=10614734848
+saxpy n=1048576 grid=4096 block=256 reps=100 avg_ms=0.0250 mismatches=0
+SMOKE_RESULT: PASS

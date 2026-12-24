@@ -1,9 +1,0 @@
-# binary: /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-arm64/arm64_cxx_test
-# QEMU_CPU=cortex-a76
-# timeout_seconds=180
-cxx/rgb24 37x21 compressed=1961 bound=2497
-cxx/i420 35x23 compressed=1339 bound=1347
-CXX-SUMMARY pass=16 fail=0
-
-# exit_code=0
-# elapsed_seconds=0

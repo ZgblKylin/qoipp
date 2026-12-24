@@ -1,0 +1,708 @@
+{
+  "bench": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/tiers-fast/results/bench_tiers.json",
+  "e2b": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/analysis/results/e2b_tier_width.json",
+  "header_bytes": 32,
+  "entries": [
+    {
+      "scenario": "photo/rgb24",
+      "e2b": "gen/rgb/photo_3ch",
+      "stream": "tiers-full/none",
+      "variant": "tiers_2_3_4_5_6_raw",
+      "our_stream_bytes": 1839096,
+      "our_payload_bytes": 1839064,
+      "e2b_payload_bytes": 1839064,
+      "our_header_bpp": 14.03118896484375,
+      "e2b_payload_bpp": 14.0309448,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T2": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T3": {
+          "ours": 1856,
+          "e2b": 1856,
+          "match": true
+        },
+        "T4": {
+          "ours": 167604,
+          "e2b": 167604,
+          "match": true
+        },
+        "T5": {
+          "ours": 23788,
+          "e2b": 23788,
+          "match": true
+        },
+        "T6": {
+          "ours": 288,
+          "e2b": 288,
+          "match": true
+        },
+        "RAW": {
+          "ours": 3072,
+          "e2b": 3072,
+          "match": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "scenario": "photo/rgb24",
+      "e2b": "gen/rgb/photo_3ch",
+      "stream": "tiers-2_4/none",
+      "variant": "two_four_raw",
+      "our_stream_bytes": 1986688,
+      "our_payload_bytes": 1986656,
+      "e2b_payload_bytes": 1986656,
+      "our_header_bpp": 15.1572265625,
+      "e2b_payload_bpp": 15.1569824,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T2": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T3": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T4": {
+          "ours": 169460,
+          "e2b": 169460,
+          "match": true
+        },
+        "T5": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T6": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "RAW": {
+          "ours": 27148,
+          "e2b": 27148,
+          "match": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "scenario": "photo/i420",
+      "e2b": "gen/yuv420/photo",
+      "stream": "tiers-full/none",
+      "variant": "tiers_2_3_4_5_6_raw",
+      "our_stream_bytes": 852996,
+      "our_payload_bytes": 852964,
+      "e2b_payload_bytes": 852964,
+      "our_header_bpp": 6.507843017578125,
+      "e2b_payload_bpp": 6.50759888,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T2": {
+          "ours": 264,
+          "e2b": 264,
+          "match": true
+        },
+        "T3": {
+          "ours": 27827,
+          "e2b": 27827,
+          "match": true
+        },
+        "T4": {
+          "ours": 63888,
+          "e2b": 63888,
+          "match": true
+        },
+        "T5": {
+          "ours": 4277,
+          "e2b": 4277,
+          "match": true
+        },
+        "T6": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "RAW": {
+          "ours": 2048,
+          "e2b": 2048,
+          "match": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "scenario": "photo/i420",
+      "e2b": "gen/yuv420/photo",
+      "stream": "tiers-2_4/none",
+      "variant": "two_four_raw",
+      "our_stream_bytes": 934312,
+      "our_payload_bytes": 934280,
+      "e2b_payload_bytes": 934280,
+      "our_header_bpp": 7.12823486328125,
+      "e2b_payload_bpp": 7.12799072,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T2": {
+          "ours": 264,
+          "e2b": 264,
+          "match": true
+        },
+        "T3": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T4": {
+          "ours": 91715,
+          "e2b": 91715,
+          "match": true
+        },
+        "T5": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T6": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "RAW": {
+          "ours": 6325,
+          "e2b": 6325,
+          "match": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "scenario": "photo/nv12",
+      "e2b": "gen/yuv420/photo",
+      "stream": "tiers-full/none",
+      "variant": "tiers_2_3_4_5_6_raw",
+      "our_stream_bytes": 852996,
+      "our_payload_bytes": 852964,
+      "e2b_payload_bytes": 852964,
+      "our_header_bpp": 6.507843017578125,
+      "e2b_payload_bpp": 6.50759888,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T2": {
+          "ours": 264,
+          "e2b": 264,
+          "match": true
+        },
+        "T3": {
+          "ours": 27827,
+          "e2b": 27827,
+          "match": true
+        },
+        "T4": {
+          "ours": 63888,
+          "e2b": 63888,
+          "match": true
+        },
+        "T5": {
+          "ours": 4277,
+          "e2b": 4277,
+          "match": true
+        },
+        "T6": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "RAW": {
+          "ours": 2048,
+          "e2b": 2048,
+          "match": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "scenario": "photo/nv12",
+      "e2b": "gen/yuv420/photo",
+      "stream": "tiers-2_4/none",
+      "variant": "two_four_raw",
+      "our_stream_bytes": 934312,
+      "our_payload_bytes": 934280,
+      "e2b_payload_bytes": 934280,
+      "our_header_bpp": 7.12823486328125,
+      "e2b_payload_bpp": 7.12799072,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T2": {
+          "ours": 264,
+          "e2b": 264,
+          "match": true
+        },
+        "T3": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T4": {
+          "ours": 91715,
+          "e2b": 91715,
+          "match": true
+        },
+        "T5": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T6": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "RAW": {
+          "ours": 6325,
+          "e2b": 6325,
+          "match": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "scenario": "ui/nv12",
+      "e2b": "gen/yuv420/ui",
+      "stream": "tiers-full/none",
+      "variant": "tiers_2_3_4_5_6_raw",
+      "our_stream_bytes": 286084,
+      "our_payload_bytes": 286052,
+      "e2b_payload_bytes": 286052,
+      "our_header_bpp": 2.182647705078125,
+      "e2b_payload_bpp": 2.18240356,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 83210,
+          "e2b": 83210,
+          "match": true
+        },
+        "T2": {
+          "ours": 576,
+          "e2b": 576,
+          "match": true
+        },
+        "T3": {
+          "ours": 1989,
+          "e2b": 1989,
+          "match": true
+        },
+        "T4": {
+          "ours": 1723,
+          "e2b": 1723,
+          "match": true
+        },
+        "T5": {
+          "ours": 2061,
+          "e2b": 2061,
+          "match": true
+        },
+        "T6": {
+          "ours": 201,
+          "e2b": 201,
+          "match": true
+        },
+        "RAW": {
+          "ours": 8544,
+          "e2b": 8544,
+          "match": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "scenario": "ui/nv12",
+      "e2b": "gen/yuv420/ui",
+      "stream": "tiers-2_4/none",
+      "variant": "two_four_raw",
+      "our_stream_bytes": 303232,
+      "our_payload_bytes": 303200,
+      "e2b_payload_bytes": 303200,
+      "our_header_bpp": 2.3134765625,
+      "e2b_payload_bpp": 2.31323242,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 83210,
+          "e2b": 83210,
+          "match": true
+        },
+        "T2": {
+          "ours": 576,
+          "e2b": 576,
+          "match": true
+        },
+        "T3": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T4": {
+          "ours": 3712,
+          "e2b": 3712,
+          "match": true
+        },
+        "T5": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T6": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "RAW": {
+          "ours": 10806,
+          "e2b": 10806,
+          "match": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "scenario": "noise/nv12",
+      "e2b": "gen/yuv420/noise",
+      "stream": "tiers-full/none",
+      "variant": "tiers_2_3_4_5_6_raw",
+      "our_stream_bytes": 1671200,
+      "our_payload_bytes": 1671168,
+      "e2b_payload_bytes": 1671168,
+      "our_header_bpp": 12.750244140625,
+      "e2b_payload_bpp": 12.75,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T2": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T3": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T4": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T5": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T6": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "RAW": {
+          "ours": 98304,
+          "e2b": 98304,
+          "match": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "scenario": "noise/nv12",
+      "e2b": "gen/yuv420/noise",
+      "stream": "tiers-2_4/none",
+      "variant": "two_four_raw",
+      "our_stream_bytes": 1671200,
+      "our_payload_bytes": 1671168,
+      "e2b_payload_bytes": 1671168,
+      "our_header_bpp": 12.750244140625,
+      "e2b_payload_bpp": 12.75,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T2": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T3": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T4": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T5": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T6": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "RAW": {
+          "ours": 98304,
+          "e2b": 98304,
+          "match": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "scenario": "real/win_img28/i420",
+      "e2b": "real/win_img28/i420",
+      "stream": "tiers-full/none",
+      "variant": "tiers_2_3_4_5_6_raw",
+      "our_stream_bytes": 5419392,
+      "our_payload_bytes": 5419360,
+      "e2b_payload_bytes": 5419360,
+      "our_header_bpp": 4.7043333333333335,
+      "e2b_payload_bpp": 4.70430556,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 141100,
+          "e2b": 141100,
+          "match": true
+        },
+        "T2": {
+          "ours": 261337,
+          "e2b": 261337,
+          "match": true
+        },
+        "T3": {
+          "ours": 262671,
+          "e2b": 262671,
+          "match": true
+        },
+        "T4": {
+          "ours": 113108,
+          "e2b": 113108,
+          "match": true
+        },
+        "T5": {
+          "ours": 38499,
+          "e2b": 38499,
+          "match": true
+        },
+        "T6": {
+          "ours": 28107,
+          "e2b": 28107,
+          "match": true
+        },
+        "RAW": {
+          "ours": 19178,
+          "e2b": 19178,
+          "match": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "scenario": "real/win_img28/i420",
+      "e2b": "real/win_img28/i420",
+      "stream": "tiers-2_4/none",
+      "variant": "two_four_raw",
+      "our_stream_bytes": 6288156,
+      "our_payload_bytes": 6288124,
+      "e2b_payload_bytes": 6288124,
+      "our_header_bpp": 5.45846875,
+      "e2b_payload_bpp": 5.45844097,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 141100,
+          "e2b": 141100,
+          "match": true
+        },
+        "T2": {
+          "ours": 261337,
+          "e2b": 261337,
+          "match": true
+        },
+        "T3": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T4": {
+          "ours": 375779,
+          "e2b": 375779,
+          "match": true
+        },
+        "T5": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T6": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "RAW": {
+          "ours": 85784,
+          "e2b": 85784,
+          "match": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "scenario": "real/win_img28/nv12",
+      "e2b": "real/win_img28/i420",
+      "stream": "tiers-full/none",
+      "variant": "tiers_2_3_4_5_6_raw",
+      "our_stream_bytes": 5419392,
+      "our_payload_bytes": 5419360,
+      "e2b_payload_bytes": 5419360,
+      "our_header_bpp": 4.7043333333333335,
+      "e2b_payload_bpp": 4.70430556,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 141100,
+          "e2b": 141100,
+          "match": true
+        },
+        "T2": {
+          "ours": 261337,
+          "e2b": 261337,
+          "match": true
+        },
+        "T3": {
+          "ours": 262671,
+          "e2b": 262671,
+          "match": true
+        },
+        "T4": {
+          "ours": 113108,
+          "e2b": 113108,
+          "match": true
+        },
+        "T5": {
+          "ours": 38499,
+          "e2b": 38499,
+          "match": true
+        },
+        "T6": {
+          "ours": 28107,
+          "e2b": 28107,
+          "match": true
+        },
+        "RAW": {
+          "ours": 19178,
+          "e2b": 19178,
+          "match": true
+        }
+      },
+      "ok": true
+    },
+    {
+      "scenario": "real/win_img28/nv12",
+      "e2b": "real/win_img28/i420",
+      "stream": "tiers-2_4/none",
+      "variant": "two_four_raw",
+      "our_stream_bytes": 6288156,
+      "our_payload_bytes": 6288124,
+      "e2b_payload_bytes": 6288124,
+      "our_header_bpp": 5.45846875,
+      "e2b_payload_bpp": 5.45844097,
+      "bytes_match": true,
+      "tier_checks": {
+        "RUN": {
+          "ours": 141100,
+          "e2b": 141100,
+          "match": true
+        },
+        "T2": {
+          "ours": 261337,
+          "e2b": 261337,
+          "match": true
+        },
+        "T3": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T4": {
+          "ours": 375779,
+          "e2b": 375779,
+          "match": true
+        },
+        "T5": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "T6": {
+          "ours": 0,
+          "e2b": 0,
+          "match": true
+        },
+        "RAW": {
+          "ours": 85784,
+          "e2b": 85784,
+          "match": true
+        }
+      },
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

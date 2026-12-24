@@ -58,7 +58,7 @@
 | 原型 | `research/qoi-next/prototype/` | `qoi_next_proto.h/.c`、测试、变体、行数统计 |
 | 基准 | `research/qoi-next/bench/`、`bin/qoi-next-research/build/` | 基准程序、原始结果、汇总表 |
 | AArch64 | `research/qoi-next/arm64/` | 交叉编译脚本、QEMU 测试日志 |
-| 综合与文档 | `research/qoi-next/PLAN.md`、`progress.md`、`docs/qoi-next-evaluation.md` | 进度、报告 |
+| 综合与文档 | `research/qoi-next/PLAN.md`、`docs/qoi-next-evaluation.md` | 计划、报告 |
 
 共享数据目录 `bin/qoi-next-research/data/` 的生成文件只由对应生成脚本写入，其他工作流只读。构建目录各自独立，避免并发构建冲突。
 

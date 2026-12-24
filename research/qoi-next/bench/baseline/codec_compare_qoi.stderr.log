@@ -1,6 +1,0 @@
-[qoi] photo_3ch 1024x1024
-[qoi] ui_3ch 1024x1024
-[qoi] gradient_3ch 1024x1024
-[qoi] noise_3ch 1024x1024
-[qoi] alpha_4ch 1024x1024
-report written to research/qoi-next/bench/baseline/codec_compare_qoi.md

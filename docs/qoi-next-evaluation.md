@@ -1,6 +1,6 @@
 # QOI Next 调研与方案评估
 
-本报告依据 [qoi-next-plan.md](../qoi-next-plan.md) 的讨论方向，汇总 QOI Next 第一阶段的资料调研、统计建模、纯 C99 原型、WSL x86-64 基准、AArch64 功能验证与专用解码路径微基准。证据与复跑入口见 [research/qoi-next/README.md](../research/qoi-next/README.md)。本轮不产出定稿格式、两页 PDF 规范或最终参考实现；结论用于决定下一阶段写什么、不写什么，以及哪些候选需要继续实测。
+本报告依据 [qoi-next-plan.md](../qoi-next-plan.md) 的讨论方向，汇总 QOI Next 第一阶段的资料调研、统计建模、纯 C99 原型、WSL x86-64 基准、AArch64 功能验证与专用解码路径微基准。证据与复跑入口见 [research/qoi-next/README.md](../research/qoi-next/README.md)。 下一阶段验证与 CUDA 适配结果见 [qoi-next-validation-2.md](qoi-next-validation-2.md)。本轮不产出定稿格式、两页 PDF 规范或最终参考实现；结论用于决定下一阶段写什么、不写什么，以及哪些候选需要继续实测。
 
 ## 结论摘要
 
@@ -25,7 +25,7 @@
 
 主验证环境为 WSL2 Arch Linux x86-64：Intel Core i9-9900K（8 物理核、16 逻辑 CPU）、15 GiB 内存、GCC/G++ 16.2.1、liblz4 1.11.1。无 cpufreq/governor；TSC 标定 3.600 GHz；`perf_event_open` 可取硬件 cycles/instructions/branches/branch-misses（`exclude_kernel=1`、无复用），环境没有 `perf` CLI。AArch64 用 `aarch64-linux-gnu-gcc/g++` 16.2.0，`-mcpu=cortex-a76 -static` 链接静态 libc/libstdc++，通过 WSL `binfmt_misc` 转交 QEMU 10.2.3（`QEMU_CPU=cortex-a76`）执行；只作功能验证，不作任何性能推断。
 
-输入分为仓库生成集与辅助真实集。生成集来自 `benchmark/bench_image.cpp`（RGB/RGBA）与 `benchmark/qoypp_bench_image.cpp`（4:2:0 三/四平面）：photo、ui、gradient、noise、alpha，1024×1024。辅助真实集由本机 Windows 壁纸导出 RGB24 与 BT.601 limited-range I420/NV12 原始字节（源图 SHA-256 见 `bin/qoi-next-research/data/real/manifest.json`）：win_img0（Windows 渲染壁纸 3840×2400）、win_img28（自然风景 3840×2400）、win_img50（真实照片拼图 280×175）。外部转换只构造测试输入，不属于编解码器行为；真实图仅 3 张，作为诊断而非统计代表。
+输入分为仓库生成集与辅助真实集。生成集来自 `benchmark/bench_image.cpp`（RGB/RGBA）与 `benchmark/qoypp_bench_image.cpp`（4:2:0 三/四平面）：photo、ui、gradient、noise、alpha，1024×1024。辅助真实集由本机 Windows 壁纸导出 RGB24 与 BT.601 limited-range I420/NV12 原始字节（导出脚本为 `research/qoi-next/analysis/prepare_real.py`，输出的原始数据与 manifest 位于被忽略的 `bin/qoi-next-research/data/real/`，不纳入版本控制）：win_img0（Windows 渲染壁纸 3840×2400）、win_img28（自然风景 3840×2400）、win_img50（真实照片拼图 280×175）。外部转换只构造测试输入，不属于编解码器行为；真实图仅 3 张，作为诊断而非统计代表。
 
 ### 1.3 口径与证据
 
@@ -245,9 +245,9 @@ I420 趋势相同且略快：`fast-simd-none` 3,660、`fast-simd-fifo` 2,978、`
 
 ## 9. 证据与复跑入口
 
-- 计划与进度：[research/qoi-next/PLAN.md](../research/qoi-next/PLAN.md)、[progress.md](../research/qoi-next/progress.md)
+- 计划：[research/qoi-next/PLAN.md](../research/qoi-next/PLAN.md)
 - 资料调研：[notes/literature.md](../research/qoi-next/notes/literature.md)
-- 统计分析：[analysis/REPORT.md](../research/qoi-next/analysis/REPORT.md)、`analysis/results/`（JSON/CSV/TABLES）、`run_stats.sh --check-determinism`
+- 统计分析：[analysis/REPORT.md](../research/qoi-next/analysis/REPORT.md)、`analysis/results/`（JSON/CSV/TABLES）、`run_stats.sh --check-determinism`；辅助真实图由 `analysis/prepare_real.py` 重建
 - 原型：[prototype/README.md](../research/qoi-next/prototype/README.md)、`build.sh all`（测试+ASan/UBSan）、`build.sh count`
 - x86 基准：[bench/REPORT.md](../research/qoi-next/bench/REPORT.md)、`bench/scripts/run_bench_all.sh`（约 30 分钟）
 - AArch64：[arm64/REPORT.md](../research/qoi-next/arm64/REPORT.md)、`arm64/run_all.sh`（QEMU 功能）
