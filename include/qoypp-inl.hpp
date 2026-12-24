@@ -506,6 +506,33 @@ struct block_reader {
     }
 };
 
+QOYPP_DETAIL_FORCE_INLINE void store_pair(std::uint8_t* dst, std::uint8_t first,
+                                          std::uint8_t second) noexcept {
+    const std::uint8_t bytes[2] = {first, second};
+    std::memcpy(dst, bytes, sizeof(bytes));
+}
+
+QOYPP_DETAIL_FORCE_INLINE void fill_uv_pair(std::uint8_t* dst, std::uint8_t cb, std::uint8_t cr,
+                                            std::uint64_t count) noexcept {
+    if (cb == cr) {
+        std::memset(dst, cb, static_cast<std::size_t>(count * 2u));
+        return;
+    }
+    const std::uint8_t pair_bytes[2] = {cb, cr};
+    std::uint16_t pair;
+    std::memcpy(&pair, pair_bytes, sizeof(pair));
+    const std::uint64_t pattern =
+        static_cast<std::uint64_t>(pair) * static_cast<std::uint64_t>(0x0001000100010001ULL);
+    std::uint64_t i = 0;
+    while (i + 4u <= count) {
+        std::memcpy(dst + i * 2u, &pattern, sizeof(pattern));
+        i += 4u;
+    }
+    for (; i < count; ++i) {
+        store_pair(dst + i * 2u, cb, cr);
+    }
+}
+
 struct raw_target {
     std::uint8_t* y;
     std::uint8_t* u;
@@ -666,66 +693,86 @@ QOYPP_DETAIL_FORCE_INLINE void emit_one_peeled(Out& out, const block& b, std::ui
 }
 
 template <int OutFmt>
-inline void emit_run_repeat_raw(raw_target& out, const block& b, std::uint64_t count,
-                                std::uint64_t& bx, std::uint64_t& by, const geometry& g) {
-    const std::uint64_t full_rows = g.height >> 1u;
-    const std::uint64_t full_cw = g.width >> 1u;
+QOYPP_DETAIL_FORCE_INLINE void write_full_block(const raw_target& out, std::uint64_t top,
+                                                std::uint64_t bot, std::uint64_t cidx,
+                                                const block& b) noexcept {
+    out.y[top] = b.y0;
+    out.y[top + 1u] = b.y2;
+    out.y[bot] = b.y1;
+    out.y[bot + 1u] = b.y3;
+    if (OutFmt == nv12) {
+        out.u[cidx * 2u] = b.cb;
+        out.u[cidx * 2u + 1u] = b.cr;
+    } else {
+        out.u[cidx] = b.cb;
+        out.v[cidx] = b.cr;
+    }
+    if (OutFmt == yuva420p) {
+        out.a[top] = b.a0;
+        out.a[top + 1u] = b.a2;
+        out.a[bot] = b.a1;
+        out.a[bot + 1u] = b.a3;
+    }
+}
+
+struct block_pos {
+    std::uint64_t bx;
+    std::uint64_t by;
+};
+
+template <int OutFmt>
+QOYPP_DETAIL_FORCE_INLINE block_pos emit_run_repeat_raw(
+    std::uint8_t* y, std::uint8_t* u, std::uint8_t* v, std::uint8_t* a,
+    std::uint64_t width, std::uint64_t height, std::uint64_t cw,
+    std::uint8_t ytop_val, std::uint8_t ybot_val,
+    std::uint8_t cb, std::uint8_t cr, std::uint8_t aval,
+    std::uint64_t count, std::uint64_t bx, std::uint64_t by) noexcept {
     while (count != 0u) {
-        const std::uint64_t rem_row = g.cw - bx;
-        const std::uint64_t n = count < rem_row ? count : rem_row;
-        std::uint64_t bulk = 0;
-        if (by < full_rows && bx < full_cw) {
-            const std::uint64_t room = full_cw - bx;
-            bulk = n < room ? n : room;
+        const std::uint64_t row_left = cw - bx;
+        const std::uint64_t n = count < row_left ? count : row_left;
+        const std::uint64_t x0 = bx * 2u;
+        std::uint64_t x1 = (bx + n) * 2u;
+        if (x1 > width) x1 = width;
+        const std::size_t len = static_cast<std::size_t>(x1 - x0);
+        const std::uint64_t top = by * 2u * width + x0;
+        const bool has_bot = by * 2u + 1u < height;
+        std::memset(y + top, ytop_val, len);
+        if (has_bot) {
+            std::memset(y + top + width, ybot_val, len);
         }
-        if (bulk != 0u && b.y0 == b.y2 && b.y1 == b.y3) {
-            const std::uint64_t top = by * 2u * g.width + bx * 2u;
-            const std::uint64_t bot = top + g.width;
-            const std::uint64_t len = bulk * 2u;
-            std::memset(out.y + top, b.y0, static_cast<std::size_t>(len));
-            std::memset(out.y + bot, b.y1, static_cast<std::size_t>(len));
-            if (OutFmt == yuva420p) {
-                std::memset(out.a + top, b.a2, static_cast<std::size_t>(len));
-                std::memset(out.a + bot, b.a2, static_cast<std::size_t>(len));
+        if (OutFmt == yuva420p) {
+            std::memset(a + top, aval, len);
+            if (has_bot) {
+                std::memset(a + top + width, aval, len);
             }
-            const std::uint64_t cidx = by * g.cw + bx;
-            if (OutFmt == nv12) {
-                std::uint8_t* uv = out.u + cidx * 2u;
-                const std::uint8_t pat[2] = {b.cb, b.cr};
-                for (std::uint64_t i = 0; i < bulk; ++i) {
-                    std::memcpy(uv + i * 2u, pat, sizeof(pat));
-                }
-            } else {
-                std::memset(out.u + cidx, b.cb, static_cast<std::size_t>(bulk));
-                std::memset(out.v + cidx, b.cr, static_cast<std::size_t>(bulk));
-            }
-            bx += bulk;
-            count -= bulk;
-            if (bx == g.cw) {
-                bx = 0;
-                ++by;
-            }
-            continue;
         }
-        emit_block<OutFmt>(out, b, bx, by, g);
-        ++bx;
-        --count;
-        if (bx == g.cw) {
+        const std::uint64_t cidx = by * cw + bx;
+        if (OutFmt == nv12) {
+            fill_uv_pair(u + cidx * 2u, cb, cr, n);
+        } else {
+            std::memset(u + cidx, cb, static_cast<std::size_t>(n));
+            std::memset(v + cidx, cr, static_cast<std::size_t>(n));
+        }
+        count -= n;
+        bx += n;
+        if (bx == cw) {
             bx = 0;
             ++by;
         }
     }
+    return block_pos{bx, by};
 }
 
 template <int OutFmt, class Out>
-QOYPP_DETAIL_FORCE_INLINE void emit_run_repeat_impl(Out& out, const block& b, std::uint64_t count,
-    std::uint64_t& bx, std::uint64_t& by, const geometry& g, std::true_type) {
-    emit_run_repeat_raw<OutFmt>(out, b, count, bx, by, g);
+QOYPP_DETAIL_FORCE_INLINE block_pos emit_run_repeat_impl(Out& out, const block& b, std::uint64_t count,
+    std::uint64_t bx, std::uint64_t by, const geometry& g, std::true_type) {
+    return emit_run_repeat_raw<OutFmt>(out.y, out.u, out.v, out.a, g.width, g.height, g.cw,
+        b.y2, b.y3, b.cb, b.cr, b.a2, count, bx, by);
 }
 
 template <int OutFmt, class Out>
-QOYPP_DETAIL_FORCE_INLINE void emit_run_repeat_impl(Out& out, const block& b, std::uint64_t count,
-    std::uint64_t& bx, std::uint64_t& by, const geometry& g, std::false_type) {
+QOYPP_DETAIL_FORCE_INLINE block_pos emit_run_repeat_impl(Out& out, const block& b, std::uint64_t count,
+    std::uint64_t bx, std::uint64_t by, const geometry& g, std::false_type) {
     while (count != 0u) {
         emit_one_peeled<OutFmt>(out, b, bx, by, g);
         --count;
@@ -734,13 +781,14 @@ QOYPP_DETAIL_FORCE_INLINE void emit_run_repeat_impl(Out& out, const block& b, st
             ++by;
         }
     }
+    return block_pos{bx, by};
 }
 
 template <int OutFmt, class Out>
-QOYPP_DETAIL_FORCE_INLINE void emit_run_repeat(Out& out, const block& b, std::uint64_t count,
-                                               std::uint64_t& bx, std::uint64_t& by,
-                                               const geometry& g) {
-    emit_run_repeat_impl<OutFmt>(out, b, count, bx, by, g,
+QOYPP_DETAIL_FORCE_INLINE block_pos emit_run_repeat(Out& out, const block& b, std::uint64_t count,
+                                                    std::uint64_t bx, std::uint64_t by,
+                                                    const geometry& g) {
+    return emit_run_repeat_impl<OutFmt>(out, b, count, bx, by, g,
         std::is_same<typename std::decay<Out>::type, raw_target>());
 }
 
@@ -957,110 +1005,294 @@ QOYPP_DETAIL_FORCE_INLINE void apply_alpha_chunk_iter(block& b, std::uint8_t tag
     }
 }
 
+struct ptr_cursor {
+    const std::uint8_t* p;
+    const std::uint8_t* end;
+    inline std::size_t remaining() const noexcept {
+        return static_cast<std::size_t>(end - p);
+    }
+    inline std::uint8_t peek(std::size_t off) const noexcept { return p[off]; }
+    inline std::uint8_t get() noexcept { return *p++; }
+    inline void skip(std::size_t n) noexcept { p += n; }
+};
+
+QOYPP_DETAIL_FORCE_INLINE void apply_block_diff(block& b, int dy0, int dy1, int dy2, int dy3,
+                                                int dcb, int dcr) noexcept {
+    const std::uint8_t y0 = add_mod(b.y2, dy0);
+    const std::uint8_t y1 = add_mod(b.y3, dy1);
+    b.y0 = y0;
+    b.y1 = y1;
+    b.y2 = add_mod(y0, dy2);
+    b.y3 = add_mod(y1, dy3);
+    b.cb = add_mod(b.cb, dcb);
+    b.cr = add_mod(b.cr, dcr);
+}
+
+QOYPP_DETAIL_FORCE_INLINE void apply_block_literal(block& b, std::uint8_t y0, std::uint8_t y1,
+                                                   std::uint8_t y2, std::uint8_t y3,
+                                                   std::uint8_t cb, std::uint8_t cr) noexcept {
+    b.y0 = y0;
+    b.y1 = y1;
+    b.y2 = y2;
+    b.y3 = y3;
+    b.cb = cb;
+    b.cr = cr;
+}
+
+QOYPP_DETAIL_FORCE_INLINE void apply_321(block& b, std::uint8_t b0, std::uint8_t x) noexcept {
+    apply_block_diff(b,
+        static_cast<int>((b0 >> 4) & 7u) - 4,
+        static_cast<int>((b0 >> 1) & 7u) - 4,
+        static_cast<int>(((b0 & 1u) << 2) | ((x >> 6) & 3u)) - 4,
+        static_cast<int>((x >> 3) & 7u) - 4,
+        static_cast<int>((x >> 1) & 3u) - 2,
+        static_cast<int>(x & 1u) - 1);
+}
+
+QOYPP_DETAIL_FORCE_INLINE void apply_433(block& b, std::uint8_t b0, std::uint8_t x,
+                                         std::uint8_t y) noexcept {
+    apply_block_diff(b,
+        static_cast<int>((b0 >> 2) & 0x0Fu) - 8,
+        static_cast<int>(((b0 & 3u) << 2) | ((x >> 6) & 3u)) - 8,
+        static_cast<int>((x >> 2) & 0x0Fu) - 8,
+        static_cast<int>(((x & 3u) << 2) | ((y >> 6) & 3u)) - 8,
+        static_cast<int>((y >> 3) & 7u) - 4,
+        static_cast<int>(y & 7u) - 4);
+}
+
+QOYPP_DETAIL_FORCE_INLINE void apply_554(block& b, std::uint8_t b0, std::uint8_t x,
+                                         std::uint8_t y, std::uint8_t z) noexcept {
+    apply_block_diff(b,
+        static_cast<int>(b0 & 0x1Fu) - 16,
+        static_cast<int>((x >> 3) & 0x1Fu) - 16,
+        static_cast<int>(((x & 7u) << 2) | ((y >> 6) & 3u)) - 16,
+        static_cast<int>((y >> 1) & 0x1Fu) - 16,
+        static_cast<int>(((y & 1u) << 4) | ((z >> 4) & 0x0Fu)) - 16,
+        static_cast<int>(z & 0x0Fu) - 8);
+}
+
+QOYPP_DETAIL_FORCE_INLINE void apply_666(block& b, std::uint8_t b0, std::uint8_t x,
+                                         std::uint8_t y, std::uint8_t z, std::uint8_t w) noexcept {
+    apply_block_diff(b,
+        static_cast<int>(((b0 & 0x0Fu) << 2) | ((x >> 6) & 3u)) - 32,
+        static_cast<int>(x & 0x3Fu) - 32,
+        static_cast<int>((y >> 2) & 0x3Fu) - 32,
+        static_cast<int>(((y & 3u) << 4) | ((z >> 4) & 0x0Fu)) - 32,
+        static_cast<int>(((z & 0x0Fu) << 2) | ((w >> 6) & 3u)) - 32,
+        static_cast<int>(w & 0x3Fu) - 32);
+}
+
+QOYPP_DETAIL_FORCE_INLINE void apply_865(block& b, std::uint8_t b0, std::uint8_t x,
+                                         std::uint8_t y, std::uint8_t z, std::uint8_t w,
+                                         std::uint8_t q) noexcept {
+    apply_block_diff(b,
+        static_cast<int>(((b0 & 7u) << 5) | ((x >> 3) & 0x1Fu)) - 128,
+        static_cast<int>(((x & 7u) << 5) | ((y >> 3) & 0x1Fu)) - 128,
+        static_cast<int>(((y & 7u) << 5) | ((z >> 3) & 0x1Fu)) - 128,
+        static_cast<int>(((z & 7u) << 5) | ((w >> 3) & 0x1Fu)) - 128,
+        static_cast<int>(((w & 7u) << 3) | ((q >> 5) & 7u)) - 32,
+        static_cast<int>(q & 0x1Fu) - 16);
+}
+
 template <class Cursor>
-QOYPP_DETAIL_FORCE_INLINE error apply_block_chunk_iter(block& b, std::uint8_t b0, std::size_t len,
-                                                        Cursor& src,
-                                                        std::uint64_t remaining,
+QOYPP_DETAIL_FORCE_INLINE error decode_block_chunk_fast(Cursor& cur, block& b,
+                                                        std::uint64_t remaining_blocks,
                                                         std::uint64_t& run_repeat) {
     run_repeat = 0;
+    const std::uint8_t b0 = cur.peek(0);
+    if (b0 <= 0x7Fu) {
+        apply_321(b, b0, cur.peek(1));
+        cur.skip(2);
+        return error::ok;
+    }
+    if (b0 <= 0xBFu) {
+        apply_433(b, b0, cur.peek(1), cur.peek(2));
+        cur.skip(3);
+        return error::ok;
+    }
+    if (b0 <= 0xDFu) {
+        apply_554(b, b0, cur.peek(1), cur.peek(2), cur.peek(3));
+        cur.skip(4);
+        return error::ok;
+    }
+    if (b0 <= 0xEFu) {
+        apply_666(b, b0, cur.peek(1), cur.peek(2), cur.peek(3), cur.peek(4));
+        cur.skip(5);
+        return error::ok;
+    }
     if (b0 <= 0xF7u) {
-        int dy0, dy1, dy2, dy3, dcb, dcr;
-        if (b0 <= 0x7Fu) {
-            const std::uint8_t x = src.peek(1);
-            dy0 = static_cast<int>((b0 >> 4) & 7u) - 4;
-            dy1 = static_cast<int>((b0 >> 1) & 7u) - 4;
-            dy2 = static_cast<int>(((b0 & 1u) << 2) | ((x >> 6) & 3u)) - 4;
-            dy3 = static_cast<int>((x >> 3) & 7u) - 4;
-            dcb = static_cast<int>((x >> 1) & 3u) - 2;
-            dcr = static_cast<int>(x & 1u) - 1;
-        } else if (b0 <= 0xBFu) {
-            const std::uint8_t x = src.peek(1);
-            const std::uint8_t y = src.peek(2);
-            dy0 = static_cast<int>((b0 >> 2) & 0x0Fu) - 8;
-            dy1 = static_cast<int>(((b0 & 3u) << 2) | ((x >> 6) & 3u)) - 8;
-            dy2 = static_cast<int>((x >> 2) & 0x0Fu) - 8;
-            dy3 = static_cast<int>(((x & 3u) << 2) | ((y >> 6) & 3u)) - 8;
-            dcb = static_cast<int>((y >> 3) & 7u) - 4;
-            dcr = static_cast<int>(y & 7u) - 4;
-        } else if (b0 <= 0xDFu) {
-            const std::uint8_t x = src.peek(1);
-            const std::uint8_t y = src.peek(2);
-            const std::uint8_t z = src.peek(3);
-            dy0 = static_cast<int>(b0 & 0x1Fu) - 16;
-            dy1 = static_cast<int>((x >> 3) & 0x1Fu) - 16;
-            dy2 = static_cast<int>(((x & 7u) << 2) | ((y >> 6) & 3u)) - 16;
-            dy3 = static_cast<int>((y >> 1) & 0x1Fu) - 16;
-            dcb = static_cast<int>(((y & 1u) << 4) | ((z >> 4) & 0x0Fu)) - 16;
-            dcr = static_cast<int>(z & 0x0Fu) - 8;
-        } else if (b0 <= 0xEFu) {
-            const std::uint8_t x = src.peek(1);
-            const std::uint8_t y = src.peek(2);
-            const std::uint8_t z = src.peek(3);
-            const std::uint8_t w = src.peek(4);
-            dy0 = static_cast<int>(((b0 & 0x0Fu) << 2) | ((x >> 6) & 3u)) - 32;
-            dy1 = static_cast<int>(x & 0x3Fu) - 32;
-            dy2 = static_cast<int>((y >> 2) & 0x3Fu) - 32;
-            dy3 = static_cast<int>(((y & 3u) << 4) | ((z >> 4) & 0x0Fu)) - 32;
-            dcb = static_cast<int>(((z & 0x0Fu) << 2) | ((w >> 6) & 3u)) - 32;
-            dcr = static_cast<int>(w & 0x3Fu) - 32;
-        } else {
-            const std::uint8_t x = src.peek(1);
-            const std::uint8_t y = src.peek(2);
-            const std::uint8_t z = src.peek(3);
-            const std::uint8_t w = src.peek(4);
-            const std::uint8_t q = src.peek(5);
-            dy0 = static_cast<int>(((b0 & 7u) << 5) | ((x >> 3) & 0x1Fu)) - 128;
-            dy1 = static_cast<int>(((x & 7u) << 5) | ((y >> 3) & 0x1Fu)) - 128;
-            dy2 = static_cast<int>(((y & 7u) << 5) | ((z >> 3) & 0x1Fu)) - 128;
-            dy3 = static_cast<int>(((z & 7u) << 5) | ((w >> 3) & 0x1Fu)) - 128;
-            dcb = static_cast<int>(((w & 7u) << 3) | ((q >> 5) & 7u)) - 32;
-            dcr = static_cast<int>(q & 0x1Fu) - 16;
-        }
-        const std::uint8_t y0 = add_mod(b.y2, dy0);
-        const std::uint8_t y1 = add_mod(b.y3, dy1);
-        b.y0 = y0;
-        b.y1 = y1;
-        b.y2 = add_mod(y0, dy2);
-        b.y3 = add_mod(y1, dy3);
-        b.cb = add_mod(b.cb, dcb);
-        b.cr = add_mod(b.cr, dcr);
-        src.skip(len);
+        apply_865(b, b0, cur.peek(1), cur.peek(2), cur.peek(3), cur.peek(4), cur.peek(5));
+        cur.skip(6);
         return error::ok;
     }
     if (b0 == 0xFCu) {
         b.y0 = b.y2;
         b.y1 = b.y3;
-        src.skip(1);
+        cur.skip(1);
         return error::ok;
     }
     if (b0 == 0xFDu) {
-        const std::uint8_t b1 = src.peek(1);
+        const std::uint8_t b1 = cur.peek(1);
         std::uint64_t total;
+        std::size_t len;
         if (b1 < 0x80u) {
             total = static_cast<std::uint64_t>(b1) + 2u;
+            len = 2u;
         } else {
-            const std::uint8_t b2 = src.peek(2);
             total = ((static_cast<std::uint64_t>(b1 & 0x7Fu) << 8) |
-                     static_cast<std::uint64_t>(b2)) + 130u;
+                     static_cast<std::uint64_t>(cur.peek(2))) + 130u;
+            len = 3u;
         }
-        if (total > remaining) return error::invalid_data;
+        if (total > remaining_blocks) return error::invalid_data;
         b.y0 = b.y2;
         b.y1 = b.y3;
         run_repeat = total - 1u;
-        src.skip(len);
+        cur.skip(len);
         return error::ok;
     }
     if (b0 == 0xFEu) {
-        b.y0 = src.peek(1);
-        b.y1 = src.peek(2);
-        b.y2 = src.peek(3);
-        b.y3 = src.peek(4);
-        b.cb = src.peek(5);
-        b.cr = src.peek(6);
-        src.skip(7);
+        apply_block_literal(b, cur.peek(1), cur.peek(2), cur.peek(3), cur.peek(4),
+                            cur.peek(5), cur.peek(6));
+        cur.skip(7);
         return error::ok;
     }
     return error::invalid_data;
+}
+
+template <class Cursor>
+QOYPP_DETAIL_FORCE_INLINE error decode_block_chunk_slow(Cursor& cur, block& b,
+                                                        std::uint64_t remaining_blocks,
+                                                        std::uint64_t& run_repeat) {
+    run_repeat = 0;
+    const std::size_t rem = cur.remaining();
+    if (rem == 0u) return error::truncated;
+    const std::uint8_t b0 = cur.peek(0);
+    if (b0 <= 0x7Fu) {
+        if (rem < 2u) return error::truncated;
+        apply_321(b, b0, cur.peek(1));
+        cur.skip(2);
+        return error::ok;
+    }
+    if (b0 <= 0xBFu) {
+        if (rem < 3u) return error::truncated;
+        apply_433(b, b0, cur.peek(1), cur.peek(2));
+        cur.skip(3);
+        return error::ok;
+    }
+    if (b0 <= 0xDFu) {
+        if (rem < 4u) return error::truncated;
+        apply_554(b, b0, cur.peek(1), cur.peek(2), cur.peek(3));
+        cur.skip(4);
+        return error::ok;
+    }
+    if (b0 <= 0xEFu) {
+        if (rem < 5u) return error::truncated;
+        apply_666(b, b0, cur.peek(1), cur.peek(2), cur.peek(3), cur.peek(4));
+        cur.skip(5);
+        return error::ok;
+    }
+    if (b0 <= 0xF7u) {
+        if (rem < 6u) return error::truncated;
+        apply_865(b, b0, cur.peek(1), cur.peek(2), cur.peek(3), cur.peek(4), cur.peek(5));
+        cur.skip(6);
+        return error::ok;
+    }
+    if (b0 == 0xFCu) {
+        b.y0 = b.y2;
+        b.y1 = b.y3;
+        cur.skip(1);
+        return error::ok;
+    }
+    if (b0 == 0xFDu) {
+        if (rem < 2u) return error::truncated;
+        const std::uint8_t b1 = cur.peek(1);
+        std::uint64_t total;
+        std::size_t len;
+        if (b1 < 0x80u) {
+            total = static_cast<std::uint64_t>(b1) + 2u;
+            len = 2u;
+        } else {
+            if (rem < 3u) return error::truncated;
+            total = ((static_cast<std::uint64_t>(b1 & 0x7Fu) << 8) |
+                     static_cast<std::uint64_t>(cur.peek(2))) + 130u;
+            len = 3u;
+        }
+        if (total > remaining_blocks) return error::invalid_data;
+        b.y0 = b.y2;
+        b.y1 = b.y3;
+        run_repeat = total - 1u;
+        cur.skip(len);
+        return error::ok;
+    }
+    if (b0 == 0xFEu) {
+        if (rem < 7u) return error::truncated;
+        apply_block_literal(b, cur.peek(1), cur.peek(2), cur.peek(3), cur.peek(4),
+                            cur.peek(5), cur.peek(6));
+        cur.skip(7);
+        return error::ok;
+    }
+    return error::invalid_data;
+}
+
+template <bool AlphaStream, bool NeedAlpha, class Cursor>
+QOYPP_DETAIL_FORCE_INLINE error decode_chunk_fast(Cursor& cur, block& b,
+                                                  std::uint64_t remaining_blocks,
+                                                  bool& pending_alpha,
+                                                  std::uint64_t& run_repeat) {
+    run_repeat = 0;
+    if (AlphaStream) {
+        if (pending_alpha) {
+            pending_alpha = false;
+            const std::uint8_t b0 = cur.peek(0);
+            if (b0 == 0xFFu || is_alpha_tag(b0)) return error::invalid_data;
+        } else {
+            const std::uint8_t b0 = cur.peek(0);
+            if (is_alpha_tag(b0)) {
+                if (NeedAlpha) {
+                    apply_alpha_chunk_iter(b, b0, cur);
+                } else {
+                    cur.skip(alpha_chunk_total_len(b0));
+                }
+                const std::uint8_t b1 = cur.peek(0);
+                if (b1 == 0xFFu || is_alpha_tag(b1)) return error::invalid_data;
+            } else if (b0 == 0xFFu) {
+                return error::invalid_data;
+            } else if (NeedAlpha) {
+                apply_alpha_repeat(b);
+            }
+        }
+    } else {
+        const std::uint8_t b0 = cur.peek(0);
+        if (b0 == 0xFFu || is_alpha_tag(b0)) return error::invalid_data;
+    }
+    return decode_block_chunk_fast(cur, b, remaining_blocks, run_repeat);
+}
+
+template <bool AlphaStream, bool NeedAlpha, class Cursor>
+QOYPP_DETAIL_FORCE_INLINE error decode_chunk_slow(Cursor& cur, block& b,
+                                                  std::uint64_t remaining_blocks,
+                                                  std::uint64_t& run_repeat) {
+    run_repeat = 0;
+    const std::size_t rem = cur.remaining();
+    if (rem == 0u) return error::truncated;
+    std::uint8_t b0 = cur.peek(0);
+    if (AlphaStream) {
+        if (is_alpha_tag(b0)) {
+            const std::size_t alen = alpha_chunk_total_len(b0);
+            if (rem < alen) return error::truncated;
+            if (NeedAlpha) apply_alpha_chunk_iter(b, b0, cur);
+            else cur.skip(alen);
+            if (cur.remaining() == 0u) return error::truncated;
+            b0 = cur.peek(0);
+            if (b0 == 0xFFu || is_alpha_tag(b0)) return error::invalid_data;
+        } else {
+            if (b0 == 0xFFu) return error::invalid_data;
+            if (NeedAlpha) apply_alpha_repeat(b);
+        }
+    } else {
+        if (b0 == 0xFFu || is_alpha_tag(b0)) return error::invalid_data;
+    }
+    return decode_block_chunk_slow(cur, b, remaining_blocks, run_repeat);
 }
 
 struct ptr_reader {
@@ -1123,65 +1355,346 @@ inline error verify_end_marker_reader(Reader& r) {
     return r.has_more() ? error::invalid_data : error::ok;
 }
 
-template <int OutFmt, class Reader, class Out>
-error decode_direct(Reader& r, bool alpha_stream, const geometry& g, Out& out,
-                    std::uint64_t& blocks_done) {
+template <class Cursor>
+inline error verify_end_marker_cursor(Cursor& cur) {
+    std::uint8_t pos = 0;
+    while (pos < end_marker_size) {
+        if (cur.remaining() == 0u) return error::truncated;
+        const std::uint8_t b = cur.peek(0);
+        if (end_marker_accept(pos, b) != error::ok) return error::invalid_data;
+        cur.skip(1);
+    }
+    return cur.remaining() == 0u ? error::ok : error::invalid_data;
+}
+
+template <class Reader>
+inline error read_block_chunk_reader(Reader& r, std::uint8_t b0, block& b,
+                                     std::uint64_t remaining_blocks, std::uint64_t& run_repeat) {
+    run_repeat = 0;
+    if (b0 <= 0x7Fu) {
+        std::uint8_t x;
+        if (!r.next(x)) return error::truncated;
+        apply_321(b, b0, x);
+        return error::ok;
+    }
+    if (b0 <= 0xBFu) {
+        std::uint8_t x, y;
+        if (!r.next(x) || !r.next(y)) return error::truncated;
+        apply_433(b, b0, x, y);
+        return error::ok;
+    }
+    if (b0 <= 0xDFu) {
+        std::uint8_t x, y, z;
+        if (!r.next(x) || !r.next(y) || !r.next(z)) return error::truncated;
+        apply_554(b, b0, x, y, z);
+        return error::ok;
+    }
+    if (b0 <= 0xEFu) {
+        std::uint8_t x, y, z, w;
+        if (!r.next(x) || !r.next(y) || !r.next(z) || !r.next(w)) return error::truncated;
+        apply_666(b, b0, x, y, z, w);
+        return error::ok;
+    }
+    if (b0 <= 0xF7u) {
+        std::uint8_t x, y, z, w, q;
+        if (!r.next(x) || !r.next(y) || !r.next(z) || !r.next(w) || !r.next(q)) {
+            return error::truncated;
+        }
+        apply_865(b, b0, x, y, z, w, q);
+        return error::ok;
+    }
+    if (b0 == 0xFCu) {
+        b.y0 = b.y2;
+        b.y1 = b.y3;
+        return error::ok;
+    }
+    if (b0 == 0xFDu) {
+        std::uint8_t b1;
+        if (!r.next(b1)) return error::truncated;
+        std::uint64_t total;
+        if (b1 < 0x80u) {
+            total = static_cast<std::uint64_t>(b1) + 2u;
+        } else {
+            std::uint8_t b2;
+            if (!r.next(b2)) return error::truncated;
+            total = ((static_cast<std::uint64_t>(b1 & 0x7Fu) << 8) |
+                     static_cast<std::uint64_t>(b2)) + 130u;
+        }
+        if (total > remaining_blocks) return error::invalid_data;
+        b.y0 = b.y2;
+        b.y1 = b.y3;
+        run_repeat = total - 1u;
+        return error::ok;
+    }
+    if (b0 == 0xFEu) {
+        std::uint8_t y0, y1, y2, y3, cb, cr;
+        if (!r.next(y0) || !r.next(y1) || !r.next(y2) || !r.next(y3) ||
+            !r.next(cb) || !r.next(cr)) {
+            return error::truncated;
+        }
+        apply_block_literal(b, y0, y1, y2, y3, cb, cr);
+        return error::ok;
+    }
+    return error::invalid_data;
+}
+
+template <bool AlphaStream, bool NeedAlpha, class Reader>
+inline error read_chunk_slow_reader(Reader& r, block& b, std::uint64_t remaining_blocks,
+                                    std::uint64_t& run_repeat) {
+    run_repeat = 0;
+    std::uint8_t b0;
+    if (!r.next(b0)) return error::truncated;
+    if (AlphaStream) {
+        if (is_alpha_tag(b0)) {
+            const std::size_t alen = alpha_chunk_total_len(b0);
+            std::uint8_t abuf[4];
+            for (std::size_t i = 1; i < alen; ++i) {
+                if (!r.next(abuf[i - 1u])) return error::truncated;
+            }
+            if (NeedAlpha) apply_alpha_chunk(b, b0, abuf);
+            if (!r.next(b0)) return error::truncated;
+            if (b0 == 0xFFu || is_alpha_tag(b0)) return error::invalid_data;
+        } else {
+            if (b0 == 0xFFu) return error::invalid_data;
+            if (NeedAlpha) apply_alpha_repeat(b);
+        }
+    } else {
+        if (b0 == 0xFFu || is_alpha_tag(b0)) return error::invalid_data;
+    }
+    return read_block_chunk_reader(r, b0, b, remaining_blocks, run_repeat);
+}
+
+template <int OutFmt, bool AlphaStream, class Cursor, bool TrackProgress>
+QOYPP_DETAIL_FORCE_INLINE error decode_fast_region_body(Cursor& cur, const geometry& g, raw_target out,
+                                block& px_state, std::uint64_t& done_state,
+                                std::uint64_t& bx_state, std::uint64_t& by_state,
+                                bool& pending_state, std::uint64_t* progress) {
+    constexpr bool need_alpha = AlphaStream && (OutFmt == yuva420p);
+    constexpr std::size_t max_block_bytes = AlphaStream ? 12u : 7u;
+    const std::uint64_t total = g.total_blocks;
+    const std::uint64_t width = g.width;
+    const std::uint64_t cw = g.cw;
+    const std::uint64_t full_cw = width >> 1u;
+    const std::uint64_t full_rows = g.height >> 1u;
+    block px = px_state;
+    std::uint64_t done = done_state;
+    std::uint64_t bx = bx_state;
+    std::uint64_t by = by_state;
+    bool pending = AlphaStream ? pending_state : false;
+    std::uint64_t top = 0;
+    std::uint64_t cidx = 0;
+    bool need_pos = true;
+    while (done < total && cur.remaining() >= max_block_bytes) {
+        if (need_pos) {
+            top = by * 2u * width + bx * 2u;
+            cidx = by * cw + bx;
+            need_pos = false;
+        }
+        std::uint64_t run_repeat = 0;
+        const error e = decode_chunk_fast<AlphaStream, need_alpha>(cur, px, total - done,
+                                                                   pending, run_repeat);
+        if (e != error::ok) {
+            done_state = done;
+            return e;
+        }
+        if (by < full_rows && bx < full_cw) {
+            write_full_block<OutFmt>(out, top, top + width, cidx, px);
+        } else {
+            emit_block<OutFmt>(out, px, bx, by, g);
+        }
+        ++done;
+        ++bx;
+        top += 2u;
+        ++cidx;
+        if (bx == cw) {
+            bx = 0;
+            ++by;
+            need_pos = true;
+        }
+        if (run_repeat != 0u) {
+            if (need_alpha) apply_alpha_repeat(px);
+            const block_pos np = emit_run_repeat_raw<OutFmt>(out.y, out.u, out.v, out.a,
+                width, g.height, cw, px.y2, px.y3, px.cb, px.cr, px.a2, run_repeat, bx, by);
+            done += run_repeat;
+            bx = np.bx;
+            by = np.by;
+            need_pos = true;
+        }
+        if (TrackProgress) *progress = done;
+    }
+    done_state = done;
+    bx_state = bx;
+    by_state = by;
+    px_state = px;
+    if (AlphaStream) pending_state = pending;
+    return error::ok;
+}
+
+template <int OutFmt, bool AlphaStream, class Cursor, bool TrackProgress>
+QOYPP_DETAIL_NOINLINE error decode_fast_region(Cursor& cur, const geometry& g, raw_target out,
+                                block& px_state, std::uint64_t& done_state,
+                                std::uint64_t& bx_state, std::uint64_t& by_state,
+                                bool& pending_state, std::uint64_t* progress) {
+    return decode_fast_region_body<OutFmt, AlphaStream, Cursor, TrackProgress>(
+        cur, g, out, px_state, done_state, bx_state, by_state, pending_state, progress);
+}
+
+template <int OutFmt, bool AlphaStream>
+inline error decode_ptr_raw(const std::uint8_t* p, const std::uint8_t* end, const geometry& g,
+                            raw_target out, std::uint64_t& blocks_done) {
+    constexpr bool need_alpha = AlphaStream && (OutFmt == yuva420p);
+    ptr_cursor cur{p, end};
+    block px = initial_block();
+    std::uint64_t done = 0;
+    std::uint64_t bx = 0;
+    std::uint64_t by = 0;
+    bool pending = false;
+    error e = decode_fast_region_body<OutFmt, AlphaStream, ptr_cursor, false>(
+        cur, g, out, px, done, bx, by, pending, nullptr);
+    if (e != error::ok) {
+        blocks_done = done;
+        return e;
+    }
+    const std::uint64_t total = g.total_blocks;
+    while (done < total) {
+        std::uint64_t run_repeat = 0;
+        e = decode_chunk_slow<AlphaStream, need_alpha>(cur, px, total - done, run_repeat);
+        if (e != error::ok) {
+            blocks_done = done;
+            return e;
+        }
+        emit_one_peeled<OutFmt>(out, px, bx, by, g);
+        ++done;
+        if (++bx == g.cw) { bx = 0; ++by; }
+        if (run_repeat != 0u) {
+            if (need_alpha) apply_alpha_repeat(px);
+            const block_pos np = emit_run_repeat_raw<OutFmt>(out.y, out.u, out.v, out.a,
+                g.width, g.height, g.cw, px.y2, px.y3, px.cb, px.cr, px.a2, run_repeat, bx, by);
+            bx = np.bx;
+            by = np.by;
+            done += run_repeat;
+        }
+    }
+    e = verify_end_marker_ptr(cur.p, cur.end);
+    blocks_done = done;
+    return e;
+}
+
+template <int OutFmt, bool AlphaStream, class Out>
+inline error decode_ptr_generic(const std::uint8_t* p, const std::uint8_t* end, const geometry& g,
+                                Out& out, std::uint64_t& blocks_done) {
+    constexpr bool need_alpha = AlphaStream && (OutFmt == yuva420p);
+    ptr_cursor cur{p, end};
     block px = initial_block();
     std::uint64_t done = 0;
     std::uint64_t bx = 0;
     std::uint64_t by = 0;
     const std::uint64_t total = g.total_blocks;
     while (done < total) {
-        std::uint8_t b0;
-        if (!r.next(b0)) { blocks_done = done; return error::truncated; }
-        if (alpha_stream) {
-            if (is_alpha_tag(b0)) {
-                const std::size_t alen = alpha_chunk_total_len(b0);
-                std::uint8_t abuf[4];
-                for (std::size_t i = 1; i < alen; ++i) {
-                    if (!r.next(abuf[i - 1u])) { blocks_done = done; return error::truncated; }
-                }
-                apply_alpha_chunk(px, b0, abuf);
-                if (!r.next(b0)) { blocks_done = done; return error::truncated; }
-                if (is_alpha_tag(b0) || b0 == 0xFFu) { blocks_done = done; return error::invalid_data; }
-            } else {
-                if (b0 == 0xFFu) { blocks_done = done; return error::invalid_data; }
-                apply_alpha_repeat(px);
-            }
-        } else {
-            if (b0 == 0xFFu || is_alpha_tag(b0)) { blocks_done = done; return error::invalid_data; }
-        }
-        std::uint8_t buf[7];
-        buf[0] = b0;
-        std::size_t chunk_len;
-        if (b0 == 0xFDu) {
-            std::uint8_t b1;
-            if (!r.next(b1)) { blocks_done = done; return error::truncated; }
-            buf[1] = b1;
-            if ((b1 & 0x80u) != 0) {
-                std::uint8_t b2;
-                if (!r.next(b2)) { blocks_done = done; return error::truncated; }
-                buf[2] = b2;
-                chunk_len = 3u;
-            } else {
-                chunk_len = 2u;
-            }
-        } else {
-            chunk_len = block_chunk_total_len(b0);
-            if (chunk_len == 0u) { blocks_done = done; return error::invalid_data; }
-            for (std::size_t i = 1; i < chunk_len; ++i) {
-                if (!r.next(buf[i])) { blocks_done = done; return error::truncated; }
-            }
-        }
         std::uint64_t run_repeat = 0;
-        const error e = apply_block_chunk(px, buf, chunk_len, total - done, run_repeat);
+        const error e = decode_chunk_slow<AlphaStream, need_alpha>(cur, px, total - done, run_repeat);
         if (e != error::ok) { blocks_done = done; return e; }
         emit_one_peeled<OutFmt>(out, px, bx, by, g);
         ++done;
         if (++bx == g.cw) { bx = 0; ++by; }
         if (run_repeat != 0u) {
-            if (alpha_stream) apply_alpha_repeat(px);
-            emit_run_repeat<OutFmt>(out, px, run_repeat, bx, by, g);
+            if (need_alpha) apply_alpha_repeat(px);
+            const block_pos np = emit_run_repeat<OutFmt>(out, px, run_repeat, bx, by, g);
+            bx = np.bx;
+            by = np.by;
+            done += run_repeat;
+        }
+    }
+    const error me = verify_end_marker_ptr(cur.p, cur.end);
+    blocks_done = done;
+    return me;
+}
+
+template <int OutFmt, bool AlphaStream, class InIt>
+inline error decode_iter_raw(InIt cur, InIt last, const geometry& g, raw_target out,
+                             std::uint64_t& emitted) {
+    constexpr bool need_alpha = AlphaStream && (OutFmt == yuva420p);
+    ra_iter_cursor<InIt> src{cur, last};
+    block px = initial_block();
+    std::uint64_t done = 0;
+    std::uint64_t bx = 0;
+    std::uint64_t by = 0;
+    bool pending = false;
+    error e = decode_fast_region_body<OutFmt, AlphaStream, ra_iter_cursor<InIt>, false>(
+        src, g, out, px, done, bx, by, pending, nullptr);
+    if (e != error::ok) { emitted = done; return e; }
+    const std::uint64_t total = g.total_blocks;
+    while (done < total) {
+        std::uint64_t run_repeat = 0;
+        e = decode_chunk_slow<AlphaStream, need_alpha>(src, px, total - done, run_repeat);
+        if (e != error::ok) { emitted = done; return e; }
+        emit_one_peeled<OutFmt>(out, px, bx, by, g);
+        ++done;
+        if (++bx == g.cw) { bx = 0; ++by; }
+        if (run_repeat != 0u) {
+            if (need_alpha) apply_alpha_repeat(px);
+            const block_pos np = emit_run_repeat_raw<OutFmt>(out.y, out.u, out.v, out.a,
+                g.width, g.height, g.cw, px.y2, px.y3, px.cb, px.cr, px.a2, run_repeat, bx, by);
+            bx = np.bx;
+            by = np.by;
+            done += run_repeat;
+        }
+    }
+    e = verify_end_marker_cursor(src);
+    emitted = done;
+    return e;
+}
+
+template <int OutFmt, bool AlphaStream, class InIt, class Out>
+inline error decode_iter_generic(InIt cur, InIt last, const geometry& g, Out& out,
+                                 std::uint64_t& emitted) {
+    constexpr bool need_alpha = AlphaStream && (OutFmt == yuva420p);
+    ra_iter_cursor<InIt> src{cur, last};
+    block px = initial_block();
+    std::uint64_t done = 0;
+    std::uint64_t bx = 0;
+    std::uint64_t by = 0;
+    const std::uint64_t total = g.total_blocks;
+    while (done < total) {
+        std::uint64_t run_repeat = 0;
+        const error e = decode_chunk_slow<AlphaStream, need_alpha>(src, px, total - done, run_repeat);
+        if (e != error::ok) { emitted = done; return e; }
+        emit_one_peeled<OutFmt>(out, px, bx, by, g);
+        ++done;
+        if (++bx == g.cw) { bx = 0; ++by; }
+        if (run_repeat != 0) {
+            if (need_alpha) apply_alpha_repeat(px);
+            const block_pos np = emit_run_repeat<OutFmt>(out, px, run_repeat, bx, by, g);
+            bx = np.bx;
+            by = np.by;
+            done += run_repeat;
+        }
+    }
+    const error me = verify_end_marker_cursor(src);
+    emitted = done;
+    return me;
+}
+
+template <int OutFmt, bool AlphaStream, class Reader, class Out>
+inline error decode_direct(Reader& r, const geometry& g, Out& out, std::uint64_t& blocks_done) {
+    constexpr bool need_alpha = AlphaStream && (OutFmt == yuva420p);
+    block px = initial_block();
+    std::uint64_t done = 0;
+    std::uint64_t bx = 0;
+    std::uint64_t by = 0;
+    const std::uint64_t total = g.total_blocks;
+    while (done < total) {
+        std::uint64_t run_repeat = 0;
+        const error e = read_chunk_slow_reader<AlphaStream, need_alpha>(r, px, total - done, run_repeat);
+        if (e != error::ok) { blocks_done = done; return e; }
+        emit_one_peeled<OutFmt>(out, px, bx, by, g);
+        ++done;
+        if (++bx == g.cw) { bx = 0; ++by; }
+        if (run_repeat != 0u) {
+            if (need_alpha) apply_alpha_repeat(px);
+            const block_pos np = emit_run_repeat<OutFmt>(out, px, run_repeat, bx, by, g);
+            bx = np.bx;
+            by = np.by;
             done += run_repeat;
         }
     }
@@ -1190,64 +1703,29 @@ error decode_direct(Reader& r, bool alpha_stream, const geometry& g, Out& out,
     return me;
 }
 
+template <int OutFmt, bool AlphaStream, class Out>
+inline error decode_direct_ptr_impl(const std::uint8_t* p, const std::uint8_t* end,
+                                    const geometry& g, Out out, std::uint64_t& blocks_done,
+                                    std::true_type) {
+    return decode_ptr_raw<OutFmt, AlphaStream>(p, end, g, out, blocks_done);
+}
+
+template <int OutFmt, bool AlphaStream, class Out>
+inline error decode_direct_ptr_impl(const std::uint8_t* p, const std::uint8_t* end,
+                                    const geometry& g, Out& out, std::uint64_t& blocks_done,
+                                    std::false_type) {
+    return decode_ptr_generic<OutFmt, AlphaStream>(p, end, g, out, blocks_done);
+}
 
 template <int OutFmt, class Out>
-error decode_direct_ptr(const std::uint8_t* p, const std::uint8_t* end, bool alpha_stream,
-                        const geometry g, Out out, std::uint64_t& blocks_done) {
-    block px = initial_block();
-    std::uint64_t done = 0;
-    std::uint64_t bx = 0;
-    std::uint64_t by = 0;
-    auto bail = [&](error e) { blocks_done = done; return e; };
-    const std::uint64_t total = g.total_blocks;
-    while (done < total) {
-        if (p == end) return bail(error::truncated);
-        std::uint8_t b0 = *p;
-        if (alpha_stream) {
-            if (is_alpha_tag(b0)) {
-                const std::size_t alen = alpha_chunk_total_len(b0);
-                if (static_cast<std::size_t>(end - p) < alen) return bail(error::truncated);
-                apply_alpha_chunk(px, b0, p + 1);
-                p += alen;
-                if (p == end) return bail(error::truncated);
-                b0 = *p;
-                if (is_alpha_tag(b0) || b0 == 0xFFu) return bail(error::invalid_data);
-            } else {
-                if (b0 == 0xFFu) return bail(error::invalid_data);
-                apply_alpha_repeat(px);
-            }
-        } else {
-            if (b0 == 0xFFu || is_alpha_tag(b0)) return bail(error::invalid_data);
-        }
-        const std::uint8_t* chunk = p;
-        std::size_t len;
-        if (b0 == 0xFDu) {
-            if (end - p < 2) return bail(error::truncated);
-            const std::uint8_t b1 = p[1];
-            len = (b1 & 0x80u) != 0 ? 3u : 2u;
-            if (static_cast<std::size_t>(end - p) < len) return bail(error::truncated);
-        } else {
-            len = block_chunk_total_len(b0);
-            if (len == 0u) return bail(error::invalid_data);
-            if (static_cast<std::size_t>(end - p) < len) return bail(error::truncated);
-        }
-        std::uint64_t run_repeat = 0;
-        const error e = apply_block_chunk(px, chunk, len, total - done, run_repeat);
-        if (e != error::ok) return bail(e);
-        p += len;
-        emit_one_peeled<OutFmt>(out, px, bx, by, g);
-        ++done;
-        if (++bx == g.cw) { bx = 0; ++by; }
-        if (run_repeat != 0u) {
-            if (alpha_stream) apply_alpha_repeat(px);
-            emit_run_repeat<OutFmt>(out, px, run_repeat, bx, by, g);
-            done += run_repeat;
-        }
+inline error decode_direct_ptr(const std::uint8_t* p, const std::uint8_t* end, bool alpha_stream,
+                               const geometry g, Out out, std::uint64_t& blocks_done) {
+    if (alpha_stream) {
+        return decode_direct_ptr_impl<OutFmt, true>(p, end, g, out, blocks_done,
+            std::is_same<typename std::decay<Out>::type, raw_target>());
     }
-    const error me = verify_end_marker_ptr(p, end);
-    if (me != error::ok) return bail(me);
-    blocks_done = done;
-    return error::ok;
+    return decode_direct_ptr_impl<OutFmt, false>(p, end, g, out, blocks_done,
+        std::is_same<typename std::decay<Out>::type, raw_target>());
 }
 
 template <class Writer>
@@ -1390,6 +1868,191 @@ QOYPP_DETAIL_FORCE_INLINE void write_ycbcr_chunk(const block_diffs& d,
     }
 }
 
+QOYPP_DETAIL_FORCE_INLINE void store_pair_le(std::uint8_t* dst, std::uint8_t b0,
+                                             std::uint8_t b1) noexcept {
+    const std::uint8_t bytes[2] = {b0, b1};
+    std::memcpy(dst, bytes, sizeof(bytes));
+}
+
+QOYPP_DETAIL_FORCE_INLINE std::uint16_t load_pair_le(const std::uint8_t* p) noexcept {
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && (__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__)
+    std::uint16_t v;
+    std::memcpy(&v, p, sizeof(v));
+    return v;
+#else
+    return static_cast<std::uint16_t>(static_cast<std::uint16_t>(p[0]) |
+                                      (static_cast<std::uint16_t>(p[1]) << 8));
+#endif
+}
+
+QOYPP_DETAIL_FORCE_INLINE void write_ycbcr_pairs(
+    std::uint16_t ty, std::uint16_t by, std::uint8_t ccb, std::uint8_t ccr,
+    std::uint8_t py2, std::uint8_t py3, std::uint8_t pcb, std::uint8_t pcr,
+    std::uint8_t*& p) noexcept {
+    const std::uint8_t cy0 = static_cast<std::uint8_t>(ty);
+    const std::uint8_t cy2 = static_cast<std::uint8_t>(ty >> 8);
+    const std::uint8_t cy1 = static_cast<std::uint8_t>(by);
+    const std::uint8_t cy3 = static_cast<std::uint8_t>(by >> 8);
+    const std::uint8_t o0 = static_cast<std::uint8_t>((cy0 - py2) + 4u);
+    const std::uint8_t o1 = static_cast<std::uint8_t>((cy1 - py3) + 4u);
+    const std::uint8_t o2 = static_cast<std::uint8_t>((cy2 - cy0) + 4u);
+    const std::uint8_t o3 = static_cast<std::uint8_t>((cy3 - cy1) + 4u);
+    const std::uint8_t ocb = static_cast<std::uint8_t>((ccb - pcb) + 2u);
+    const std::uint8_t ocr = static_cast<std::uint8_t>((ccr - pcr) + 1u);
+    if (static_cast<std::uint8_t>(o0 | o1 | o2 | o3) <= 7u && ocb <= 3u && ocr <= 1u) {
+        store_pair_le(p,
+            static_cast<std::uint8_t>((o0 << 4) | (o1 << 1) | (o2 >> 2)),
+            static_cast<std::uint8_t>((o2 << 6) | (o3 << 3) | (ocb << 1) | ocr));
+        p += 2;
+        return;
+    }
+    const std::uint8_t y0_4 = static_cast<std::uint8_t>(o0 + 4u);
+    const std::uint8_t y1_4 = static_cast<std::uint8_t>(o1 + 4u);
+    const std::uint8_t y2_4 = static_cast<std::uint8_t>(o2 + 4u);
+    const std::uint8_t y3_4 = static_cast<std::uint8_t>(o3 + 4u);
+    const std::uint8_t cb_4 = static_cast<std::uint8_t>(ocb + 2u);
+    const std::uint8_t cr_4 = static_cast<std::uint8_t>(ocr + 3u);
+    if (static_cast<std::uint8_t>(y0_4 | y1_4 | y2_4 | y3_4) <= 15u &&
+        cb_4 <= 7u && cr_4 <= 7u) {
+        p[0] = static_cast<std::uint8_t>(0x80u | (y0_4 << 2) | (y1_4 >> 2));
+        p[1] = static_cast<std::uint8_t>((y1_4 << 6) | (y2_4 << 2) | (y3_4 >> 2));
+        p[2] = static_cast<std::uint8_t>((y3_4 << 6) | (cb_4 << 3) | cr_4);
+        p += 3;
+        return;
+    }
+    const std::uint8_t y0_5 = static_cast<std::uint8_t>(o0 + 12u);
+    const std::uint8_t y1_5 = static_cast<std::uint8_t>(o1 + 12u);
+    const std::uint8_t y2_5 = static_cast<std::uint8_t>(o2 + 12u);
+    const std::uint8_t y3_5 = static_cast<std::uint8_t>(o3 + 12u);
+    const std::uint8_t cb_5 = static_cast<std::uint8_t>(ocb + 14u);
+    const std::uint8_t cr_5 = static_cast<std::uint8_t>(ocr + 7u);
+    if (static_cast<std::uint8_t>(y0_5 | y1_5 | y2_5 | y3_5) <= 31u &&
+        cb_5 <= 31u && cr_5 <= 15u) {
+        p[0] = static_cast<std::uint8_t>(0xC0u | y0_5);
+        p[1] = static_cast<std::uint8_t>((y1_5 << 3) | (y2_5 >> 2));
+        p[2] = static_cast<std::uint8_t>((y2_5 << 6) | (y3_5 << 1) | (cb_5 >> 4));
+        p[3] = static_cast<std::uint8_t>((cb_5 << 4) | cr_5);
+        p += 4;
+        return;
+    }
+    const std::uint8_t y0_6 = static_cast<std::uint8_t>(o0 + 28u);
+    const std::uint8_t y1_6 = static_cast<std::uint8_t>(o1 + 28u);
+    const std::uint8_t y2_6 = static_cast<std::uint8_t>(o2 + 28u);
+    const std::uint8_t y3_6 = static_cast<std::uint8_t>(o3 + 28u);
+    const std::uint8_t cb_6 = static_cast<std::uint8_t>(ocb + 30u);
+    const std::uint8_t cr_6 = static_cast<std::uint8_t>(ocr + 31u);
+    if (static_cast<std::uint8_t>(y0_6 | y1_6 | y2_6 | y3_6) <= 63u &&
+        cb_6 <= 63u && cr_6 <= 63u) {
+        p[0] = static_cast<std::uint8_t>(0xE0u | (y0_6 >> 2));
+        p[1] = static_cast<std::uint8_t>((y0_6 << 6) | y1_6);
+        p[2] = static_cast<std::uint8_t>((y2_6 << 2) | (y3_6 >> 4));
+        p[3] = static_cast<std::uint8_t>((y3_6 << 4) | (cb_6 >> 2));
+        p[4] = static_cast<std::uint8_t>((cb_6 << 6) | cr_6);
+        p += 5;
+        return;
+    }
+    const std::uint8_t cr_865 = static_cast<std::uint8_t>(ocr + 15u);
+    if (cb_6 <= 63u && cr_865 <= 31u) {
+        const std::uint8_t y0_8 = static_cast<std::uint8_t>(o0 + 124u);
+        const std::uint8_t y1_8 = static_cast<std::uint8_t>(o1 + 124u);
+        const std::uint8_t y2_8 = static_cast<std::uint8_t>(o2 + 124u);
+        const std::uint8_t y3_8 = static_cast<std::uint8_t>(o3 + 124u);
+        p[0] = static_cast<std::uint8_t>(0xF0u | (y0_8 >> 5));
+        p[1] = static_cast<std::uint8_t>((y0_8 << 3) | (y1_8 >> 5));
+        p[2] = static_cast<std::uint8_t>((y1_8 << 3) | (y2_8 >> 5));
+        p[3] = static_cast<std::uint8_t>((y2_8 << 3) | (y3_8 >> 5));
+        p[4] = static_cast<std::uint8_t>((y3_8 << 3) | (cb_6 >> 3));
+        p[5] = static_cast<std::uint8_t>((cb_6 << 5) | cr_865);
+        p += 6;
+        return;
+    }
+    p[0] = 0xFEu;
+    p[1] = cy0; p[2] = cy1; p[3] = cy2; p[4] = cy3; p[5] = ccb; p[6] = ccr;
+    p += 7;
+}
+
+QOYPP_DETAIL_FORCE_INLINE void write_ycbcr_diffs(
+    std::uint8_t dy0, std::uint8_t dy1, std::uint8_t dy2, std::uint8_t dy3,
+    std::uint8_t dcb, std::uint8_t dcr,
+    std::uint8_t cy0, std::uint8_t cy1, std::uint8_t cy2, std::uint8_t cy3,
+    std::uint8_t ccb, std::uint8_t ccr, std::uint8_t*& p) noexcept {
+    const std::uint8_t o0 = static_cast<std::uint8_t>(dy0 + 4u);
+    const std::uint8_t o1 = static_cast<std::uint8_t>(dy1 + 4u);
+    const std::uint8_t o2 = static_cast<std::uint8_t>(dy2 + 4u);
+    const std::uint8_t o3 = static_cast<std::uint8_t>(dy3 + 4u);
+    const std::uint8_t ocb = static_cast<std::uint8_t>(dcb + 2u);
+    const std::uint8_t ocr = static_cast<std::uint8_t>(dcr + 1u);
+    if (static_cast<std::uint8_t>(o0 | o1 | o2 | o3) <= 7u && ocb <= 3u && ocr <= 1u) {
+        store_pair_le(p,
+            static_cast<std::uint8_t>((o0 << 4) | (o1 << 1) | (o2 >> 2)),
+            static_cast<std::uint8_t>((o2 << 6) | (o3 << 3) | (ocb << 1) | ocr));
+        p += 2;
+        return;
+    }
+    const std::uint8_t y0_4 = static_cast<std::uint8_t>(o0 + 4u);
+    const std::uint8_t y1_4 = static_cast<std::uint8_t>(o1 + 4u);
+    const std::uint8_t y2_4 = static_cast<std::uint8_t>(o2 + 4u);
+    const std::uint8_t y3_4 = static_cast<std::uint8_t>(o3 + 4u);
+    const std::uint8_t cb_4 = static_cast<std::uint8_t>(ocb + 2u);
+    const std::uint8_t cr_4 = static_cast<std::uint8_t>(ocr + 3u);
+    if (static_cast<std::uint8_t>(y0_4 | y1_4 | y2_4 | y3_4) <= 15u &&
+        cb_4 <= 7u && cr_4 <= 7u) {
+        p[0] = static_cast<std::uint8_t>(0x80u | (y0_4 << 2) | (y1_4 >> 2));
+        p[1] = static_cast<std::uint8_t>((y1_4 << 6) | (y2_4 << 2) | (y3_4 >> 2));
+        p[2] = static_cast<std::uint8_t>((y3_4 << 6) | (cb_4 << 3) | cr_4);
+        p += 3;
+        return;
+    }
+    const std::uint8_t y0_5 = static_cast<std::uint8_t>(o0 + 12u);
+    const std::uint8_t y1_5 = static_cast<std::uint8_t>(o1 + 12u);
+    const std::uint8_t y2_5 = static_cast<std::uint8_t>(o2 + 12u);
+    const std::uint8_t y3_5 = static_cast<std::uint8_t>(o3 + 12u);
+    const std::uint8_t cb_5 = static_cast<std::uint8_t>(ocb + 14u);
+    const std::uint8_t cr_5 = static_cast<std::uint8_t>(ocr + 7u);
+    if (static_cast<std::uint8_t>(y0_5 | y1_5 | y2_5 | y3_5) <= 31u &&
+        cb_5 <= 31u && cr_5 <= 15u) {
+        p[0] = static_cast<std::uint8_t>(0xC0u | y0_5);
+        p[1] = static_cast<std::uint8_t>((y1_5 << 3) | (y2_5 >> 2));
+        p[2] = static_cast<std::uint8_t>((y2_5 << 6) | (y3_5 << 1) | (cb_5 >> 4));
+        p[3] = static_cast<std::uint8_t>((cb_5 << 4) | cr_5);
+        p += 4;
+        return;
+    }
+    const std::uint8_t y0_6 = static_cast<std::uint8_t>(o0 + 28u);
+    const std::uint8_t y1_6 = static_cast<std::uint8_t>(o1 + 28u);
+    const std::uint8_t y2_6 = static_cast<std::uint8_t>(o2 + 28u);
+    const std::uint8_t y3_6 = static_cast<std::uint8_t>(o3 + 28u);
+    const std::uint8_t cb_6 = static_cast<std::uint8_t>(ocb + 30u);
+    const std::uint8_t cr_6 = static_cast<std::uint8_t>(ocr + 31u);
+    if (static_cast<std::uint8_t>(y0_6 | y1_6 | y2_6 | y3_6) <= 63u &&
+        cb_6 <= 63u && cr_6 <= 63u) {
+        p[0] = static_cast<std::uint8_t>(0xE0u | (y0_6 >> 2));
+        p[1] = static_cast<std::uint8_t>((y0_6 << 6) | y1_6);
+        p[2] = static_cast<std::uint8_t>((y2_6 << 2) | (y3_6 >> 4));
+        p[3] = static_cast<std::uint8_t>((y3_6 << 4) | (cb_6 >> 2));
+        p[4] = static_cast<std::uint8_t>((cb_6 << 6) | cr_6);
+        p += 5;
+        return;
+    }
+    const std::uint8_t cr_865 = static_cast<std::uint8_t>(ocr + 15u);
+    if (cb_6 <= 63u && cr_865 <= 31u) {
+        const std::uint8_t y0_8 = static_cast<std::uint8_t>(o0 + 124u);
+        const std::uint8_t y1_8 = static_cast<std::uint8_t>(o1 + 124u);
+        const std::uint8_t y2_8 = static_cast<std::uint8_t>(o2 + 124u);
+        const std::uint8_t y3_8 = static_cast<std::uint8_t>(o3 + 124u);
+        p[0] = static_cast<std::uint8_t>(0xF0u | (y0_8 >> 5));
+        p[1] = static_cast<std::uint8_t>((y0_8 << 3) | (y1_8 >> 5));
+        p[2] = static_cast<std::uint8_t>((y1_8 << 3) | (y2_8 >> 5));
+        p[3] = static_cast<std::uint8_t>((y2_8 << 3) | (y3_8 >> 5));
+        p[4] = static_cast<std::uint8_t>((y3_8 << 3) | (cb_6 >> 3));
+        p[5] = static_cast<std::uint8_t>((cb_6 << 5) | cr_865);
+        p += 6;
+        return;
+    }
+    p[0] = 0xFEu;
+    p[1] = cy0; p[2] = cy1; p[3] = cy2; p[4] = cy3; p[5] = ccb; p[6] = ccr;
+    p += 7;
+}
 template <int Fmt, class Writer>
 QOYPP_DETAIL_FORCE_INLINE bool encode_block(enc_state& st, const block& cur, Writer& w) {
     std::uint8_t abuf[16] = {0};
@@ -1556,11 +2219,135 @@ QOYPP_DETAIL_FORCE_INLINE std::size_t compute_alpha_chunk_fast(std::uint8_t pa2,
     return 5u;
 }
 
+QOYPP_DETAIL_FORCE_INLINE void write_alpha_chunk_bytes(std::uint8_t*& p, const std::uint8_t* abuf,
+                                                        std::size_t alen) noexcept {
+    if (alen == 5u) {
+        p[0] = abuf[0]; p[1] = abuf[1]; p[2] = abuf[2]; p[3] = abuf[3]; p[4] = abuf[4];
+    } else if (alen == 3u) {
+        p[0] = abuf[0]; p[1] = abuf[1]; p[2] = abuf[2];
+    } else {
+        p[0] = abuf[0]; p[1] = abuf[1];
+    }
+    p += alen;
+}
+
+template <int Fmt, bool HasAlpha>
+QOYPP_DETAIL_FORCE_INLINE void encode_rows_core_ptr(enc_state& st,
+    const std::uint8_t* y_first, const std::uint8_t* u_first, const std::uint8_t* v_first,
+    const std::uint8_t* a_first, const std::uint8_t* uv_first,
+    const geometry& g, std::uint64_t k, std::uint64_t rows_covered, std::uint8_t*& p) {
+    std::uint8_t py2 = st.prev.y2, py3 = st.prev.y3;
+    std::uint8_t pcb = st.prev.cb, pcr = st.prev.cr;
+    std::uint8_t pa2 = HasAlpha ? st.prev.a2 : static_cast<std::uint8_t>(0);
+    std::uint8_t pa3 = HasAlpha ? st.prev.a3 : static_cast<std::uint8_t>(0);
+    std::uint32_t run = st.pending_run;
+    const std::uint64_t width = g.width;
+    const std::uint64_t cw = g.cw;
+    const std::uint64_t full_cw = width >> 1;
+    const bool odd_w = (width & 1u) != 0u;
+    const bool slice_tail = rows_covered < k * 2u;
+    for (std::uint64_t j = 0; j < k; ++j) {
+        const bool tail_row = slice_tail && (j + 1u == k);
+        const std::uint64_t yrow = (j * 2u) * width;
+        const std::uint8_t* ytp = y_first + yrow;
+        const std::uint8_t* ybp = tail_row ? ytp : y_first + yrow + width;
+        const std::uint8_t* urp = u_first + (Fmt == nv12 ? 0u : j * cw);
+        const std::uint8_t* vrp = v_first + (Fmt == nv12 ? 0u : j * cw);
+        const std::uint8_t* uvp = uv_first + (Fmt == nv12 ? j * 2u * cw : 0u);
+        const std::uint8_t* atp = a_first + (Fmt == yuva420p ? yrow : 0u);
+        const std::uint8_t* abp = (tail_row || Fmt != yuva420p) ? atp : a_first + yrow + width;
+        for (std::uint64_t bx = 0; bx < full_cw; ++bx) {
+            const std::uint16_t ty = load_pair_le(ytp);
+            const std::uint16_t by = load_pair_le(ybp);
+            ytp += 2; ybp += 2;
+            std::uint8_t ccb, ccr;
+            if (Fmt == nv12) {
+                ccb = uvp[0]; ccr = uvp[1]; uvp += 2;
+            } else {
+                ccb = *urp; ccr = *vrp; ++urp; ++vrp;
+            }
+            if (HasAlpha) {
+                const std::uint16_t ap = load_pair_le(atp);
+                const std::uint16_t bp = load_pair_le(abp);
+                atp += 2; abp += 2;
+                const std::uint16_t want = static_cast<std::uint16_t>(pa2 | (static_cast<std::uint16_t>(pa2) << 8));
+                if (ap != want || bp != want) {
+                    const std::uint8_t ca0 = static_cast<std::uint8_t>(ap);
+                    const std::uint8_t ca2 = static_cast<std::uint8_t>(ap >> 8);
+                    const std::uint8_t ca1 = static_cast<std::uint8_t>(bp);
+                    const std::uint8_t ca3 = static_cast<std::uint8_t>(bp >> 8);
+                    std::uint8_t abuf[5];
+                    const std::size_t alen = compute_alpha_chunk_fast(pa2, pa3, ca0, ca1, ca2, ca3, abuf);
+                    if (alen != 0u) {
+                        flush_run_local(run, p);
+                        write_alpha_chunk_bytes(p, abuf, alen);
+                    }
+                    pa2 = ca2;
+                    pa3 = ca3;
+                } else {
+                    pa3 = pa2;
+                }
+            }
+            const std::uint16_t py2x2 = static_cast<std::uint16_t>(py2 | (static_cast<std::uint16_t>(py2) << 8));
+            const std::uint16_t py3x2 = static_cast<std::uint16_t>(py3 | (static_cast<std::uint16_t>(py3) << 8));
+            if (ty == py2x2 && by == py3x2 && ccb == pcb && ccr == pcr) {
+                if (run == 32769u) flush_run_local(run, p);
+                ++run;
+                continue;
+            }
+            flush_run_local(run, p);
+            write_ycbcr_pairs(ty, by, ccb, ccr, py2, py3, pcb, pcr, p);
+            py2 = static_cast<std::uint8_t>(ty >> 8);
+            py3 = static_cast<std::uint8_t>(by >> 8);
+            pcb = ccb; pcr = ccr;
+        }
+        if (odd_w) {
+            const std::uint8_t cy0 = *ytp;
+            const std::uint8_t cy1 = *ybp;
+            const std::uint16_t ty = static_cast<std::uint16_t>(cy0 | (static_cast<std::uint16_t>(cy0) << 8));
+            const std::uint16_t by = static_cast<std::uint16_t>(cy1 | (static_cast<std::uint16_t>(cy1) << 8));
+            std::uint8_t ccb, ccr;
+            if (Fmt == nv12) { ccb = uvp[0]; ccr = uvp[1]; }
+            else { ccb = *urp; ccr = *vrp; }
+            if (HasAlpha) {
+                const std::uint8_t ca0 = *atp;
+                const std::uint8_t ca1 = *abp;
+                if (ca0 != pa2 || ca1 != pa2) {
+                    std::uint8_t abuf[5];
+                    const std::size_t alen = compute_alpha_chunk_fast(pa2, pa3, ca0, ca1, ca0, ca1, abuf);
+                    if (alen != 0u) {
+                        flush_run_local(run, p);
+                        write_alpha_chunk_bytes(p, abuf, alen);
+                    }
+                    pa2 = ca0;
+                    pa3 = ca1;
+                } else {
+                    pa3 = pa2;
+                }
+            }
+            const std::uint16_t py2x2 = static_cast<std::uint16_t>(py2 | (static_cast<std::uint16_t>(py2) << 8));
+            const std::uint16_t py3x2 = static_cast<std::uint16_t>(py3 | (static_cast<std::uint16_t>(py3) << 8));
+            if (ty == py2x2 && by == py3x2 && ccb == pcb && ccr == pcr) {
+                if (run == 32769u) flush_run_local(run, p);
+                ++run;
+                continue;
+            }
+            flush_run_local(run, p);
+            write_ycbcr_pairs(ty, by, ccb, ccr, py2, py3, pcb, pcr, p);
+            py2 = cy0; py3 = cy1; pcb = ccb; pcr = ccr;
+        }
+    }
+    st.prev.y0 = py2; st.prev.y1 = py3; st.prev.y2 = py2; st.prev.y3 = py3;
+    st.prev.cb = pcb; st.prev.cr = pcr;
+    if (HasAlpha) { st.prev.a0 = pa2; st.prev.a1 = pa2; st.prev.a2 = pa2; st.prev.a3 = pa3; }
+    st.pending_run = run;
+}
+
 template <int Fmt, bool HasAlpha, class YIt, class UIt, class VIt, class AIt, class UVIt>
-QOYPP_DETAIL_FORCE_INLINE void encode_rows_core(enc_state& st, YIt y_first, UIt u_first, VIt v_first,
+QOYPP_DETAIL_FORCE_INLINE void encode_rows_core_iter(enc_state& st, YIt y_first, UIt u_first, VIt v_first,
                              AIt a_first, UVIt uv_first, const geometry g,
                              std::uint64_t k, std::uint64_t rows_covered, std::uint8_t*& p) {
-    std::uint8_t py0 = st.prev.y0, py1 = st.prev.y1, py2 = st.prev.y2, py3 = st.prev.y3;
+    std::uint8_t py2 = st.prev.y2, py3 = st.prev.y3;
     std::uint8_t pcb = st.prev.cb, pcr = st.prev.cr;
     std::uint8_t pa2 = HasAlpha ? st.prev.a2 : static_cast<std::uint8_t>(0);
     std::uint8_t pa3 = HasAlpha ? st.prev.a3 : static_cast<std::uint8_t>(0);
@@ -1601,14 +2388,7 @@ QOYPP_DETAIL_FORCE_INLINE void encode_rows_core(enc_state& st, YIt y_first, UIt 
                     const std::size_t alen = compute_alpha_chunk_fast(pa2, pa3, ca0, ca1, ca2, ca3, abuf);
                     if (alen != 0u) {
                         flush_run_local(run, p);
-                        if (alen == 5u) {
-                            p[0] = abuf[0]; p[1] = abuf[1]; p[2] = abuf[2]; p[3] = abuf[3]; p[4] = abuf[4];
-                        } else if (alen == 3u) {
-                            p[0] = abuf[0]; p[1] = abuf[1]; p[2] = abuf[2];
-                        } else {
-                            p[0] = abuf[0]; p[1] = abuf[1];
-                        }
-                        p += alen;
+                        write_alpha_chunk_bytes(p, abuf, alen);
                     }
                     pa2 = ca2;
                     pa3 = ca3;
@@ -1616,22 +2396,22 @@ QOYPP_DETAIL_FORCE_INLINE void encode_rows_core(enc_state& st, YIt y_first, UIt 
                     pa3 = pa2;
                 }
             }
-            if (cy0 == py2 && cy1 == py3 && cy2 == cy0 && cy3 == cy1 && ccb == pcb && ccr == pcr) {
+            if (cy0 == py2 && cy1 == py3 && cy2 == cy0 && cy3 == cy1 &&
+                ccb == pcb && ccr == pcr) {
                 if (run == 32769u) flush_run_local(run, p);
                 ++run;
-                py0 = py2; py1 = py3;
                 continue;
             }
+            const std::uint8_t dy0 = static_cast<std::uint8_t>(cy0 - py2);
+            const std::uint8_t dy1 = static_cast<std::uint8_t>(cy1 - py3);
+            const std::uint8_t dy2 = static_cast<std::uint8_t>(cy2 - cy0);
+            const std::uint8_t dy3 = static_cast<std::uint8_t>(cy3 - cy1);
+            const std::uint8_t dcb = static_cast<std::uint8_t>(ccb - pcb);
+            const std::uint8_t dcr = static_cast<std::uint8_t>(ccr - pcr);
             flush_run_local(run, p);
-            block_diffs d;
-            d.y0 = bias_diff(cy0, py2);
-            d.y1 = bias_diff(cy1, py3);
-            d.y2 = bias_diff(cy2, cy0);
-            d.y3 = bias_diff(cy3, cy1);
-            d.cb = bias_diff(ccb, pcb);
-            d.cr = bias_diff(ccr, pcr);
-            write_ycbcr_chunk(d, cy0, cy1, cy2, cy3, ccb, ccr, p);
-            py0 = cy0; py1 = cy1; py2 = cy2; py3 = cy3; pcb = ccb; pcr = ccr;
+            write_ycbcr_diffs(dy0, dy1, dy2, dy3, dcb, dcr,
+                              cy0, cy1, cy2, cy3, ccb, ccr, p);
+            py2 = cy2; py3 = cy3; pcb = ccb; pcr = ccr;
         }
         if (odd_w) {
             const std::uint64_t x = full_cw * 2u;
@@ -1647,10 +2427,7 @@ QOYPP_DETAIL_FORCE_INLINE void encode_rows_core(enc_state& st, YIt y_first, UIt 
                     const std::size_t alen = compute_alpha_chunk_fast(pa2, pa3, ca0, ca1, ca0, ca1, abuf);
                     if (alen != 0u) {
                         flush_run_local(run, p);
-                        if (alen == 5u) { p[0]=abuf[0]; p[1]=abuf[1]; p[2]=abuf[2]; p[3]=abuf[3]; p[4]=abuf[4]; }
-                        else if (alen == 3u) { p[0]=abuf[0]; p[1]=abuf[1]; p[2]=abuf[2]; }
-                        else { p[0]=abuf[0]; p[1]=abuf[1]; }
-                        p += alen;
+                        write_alpha_chunk_bytes(p, abuf, alen);
                     }
                     pa2 = ca0;
                     pa3 = ca1;
@@ -1658,60 +2435,84 @@ QOYPP_DETAIL_FORCE_INLINE void encode_rows_core(enc_state& st, YIt y_first, UIt 
                     pa3 = pa2;
                 }
             }
-            if (cy0 == py2 && cy1 == py3 && ccb == pcb && ccr == pcr) {
+            const std::uint8_t dy0 = static_cast<std::uint8_t>(cy0 - py2);
+            const std::uint8_t dy1 = static_cast<std::uint8_t>(cy1 - py3);
+            const std::uint8_t dcb = static_cast<std::uint8_t>(ccb - pcb);
+            const std::uint8_t dcr = static_cast<std::uint8_t>(ccr - pcr);
+            if (static_cast<std::uint8_t>(dy0 | dy1 | dcb | dcr) == 0u) {
                 if (run == 32769u) flush_run_local(run, p);
                 ++run;
-                py0 = py2; py1 = py3;
-                    continue;
+                continue;
             }
             flush_run_local(run, p);
-            block_diffs d;
-            d.y0 = bias_diff(cy0, py2);
-            d.y1 = bias_diff(cy1, py3);
-            d.y2 = 128u;
-            d.y3 = 128u;
-            d.cb = bias_diff(ccb, pcb);
-            d.cr = bias_diff(ccr, pcr);
-            write_ycbcr_chunk(d, cy0, cy1, cy0, cy1, ccb, ccr, p);
-            py0 = cy0; py1 = cy1; py2 = cy0; py3 = cy1; pcb = ccb; pcr = ccr;
+            write_ycbcr_diffs(dy0, dy1, 0u, 0u, dcb, dcr,
+                              cy0, cy1, cy0, cy1, ccb, ccr, p);
+            py2 = cy0; py3 = cy1; pcb = ccb; pcr = ccr;
         }
     }
-    st.prev.y0 = py0; st.prev.y1 = py1; st.prev.y2 = py2; st.prev.y3 = py3;
+    st.prev.y0 = py2; st.prev.y1 = py3; st.prev.y2 = py2; st.prev.y3 = py3;
     st.prev.cb = pcb; st.prev.cr = pcr;
     if (HasAlpha) { st.prev.a0 = pa2; st.prev.a1 = pa2; st.prev.a2 = pa2; st.prev.a3 = pa3; }
     st.pending_run = run;
+}
+template <class AIt>
+QOYPP_DETAIL_FORCE_INLINE bool alpha_rows_const(AIt a_first, std::uint64_t total,
+                                                std::uint8_t pa2) noexcept {
+    const row_view<AIt> ascan(a_first);
+    const std::uint32_t want4 = static_cast<std::uint32_t>(pa2) * 0x01010101u;
+    std::uint64_t ai = 0;
+    for (; ai + 16u <= total; ai += 16u) {
+        const std::uint32_t d0 = ascan.quad_le(ai) ^ want4;
+        const std::uint32_t d1 = ascan.quad_le(ai + 4u) ^ want4;
+        const std::uint32_t d2 = ascan.quad_le(ai + 8u) ^ want4;
+        const std::uint32_t d3 = ascan.quad_le(ai + 12u) ^ want4;
+        if ((d0 | d1 | d2 | d3) != 0u) return false;
+    }
+    for (; ai + 4u <= total; ai += 4u) {
+        if (ascan.quad_le(ai) != want4) return false;
+    }
+    for (; ai < total; ++ai) {
+        if (ascan.get(ai) != pa2) return false;
+    }
+    return true;
+}
+
+template <class T> struct is_cptr : std::false_type {};
+template <> struct is_cptr<const std::uint8_t*> : std::true_type {};
+template <> struct is_cptr<std::uint8_t*> : std::true_type {};
+
+template <int Fmt, bool HasAlpha, class YIt, class UIt, class VIt, class AIt, class UVIt>
+QOYPP_DETAIL_FORCE_INLINE void encode_rows_dispatch(enc_state& st, YIt y_first, UIt u_first, VIt v_first,
+    AIt a_first, UVIt uv_first, const geometry& g, std::uint64_t k, std::uint64_t rows_covered,
+    std::uint8_t*& p, std::true_type) {
+    encode_rows_core_ptr<Fmt, HasAlpha>(st, y_first, u_first, v_first, a_first, uv_first, g, k, rows_covered, p);
+}
+
+template <int Fmt, bool HasAlpha, class YIt, class UIt, class VIt, class AIt, class UVIt>
+QOYPP_DETAIL_FORCE_INLINE void encode_rows_dispatch(enc_state& st, YIt y_first, UIt u_first, VIt v_first,
+    AIt a_first, UVIt uv_first, const geometry& g, std::uint64_t k, std::uint64_t rows_covered,
+    std::uint8_t*& p, std::false_type) {
+    encode_rows_core_iter<Fmt, HasAlpha>(st, y_first, u_first, v_first, a_first, uv_first, g, k, rows_covered, p);
 }
 
 template <int Fmt, class YIt, class UIt, class VIt, class AIt, class UVIt>
 QOYPP_DETAIL_FORCE_INLINE void encode_rows_fast(enc_state& st, YIt y_first, UIt u_first, VIt v_first,
                              AIt a_first, UVIt uv_first, const geometry g,
                              std::uint64_t k, std::uint64_t rows_covered, std::uint8_t*& p) {
+    using ptr_tag = std::integral_constant<bool, is_cptr<YIt>::value && is_cptr<UIt>::value &&
+        is_cptr<VIt>::value && is_cptr<AIt>::value && is_cptr<UVIt>::value>;
     if (Fmt == yuva420p) {
         const std::uint8_t pa2 = st.prev.a2;
-        bool alpha_const = true;
-        const row_view<AIt> ascan(a_first);
-        const std::uint64_t total = rows_covered * g.width;
-        const std::uint32_t want4 = static_cast<std::uint32_t>(pa2) * 0x01010101u;
-        std::uint64_t ai = 0;
-        for (; ai + 4u <= total; ai += 4u) {
-            if (ascan.quad_le(ai) != want4) { alpha_const = false; break; }
-        }
-        if (alpha_const) {
-            for (; ai < total; ++ai) {
-                if (ascan.get(ai) != pa2) { alpha_const = false; break; }
-            }
-        }
-        if (alpha_const) {
-            encode_rows_core<Fmt, false>(st, y_first, u_first, v_first, a_first, uv_first, g, k, rows_covered, p);
+        if (alpha_rows_const(a_first, rows_covered * g.width, pa2)) {
+            encode_rows_dispatch<Fmt, false>(st, y_first, u_first, v_first, a_first, uv_first, g, k, rows_covered, p, ptr_tag{});
             st.prev.a0 = pa2; st.prev.a1 = pa2; st.prev.a2 = pa2; st.prev.a3 = pa2;
         } else {
-            encode_rows_core<Fmt, true>(st, y_first, u_first, v_first, a_first, uv_first, g, k, rows_covered, p);
+            encode_rows_dispatch<Fmt, true>(st, y_first, u_first, v_first, a_first, uv_first, g, k, rows_covered, p, ptr_tag{});
         }
         return;
     }
-    encode_rows_core<Fmt, false>(st, y_first, u_first, v_first, a_first, uv_first, g, k, rows_covered, p);
+    encode_rows_dispatch<Fmt, false>(st, y_first, u_first, v_first, a_first, uv_first, g, k, rows_covered, p, ptr_tag{});
 }
-
 template <int Fmt, class YIt, class UIt, class VIt, class AIt, class UVIt>
 QOYPP_DETAIL_NOINLINE void encode_all_fast(enc_state& st, const desc& image, YIt y_first, UIt u_first, VIt v_first,
                             AIt a_first, UVIt uv_first, const geometry g, std::uint8_t* out,
@@ -2019,10 +2820,41 @@ inline error decode_range_chunks(InIt cur, InIt last, bool alpha_stream, const g
 }
 
 template <int OutFmt, class InIt, class Out>
+inline error decode_range_iter_raw_or_generic(InIt cur, InIt last, bool alpha_stream,
+                                             const geometry& g, Out& target,
+                                             std::uint64_t& emitted, std::true_type) {
+    if (alpha_stream) return decode_iter_raw<OutFmt, true>(cur, last, g, target, emitted);
+    return decode_iter_raw<OutFmt, false>(cur, last, g, target, emitted);
+}
+
+template <int OutFmt, class InIt, class Out>
+inline error decode_range_iter_raw_or_generic(InIt cur, InIt last, bool alpha_stream,
+                                             const geometry& g, Out& target,
+                                             std::uint64_t& emitted, std::false_type) {
+    if (alpha_stream) return decode_iter_generic<OutFmt, true>(cur, last, g, target, emitted);
+    return decode_iter_generic<OutFmt, false>(cur, last, g, target, emitted);
+}
+
+template <int OutFmt, class InIt, class Out>
+inline error decode_range_iter_dispatch(InIt cur, InIt last, bool alpha_stream, const geometry& g,
+                                        Out& target, std::uint64_t& emitted, std::true_type) {
+    return decode_range_iter_raw_or_generic<OutFmt>(cur, last, alpha_stream, g, target, emitted,
+        std::is_same<Out, raw_target>());
+}
+
+template <int OutFmt, class InIt, class Out>
+inline error decode_range_iter_dispatch(InIt cur, InIt last, bool alpha_stream, const geometry& g,
+                                        Out& target, std::uint64_t& emitted, std::false_type) {
+    iter_reader<InIt> r{cur, last};
+    if (alpha_stream) return decode_direct<OutFmt, true>(r, g, target, emitted);
+    return decode_direct<OutFmt, false>(r, g, target, emitted);
+}
+
+template <int OutFmt, class InIt, class Out>
 inline error decode_range_chunks(InIt cur, InIt last, bool alpha_stream, const geometry& g,
                                 Out& target, std::uint64_t& emitted, std::false_type) {
-    iter_reader<InIt> r{cur, last};
-    return decode_direct<OutFmt>(r, alpha_stream, g, target, emitted);
+    return decode_range_iter_dispatch<OutFmt>(cur, last, alpha_stream, g, target, emitted,
+        std::integral_constant<bool, is_random_access_input_byte<InIt>::value>());
 }
 
 } // namespace detail
@@ -2507,7 +3339,7 @@ inline bool try_append_direct_slice(Sink&, const slice_ptrs&, std::uint64_t, std
 }
 
 template <int Fmt, class Sink>
-inline bool try_append_direct_slice(Sink& sink, const slice_ptrs& s, std::uint64_t k,
+QOYPP_DETAIL_NOINLINE bool try_append_direct_slice(Sink& sink, const slice_ptrs& s, std::uint64_t k,
                                     std::uint64_t rows_covered, const geometry& g, enc_state& st,
                                     std::uint64_t& output_written, std::uint64_t& rows_done,
                                     std::true_type) noexcept {
@@ -2540,7 +3372,7 @@ inline bool try_append_direct_iter_slice(Sink&, YIt, UIt, VIt, AIt, UVIt, std::u
 }
 
 template <int Fmt, class Sink, class YIt, class UIt, class VIt, class AIt, class UVIt>
-inline bool try_append_direct_iter_slice(Sink& sink, YIt y_first, UIt u_first, VIt v_first,
+QOYPP_DETAIL_NOINLINE bool try_append_direct_iter_slice(Sink& sink, YIt y_first, UIt u_first, VIt v_first,
                                          AIt a_first, UVIt uv_first, std::uint64_t k,
                                          std::uint64_t rows_covered, const geometry& g,
                                          enc_state& st, std::uint64_t& live,
@@ -3015,34 +3847,21 @@ public:
         static_assert(detail::is_plain_input_byte<InIt>::value,
             "qoypp::decoder::append input must be a byte input iterator");
         if (state_ != detail::stream_state::active) return state_error_append();
-        decoder work{copy_tag{}, *this};
         error e = error::ok;
         try {
-            if (target_fmt_ == static_cast<std::uint8_t>(yuv420p)) e = work.append_iter_impl<yuv420p>(first, last);
-            else if (target_fmt_ == static_cast<std::uint8_t>(yuva420p)) e = work.append_iter_impl<yuva420p>(first, last);
-            else e = work.append_iter_impl<nv12>(first, last);
+            if (target_fmt_ == static_cast<std::uint8_t>(yuv420p)) e = append_iter_impl<yuv420p>(first, last);
+            else if (target_fmt_ == static_cast<std::uint8_t>(yuva420p)) e = append_iter_impl<yuva420p>(first, last);
+            else e = append_iter_impl<nv12>(first, last);
         } catch (...) {
-            if (work.has_header_) {
-                image_ = work.image_;
-                has_header_ = true;
-                geom_ = work.geom_;
-                plane_sizes_ = work.plane_sizes_;
-            }
-            blocks_done_ = work.blocks_done_;
-            block_bx_ = work.block_bx_;
-            block_by_ = work.block_by_;
             state_ = detail::stream_state::failed;
             first_error_ = error::caller_exception;
             throw;
         }
         if (e != error::ok) {
-            copy_from(work);
             state_ = detail::stream_state::failed;
             first_error_ = e;
-            return e;
         }
-        copy_from(work);
-        return error::ok;
+        return e;
     }
 
     result end() noexcept {
@@ -3065,15 +3884,11 @@ public:
     }
 
 private:
-    struct copy_tag {};
-
     decoder() = delete;
 
     friend decoder decode_begin(byte_buffer y, byte_buffer u, byte_buffer v) noexcept;
     friend decoder decode_begin(byte_buffer y, byte_buffer u, byte_buffer v, byte_buffer a) noexcept;
     friend decoder decode_begin(byte_buffer y, byte_buffer uv) noexcept;
-
-    decoder(copy_tag, const decoder& other) noexcept { copy_from(other); }
 
     decoder(std::uint8_t fmt, byte_buffer y, byte_buffer u, byte_buffer v, byte_buffer a) noexcept
         : y_buf_(y), u_buf_(u), v_buf_(v), a_buf_(a), target_fmt_(fmt),
@@ -3193,7 +4008,7 @@ private:
         return error::ok;
     }
 
-    template <int OutFmt>
+    template <int OutFmt, bool AlphaStream>
     error start_block_chunk(std::uint8_t b) {
         chunk_kind_ = 2;
         chunk_buf_[0] = b;
@@ -3205,14 +4020,15 @@ private:
         const std::size_t len = detail::block_chunk_total_len(b);
         if (len == 0) return error::invalid_data;
         chunk_expected_ = static_cast<std::uint8_t>(len);
-        if (len == 1) return complete_chunk<OutFmt>();
+        if (len == 1) return complete_chunk<OutFmt, AlphaStream>();
         return error::ok;
     }
 
-    template <int OutFmt>
+    template <int OutFmt, bool AlphaStream>
     error complete_chunk() {
+        constexpr bool need_alpha = AlphaStream && (OutFmt == yuva420p);
         if (chunk_kind_ == 1) {
-            detail::apply_alpha_chunk(px_, chunk_buf_[0], chunk_buf_ + 1);
+            if (need_alpha) detail::apply_alpha_chunk(px_, chunk_buf_[0], chunk_buf_ + 1);
             chunk_kind_ = 0;
             chunk_len_ = 0;
             chunk_expected_ = 0;
@@ -3232,22 +4048,23 @@ private:
         target.u = u_buf_.data;
         target.v = v_buf_.data;
         target.a = a_buf_.data;
-        const std::uint64_t total_run = run_repeat + 1u;
-        for (std::uint64_t i = 0; i < total_run; ++i) {
-            if (i != 0) {
-                px_.y0 = px_.y2;
-                px_.y1 = px_.y3;
-                if (alpha_stream_) detail::apply_alpha_repeat(px_);
-            }
-            detail::emit_block<OutFmt>(target, px_, block_bx_, block_by_, geom_);
-            ++blocks_done_;
-            if (++block_bx_ == geom_.cw) { block_bx_ = 0; ++block_by_; }
+        detail::emit_one_peeled<OutFmt>(target, px_, block_bx_, block_by_, geom_);
+        ++blocks_done_;
+        if (++block_bx_ == geom_.cw) { block_bx_ = 0; ++block_by_; }
+        if (run_repeat != 0u) {
+            if (need_alpha) detail::apply_alpha_repeat(px_);
+            const detail::block_pos np = detail::emit_run_repeat_raw<OutFmt>(
+                target.y, target.u, target.v, target.a, geom_.width, geom_.height, geom_.cw,
+                px_.y2, px_.y3, px_.cb, px_.cr, px_.a2, run_repeat, block_bx_, block_by_);
+            block_bx_ = np.bx;
+            block_by_ = np.by;
+            blocks_done_ += run_repeat;
         }
         if (blocks_done_ == geom_.total_blocks) phase_ = detail::dec_phase::eof;
         return error::ok;
     }
 
-    template <int OutFmt>
+    template <int OutFmt, bool AlphaStream>
     error collect_byte(std::uint8_t b) {
         if (chunk_len_ >= sizeof(chunk_buf_)) return error::invalid_data;
         chunk_buf_[chunk_len_++] = b;
@@ -3255,31 +4072,26 @@ private:
             if (chunk_len_ == 2) chunk_expected_ = static_cast<std::uint8_t>((b & 0x80u) ? 3u : 2u);
             else return error::ok;
         }
-        if (chunk_len_ == chunk_expected_) return complete_chunk<OutFmt>();
+        if (chunk_len_ == chunk_expected_) return complete_chunk<OutFmt, AlphaStream>();
         return error::ok;
     }
 
-    template <int OutFmt>
+    template <int OutFmt, bool AlphaStream>
     error feed_byte(std::uint8_t b) {
-        if (phase_ == detail::dec_phase::header) {
-            if (header_len_ >= 14) return error::invalid_header;
-            header_buf_[header_len_++] = b;
-            if (header_len_ < 14) return error::ok;
-            return finish_header_parse<OutFmt>();
-        }
+        constexpr bool need_alpha = AlphaStream && (OutFmt == yuva420p);
         if (phase_ == detail::dec_phase::done) return error::invalid_data;
         if (phase_ == detail::dec_phase::eof) {
             if (detail::end_marker_accept(end_marker_pos_, b) != error::ok) return error::invalid_data;
             if (detail::end_marker_complete(end_marker_pos_)) phase_ = detail::dec_phase::done;
             return error::ok;
         }
-        if (chunk_kind_ != 0) return collect_byte<OutFmt>(b);
+        if (chunk_kind_ != 0) return collect_byte<OutFmt, AlphaStream>(b);
         if (pending_alpha_) {
             if (b == 0xFFu || detail::is_alpha_tag(b)) return error::invalid_data;
-            return start_block_chunk<OutFmt>(b);
+            return start_block_chunk<OutFmt, AlphaStream>(b);
         }
         if (b == 0xFFu) return error::invalid_data;
-        if (alpha_stream_) {
+        if (AlphaStream) {
             if (detail::is_alpha_tag(b)) {
                 chunk_kind_ = 1;
                 chunk_buf_[0] = b;
@@ -3289,34 +4101,24 @@ private:
                 chunk_expected_ = static_cast<std::uint8_t>(len);
                 return error::ok;
             }
-            detail::apply_alpha_repeat(px_);
-            return start_block_chunk<OutFmt>(b);
+            if (need_alpha) detail::apply_alpha_repeat(px_);
+            return start_block_chunk<OutFmt, AlphaStream>(b);
         }
         if (detail::is_alpha_tag(b)) return error::invalid_data;
-        return start_block_chunk<OutFmt>(b);
+        return start_block_chunk<OutFmt, AlphaStream>(b);
     }
 
-    template <int OutFmt>
-    error append_ptr_impl(const std::uint8_t* data, std::size_t size) noexcept {
-        const std::uint8_t* p = data;
-        const std::uint8_t* const end = data + size;
-        if (phase_ == detail::dec_phase::header) {
-            while (p != end && phase_ == detail::dec_phase::header) {
-                const error e = feed_byte<OutFmt>(*p++);
+    template <int OutFmt, bool AlphaStream>
+    error append_ptr_chunks(const std::uint8_t* p, const std::uint8_t* end) noexcept {
+        if (chunk_kind_ != 0) {
+            while (p != end && chunk_kind_ != 0) {
+                const error e = feed_byte<OutFmt, AlphaStream>(*p++);
                 if (e != error::ok) return e;
             }
             if (p == end) return error::ok;
         }
         if (phase_ == detail::dec_phase::done) return error::invalid_data;
-        if (chunk_kind_ != 0) {
-            while (p != end && chunk_kind_ != 0) {
-                const error e = feed_byte<OutFmt>(*p++);
-                if (e != error::ok) return e;
-            }
-            if (p == end) return error::ok;
-        }
         const detail::geometry geom = geom_;
-        const bool alpha_stream = alpha_stream_;
         detail::raw_target target;
         target.y = y_buf_.data;
         target.u = u_buf_.data;
@@ -3348,77 +4150,87 @@ private:
                 QOYPP_STREAM_COMMIT();
                 return error::ok;
             }
-            if (pending_alpha) {
-                const std::uint8_t b0 = *p;
-                if (b0 == 0xFFu || detail::is_alpha_tag(b0)) { QOYPP_STREAM_COMMIT(); return error::invalid_data; }
-            } else if (alpha_stream) {
-                const std::uint8_t b0 = *p;
-                if (detail::is_alpha_tag(b0)) {
-                    const std::size_t alen = detail::alpha_chunk_total_len(b0);
-                    if (static_cast<std::size_t>(end - p) < alen) {
-                        QOYPP_STREAM_COMMIT();
-                        while (p != end) {
-                            const error e = feed_byte<OutFmt>(*p++);
-                            if (e != error::ok) return e;
-                        }
-                        return error::ok;
-                    }
-                    detail::apply_alpha_chunk(px, b0, p + 1);
-                    p += alen;
-                    pending_alpha = true;
-                    continue;
-                }
-                if (b0 == 0xFFu) { QOYPP_STREAM_COMMIT(); return error::invalid_data; }
-                detail::apply_alpha_repeat(px);
-            } else {
-                const std::uint8_t b0 = *p;
-                if (b0 == 0xFFu || detail::is_alpha_tag(b0)) { QOYPP_STREAM_COMMIT(); return error::invalid_data; }
-            }
-            const std::uint8_t* const start = p;
-            const std::uint8_t b0 = *p;
-            std::size_t len;
-            if (b0 == 0xFDu) {
-                if (end - p < 2) {
-                    QOYPP_STREAM_COMMIT();
-                    while (p != end) {
-                        const error e = feed_byte<OutFmt>(*p++);
-                        if (e != error::ok) return e;
-                    }
-                    return error::ok;
-                }
-                len = (p[1] & 0x80u) != 0 ? 3u : 2u;
-            } else {
-                len = detail::block_chunk_total_len(b0);
-                if (len == 0u) { QOYPP_STREAM_COMMIT(); return error::invalid_data; }
-            }
-            if (static_cast<std::size_t>(end - p) < len) {
-                QOYPP_STREAM_COMMIT();
-                while (p != end) {
-                    const error e = feed_byte<OutFmt>(*p++);
-                    if (e != error::ok) return e;
-                }
-                return error::ok;
-            }
-            pending_alpha = false;
-            const std::uint64_t remaining = geom.total_blocks - blocks_done;
-            std::uint64_t run_repeat = 0;
-            const error e = detail::apply_block_chunk(px, start, len, remaining, run_repeat);
+            detail::ptr_cursor cur{p, end};
+            const error e = detail::decode_fast_region<OutFmt, AlphaStream, detail::ptr_cursor, false>(
+                cur, geom, target, px, blocks_done, bx, by, pending_alpha, nullptr);
+            p = cur.p;
             if (e != error::ok) { QOYPP_STREAM_COMMIT(); return e; }
-            p = start + len;
-            detail::emit_one_peeled<OutFmt>(target, px, bx, by, geom);
-            ++blocks_done;
-            if (++bx == geom.cw) { bx = 0; ++by; }
-            if (run_repeat != 0u) {
-                if (alpha_stream) detail::apply_alpha_repeat(px);
-                detail::emit_run_repeat<OutFmt>(target, px, run_repeat, bx, by, geom);
-                blocks_done += run_repeat;
+            if (blocks_done == geom.total_blocks) {
+                phase = detail::dec_phase::eof;
+                continue;
             }
-            if (blocks_done == geom.total_blocks) phase = detail::dec_phase::eof;
+            QOYPP_STREAM_COMMIT();
+            while (p != end) {
+                const error fe = feed_byte<OutFmt, AlphaStream>(*p++);
+                if (fe != error::ok) return fe;
+            }
+            return error::ok;
         }
         QOYPP_STREAM_COMMIT();
         return error::ok;
-    }
 #undef QOYPP_STREAM_COMMIT
+    }
+
+    template <int OutFmt>
+    error append_ptr_impl(const std::uint8_t* data, std::size_t size) noexcept {
+        const std::uint8_t* p = data;
+        const std::uint8_t* const end = data + size;
+        if (phase_ == detail::dec_phase::header) {
+            while (p != end && phase_ == detail::dec_phase::header) {
+                header_buf_[header_len_++] = *p++;
+                if (header_len_ == 14) {
+                    const error he = finish_header_parse<OutFmt>();
+                    if (he != error::ok) return he;
+                }
+            }
+            if (phase_ == detail::dec_phase::header) return error::ok;
+            if (p == end) return error::ok;
+        }
+        if (phase_ == detail::dec_phase::done) return error::invalid_data;
+        if (alpha_stream_) return append_ptr_chunks<OutFmt, true>(p, end);
+        return append_ptr_chunks<OutFmt, false>(p, end);
+    }
+
+    template <int OutFmt, bool AlphaStream, class InIt>
+    error append_iter_chunks(detail::ra_iter_cursor<InIt>& src) {
+        constexpr std::size_t max_block_bytes = AlphaStream ? 12u : 7u;
+        if (src.remaining() == 0) return error::ok;
+        if (chunk_kind_ != 0) {
+            while (src.remaining() != 0 && chunk_kind_ != 0) {
+                const std::uint8_t b = src.get();
+                const error e = feed_byte<OutFmt, AlphaStream>(b);
+                if (e != error::ok) return e;
+            }
+            if (src.remaining() == 0) return error::ok;
+        }
+        if (phase_ == detail::dec_phase::done) return error::invalid_data;
+        if (phase_ == detail::dec_phase::chunks && blocks_done_ < geom_.total_blocks &&
+            src.remaining() >= max_block_bytes) {
+            detail::raw_target target;
+            target.y = y_buf_.data;
+            target.u = u_buf_.data;
+            target.v = v_buf_.data;
+            target.a = a_buf_.data;
+            const error e = detail::decode_fast_region<OutFmt, AlphaStream, detail::ra_iter_cursor<InIt>, true>(
+                src, geom_, target, px_, blocks_done_, block_bx_, block_by_, pending_alpha_, &blocks_done_);
+            if (e != error::ok) return e;
+            if (blocks_done_ == geom_.total_blocks) phase_ = detail::dec_phase::eof;
+        }
+        if (phase_ == detail::dec_phase::eof) {
+            while (src.remaining() != 0 && phase_ == detail::dec_phase::eof) {
+                const std::uint8_t b = src.get();
+                if (detail::end_marker_accept(end_marker_pos_, b) != error::ok) return error::invalid_data;
+                if (detail::end_marker_complete(end_marker_pos_)) phase_ = detail::dec_phase::done;
+            }
+            return src.remaining() != 0 ? error::invalid_data : error::ok;
+        }
+        while (src.remaining() != 0) {
+            const std::uint8_t b = src.get();
+            const error fe = feed_byte<OutFmt, AlphaStream>(b);
+            if (fe != error::ok) return fe;
+        }
+        return error::ok;
+    }
 
     template <int OutFmt, class InIt>
     error append_iter_fast_impl(InIt first, InIt last) {
@@ -3434,111 +4246,9 @@ private:
             if (src.remaining() == 0) return error::ok;
         }
         if (phase_ == detail::dec_phase::done) return error::invalid_data;
-        if (chunk_kind_ != 0) {
-            while (src.remaining() != 0 && chunk_kind_ != 0) {
-                const std::uint8_t b = src.get();
-                const error e = feed_byte<OutFmt>(b);
-                if (e != error::ok) return e;
-            }
-            if (src.remaining() == 0) return error::ok;
-        }
-        const detail::geometry geom = geom_;
-        const bool alpha_stream = alpha_stream_;
-        detail::raw_target target;
-        target.y = y_buf_.data;
-        target.u = u_buf_.data;
-        target.v = v_buf_.data;
-        target.a = a_buf_.data;
-        detail::block px = px_;
-        std::uint64_t blocks_done = blocks_done_;
-        std::uint64_t bx = block_bx_;
-        std::uint64_t by = block_by_;
-        detail::dec_phase phase = phase_;
-        std::uint8_t end_marker_pos = end_marker_pos_;
-        bool pending_alpha = pending_alpha_;
-#define QOYPP_STREAM_SYNC() do { px_ = px; blocks_done_ = blocks_done; block_bx_ = bx; block_by_ = by; phase_ = phase; end_marker_pos_ = end_marker_pos; pending_alpha_ = pending_alpha; } while (0)
-        auto fallback_remaining = [&]() -> error {
-            QOYPP_STREAM_SYNC();
-            while (src.remaining() != 0) {
-                const std::uint8_t b = src.get();
-                const error e = feed_byte<OutFmt>(b);
-                if (e != error::ok) return e;
-            }
-            return error::ok;
-        };
-        {
-            while (src.remaining() != 0) {
-                if (phase == detail::dec_phase::done) {
-                    QOYPP_STREAM_SYNC();
-                    return error::invalid_data;
-                }
-                if (phase == detail::dec_phase::eof) {
-                    while (src.remaining() != 0 && phase == detail::dec_phase::eof) {
-                        const std::uint8_t b = src.get();
-                        if (detail::end_marker_accept(end_marker_pos, b) != error::ok) {
-                            QOYPP_STREAM_SYNC();
-                            return error::invalid_data;
-                        }
-                        if (detail::end_marker_complete(end_marker_pos)) phase = detail::dec_phase::done;
-                    }
-                    if (src.remaining() != 0) { QOYPP_STREAM_SYNC(); return error::invalid_data; }
-                    QOYPP_STREAM_SYNC();
-                    return error::ok;
-                }
-                if (pending_alpha) {
-                    const std::uint8_t b0 = src.peek(0);
-                    if (b0 == 0xFFu || detail::is_alpha_tag(b0)) { QOYPP_STREAM_SYNC(); return error::invalid_data; }
-                } else if (alpha_stream) {
-                    const std::uint8_t b0 = src.peek(0);
-                    if (detail::is_alpha_tag(b0)) {
-                        const std::size_t alen = detail::alpha_chunk_total_len(b0);
-                        if (src.remaining() < alen) return fallback_remaining();
-                        detail::apply_alpha_chunk_iter(px, b0, src);
-                        pending_alpha = true;
-                        continue;
-                    }
-                    if (b0 == 0xFFu) { QOYPP_STREAM_SYNC(); return error::invalid_data; }
-                    detail::apply_alpha_repeat(px);
-                } else {
-                    const std::uint8_t b0 = src.peek(0);
-                    if (b0 == 0xFFu || detail::is_alpha_tag(b0)) { QOYPP_STREAM_SYNC(); return error::invalid_data; }
-                }
-                const std::uint8_t b0 = src.peek(0);
-                std::size_t len;
-                if (b0 == 0xFDu) {
-                    if (src.remaining() < 2) return fallback_remaining();
-                    const std::uint8_t b1 = src.peek(1);
-                    len = (b1 & 0x80u) != 0 ? 3u : 2u;
-                } else {
-                    len = detail::block_chunk_total_len(b0);
-                    if (len == 0u) { QOYPP_STREAM_SYNC(); return error::invalid_data; }
-                }
-                if (src.remaining() < len) return fallback_remaining();
-                pending_alpha = false;
-                const std::uint64_t remaining = geom.total_blocks - blocks_done;
-                std::uint64_t run_repeat = 0;
-                const error e = detail::apply_block_chunk_iter(px, b0, len, src, remaining, run_repeat);
-                if (e != error::ok) { QOYPP_STREAM_SYNC(); return e; }
-                const std::uint64_t total_run = run_repeat + 1u;
-                for (std::uint64_t i = 0; i < total_run; ++i) {
-                    if (i != 0) {
-                        px.y0 = px.y2;
-                        px.y1 = px.y3;
-                        if (alpha_stream) detail::apply_alpha_repeat(px);
-                    }
-                    detail::emit_block<OutFmt>(target, px, bx, by, geom);
-                    ++blocks_done;
-                    if (++bx == geom.cw) { bx = 0; ++by; }
-                }
-                blocks_done_ = blocks_done;
-                if (blocks_done == geom.total_blocks) phase = detail::dec_phase::eof;
-            }
-        }
-        QOYPP_STREAM_SYNC();
-        return error::ok;
-#undef QOYPP_STREAM_SYNC
+        if (alpha_stream_) return append_iter_chunks<OutFmt, true>(src);
+        return append_iter_chunks<OutFmt, false>(src);
     }
-
     template <int OutFmt, class InIt>
     error append_iter_buffered_impl(InIt first, InIt last) {
         std::uint8_t buf[4096];
