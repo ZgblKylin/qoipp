@@ -1686,7 +1686,7 @@ std::string build_report(const options& opts, const meta_info& meta, const std::
     out << "  block-interleaved input/output; no heap allocation and no colour or layout conversion.\n";
     out << "  end-to-end reference (whole_e2e): default malloc/free; timed planar<->block layout\n";
     out << "  conversion; allocation counts recorded.\n";
-    out << "  Reference 3-channel block input provides four extra readable bytes before timing (review P1).\n";
+    out << "  Reference 3-channel block input provides four extra readable bytes before timing.\n";
     out << "Tested qoypp: caller-owned planar plane buffers; streaming output via qoypp::buffer_sink;\n";
     out << "  streaming decode writes caller plane buffers.\n\n";
     out << "Configuration:\n";
@@ -1861,7 +1861,7 @@ std::string build_report(const options& opts, const meta_info& meta, const std::
     out << "  - chunk4k_ptr repeats chunk4k with pointer append overloads as a no-threshold diagnostic.\n";
     out << "  - whole_e2e reference includes planar<->block layout conversion and qoy default malloc/free; tested\n";
     out << "    qoypp uses caller-owned preallocated buffers. Allocation counts cover the timed operation.\n";
-    out << "  - 3-channel reference block buffers reserve four extra readable bytes outside the timed region (P1).\n";
+    out << "  - 3-channel reference block buffers reserve four extra readable bytes outside the timed region.\n";
     out << "  - all paths are verified byte-for-byte before timing: encoded output against the reference stream and\n";
     out << "    decoded planes against the input layout planes; reference round-trips are checked while building cases.\n";
     out << "  - odd cases use the largest odd width and height not exceeding --size (--size - 1 when even).\n";

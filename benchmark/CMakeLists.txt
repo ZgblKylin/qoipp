@@ -79,3 +79,52 @@ endif()
 if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../include/qoypp.hpp)
     message(FATAL_ERROR "qoypp_bench: ../include/qoypp.hpp not found")
 endif()
+
+find_path(QOIPP_LZ4_INCLUDE_DIR
+    NAMES lz4.h lz4frame.h
+    PATH_SUFFIXES include)
+find_library(QOIPP_LZ4_LIBRARY
+    NAMES lz4
+    PATH_SUFFIXES lib lib64)
+
+set(QOIPP_LZ4_FOUND FALSE)
+if(QOIPP_LZ4_INCLUDE_DIR AND QOIPP_LZ4_LIBRARY
+   AND EXISTS "${QOIPP_LZ4_INCLUDE_DIR}/lz4.h"
+   AND EXISTS "${QOIPP_LZ4_INCLUDE_DIR}/lz4frame.h")
+    set(QOIPP_LZ4_FOUND TRUE)
+endif()
+
+if(QOIPP_LZ4_FOUND)
+    add_executable(codec_compare
+        compare_main.cpp
+        bench_image.cpp
+        qoypp_bench_image.cpp
+        qoi_ref.cpp
+        qoy_ref.c)
+
+    target_include_directories(codec_compare PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include)
+    target_include_directories(codec_compare SYSTEM PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/../third_party
+        ${QOIPP_LZ4_INCLUDE_DIR})
+
+    target_compile_features(codec_compare PRIVATE cxx_std_14 c_std_11)
+    target_link_libraries(codec_compare PRIVATE ${QOIPP_LZ4_LIBRARY})
+
+    if(QOIPP_SANITIZE)
+        if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+            set_source_files_properties(qoy_ref.c PROPERTIES COMPILE_OPTIONS "-fno-sanitize=bounds")
+        elseif(CMAKE_C_COMPILER_ID MATCHES "Clang")
+            set_source_files_properties(qoy_ref.c PROPERTIES COMPILE_OPTIONS "-fno-sanitize=array-bounds")
+        endif()
+    endif()
+
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(codec_compare PRIVATE ${QOIPP_BENCH_OPT_LEVEL} -DNDEBUG -Wall -Wextra -Wpedantic)
+    endif()
+
+    message(STATUS "codec_compare: LZ4 found at ${QOIPP_LZ4_INCLUDE_DIR} and ${QOIPP_LZ4_LIBRARY}")
+else()
+    message(STATUS "codec_compare: LZ4 not found (need lz4.h, lz4frame.h and liblz4); skipping codec_compare target")
+endif()

@@ -12,7 +12,7 @@ void qoy_ref_set_arena(unsigned char* arena);
 
 // Encode a pure YCbCr420A block-interleaved buffer. Returns the encoded length
 // written into the arena or -1 on failure. Three-channel block buffers must
-// provide four extra readable bytes (review P1).
+// provide four extra readable bytes.
 int qoy_ref_encode_blocks(const unsigned char* blocks, unsigned int width, unsigned int height,
                           unsigned int channels, unsigned int colorspace);
 

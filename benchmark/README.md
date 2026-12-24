@@ -1,6 +1,6 @@
 # qoipp / qoypp 性能基准与生成代码检查
 
-本目录提供 qoipp 的 `qoipp_bench`、`check_codegen.sh` 与 qoypp 的 `qoypp_bench`、`check_qoypp_codegen.sh`。qoipp 基准以 [third_party/qoi.h](../third_party/qoi.h) 为参照，参数与阈值见 [docs/design.md](../docs/design.md) 5.1–5.3 节；qoypp 基准以 [third_party/qoy.h](../third_party/qoy.h) 的纯 YCbCr420A 路径为参照，参数与阈值见 [docs/qoypp-design.md](../docs/qoypp-design.md) 5.3 节与 [review.md](../review.md)。
+本目录提供 qoipp 的 `qoipp_bench`、`check_codegen.sh` 与 qoypp 的 `qoypp_bench`、`check_qoypp_codegen.sh`。qoipp 基准以 [third_party/qoi.h](../third_party/qoi.h) 为参照，参数与阈值见 [docs/design.md](../docs/design.md) 5.1–5.3 节；qoypp 基准以 [third_party/qoy.h](../third_party/qoy.h) 的纯 YCbCr420A 路径为参照，参数与阈值见 [docs/qoypp-design.md](../docs/qoypp-design.md) 5.3 节。
 
 ## 构建与运行
 
@@ -106,7 +106,7 @@ cmake --build build-benchmark -j
 
 ### 参照、被测与输入
 
-- 核心参照：`third_party/qoy.h` 的纯 YCbCr420A 路径。`qoy_ref.c` 把 `QOY_MALLOC`/`QOY_FREE` 指向预分配 arena；参照输入输出为块交错布局，计时排除分配、颜色转换与布局转换。三通道块输入在准备阶段额外保留 4 字节可读空间，避免上游在最后一块读取 `qoy_ycbcr420a_t` 时越界（review P1），该操作不计时。
+- 核心参照：`third_party/qoy.h` 的纯 YCbCr420A 路径。`qoy_ref.c` 把 `QOY_MALLOC`/`QOY_FREE` 指向预分配 arena；参照输入输出为块交错布局，计时排除分配、颜色转换与布局转换。三通道块输入在准备阶段额外保留 4 字节可读空间，避免上游在最后一块读取 `qoy_ycbcr420a_t` 时越界，该操作不计时。
 - 端到端参照：`qoy_ref_default.c` 使用原版默认 `malloc`/`free`，`whole_e2e` 计时包含平面布局到块交错的转换（编码）或反向转换（解码）以及默认分配成本；其三通道块缓冲同样额外保留 4 字节可读空间（上游 qoy.h 按 10 字节读取最后一个 6 字节块）。
 - 被测：`whole`/`range` 使用调用方预分配的平面缓冲区；流式编码输入为连续指针（`single`）或 `std::vector<std::uint8_t>::iterator` 完整块行切片（分块路径），输出使用公开 `qoypp::buffer_sink`；流式解码输入按压缩字节切分（`std::vector` 迭代器），输出直接写入调用方平面缓冲区。
 - 用例：`noise`、`gradient`、`ui`（长 RUN/界面）、`photo`（类相机）、`alpha`、`odd_gradient`、`odd_ui` 与外部帧诊断 `frame_file`；每个用例与 `yuv420p`、`yuva420p`、`nv12` 三种布局组合。图像由 `qoypp_bench_image.cpp` 确定性生成；奇数用例取不超过 `--size` 的最大奇数边长；`frame_file` 需通过 `--frame-file` 与 `--frame-width/--frame-height` 提供原始 NV12 帧，不参与默认文件输入。
@@ -149,3 +149,45 @@ bash benchmark/check_qoypp_codegen.sh \
   --objdump /path/to/aarch64-none-linux-gnu-objdump \
   --nm /path/to/aarch64-none-linux-gnu-nm --opt -O2 --out build-codegen-arm
 ```
+
+## 编解码对比基准
+
+`codec_compare` 在同一输入上对比 `qoipp` 与上游 `qoi.h`、`qoypp` 与上游 `qoy.h` 的整图编解码，并以 LZ4 frame API 作为通用压缩参照。该目标在 CMake 找到 `lz4.h`、`lz4frame.h` 与 `liblz4` 时构建；安装开发包后重新配置即可启用：
+
+```sh
+sudo apt install liblz4-dev
+cmake -S benchmark -B build-benchmark -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build-benchmark -j
+```
+
+LZ4 的搜索缓存变量为 `QOIPP_LZ4_INCLUDE_DIR` 与 `QOIPP_LZ4_LIBRARY`，可通过 `-DQOIPP_LZ4_INCLUDE_DIR=... -DQOIPP_LZ4_LIBRARY=...` 或 `CMAKE_PREFIX_PATH` 指定安装前缀。未找到头文件或库时，CMake 输出 STATUS 信息并跳过 `codec_compare`，`qoipp_bench` 与 `qoypp_bench` 照常构建。
+
+运行：
+
+```sh
+./build-benchmark/codec_compare \
+  --size 1024 --samples 25 --warmup 3 --prewarm-ms 200 --cpu 0 \
+  --cases photo_4ch,ui_4ch --qoy-pairs photo:nv12,ui:nv12 \
+  --report build-benchmark/compare.md
+```
+
+`--cases` 按用例 id 精确匹配（QOI 用例 id 带通道后缀，QOY 用例 id 不带后缀）；`--layouts` 仅作用于 QOY 部分；`--qoy-pairs` 用 `case:layout` 列表精确选择 QOY 场景，与 `--layouts` 二选一；`--list` 列出用例、布局与实现；`--help` 列出全部选项。未指定 `--report` 时 Markdown 报告输出到标准输出。
+
+报告头部给出生成时间、主机、平台与架构、CPU 型号、编译器版本、`LZ4_versionString()` 与运行配置参数；随后按 QOI 与 QOY 分节输出表格，列为场景、实现、bps、编码 MP/s、解码 MP/s，以及相对基准的 bps、编码、解码百分比。QOI 场景为用例 id，QOY 场景为 `用例/布局`；QOI 基准为 `qoipp`，QOY 基准为 `qoypp`。
+
+指标定义：
+
+- bps = 编码字节数 × 8 / (width × height)。QOI 为 QOI 码流长度，QOY 为 QOY 码流长度，LZ4 为 LZ4 frame 压缩输出长度。
+- 编码/解码 MP/s = width × height / 时间（秒）/ 1 000 000，时间取每个（用例、实现、方向）`--samples` 个独立计时样本的中位数。
+- 相对百分比 = 该实现数值 / 同节基准实现数值 × 100，保留一位小数；基准实现行写 `100.0%`。bps 百分比越高表示码流越大，MP/s 百分比越高表示越快。
+
+测量在单线程下进行，Linux 使用 `sched_setaffinity` 绑定到 `--cpu` 指定的 CPU（`-1` 选择允许掩码中的首个 CPU）。计时前对首个用例执行 `--prewarm-ms` 毫秒预热，每个测量项再执行 `--warmup` 次预热；每个样本内按轮换顺序依次测量各实现。计时调用使用调用方预分配缓冲和预创建的 LZ4F 上下文；QOI/QOY 参照通过 `qoi_ref_set_arena`/`qoy_ref_set_arena` 使用预分配 arena；LZ4F 的内部缓冲分配计入计时。
+
+对比实现与输入：
+
+- QOI：`qoipp::encode`/`qoipp::decode` 整图裸指针接口，上游 `qoi.h`（`qoi_ref.cpp` 与预分配 arena），LZ4 frame API。LZ4 输入为像素字节。
+- QOY：`qoypp::encode`/`qoypp::decode` 整图接口，上游 `qoy.h` 纯 YCbCr420A 路径（`qoy_ref.c` 与预分配 arena），LZ4 frame API。LZ4 输入为所选布局的连续平面字节：`nv12` 为 Y 后接 UV，`yuv420p` 为 Y、U、V，`yuva420p` 为 Y、U、V、A。
+- LZ4 使用 frame API 整帧编码/解码，预创建 `LZ4F_cctx` 与 `LZ4F_dctx`；参数为 `frameInfo.blockSizeID=LZ4F_max64KB`、`frameInfo.blockMode=LZ4F_blockLinked`、`frameInfo.contentChecksumFlag=LZ4F_noContentChecksum`、`compressionLevel=0`、`autoFlush=0`。
+- QOI 用例来自 `qoipp_bench::image_specs()`；QOY 用例来自 `qoypp_bench::image_specs()` 并排除 `external_nv12`，默认布局为 `yuv420p`、`nv12`、`yuva420p`。
+
+计时前逐字节校验：`qoipp` 与 `qoi_ref` 的编码输出一致，`qoypp` 与 `qoy_ref` 的编码输出一致；两者解码输出均与输入一致（QOY 比较布局平面，上游参照比较块缓冲）；LZ4 压缩输出经 `LZ4F` 解压后与原输入一致。校验失败时程序以非零状态退出。

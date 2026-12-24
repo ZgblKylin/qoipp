@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-option(QOIPP_BUILD_TESTS "Build qoipp tests and register CTest tests" ON)
+option(QOIPP_BUILD_TESTS "Build qoipp tests and register CTest tests" OFF)
 option(QOIPP_BUILD_BENCHMARKS "Build qoipp benchmarks" OFF)
 option(QOIPP_ENABLE_COMPILE_MATRIX "Register the GCC/Clang compile matrix script as a CTest test" OFF)
 

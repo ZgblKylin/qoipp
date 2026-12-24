@@ -1,184 +1,78 @@
 # qoipp
 
-qoipp 是 QOI 图像格式的 C++14 头文件库，提供纯内存的编码与解码接口，不包含文件读写或 `stdio` 支持。整图、流式与 range 三种入口共享同一套编码决策与解码状态机。
+qoipp 是 [QOI](https://github.com/phoboslab/qoi) 与 [QOY](https://github.com/Chainfire/qoy) 的 C++14 头文件实现，入口分别是 `include/qoipp.hpp` 与 `include/qoypp.hpp`。两个库只提供内存中的编码与解码接口，不包含文件读写或 `stdio` 支持；核心接口不进行堆分配，也不建立整图或整行中间缓冲区。目标是用 C++14 重写上游实现，整图编解码性能不低于原版。
 
-对合法输入，编码输出与 `qoi_encode` 逐字节一致，解码像素与 `qoi_decode` 一致。核心接口不进行堆分配，也不建立整图或整行中间缓冲区；输入直接读取自调用方缓冲区或迭代器，输出直接写入调用方缓冲区、`Sink` 或输出迭代器。
+接口、错误码与状态机见 [docs/design.md](docs/design.md) 与 [docs/qoypp-design.md](docs/qoypp-design.md)。
 
-完整接口、错误码、校验顺序、状态机与性能验收规则见 [docs/design.md](docs/design.md)。
+## 动机与范围
 
-仓库同时提供 QOY 4:2:0 纯 YUV 头文件库 `qoypp`（`include/qoypp.hpp`），支持 `yuv420p`、`yuva420p` 与 `nv12` 平面布局，接口、行为与性能验收见 [docs/qoypp-design.md](docs/qoypp-design.md)，码流语法与校验规则见 [docs/qoy420-spec.md](docs/qoy420-spec.md)。
+qoipp 沿用 QOI 的格式与编码决策：对合法输入，编码输出与 `qoi_encode` 逐字节一致，解码像素与 `qoi_decode` 一致。
 
-## 环境要求
-
-- 库本身只需要支持 C++14 的标准 C++ 编译器与标准库头文件，不依赖第三方库；头文件可被多个翻译单元包含，无需实现宏。
-- 测试、基准与代码生成检查在 Linux 下使用 CMake 3.16 及更高版本、GCC 或 Clang 验证；qoypp 测试与基准另需 C 编译器编译参照 `third_party/qoy.h`，编译失败测试与 sanitizer 脚本使用 bash。
-- 测试与基准需要 CMake、Ninja 或 Make；生成代码检查还需要 GNU `objdump` 与 `nm`。
-
-## 快速使用
-
-入口头文件为 `include/qoipp.hpp`，它在末尾包含 `include/qoipp-inl.hpp`；将 `include` 目录加入包含路径即可使用，两个头文件需放在同一目录。
-
-### 整图编码
-
-```cpp
-#include "qoipp.hpp"
-
-#include <cstdint>
-#include <vector>
-
-qoipp::desc image{320, 240, 4, qoipp::srgb};
-std::vector<std::uint8_t> pixels(static_cast<std::size_t>(image.width) * image.height * image.channels);
-// 填入调用方像素数据，像素按 R、G、B、A 顺序存放。
-
-const qoipp::result bound = qoipp::encode_bound(image);
-if (bound.ec != qoipp::error::ok) {
-    // 处理 invalid_argument 或 size_overflow。
-}
-
-std::vector<std::uint8_t> encoded(static_cast<std::size_t>(bound.size));
-const qoipp::result r = qoipp::encode(
-    image,
-    qoipp::bytes_view{pixels.data(), pixels.size()},
-    qoipp::byte_buffer{encoded.data(), encoded.size()});
-if (r.ec != qoipp::error::ok) {
-    // 处理错误；r.size 为失败前已写入 encoded 的字节数。
-}
-encoded.resize(static_cast<std::size_t>(r.size));
-```
-
-`encode` 要求输出容量不小于 `encode_bound` 的返回值。需要按实际压缩长度紧凑输出时，使用流式或 range 接口。
-
-### 整图解码
-
-```cpp
-qoipp::desc decoded{0, 0, 0, 0};
-const qoipp::result size = qoipp::decode_size(qoipp::bytes_view{encoded.data(), encoded.size()}, 0);
-if (size.ec != qoipp::error::ok) {
-    // 处理参数、截断、header 或尺寸溢出错误。
-}
-
-std::vector<std::uint8_t> output(static_cast<std::size_t>(size.size));
-const qoipp::result r = qoipp::decode(
-    qoipp::bytes_view{encoded.data(), encoded.size()},
-    decoded,
-    qoipp::byte_buffer{output.data(), output.size()},
-    0);
-if (r.ec != qoipp::error::ok) {
-    // 处理错误；r.size 为失败前已写入 output 的字节数。
-}
-output.resize(static_cast<std::size_t>(r.size));
-```
-
-`decode`、`decode_range` 与 `decode_size` 的 `channels` 参数为 `0` 时使用 header 声明的通道数，为 `3` 或 `4` 时强制输出到该通道数；强制输出不改变描述符中的 `channels`。`desc` 与 `decoded` 保留 header 中的原始通道数。
-
-### 流式编解码
-
-`encode_begin` 与 `decode_begin` 返回可移动、不可复制的流对象。`append` 接受任意切分的输入，`end` 完成收尾并返回累计写出的字节数。以下示例使用公开的 `buffer_sink` 作为固定容量输出：
-
-```cpp
-std::vector<std::uint8_t> buffer(static_cast<std::size_t>(bound.size));
-qoipp::encoder<qoipp::buffer_sink> enc = qoipp::encode_begin(
-    image,
-    qoipp::buffer_sink{qoipp::byte_buffer{buffer.data(), buffer.size()}});
-
-qoipp::error ec = enc.append(pixels.data(), pixels.size());
-if (ec == qoipp::error::ok) {
-    const qoipp::result r = enc.end();
-    if (r.ec == qoipp::error::ok) {
-        buffer.resize(static_cast<std::size_t>(r.size));
-    }
-}
-```
-
-自定义 `Sink` 需要提供 `bool write(const std::uint8_t*, std::size_t) noexcept`，按值保存；库不会以长度为 0 调用 `write`。流对象的最终输出长度由 `end().size` 给出，不要求取回 `Sink`。
-
-### range 接口
-
-`encode_range` 与 `decode_range` 接受输入、输出迭代器对，不提供容器重载：
-
-```cpp
-std::vector<std::uint8_t> range_output(static_cast<std::size_t>(bound.size));
-const qoipp::range_result<std::uint8_t*> r = qoipp::encode_range(
-    image, pixels.data(), pixels.data() + pixels.size(), range_output.data());
-```
-
-输入迭代器必须满足字节输入迭代器要求，输出迭代器必须支持 `*it = std::uint8_t` 与自增。库不主动扩容或分配输出容器；使用 `std::back_inserter` 时，扩容由底层容器负责。
-
-## 行为要点
-
-- 编码与解码接口通过返回值报告错误，不抛出异常；调用方迭代器抛出的异常会继续向调用方传播。
-- 编码输入长度与描述符不符返回 `wrong_size`；输出容量不足返回 `buffer_too_small`；流式 `Sink` 拒绝写入返回 `sink_error`。
-- 解码器校验 header、chunk 载荷完整性、像素总数与 8 字节结束标记；截断输入返回 `truncated`，RUN 超出剩余像素数、结束标记字节错误或结束标记后的多余数据返回 `invalid_data`。
-- 流对象只有 `active`、`finished`、`failed` 与移动后的无效状态；`finished` 后重复 `end` 是幂等的，且不会再次写 `Sink`。
-- 只有原始 `const std::uint8_t*` 与 `std::uint8_t*` 被视为连续存储；`std::vector`、`std::deque` 等容器迭代器走通用迭代器路径，不跨元素使用 `memcpy`。
-- 单遍及其他非随机访问输入迭代器无法在不消耗输入的情况下预知区间长度；流式编码器与 `encode_range` 长度不符时在读取过程中或输入结束后以 `wrong_size` 失败，此前已经写出的输出保留在目标中，若 `Sink` 更早拒绝写入则先返回 `sink_error`。指针与随机访问迭代器在写出前完成长度检查，长度不符的输入不会写出数据。
-- 逻辑字节数使用 `std::uint64_t`，连续缓冲区长度使用 `std::size_t`；在 `SIZE_MAX` 小于 `UINT64_MAX` 的平台上，无法在连续缓冲区中容纳的逻辑尺寸由容量检查返回 `buffer_too_small`。
-
-## 构建与测试
-
-默认构建只编译测试：
-
-```sh
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j
-(cd build && ctest --output-on-failure)
-```
-
-测试覆盖原版 `qoi.h` 差分、手工构造的合法非典型流、错误与优先级、流式切分与生命周期、迭代器约束、编译失败诊断、分配拦截、多翻译单元 ODR、随机输入与随机切分 fuzz。qoypp 测试另外覆盖原版 `qoy.h` 差分与参考实现 ASan 检查、结束标记错误优先级与写入计数、混合类型平面迭代器以及畸形码流 fuzz。
-
-可选检查：
-
-```sh
-bash tests/run_sanitizers.sh
-bash tests/compile_matrix.sh
-QOIPP_FUZZ_ITERATIONS=1000 QOIPP_FUZZ_SEED=0x20261222 ./build/tests/qoipp_test_fuzz
-```
-
-运行前确保 `g++` 与 `clang++` 在 PATH 中；可通过 `QOIPP_GXX` 与 `QOIPP_CLANGXX` 指定编译器路径。
+qoypp 只做纯 YUV 编解码，不包含上游 QOY 的 RGBA 与 YCbCr 相互转换；目标覆盖 4:4:4、4:2:2、4:2:0 采样以及 packed、planar、semi-planar 布局。qoypp 维护独立的码流规范 [docs/qoy420-spec.md](docs/qoy420-spec.md)，块编码算法沿用上游 QOY；当前 4:2:0 码流与上游纯 YCbCr420A 路径逐字节一致。扩展到 4:4:4、4:2:2 与更多布局需要变更和扩展头部元信息，这些扩展码流与上游 QOY 不兼容。当前实现 4:2:0 的 `yuv420p`、`yuva420p` 与 `nv12` 布局；4:4:4、4:2:2 及其余布局见长期规划。
 
 ## 性能基准
 
-通过 `QOIPP_BUILD_BENCHMARKS=ON` 构建基准程序：
+数据在 x86-64（Intel Xeon Platinum 8580）与 AArch64（Arm Cortex-A78AE）上测得：1024×1024 生成图像，GCC 12.2，`-O2`，单线程绑核，25 组样本的中位数。bps 为压缩码流每像素比特数；MP/s 为百万像素每秒（mpps）；相对百分比以各自的 qoipp 或 qoypp 为基准（实现值 / 基准值 × 100%）。bps 越低越好，MP/s 越高越好。上游 `qoi.h`、`qoy.h` 与 qoipp/qoypp 都使用预分配缓冲区，计时不含内存分配；LZ4 使用系统 liblz4（x86-64 1.9.3，AArch64 1.9.4）的 frame API，参数为 64 KiB 块、block linked、无内容校验、level 0，其内部缓冲分配计入计时，压缩输入为同布局的原始像素/平面字节。完整方法与生成代码检查见 [benchmark/README.md](benchmark/README.md)。
+
+复现下表需要 liblz4 开发文件（例如 `apt install liblz4-dev`）；CMake 未找到 LZ4 时不构建 `codec_compare`：
 
 ```sh
 cmake -S . -B build-benchmark -G Ninja -DCMAKE_BUILD_TYPE=Release -DQOIPP_BUILD_TESTS=OFF -DQOIPP_BUILD_BENCHMARKS=ON
 cmake --build build-benchmark -j
-./build-benchmark/benchmark/qoipp_bench --samples 25 --size 1024 --cpu 0 \
-  --paths whole,range,single,chunk1m,chunk64k,chunk4k,chunk1to16 \
-  --report build-benchmark/report.txt --json build-benchmark/results.json
+./build-benchmark/benchmark/codec_compare --size 1024 --samples 25 --cpu 0 \
+  --cases photo_4ch,ui_4ch,gradient_3ch,noise_4ch,alpha_4ch \
+  --qoy-pairs photo:nv12,photo:yuv420p,ui:nv12,gradient:nv12,noise:nv12,alpha:yuva420p \
+  --report build-benchmark/compare.md
 ```
 
-基准以 `third_party/qoi.h` 为参照，采用配对样本、交替测量顺序、95% 置信区间与自动复测。验收路径 `range` 使用设计 5.3 节允许的裸指针迭代器对；`range_vec` 使用 `std::vector` 迭代器作为无阈值诊断项；`whole_e2e` 记录与原版默认分配实现的端到端对比。完整方法、阈值与生成代码检查见 [benchmark/README.md](benchmark/README.md)。
+### x86-64（Intel Xeon Platinum 8580）
 
-同一构建同时产出 qoypp 基准 `qoypp_bench`：
+#### x86-64 QOI
 
-```sh
-./build-benchmark/benchmark/qoypp_bench --samples 25 --size 1024 --cpu 0 \
-  --paths whole,range,single,chunk1m,chunk64k,chunk4k,chunk1to16 \
-  --report build-benchmark/qoypp_report.txt --json build-benchmark/qoypp_results.json
-```
+| 场景 | bps（qoipp / 上游 / LZ4） | 编码 MP/s（qoipp / 上游 / LZ4） | 解码 MP/s（qoipp / 上游 / LZ4） | 上游相对 qoipp（bps / 编码 / 解码） | LZ4 相对 qoipp（bps / 编码 / 解码） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| photo_4ch | 18.010 / 18.010 / 32.002 | 82.51 / 73.69 / 543.02 | 192.77 / 140.24 / 3614.41 | 100.0% / 89.3% / 72.8% | 177.7% / 658.1% / 1875.0% |
+| ui_4ch | 0.195 / 0.195 / 0.289 | 1819.97 / 550.57 / 3399.47 | 2360.62 / 1287.84 / 4126.61 | 100.0% / 30.3% / 54.6% | 148.0% / 186.8% / 174.8% |
+| gradient_3ch | 5.022 / 5.022 / 7.601 | 487.95 / 382.28 / 251.66 | 487.82 / 342.91 / 546.49 | 100.0% / 78.3% / 70.3% | 151.4% / 51.6% / 112.0% |
+| noise_4ch | 39.969 / 39.969 / 32.002 | 505.17 / 260.98 / 750.22 | 404.61 / 293.47 / 3620.81 | 100.0% / 51.7% / 72.5% | 80.1% / 148.5% / 894.9% |
+| alpha_4ch | 22.303 / 22.303 / 29.766 | 197.38 / 141.84 / 189.16 | 193.87 / 150.05 / 1088.57 | 100.0% / 71.9% / 77.4% | 133.5% / 95.8% / 561.5% |
 
-`qoypp_bench` 以 `third_party/qoy.h` 纯 YCbCr420A 预分配路径为参照，覆盖三种布局、噪声/渐变/长 RUN/照片/alpha/奇数尺寸用例、整图/range/流式分块路径以及端到端分配与布局转换开销；方法与阈值见 [benchmark/README.md](benchmark/README.md) 的 qoypp 章节。
+#### x86-64 QOY
 
-生成代码检查：
+| 场景 | bps（qoypp / 上游 / LZ4） | 编码 MP/s（qoypp / 上游 / LZ4） | 解码 MP/s（qoypp / 上游 / LZ4） | 上游相对 qoypp（bps / 编码 / 解码） | LZ4 相对 qoypp（bps / 编码 / 解码） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| photo/nv12 | 5.900 / 5.900 / 11.959 | 393.06 / 180.63 / 1003.60 | 720.67 / 401.19 / 8000.18 | 100.0% / 46.0% / 55.7% | 202.7% / 255.3% / 1110.1% |
+| photo/yuv420p | 5.900 / 5.900 / 11.643 | 376.80 / 180.60 / 639.99 | 688.80 / 401.22 / 3977.06 | 100.0% / 47.9% / 58.2% | 197.3% / 169.9% / 577.4% |
+| ui/nv12 | 0.235 / 0.235 / 0.094 | 2016.79 / 1168.92 / 9220.20 | 7895.67 / 600.28 / 11514.97 | 100.0% / 58.0% / 7.6% | 40.0% / 457.2% / 145.8% |
+| gradient/nv12 | 2.349 / 2.349 / 0.188 | 1348.20 / 1045.49 / 6436.30 | 911.47 / 515.36 / 11566.28 | 100.0% / 77.5% / 56.5% | 8.0% / 477.4% / 1269.0% |
+| noise/nv12 | 13.938 / 13.938 / 12.001 | 534.50 / 261.56 / 1969.73 | 958.75 / 510.91 / 9642.88 | 100.0% / 48.9% / 53.3% | 86.1% / 368.5% / 1005.8% |
+| alpha/yuva420p | 8.817 / 8.817 / 14.038 | 244.11 / 142.29 / 256.53 | 451.16 / 304.38 / 1632.97 | 100.0% / 58.3% / 67.5% | 159.2% / 105.1% / 361.9% |
 
-```sh
-bash benchmark/check_codegen.sh --compiler g++ --opt -O2 --out build-benchmark/codegen
-bash benchmark/check_qoypp_codegen.sh --compiler g++ --opt -O2 --out build-benchmark/codegen-qoypp
-```
+### AArch64（Arm Cortex-A78AE）
 
-## 目录结构
+#### AArch64 QOI
 
-- `include/qoipp.hpp`：公共接口与类型的声明。
-- `include/qoipp-inl.hpp`：具体实现，由 `qoipp.hpp` 在末尾包含。
-- `include/qoypp.hpp`、`include/qoypp-inl.hpp`：QOY 4:2:0 纯 YUV 库的声明与实现。
-- `tests/`：正确性、约束、内存、fuzz 与多翻译单元测试。
-- `benchmark/`：性能基准与生成代码检查。
-- `third_party/qoi.h`：原版 QOI 参考实现，仅用于测试与基准。
-- `third_party/qoy.h`：原版 QOY 参考实现，仅用于测试与基准。
-- `docs/design.md`：接口、状态机、错误语义与验证方案。
-- `docs/qoypp-design.md`、`docs/qoy420-spec.md`：qoypp 设计与 QOY 4:2:0 码流规范。
+| 场景 | bps（qoipp / 上游 / LZ4） | 编码 MP/s（qoipp / 上游 / LZ4） | 解码 MP/s（qoipp / 上游 / LZ4） | 上游相对 qoipp（bps / 编码 / 解码） | LZ4 相对 qoipp（bps / 编码 / 解码） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| photo_4ch | 18.010 / 18.010 / 32.002 | 69.20 / 65.51 / 462.23 | 154.73 / 148.17 / 3152.75 | 100.0% / 94.7% / 95.8% | 177.7% / 668.0% / 2037.5% |
+| ui_4ch | 0.195 / 0.195 / 0.289 | 1225.02 / 244.21 / 2437.44 | 1734.39 / 928.64 / 2332.65 | 100.0% / 19.9% / 53.5% | 148.0% / 199.0% / 134.5% |
+| gradient_3ch | 5.022 / 5.022 / 7.601 | 358.56 / 246.92 / 233.15 | 347.50 / 356.34 / 456.59 | 100.0% / 68.9% / 102.5% | 151.4% / 65.0% / 131.4% |
+| noise_4ch | 39.969 / 39.969 / 32.002 | 325.12 / 206.80 / 716.34 | 358.36 / 282.41 / 3164.18 | 100.0% / 63.6% / 78.8% | 80.1% / 220.3% / 883.0% |
+| alpha_4ch | 22.303 / 22.303 / 29.766 | 153.87 / 118.78 / 143.71 | 169.81 / 163.68 / 874.14 | 100.0% / 77.2% / 96.4% | 133.5% / 93.4% / 514.8% |
 
-## 许可
+#### AArch64 QOY
 
-项目按根目录 [LICENSE](LICENSE) 授权。`third_party/qoi.h` 保留其文件内的 MIT 许可声明。
+| 场景 | bps（qoypp / 上游 / LZ4） | 编码 MP/s（qoypp / 上游 / LZ4） | 解码 MP/s（qoypp / 上游 / LZ4） | 上游相对 qoypp（bps / 编码 / 解码） | LZ4 相对 qoypp（bps / 编码 / 解码） |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| photo/nv12 | 5.900 / 5.900 / 11.959 | 301.37 / 181.80 / 768.87 | 526.46 / 308.93 / 5638.75 | 100.0% / 60.3% / 58.7% | 202.7% / 255.1% / 1071.1% |
+| photo/yuv420p | 5.900 / 5.900 / 11.643 | 290.16 / 181.91 / 514.18 | 563.26 / 309.24 / 3160.36 | 100.0% / 62.7% / 54.9% | 197.3% / 177.2% / 561.1% |
+| ui/nv12 | 0.235 / 0.235 / 0.094 | 1655.01 / 603.43 / 6383.71 | 3754.80 / 643.02 / 6619.51 | 100.0% / 36.5% / 17.1% | 40.0% / 385.7% / 176.3% |
+| gradient/nv12 | 2.349 / 2.349 / 0.188 | 1002.15 / 546.47 / 4636.95 | 696.19 / 540.69 / 3439.21 | 100.0% / 54.5% / 77.7% | 8.0% / 462.7% / 494.0% |
+| noise/nv12 | 13.938 / 13.938 / 12.001 | 334.69 / 208.58 / 1903.73 | 744.11 / 351.06 / 8295.30 | 100.0% / 62.3% / 47.2% | 86.1% / 568.8% / 1114.8% |
+| alpha/yuva420p | 8.817 / 8.817 / 14.038 | 194.02 / 141.24 / 227.98 | 384.75 / 263.76 / 1290.89 | 100.0% / 72.8% / 68.6% | 159.2% / 117.5% / 335.5% |
+
+## 长期规划
+
+- YUV 4:4:4 与 4:2:2 编解码尚未实现；`format` 枚举中的 `yuv422p`、`yuva422p` 与 `yuyv` 是占位值，传入时返回 `invalid_argument`。更多 packed、planar 与 semi-planar 布局属于后续工作。
+
+项目按 [LICENSE](LICENSE) 授权；`third_party/qoi.h` 与 `third_party/qoy.h` 保留各自的 MIT 许可声明。

@@ -77,7 +77,7 @@ bool layout_image_equal(const layout_image& a, const layout_image& b) noexcept;
 
 // Builds the upstream QOY pure YCbCr420A block-interleaved buffer (section 4 of
 // docs/qoy420-spec.md). Three-channel buffers carry four trailing readable bytes
-// so the upstream block copy can overread without leaving the allocation (P1).
+// so the upstream block copy can overread without leaving the allocation.
 std::vector<std::uint8_t> make_reference_blocks(const planar_image& im, bool alpha);
 
 // Layout plane buffers <-> upstream block-interleaved buffer, used by the
