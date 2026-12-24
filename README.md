@@ -74,5 +74,6 @@ cmake --build build-benchmark -j
 ## 长期规划
 
 - YUV 4:4:4 与 4:2:2 编解码尚未实现；`format` 枚举中的 `yuv422p`、`yuva422p` 与 `yuyv` 是占位值，传入时返回 `invalid_argument`。更多 packed、planar 与 semi-planar 布局属于后续工作。
+- [qoi-next-plan.md](qoi-next-plan.md) 研究把 QOI 与 QOY 合并为一个同时覆盖 RGB 和 YUV 的单遍无损格式，并参考 LZ4 的匹配与跳步。该方案基于 QOI 哲学重新设计，与当前 qoipp/qoypp 不是完全兼容的实现，码流尚未定稿。
 
 项目按 [LICENSE](LICENSE) 授权；`third_party/qoi.h` 与 `third_party/qoy.h` 保留各自的 MIT 许可声明。
