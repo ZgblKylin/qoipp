@@ -1,0 +1,150 @@
+=== generated_utc ===
+2026-12-24T15:24:07Z
+=== uname ===
+Linux Desktop-ZgblKylin 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+=== os-release ===
+NAME="Arch Linux"
+PRETTY_NAME="Arch Linux"
+ID=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://archlinux.org/"
+DOCUMENTATION_URL="https://wiki.archlinux.org/"
+SUPPORT_URL="https://bbs.archlinux.org/"
+BUG_REPORT_URL="https://gitlab.archlinux.org/groups/archlinux/-/issues"
+PRIVACY_POLICY_URL="https://terms.archlinux.org/docs/privacy-policy/"
+LOGO=archlinux-logo
+=== lscpu ===
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz
+CPU family:                              6
+Model:                                   158
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                13
+Microcode version:                       0xffffffff
+BogoMIPS:                                7199.99
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm arch_perfmon rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 xsaves vnmi md_clear flush_l1d arch_capabilities
+Virtualization:                          VT-x
+Hypervisor vendor:                       Microsoft
+Virtualization type:                     full
+L1d cache:                               256 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                2 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             KVM: Mitigation: Split huge pages
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT Host state unknown
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Unknown: Dependent on hypervisor status
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Mitigation; TSX disabled
+Vulnerability Vmscape:                   Not affected
+=== topology ===
+CPU CORE SOCKET NODE ONLINE
+  0    0      0    0    yes
+  1    1      0    0    yes
+  2    2      0    0    yes
+  3    3      0    0    yes
+  4    4      0    0    yes
+  5    5      0    0    yes
+  6    6      0    0    yes
+  7    7      0    0    yes
+  8    0      0    0    yes
+  9    1      0    0    yes
+ 10    2      0    0    yes
+ 11    3      0    0    yes
+ 12    4      0    0    yes
+ 13    5      0    0    yes
+ 14    6      0    0    yes
+ 15    7      0    0    yes
+=== online ===
+0-15
+=== memory ===
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       2.4Gi        12Gi       505Mi       1.9Gi        13Gi
+Swap:          4.0Gi          0B       4.0Gi
+MemTotal:       16332656 kB
+MemAvailable:   13847020 kB
+SwapTotal:       4194304 kB
+=== compilers ===
+gcc (GCC) 16.2.1 20260810
+g++ (GCC) 16.2.1 20260810
+GNU ld (GNU Binutils) 2.47
+cmake version 4.5.0
+GNU Make 4.4.1
+=== liblz4 ===
+1.11.1
+lz4 1:1.11.1-1
+-rw-r--r-- 1 root root 44407 Nov 10 18:11 /usr/include/lz4.h
+-rw-r--r-- 1 root root 49346 Nov 10 18:11 /usr/include/lz4frame.h
+-rw-r--r-- 1 root root 18667 Nov 10 18:11 /usr/include/lz4hc.h
+lrwxrwxrwx 1 root root    11 Nov 10 18:11 /usr/lib/liblz4.so -> liblz4.so.1
+c204caad0638a12c9ce80831094ec8fffb34aa57e74307067b08fc9452fc2611  /usr/include/lz4.h
+a4ce7507ce93f7411bde3c9231d83a4b04bac41e74745384622993c442d99c25  /usr/include/lz4frame.h
+66f742909edf3acb467891d740017b330c9ec2ec7ed5774c89a377b31adff6c5  /usr/lib/liblz4.so
+=== cgroup ===
+max 100000
+0-15
+16
+=== affinity ===
+pid 1812684's current affinity list: 0-15
+=== perf ===
+2
+0
+breakpoint
+cpu
+kprobe
+msr
+power
+software
+tracepoint
+uprobe
+perf CLI: not installed
+=== virtualization ===
+wsl
+Linux version 6.18.58.1-microsoft-standard-WSL2 (root@6869314ecc53) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026
+=== frequency ===
+no cpufreq sysfs in WSL
+cpu MHz		: 3599.999
+tsc rdtscp tsc_known_freq avx2 bmi2 erms 
+=== load ===
+1.04 0.60 0.36 2/719 1812724
+ 23:24:08 up 13 days, 11:01,  2 users,  load average: 1.04, 0.60, 0.36
+=== git ===
+fatal: gitfile does not point to a valid repository: /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/.git
+fatal: gitfile does not point to a valid repository: /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/.git
+=== codec_compare binary ===
+37323ff1fbea70b19958f3868c9692c68ae1d25892304c635cfcf7da2c01c3ca  bin/qoi-next-research/build/bench-a/codec_compare
+-rwxrwxrwx 1 root root 227600 Dec 24 23:21 bin/qoi-next-research/build/bench-a/codec_compare
+=== compile flags ===
+C_INCLUDES = -I/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/benchmark -I/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/benchmark/../include -isystem /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/benchmark/../third_party
+
+C_FLAGS = -O3 -DNDEBUG -O2 -DNDEBUG -Wall -Wextra -Wpedantic
+
+CXX_DEFINES = 
+
+CXX_INCLUDES = -I/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/benchmark -I/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/benchmark/../include -isystem /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/benchmark/../third_party
+
+CXX_FLAGS = -O3 -DNDEBUG -O2 -DNDEBUG -Wall -Wextra -Wpedantic
+

@@ -1,0 +1,41 @@
+[env] cpu=1 tsc=3.6000 GHz gcc=g++ 16.2.1 20260810 loadavg=0.73 0.97 1.31 2/703 1825448
+[encode] photo/rgb24              raw=3145728 bpp: direct=15.157 fifo=15.157 none=15.157 idx=0/196608
+[done] photo/rgb24              dec-load=0.73 0.97 1.31 1/703 1825457 enc-load=0.75 0.97 1.31 1/699 1825465
+    memcpy               dec=   4906.8 MP/s (  0.244 cyc/B   0.00 instr/B)  enc=3346.900000 MP/s
+    LZ4                  dec=   4209.5 MP/s (  0.285 cyc/B   0.00 instr/B)  enc=1122.100000 MP/s
+    qoipp                dec=    190.7 MP/s (  6.293 cyc/B  17.93 instr/B)  enc=90.500000 MP/s
+    proto-default        dec=     46.4 MP/s ( 25.875 cyc/B  85.76 instr/B)  enc=39.400000 MP/s
+    fast-scalar-direct   dec=    181.0 MP/s (  6.627 cyc/B  21.47 instr/B)  enc=        -
+    fast-swar-direct     dec=    238.9 MP/s (  5.023 cyc/B  16.92 instr/B)  enc=        -
+    fast-simd-direct     dec=    327.8 MP/s (  3.659 cyc/B  11.45 instr/B)  enc=        -
+    fast-simd-fifo       dec=    648.5 MP/s (  1.850 cyc/B   7.32 instr/B)  enc=        -
+    fast-simd-none       dec=    686.0 MP/s (  1.748 cyc/B   6.83 instr/B)  enc=        -
+    fast-enc-direct      dec=      0.0 MP/s (  0.000 cyc/B  -1.00 instr/B)  enc=310.700000 MP/s
+    fast-enc-none        dec=      0.0 MP/s (  0.000 cyc/B  -1.00 instr/B)  enc=500.200000 MP/s
+[encode] photo/i420               raw=1572864 bpp: direct=7.128 fifo=7.128 none=7.128 idx=0/98304
+[done] photo/i420               dec-load=0.75 0.97 1.31 1/699 1825465 enc-load=0.77 0.97 1.31 1/699 1825465
+    memcpy               dec=  19563.0 MP/s (  0.123 cyc/B   0.00 instr/B)  enc=9070.700000 MP/s
+    LZ4                  dec=   4121.8 MP/s (  0.582 cyc/B   0.74 instr/B)  enc=720.500000 MP/s
+    qoypp                dec=    607.3 MP/s (  3.949 cyc/B  12.58 instr/B)  enc=387.300000 MP/s
+    proto-default        dec=     99.3 MP/s ( 24.165 cyc/B  78.12 instr/B)  enc=80.300000 MP/s
+    fast-scalar-direct   dec=    382.6 MP/s (  6.270 cyc/B  17.24 instr/B)  enc=        -
+    fast-swar-direct     dec=    571.4 MP/s (  4.200 cyc/B  13.20 instr/B)  enc=        -
+    fast-simd-direct     dec=    991.8 MP/s (  2.418 cyc/B   7.05 instr/B)  enc=        -
+    fast-simd-fifo       dec=   2974.7 MP/s (  0.806 cyc/B   2.98 instr/B)  enc=        -
+    fast-simd-none       dec=   3516.4 MP/s (  0.682 cyc/B   2.44 instr/B)  enc=        -
+    fast-enc-direct      dec=      0.0 MP/s (  0.000 cyc/B  -1.00 instr/B)  enc=960.500000 MP/s
+    fast-enc-none        dec=      0.0 MP/s (  0.000 cyc/B  -1.00 instr/B)  enc=2898.200000 MP/s
+[encode] photo/nv12               raw=1572864 bpp: direct=7.128 fifo=7.128 none=7.128 idx=0/98304
+[done] photo/nv12               dec-load=0.77 0.97 1.31 1/699 1825465 enc-load=0.77 0.97 1.31 1/699 1825473
+    memcpy               dec=  20281.9 MP/s (  0.118 cyc/B   0.00 instr/B)  enc=11026.000000 MP/s
+    LZ4                  dec=   6492.7 MP/s (  0.369 cyc/B   0.21 instr/B)  enc=1082.800000 MP/s
+    qoypp                dec=    592.8 MP/s (  4.048 cyc/B  11.92 instr/B)  enc=398.600000 MP/s
+    proto-default        dec=    100.8 MP/s ( 23.799 cyc/B  77.45 instr/B)  enc=83.200000 MP/s
+    fast-scalar-direct   dec=    412.2 MP/s (  5.793 cyc/B  17.49 instr/B)  enc=        -
+    fast-swar-direct     dec=    596.2 MP/s (  4.024 cyc/B  13.27 instr/B)  enc=        -
+    fast-simd-direct     dec=    954.9 MP/s (  2.512 cyc/B   7.09 instr/B)  enc=        -
+    fast-simd-fifo       dec=   2470.7 MP/s (  0.971 cyc/B   3.03 instr/B)  enc=        -
+    fast-simd-none       dec=   3535.3 MP/s (  0.678 cyc/B   2.49 instr/B)  enc=        -
+    fast-enc-direct      dec=      0.0 MP/s (  0.000 cyc/B  -1.00 instr/B)  enc=914.700000 MP/s
+    fast-enc-none        dec=      0.0 MP/s (  0.000 cyc/B  -1.00 instr/B)  enc=3075.000000 MP/s
+[written] research/qoi-next/fastpath/results/bench_o2_sse2_photo_repeat.json (3 scenarios, loadavg 0.73 0.97 1.31 2/703 1825448 -> 0.77 0.97 1.31 1/699 1825473)

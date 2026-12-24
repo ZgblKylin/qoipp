@@ -1,0 +1,36 @@
+qoi_next_bench: scenarios=16 samples=25 warmup=3 cpu=0 suite=core
+perf: cycles=4 instructions=6 branches=7 branch_misses=8
+[core] gen/photo/rgb24                ops=24
+       proto-default bps=15.157 enc=34.3 MP/s dec=41.0 MP/s cycles/B(enc,dec)=39.270,32.835
+[core] gen/ui/rgb24                   ops=24
+       proto-default bps=2.440 enc=51.2 MP/s dec=77.7 MP/s cycles/B(enc,dec)=25.174,16.968
+[core] gen/gradient/rgb24             ops=24
+       proto-default bps=5.413 enc=35.7 MP/s dec=49.6 MP/s cycles/B(enc,dec)=36.245,26.991
+[core] gen/noise/rgb24                ops=24
+       proto-default bps=25.500 enc=40.5 MP/s dec=61.9 MP/s cycles/B(enc,dec)=33.389,21.239
+[core] gen/alpha/rgba32               ops=24
+       proto-default bps=12.628 enc=23.2 MP/s dec=29.6 MP/s cycles/B(enc,dec)=43.247,34.164
+[core] gen/noise/i420                 ops=28
+       proto-default bps=12.750 enc=87.5 MP/s dec=156.0 MP/s cycles/B(enc,dec)=31.015,17.818
+[core] gen/noise/nv12                 ops=28
+       proto-default bps=12.750 enc=88.8 MP/s dec=138.0 MP/s cycles/B(enc,dec)=30.154,17.174
+[core] gen/gradient/i420              ops=28
+       proto-default bps=1.942 enc=93.3 MP/s dec=106.6 MP/s cycles/B(enc,dec)=28.620,21.025
+[core] gen/gradient/nv12              ops=28
+       proto-default bps=1.942 enc=95.7 MP/s dec=131.0 MP/s cycles/B(enc,dec)=28.253,20.398
+[core] gen/ui/i420                    ops=28
+       proto-default bps=0.964 enc=109.9 MP/s dec=172.5 MP/s cycles/B(enc,dec)=22.992,15.528
+[core] gen/ui/nv12                    ops=28
+       proto-default bps=0.964 enc=116.1 MP/s dec=169.7 MP/s cycles/B(enc,dec)=23.071,13.721
+[core] gen/photo/i420                 ops=28
+       proto-default bps=7.128 enc=75.4 MP/s dec=87.3 MP/s cycles/B(enc,dec)=37.126,30.330
+[core] gen/photo/nv12                 ops=28
+       proto-default bps=7.128 enc=70.0 MP/s dec=87.0 MP/s cycles/B(enc,dec)=38.390,31.525
+[core] gen/alpha/i420                 ops=28
+       proto-default bps=7.128 enc=68.0 MP/s dec=84.5 MP/s cycles/B(enc,dec)=38.673,29.667
+[core] gen/alpha/nv12                 ops=28
+       proto-default bps=7.128 enc=72.6 MP/s dec=88.4 MP/s cycles/B(enc,dec)=36.777,29.287
+[core] gen/alpha/yuva420p             ops=28
+       proto-default bps=10.209 enc=46.4 MP/s dec=56.8 MP/s cycles/B(enc,dec)=33.536,28.743
+wrote research/qoi-next/bench/results/core_gen.json
+loadavg start=1.74 1.06 0.65 2/724 1816386 end=1.34 1.63 1.18 2/701 1818830

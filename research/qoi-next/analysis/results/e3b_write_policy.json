@@ -1,0 +1,2077 @@
+{
+  "experiment": "E3b",
+  "title": "字典写入策略诊断：仅 DIFF/RAW miss 写入 vs 所有完整块写入（direct_fmix、FIFO）",
+  "images": [
+    {
+      "id": "gen/rgb/photo_4ch",
+      "label": "photo_4ch",
+      "source": "generated",
+      "family": "rgba32",
+      "content": "photo",
+      "layout": "interleaved RGBA",
+      "width": 1024,
+      "height": 1024,
+      "pixels": 1048576,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 15.6867676,
+            "bytes_total": 2056096,
+            "modes": {
+              "RUN": 64512,
+              "INDEX": 48,
+              "DIFF2": 976,
+              "DIFF4": 169460,
+              "RAW": 27148
+            },
+            "lookups": 197632,
+            "hits": 48,
+            "hit_rate": 0.000242875648,
+            "index_share": 0.000183105469,
+            "dictionary_writes": 197584,
+            "overwrites": 197520,
+            "collisions": 197520,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 196609
+          },
+          "write_all": {
+            "bpp": 15.65802,
+            "bytes_total": 2052328,
+            "modes": {
+              "RUN": 64512,
+              "INDEX": 990,
+              "DIFF2": 34,
+              "DIFF4": 169460,
+              "RAW": 27148
+            },
+            "lookups": 197632,
+            "hits": 990,
+            "hit_rate": 0.00500931023,
+            "index_share": 0.00377655029,
+            "dictionary_writes": 262144,
+            "overwrites": 199464,
+            "collisions": 199464,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 196609,
+            "run_writes": 64512,
+            "hit_rewrites": 990,
+            "miss_writes": 196642
+          },
+          "delta_bpp": -0.0287475586,
+          "delta_hits": 942,
+          "delta_hit_rate": 0.00476643459
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 15.6882324,
+            "bytes_total": 2056288,
+            "modes": {
+              "RUN": 64512,
+              "INDEX": 0,
+              "DIFF2": 1024,
+              "DIFF4": 169460,
+              "RAW": 27148
+            },
+            "lookups": 197632,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 197632,
+            "overwrites": 197568,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 196609
+          },
+          "write_all": {
+            "bpp": 15.6570129,
+            "bytes_total": 2052196,
+            "modes": {
+              "RUN": 64512,
+              "INDEX": 1023,
+              "DIFF2": 1,
+              "DIFF4": 169460,
+              "RAW": 27148
+            },
+            "lookups": 197632,
+            "hits": 1023,
+            "hit_rate": 0.00517628724,
+            "index_share": 0.0039024353,
+            "dictionary_writes": 262144,
+            "overwrites": 262080,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 196609,
+            "run_writes": 64512,
+            "hit_rewrites": 1023,
+            "miss_writes": 196609
+          },
+          "delta_bpp": -0.0312194824,
+          "delta_hits": 1023,
+          "delta_hit_rate": 0.00517628724
+        }
+      }
+    },
+    {
+      "id": "gen/rgb/photo_3ch",
+      "label": "photo_3ch",
+      "source": "generated",
+      "family": "rgb24",
+      "content": "photo",
+      "layout": "interleaved RGB",
+      "width": 1024,
+      "height": 1024,
+      "pixels": 1048576,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 15.1569824,
+            "bytes_total": 1986656,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 169460,
+              "RAW": 27148
+            },
+            "lookups": 196608,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 196608,
+            "overwrites": 196544,
+            "collisions": 196544,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 196608
+          },
+          "write_all": {
+            "bpp": 15.1569824,
+            "bytes_total": 1986656,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 169460,
+              "RAW": 27148
+            },
+            "lookups": 196608,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 196608,
+            "overwrites": 196544,
+            "collisions": 196544,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 196608,
+            "run_writes": 0,
+            "hit_rewrites": 0,
+            "miss_writes": 196608
+          },
+          "delta_bpp": 0,
+          "delta_hits": 0,
+          "delta_hit_rate": 0
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 15.1569824,
+            "bytes_total": 1986656,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 169460,
+              "RAW": 27148
+            },
+            "lookups": 196608,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 196608,
+            "overwrites": 196544,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 196608
+          },
+          "write_all": {
+            "bpp": 15.1569824,
+            "bytes_total": 1986656,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 169460,
+              "RAW": 27148
+            },
+            "lookups": 196608,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 196608,
+            "overwrites": 196544,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 196608,
+            "run_writes": 0,
+            "hit_rewrites": 0,
+            "miss_writes": 196608
+          },
+          "delta_bpp": 0,
+          "delta_hits": 0,
+          "delta_hit_rate": 0
+        }
+      }
+    },
+    {
+      "id": "gen/rgb/ui_4ch",
+      "label": "ui_4ch",
+      "source": "generated",
+      "family": "rgba32",
+      "content": "ui",
+      "layout": "interleaved RGBA",
+      "width": 1024,
+      "height": 1024,
+      "pixels": 1048576,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 2.15878296,
+            "bytes_total": 282956,
+            "modes": {
+              "RUN": 244344,
+              "INDEX": 15721,
+              "DIFF2": 977,
+              "DIFF4": 91,
+              "RAW": 1011
+            },
+            "lookups": 17800,
+            "hits": 15721,
+            "hit_rate": 0.883202247,
+            "index_share": 0.0599708557,
+            "dictionary_writes": 2079,
+            "overwrites": 2054,
+            "collisions": 2054,
+            "final_occupied_slots": 25,
+            "distinct_inserted_contents": 32
+          },
+          "write_all": {
+            "bpp": 2.16903687,
+            "bytes_total": 284300,
+            "modes": {
+              "RUN": 244344,
+              "INDEX": 15637,
+              "DIFF2": 977,
+              "DIFF4": 91,
+              "RAW": 1095
+            },
+            "lookups": 17800,
+            "hits": 15637,
+            "hit_rate": 0.878483146,
+            "index_share": 0.0596504211,
+            "dictionary_writes": 262144,
+            "overwrites": 28726,
+            "collisions": 28726,
+            "final_occupied_slots": 29,
+            "distinct_inserted_contents": 37,
+            "run_writes": 244344,
+            "hit_rewrites": 15637,
+            "miss_writes": 2163
+          },
+          "delta_bpp": 0.0102539062,
+          "delta_hits": -84,
+          "delta_hit_rate": -0.00471910112
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 2.00369263,
+            "bytes_total": 262628,
+            "modes": {
+              "RUN": 244344,
+              "INDEX": 17768,
+              "DIFF2": 1,
+              "DIFF4": 2,
+              "RAW": 29
+            },
+            "lookups": 17800,
+            "hits": 17768,
+            "hit_rate": 0.998202247,
+            "index_share": 0.067779541,
+            "dictionary_writes": 32,
+            "overwrites": 0,
+            "collisions": 0,
+            "final_occupied_slots": 32,
+            "distinct_inserted_contents": 32
+          },
+          "write_all": {
+            "bpp": 2.38296509,
+            "bytes_total": 312340,
+            "modes": {
+              "RUN": 244344,
+              "INDEX": 14648,
+              "DIFF2": 1,
+              "DIFF4": 28,
+              "RAW": 3123
+            },
+            "lookups": 17800,
+            "hits": 14648,
+            "hit_rate": 0.822921348,
+            "index_share": 0.0558776855,
+            "dictionary_writes": 262144,
+            "overwrites": 262080,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 37,
+            "run_writes": 244344,
+            "hit_rewrites": 14648,
+            "miss_writes": 3152
+          },
+          "delta_bpp": 0.379272461,
+          "delta_hits": -3120,
+          "delta_hit_rate": -0.175280899
+        }
+      }
+    },
+    {
+      "id": "gen/rgb/ui_3ch",
+      "label": "ui_3ch",
+      "source": "generated",
+      "family": "rgb24",
+      "content": "ui",
+      "layout": "interleaved RGB",
+      "width": 1024,
+      "height": 1024,
+      "pixels": 1048576,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 1.51507568,
+            "bytes_total": 198584,
+            "modes": {
+              "RUN": 179832,
+              "INDEX": 16649,
+              "DIFF2": 0,
+              "DIFF4": 7,
+              "RAW": 120
+            },
+            "lookups": 16776,
+            "hits": 16649,
+            "hit_rate": 0.992429661,
+            "index_share": 0.084681193,
+            "dictionary_writes": 127,
+            "overwrites": 102,
+            "collisions": 102,
+            "final_occupied_slots": 25,
+            "distinct_inserted_contents": 31
+          },
+          "write_all": {
+            "bpp": 1.51507568,
+            "bytes_total": 198584,
+            "modes": {
+              "RUN": 179832,
+              "INDEX": 16649,
+              "DIFF2": 0,
+              "DIFF4": 7,
+              "RAW": 120
+            },
+            "lookups": 16776,
+            "hits": 16649,
+            "hit_rate": 0.992429661,
+            "index_share": 0.084681193,
+            "dictionary_writes": 196608,
+            "overwrites": 134,
+            "collisions": 134,
+            "final_occupied_slots": 29,
+            "distinct_inserted_contents": 36,
+            "run_writes": 179832,
+            "hit_rewrites": 16649,
+            "miss_writes": 127
+          },
+          "delta_bpp": 0,
+          "delta_hits": 0,
+          "delta_hit_rate": 0
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 1.50366211,
+            "bytes_total": 197088,
+            "modes": {
+              "RUN": 179832,
+              "INDEX": 16745,
+              "DIFF2": 0,
+              "DIFF4": 2,
+              "RAW": 29
+            },
+            "lookups": 16776,
+            "hits": 16745,
+            "hit_rate": 0.998152122,
+            "index_share": 0.0851694743,
+            "dictionary_writes": 31,
+            "overwrites": 0,
+            "collisions": 0,
+            "final_occupied_slots": 31,
+            "distinct_inserted_contents": 31
+          },
+          "write_all": {
+            "bpp": 1.8770752,
+            "bytes_total": 246032,
+            "modes": {
+              "RUN": 179832,
+              "INDEX": 13673,
+              "DIFF2": 0,
+              "DIFF4": 28,
+              "RAW": 3075
+            },
+            "lookups": 16776,
+            "hits": 13673,
+            "hit_rate": 0.815033381,
+            "index_share": 0.0695444743,
+            "dictionary_writes": 196608,
+            "overwrites": 196544,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 36,
+            "run_writes": 179832,
+            "hit_rewrites": 13673,
+            "miss_writes": 3103
+          },
+          "delta_bpp": 0.373413086,
+          "delta_hits": -3072,
+          "delta_hit_rate": -0.183118741
+        }
+      }
+    },
+    {
+      "id": "gen/rgb/gradient_3ch",
+      "label": "gradient_3ch",
+      "source": "generated",
+      "family": "rgb24",
+      "content": "gradient",
+      "layout": "interleaved RGB",
+      "width": 1024,
+      "height": 1024,
+      "pixels": 1048576,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 5.42819214,
+            "bytes_total": 711484,
+            "modes": {
+              "RUN": 64515,
+              "INDEX": 8975,
+              "DIFF2": 121189,
+              "DIFF4": 93,
+              "RAW": 1836
+            },
+            "lookups": 132093,
+            "hits": 8975,
+            "hit_rate": 0.0679445542,
+            "index_share": 0.0456492106,
+            "dictionary_writes": 123118,
+            "overwrites": 123054,
+            "collisions": 123054,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 2351
+          },
+          "write_all": {
+            "bpp": 5.35128784,
+            "bytes_total": 701404,
+            "modes": {
+              "RUN": 64515,
+              "INDEX": 9605,
+              "DIFF2": 121211,
+              "DIFF4": 60,
+              "RAW": 1217
+            },
+            "lookups": 132093,
+            "hits": 9605,
+            "hit_rate": 0.0727139213,
+            "index_share": 0.0488535563,
+            "dictionary_writes": 196608,
+            "overwrites": 124466,
+            "collisions": 124466,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 2352,
+            "run_writes": 64515,
+            "hit_rewrites": 9605,
+            "miss_writes": 122488
+          },
+          "delta_bpp": -0.0769042969,
+          "delta_hits": 630,
+          "delta_hit_rate": 0.00476936704
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 5.71032715,
+            "bytes_total": 748464,
+            "modes": {
+              "RUN": 64515,
+              "INDEX": 0,
+              "DIFF2": 130072,
+              "DIFF4": 96,
+              "RAW": 1925
+            },
+            "lookups": 132093,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 132093,
+            "overwrites": 132029,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 2351
+          },
+          "write_all": {
+            "bpp": 5.61975098,
+            "bytes_total": 736592,
+            "modes": {
+              "RUN": 64515,
+              "INDEX": 766,
+              "DIFF2": 130064,
+              "DIFF4": 60,
+              "RAW": 1203
+            },
+            "lookups": 132093,
+            "hits": 766,
+            "hit_rate": 0.00579894468,
+            "index_share": 0.00389607747,
+            "dictionary_writes": 196608,
+            "overwrites": 196544,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 2352,
+            "run_writes": 64515,
+            "hit_rewrites": 766,
+            "miss_writes": 131327
+          },
+          "delta_bpp": -0.0905761719,
+          "delta_hits": 766,
+          "delta_hit_rate": 0.00579894468
+        }
+      }
+    },
+    {
+      "id": "gen/rgb/noise_4ch",
+      "label": "noise_4ch",
+      "source": "generated",
+      "family": "rgba32",
+      "content": "noise",
+      "layout": "interleaved RGBA",
+      "width": 1024,
+      "height": 1024,
+      "pixels": 1048576,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 34,
+            "bytes_total": 4456448,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 0,
+              "RAW": 262144
+            },
+            "lookups": 262144,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 262144,
+            "overwrites": 262080,
+            "collisions": 262080,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 262144
+          },
+          "write_all": {
+            "bpp": 34,
+            "bytes_total": 4456448,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 0,
+              "RAW": 262144
+            },
+            "lookups": 262144,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 262144,
+            "overwrites": 262080,
+            "collisions": 262080,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 262144,
+            "run_writes": 0,
+            "hit_rewrites": 0,
+            "miss_writes": 262144
+          },
+          "delta_bpp": 0,
+          "delta_hits": 0,
+          "delta_hit_rate": 0
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 34,
+            "bytes_total": 4456448,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 0,
+              "RAW": 262144
+            },
+            "lookups": 262144,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 262144,
+            "overwrites": 262080,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 262144
+          },
+          "write_all": {
+            "bpp": 34,
+            "bytes_total": 4456448,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 0,
+              "RAW": 262144
+            },
+            "lookups": 262144,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 262144,
+            "overwrites": 262080,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 262144,
+            "run_writes": 0,
+            "hit_rewrites": 0,
+            "miss_writes": 262144
+          },
+          "delta_bpp": 0,
+          "delta_hits": 0,
+          "delta_hit_rate": 0
+        }
+      }
+    },
+    {
+      "id": "gen/rgb/noise_3ch",
+      "label": "noise_3ch",
+      "source": "generated",
+      "family": "rgb24",
+      "content": "noise",
+      "layout": "interleaved RGB",
+      "width": 1024,
+      "height": 1024,
+      "pixels": 1048576,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 25.5,
+            "bytes_total": 3342336,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 0,
+              "RAW": 196608
+            },
+            "lookups": 196608,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 196608,
+            "overwrites": 196544,
+            "collisions": 196544,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 196608
+          },
+          "write_all": {
+            "bpp": 25.5,
+            "bytes_total": 3342336,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 0,
+              "RAW": 196608
+            },
+            "lookups": 196608,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 196608,
+            "overwrites": 196544,
+            "collisions": 196544,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 196608,
+            "run_writes": 0,
+            "hit_rewrites": 0,
+            "miss_writes": 196608
+          },
+          "delta_bpp": 0,
+          "delta_hits": 0,
+          "delta_hit_rate": 0
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 25.5,
+            "bytes_total": 3342336,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 0,
+              "RAW": 196608
+            },
+            "lookups": 196608,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 196608,
+            "overwrites": 196544,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 196608
+          },
+          "write_all": {
+            "bpp": 25.5,
+            "bytes_total": 3342336,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 0,
+              "RAW": 196608
+            },
+            "lookups": 196608,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 196608,
+            "overwrites": 196544,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 196608,
+            "run_writes": 0,
+            "hit_rewrites": 0,
+            "miss_writes": 196608
+          },
+          "delta_bpp": 0,
+          "delta_hits": 0,
+          "delta_hit_rate": 0
+        }
+      }
+    },
+    {
+      "id": "gen/rgb/alpha_4ch",
+      "label": "alpha_4ch",
+      "source": "generated",
+      "family": "rgba32",
+      "content": "alpha",
+      "layout": "interleaved RGBA",
+      "width": 1024,
+      "height": 1024,
+      "pixels": 1048576,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 12.6322021,
+            "bytes_total": 1655728,
+            "modes": {
+              "RUN": 5709,
+              "INDEX": 656,
+              "DIFF2": 213730,
+              "DIFF4": 16765,
+              "RAW": 25284
+            },
+            "lookups": 256435,
+            "hits": 656,
+            "hit_rate": 0.00255815314,
+            "index_share": 0.00250244141,
+            "dictionary_writes": 255779,
+            "overwrites": 255715,
+            "collisions": 255715,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 84206
+          },
+          "write_all": {
+            "bpp": 12.6180725,
+            "bytes_total": 1653876,
+            "modes": {
+              "RUN": 5709,
+              "INDEX": 790,
+              "DIFF2": 213705,
+              "DIFF4": 16766,
+              "RAW": 25174
+            },
+            "lookups": 256435,
+            "hits": 790,
+            "hit_rate": 0.00308070271,
+            "index_share": 0.00301361084,
+            "dictionary_writes": 262144,
+            "overwrites": 259494,
+            "collisions": 259494,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 84218,
+            "run_writes": 5709,
+            "hit_rewrites": 790,
+            "miss_writes": 255645
+          },
+          "delta_bpp": -0.0141296387,
+          "delta_hits": 134,
+          "delta_hit_rate": 0.000522549574
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 12.6568298,
+            "bytes_total": 1658956,
+            "modes": {
+              "RUN": 5709,
+              "INDEX": 271,
+              "DIFF2": 213965,
+              "DIFF4": 16779,
+              "RAW": 25420
+            },
+            "lookups": 256435,
+            "hits": 271,
+            "hit_rate": 0.00105679802,
+            "index_share": 0.00103378296,
+            "dictionary_writes": 256164,
+            "overwrites": 256100,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 84206
+          },
+          "write_all": {
+            "bpp": 12.6311646,
+            "bytes_total": 1655592,
+            "modes": {
+              "RUN": 5709,
+              "INDEX": 488,
+              "DIFF2": 213956,
+              "DIFF4": 16779,
+              "RAW": 25212
+            },
+            "lookups": 256435,
+            "hits": 488,
+            "hit_rate": 0.00190301636,
+            "index_share": 0.00186157227,
+            "dictionary_writes": 262144,
+            "overwrites": 262080,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 84218,
+            "run_writes": 5709,
+            "hit_rewrites": 488,
+            "miss_writes": 255947
+          },
+          "delta_bpp": -0.0256652832,
+          "delta_hits": 217,
+          "delta_hit_rate": 0.00084621834
+        }
+      }
+    },
+    {
+      "id": "gen/yuv420/noise",
+      "label": "noise",
+      "source": "generated",
+      "family": "i420",
+      "content": "noise",
+      "layout": "planar I420",
+      "width": 1024,
+      "height": 1024,
+      "pixels": 1048576,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 12.75,
+            "bytes_total": 1671168,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 0,
+              "RAW": 98304
+            },
+            "lookups": 98304,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 98304,
+            "overwrites": 98240,
+            "collisions": 98240,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 98304
+          },
+          "write_all": {
+            "bpp": 12.75,
+            "bytes_total": 1671168,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 0,
+              "RAW": 98304
+            },
+            "lookups": 98304,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 98304,
+            "overwrites": 98240,
+            "collisions": 98240,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 98304,
+            "run_writes": 0,
+            "hit_rewrites": 0,
+            "miss_writes": 98304
+          },
+          "delta_bpp": 0,
+          "delta_hits": 0,
+          "delta_hit_rate": 0
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 12.75,
+            "bytes_total": 1671168,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 0,
+              "RAW": 98304
+            },
+            "lookups": 98304,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 98304,
+            "overwrites": 98240,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 98304
+          },
+          "write_all": {
+            "bpp": 12.75,
+            "bytes_total": 1671168,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 0,
+              "DIFF4": 0,
+              "RAW": 98304
+            },
+            "lookups": 98304,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 98304,
+            "overwrites": 98240,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 98304,
+            "run_writes": 0,
+            "hit_rewrites": 0,
+            "miss_writes": 98304
+          },
+          "delta_bpp": 0,
+          "delta_hits": 0,
+          "delta_hit_rate": 0
+        }
+      }
+    },
+    {
+      "id": "gen/yuv420/gradient",
+      "label": "gradient",
+      "source": "generated",
+      "family": "i420",
+      "content": "gradient",
+      "layout": "planar I420",
+      "width": 1024,
+      "height": 1024,
+      "pixels": 1048576,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 1.94543457,
+            "bytes_total": 254992,
+            "modes": {
+              "RUN": 31744,
+              "INDEX": 29706,
+              "DIFF2": 36062,
+              "DIFF4": 29,
+              "RAW": 763
+            },
+            "lookups": 66560,
+            "hits": 29706,
+            "hit_rate": 0.446304087,
+            "index_share": 0.302185059,
+            "dictionary_writes": 36854,
+            "overwrites": 36790,
+            "collisions": 36790,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 1517
+          },
+          "write_all": {
+            "bpp": 1.91723633,
+            "bytes_total": 251296,
+            "modes": {
+              "RUN": 31744,
+              "INDEX": 29937,
+              "DIFF2": 36062,
+              "DIFF4": 29,
+              "RAW": 532
+            },
+            "lookups": 66560,
+            "hits": 29937,
+            "hit_rate": 0.449774639,
+            "index_share": 0.304534912,
+            "dictionary_writes": 98304,
+            "overwrites": 36948,
+            "collisions": 36948,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 1517,
+            "run_writes": 31744,
+            "hit_rewrites": 29937,
+            "miss_writes": 36623
+          },
+          "delta_bpp": -0.0281982422,
+          "delta_hits": 231,
+          "delta_hit_rate": 0.00347055288
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 2.20394897,
+            "bytes_total": 288876,
+            "modes": {
+              "RUN": 31744,
+              "INDEX": 22400,
+              "DIFF2": 42975,
+              "DIFF4": 36,
+              "RAW": 1149
+            },
+            "lookups": 66560,
+            "hits": 22400,
+            "hit_rate": 0.336538462,
+            "index_share": 0.227864583,
+            "dictionary_writes": 44160,
+            "overwrites": 44096,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 1517
+          },
+          "write_all": {
+            "bpp": 2.14157104,
+            "bytes_total": 280700,
+            "modes": {
+              "RUN": 31744,
+              "INDEX": 22911,
+              "DIFF2": 42975,
+              "DIFF4": 36,
+              "RAW": 638
+            },
+            "lookups": 66560,
+            "hits": 22911,
+            "hit_rate": 0.344215745,
+            "index_share": 0.233062744,
+            "dictionary_writes": 98304,
+            "overwrites": 98240,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 1517,
+            "run_writes": 31744,
+            "hit_rewrites": 22911,
+            "miss_writes": 43649
+          },
+          "delta_bpp": -0.0623779297,
+          "delta_hits": 511,
+          "delta_hit_rate": 0.00767728365
+        }
+      }
+    },
+    {
+      "id": "gen/yuv420/ui",
+      "label": "ui",
+      "source": "generated",
+      "family": "i420",
+      "content": "ui",
+      "layout": "planar I420",
+      "width": 1024,
+      "height": 1024,
+      "pixels": 1048576,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 0.792205811,
+            "bytes_total": 103836,
+            "modes": {
+              "RUN": 83210,
+              "INDEX": 14692,
+              "DIFF2": 1,
+              "DIFF4": 111,
+              "RAW": 290
+            },
+            "lookups": 15094,
+            "hits": 14692,
+            "hit_rate": 0.973366901,
+            "index_share": 0.149454753,
+            "dictionary_writes": 402,
+            "overwrites": 373,
+            "collisions": 373,
+            "final_occupied_slots": 29,
+            "distinct_inserted_contents": 39
+          },
+          "write_all": {
+            "bpp": 0.806427002,
+            "bytes_total": 105700,
+            "modes": {
+              "RUN": 83210,
+              "INDEX": 14528,
+              "DIFF2": 5,
+              "DIFF4": 200,
+              "RAW": 361
+            },
+            "lookups": 15094,
+            "hits": 14528,
+            "hit_rate": 0.962501656,
+            "index_share": 0.147786458,
+            "dictionary_writes": 98304,
+            "overwrites": 706,
+            "collisions": 706,
+            "final_occupied_slots": 33,
+            "distinct_inserted_contents": 49,
+            "run_writes": 83210,
+            "hit_rewrites": 14528,
+            "miss_writes": 566
+          },
+          "delta_bpp": 0.0142211914,
+          "delta_hits": -164,
+          "delta_hit_rate": -0.0108652445
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 0.754058838,
+            "bytes_total": 98836,
+            "modes": {
+              "RUN": 83210,
+              "INDEX": 15055,
+              "DIFF2": 1,
+              "DIFF4": 10,
+              "RAW": 28
+            },
+            "lookups": 15094,
+            "hits": 15055,
+            "hit_rate": 0.997416192,
+            "index_share": 0.15314738,
+            "dictionary_writes": 39,
+            "overwrites": 0,
+            "collisions": 0,
+            "final_occupied_slots": 39,
+            "distinct_inserted_contents": 39
+          },
+          "write_all": {
+            "bpp": 1.19970703,
+            "bytes_total": 157248,
+            "modes": {
+              "RUN": 83210,
+              "INDEX": 10851,
+              "DIFF2": 72,
+              "DIFF4": 1010,
+              "RAW": 3161
+            },
+            "lookups": 15094,
+            "hits": 10851,
+            "hit_rate": 0.718894925,
+            "index_share": 0.11038208,
+            "dictionary_writes": 98304,
+            "overwrites": 98240,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 49,
+            "run_writes": 83210,
+            "hit_rewrites": 10851,
+            "miss_writes": 4243
+          },
+          "delta_bpp": 0.445648193,
+          "delta_hits": -4204,
+          "delta_hit_rate": -0.278521267
+        }
+      }
+    },
+    {
+      "id": "gen/yuv420/photo",
+      "label": "photo",
+      "source": "generated",
+      "family": "i420",
+      "content": "photo",
+      "layout": "planar I420",
+      "width": 1024,
+      "height": 1024,
+      "pixels": 1048576,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 7.12799072,
+            "bytes_total": 934280,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 264,
+              "DIFF4": 91715,
+              "RAW": 6325
+            },
+            "lookups": 98304,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 98304,
+            "overwrites": 98240,
+            "collisions": 98240,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 98304
+          },
+          "write_all": {
+            "bpp": 7.12799072,
+            "bytes_total": 934280,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 264,
+              "DIFF4": 91715,
+              "RAW": 6325
+            },
+            "lookups": 98304,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 98304,
+            "overwrites": 98240,
+            "collisions": 98240,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 98304,
+            "run_writes": 0,
+            "hit_rewrites": 0,
+            "miss_writes": 98304
+          },
+          "delta_bpp": 0,
+          "delta_hits": 0,
+          "delta_hit_rate": 0
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 7.12799072,
+            "bytes_total": 934280,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 264,
+              "DIFF4": 91715,
+              "RAW": 6325
+            },
+            "lookups": 98304,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 98304,
+            "overwrites": 98240,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 98304
+          },
+          "write_all": {
+            "bpp": 7.12799072,
+            "bytes_total": 934280,
+            "modes": {
+              "RUN": 0,
+              "INDEX": 0,
+              "DIFF2": 264,
+              "DIFF4": 91715,
+              "RAW": 6325
+            },
+            "lookups": 98304,
+            "hits": 0,
+            "hit_rate": 0,
+            "index_share": 0,
+            "dictionary_writes": 98304,
+            "overwrites": 98240,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 98304,
+            "run_writes": 0,
+            "hit_rewrites": 0,
+            "miss_writes": 98304
+          },
+          "delta_bpp": 0,
+          "delta_hits": 0,
+          "delta_hit_rate": 0
+        }
+      }
+    },
+    {
+      "id": "gen/yuv420/alpha",
+      "label": "alpha",
+      "source": "generated",
+      "family": "yuva420p",
+      "content": "alpha",
+      "layout": "planar YUVA420P",
+      "width": 1024,
+      "height": 1024,
+      "pixels": 1048576,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 10.2066956,
+            "bytes_total": 1337812,
+            "modes": {
+              "RUN": 20223,
+              "INDEX": 1857,
+              "DIFF2": 25367,
+              "DIFF4": 98723,
+              "RAW": 17670
+            },
+            "lookups": 143617,
+            "hits": 1857,
+            "hit_rate": 0.0129302241,
+            "index_share": 0.0113342285,
+            "dictionary_writes": 141760,
+            "overwrites": 141696,
+            "collisions": 141696,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 135939
+          },
+          "write_all": {
+            "bpp": 10.2036133,
+            "bytes_total": 1337408,
+            "modes": {
+              "RUN": 20223,
+              "INDEX": 1916,
+              "DIFF2": 25322,
+              "DIFF4": 98723,
+              "RAW": 17656
+            },
+            "lookups": 143617,
+            "hits": 1916,
+            "hit_rate": 0.013341039,
+            "index_share": 0.0116943359,
+            "dictionary_writes": 163840,
+            "overwrites": 142553,
+            "collisions": 142553,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 135942,
+            "run_writes": 20223,
+            "hit_rewrites": 1916,
+            "miss_writes": 141701
+          },
+          "delta_bpp": -0.00308227539,
+          "delta_hits": 59,
+          "delta_hit_rate": 0.000410814876
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 10.2095642,
+            "bytes_total": 1338188,
+            "modes": {
+              "RUN": 20223,
+              "INDEX": 1831,
+              "DIFF2": 25369,
+              "DIFF4": 98725,
+              "RAW": 17692
+            },
+            "lookups": 143617,
+            "hits": 1831,
+            "hit_rate": 0.0127491871,
+            "index_share": 0.0111755371,
+            "dictionary_writes": 141786,
+            "overwrites": 141722,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 135939
+          },
+          "write_all": {
+            "bpp": 10.2075806,
+            "bytes_total": 1337928,
+            "modes": {
+              "RUN": 20223,
+              "INDEX": 1887,
+              "DIFF2": 25316,
+              "DIFF4": 98725,
+              "RAW": 17689
+            },
+            "lookups": 143617,
+            "hits": 1887,
+            "hit_rate": 0.0131391131,
+            "index_share": 0.011517334,
+            "dictionary_writes": 163840,
+            "overwrites": 163776,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 135942,
+            "run_writes": 20223,
+            "hit_rewrites": 1887,
+            "miss_writes": 141730
+          },
+          "delta_bpp": -0.00198364258,
+          "delta_hits": 56,
+          "delta_hit_rate": 0.000389925984
+        }
+      }
+    },
+    {
+      "id": "real/win_img0/rgb24",
+      "label": "win_img0/rgb24",
+      "source": "real",
+      "family": "rgb24",
+      "content": "real",
+      "layout": "interleaved RGB24 (external raw)",
+      "width": 3840,
+      "height": 2400,
+      "pixels": 9216000,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 9.57759722,
+            "bytes_total": 11033392,
+            "modes": {
+              "RUN": 93163,
+              "INDEX": 3897,
+              "DIFF2": 1190530,
+              "DIFF4": 312911,
+              "RAW": 127499
+            },
+            "lookups": 1634837,
+            "hits": 3897,
+            "hit_rate": 0.00238372388,
+            "index_share": 0.00225520833,
+            "dictionary_writes": 1630940,
+            "overwrites": 1630876,
+            "collisions": 1630876,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 1101167
+          },
+          "write_all": {
+            "bpp": 9.56994097,
+            "bytes_total": 11024572,
+            "modes": {
+              "RUN": 93163,
+              "INDEX": 5696,
+              "DIFF2": 1188935,
+              "DIFF4": 312808,
+              "RAW": 127398
+            },
+            "lookups": 1634837,
+            "hits": 5696,
+            "hit_rate": 0.0034841394,
+            "index_share": 0.0032962963,
+            "dictionary_writes": 1728000,
+            "overwrites": 1696901,
+            "collisions": 1696901,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 1101167,
+            "run_writes": 93163,
+            "hit_rewrites": 5696,
+            "miss_writes": 1629141
+          },
+          "delta_bpp": -0.00765625,
+          "delta_hits": 1799,
+          "delta_hit_rate": 0.00110041552
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 9.57521875,
+            "bytes_total": 11030652,
+            "modes": {
+              "RUN": 93163,
+              "INDEX": 4415,
+              "DIFF2": 1190083,
+              "DIFF4": 312888,
+              "RAW": 127451
+            },
+            "lookups": 1634837,
+            "hits": 4415,
+            "hit_rate": 0.00270057504,
+            "index_share": 0.00255497685,
+            "dictionary_writes": 1630422,
+            "overwrites": 1630358,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 1101167
+          },
+          "write_all": {
+            "bpp": 9.56485417,
+            "bytes_total": 11018712,
+            "modes": {
+              "RUN": 93163,
+              "INDEX": 6628,
+              "DIFF2": 1188230,
+              "DIFF4": 312734,
+              "RAW": 127245
+            },
+            "lookups": 1634837,
+            "hits": 6628,
+            "hit_rate": 0.00405422681,
+            "index_share": 0.00383564815,
+            "dictionary_writes": 1728000,
+            "overwrites": 1727936,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 1101167,
+            "run_writes": 93163,
+            "hit_rewrites": 6628,
+            "miss_writes": 1628209
+          },
+          "delta_bpp": -0.0103645833,
+          "delta_hits": 2213,
+          "delta_hit_rate": 0.00135365177
+        }
+      }
+    },
+    {
+      "id": "real/win_img28/rgb24",
+      "label": "win_img28/rgb24",
+      "source": "real",
+      "family": "rgb24",
+      "content": "real",
+      "layout": "interleaved RGB24 (external raw)",
+      "width": 3840,
+      "height": 2400,
+      "pixels": 9216000,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 13.987691,
+            "bytes_total": 16113820,
+            "modes": {
+              "RUN": 3677,
+              "INDEX": 7788,
+              "DIFF2": 375497,
+              "DIFF4": 1071597,
+              "RAW": 269441
+            },
+            "lookups": 1724323,
+            "hits": 7788,
+            "hit_rate": 0.00451655519,
+            "index_share": 0.00450694444,
+            "dictionary_writes": 1716535,
+            "overwrites": 1716471,
+            "collisions": 1716471,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 1621115
+          },
+          "write_all": {
+            "bpp": 13.9870625,
+            "bytes_total": 16113096,
+            "modes": {
+              "RUN": 3677,
+              "INDEX": 7951,
+              "DIFF2": 375352,
+              "DIFF4": 1071579,
+              "RAW": 269441
+            },
+            "lookups": 1724323,
+            "hits": 7951,
+            "hit_rate": 0.00461108505,
+            "index_share": 0.00460127315,
+            "dictionary_writes": 1728000,
+            "overwrites": 1718438,
+            "collisions": 1718438,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 1621124,
+            "run_writes": 3677,
+            "hit_rewrites": 7951,
+            "miss_writes": 1716372
+          },
+          "delta_bpp": -0.000628472222,
+          "delta_hits": 163,
+          "delta_hit_rate": 9.45298532e-05
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 13.9870278,
+            "bytes_total": 16113056,
+            "modes": {
+              "RUN": 3677,
+              "INDEX": 7968,
+              "DIFF2": 375328,
+              "DIFF4": 1071586,
+              "RAW": 269441
+            },
+            "lookups": 1724323,
+            "hits": 7968,
+            "hit_rate": 0.00462094399,
+            "index_share": 0.00461111111,
+            "dictionary_writes": 1716355,
+            "overwrites": 1716291,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 1621115
+          },
+          "write_all": {
+            "bpp": 13.9861424,
+            "bytes_total": 16112036,
+            "modes": {
+              "RUN": 3677,
+              "INDEX": 8203,
+              "DIFF2": 375113,
+              "DIFF4": 1071566,
+              "RAW": 269441
+            },
+            "lookups": 1724323,
+            "hits": 8203,
+            "hit_rate": 0.00475722936,
+            "index_share": 0.00474710648,
+            "dictionary_writes": 1728000,
+            "overwrites": 1727936,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 1621124,
+            "run_writes": 3677,
+            "hit_rewrites": 8203,
+            "miss_writes": 1716120
+          },
+          "delta_bpp": -0.000885416667,
+          "delta_hits": 235,
+          "delta_hit_rate": 0.000136285371
+        }
+      }
+    },
+    {
+      "id": "real/win_img50/rgb24",
+      "label": "win_img50/rgb24",
+      "source": "real",
+      "family": "rgb24",
+      "content": "real",
+      "layout": "interleaved RGB24 (external raw)",
+      "width": 280,
+      "height": 175,
+      "pixels": 49000,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 19.1054694,
+            "bytes_total": 117021,
+            "modes": {
+              "RUN": 21,
+              "INDEX": 29,
+              "DIFF2": 1254,
+              "DIFF4": 2882,
+              "RAW": 4739
+            },
+            "lookups": 8904,
+            "hits": 29,
+            "hit_rate": 0.00325696316,
+            "index_share": 0.00324929972,
+            "dictionary_writes": 8875,
+            "overwrites": 8811,
+            "collisions": 8811,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 8834
+          },
+          "write_all": {
+            "bpp": 19.1028571,
+            "bytes_total": 117005,
+            "modes": {
+              "RUN": 21,
+              "INDEX": 32,
+              "DIFF2": 1252,
+              "DIFF4": 2881,
+              "RAW": 4739
+            },
+            "lookups": 8904,
+            "hits": 32,
+            "hit_rate": 0.00359389039,
+            "index_share": 0.00358543417,
+            "dictionary_writes": 8925,
+            "overwrites": 8821,
+            "collisions": 8821,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 8834,
+            "run_writes": 21,
+            "hit_rewrites": 32,
+            "miss_writes": 8872
+          },
+          "delta_bpp": -0.0026122449,
+          "delta_hits": 3,
+          "delta_hit_rate": 0.000336927224
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 19.08,
+            "bytes_total": 116865,
+            "modes": {
+              "RUN": 21,
+              "INDEX": 51,
+              "DIFF2": 1249,
+              "DIFF4": 2865,
+              "RAW": 4739
+            },
+            "lookups": 8904,
+            "hits": 51,
+            "hit_rate": 0.0057277628,
+            "index_share": 0.00571428571,
+            "dictionary_writes": 8853,
+            "overwrites": 8789,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 8834
+          },
+          "write_all": {
+            "bpp": 19.0767347,
+            "bytes_total": 116845,
+            "modes": {
+              "RUN": 21,
+              "INDEX": 55,
+              "DIFF2": 1246,
+              "DIFF4": 2864,
+              "RAW": 4739
+            },
+            "lookups": 8904,
+            "hits": 55,
+            "hit_rate": 0.0061769991,
+            "index_share": 0.00616246499,
+            "dictionary_writes": 8925,
+            "overwrites": 8861,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 8834,
+            "run_writes": 21,
+            "hit_rewrites": 55,
+            "miss_writes": 8849
+          },
+          "delta_bpp": -0.00326530612,
+          "delta_hits": 4,
+          "delta_hit_rate": 0.000449236298
+        }
+      }
+    },
+    {
+      "id": "real/win_img0/i420",
+      "label": "win_img0/i420",
+      "source": "real",
+      "family": "i420",
+      "content": "real",
+      "layout": "planar I420 (external raw)",
+      "width": 3840,
+      "height": 2400,
+      "pixels": 9216000,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 3.90586458,
+            "bytes_total": 4499556,
+            "modes": {
+              "RUN": 198439,
+              "INDEX": 21045,
+              "DIFF2": 511773,
+              "DIFF4": 66928,
+              "RAW": 65815
+            },
+            "lookups": 665561,
+            "hits": 21045,
+            "hit_rate": 0.0316199417,
+            "index_share": 0.0243576389,
+            "dictionary_writes": 644516,
+            "overwrites": 644452,
+            "collisions": 644452,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 427577
+          },
+          "write_all": {
+            "bpp": 3.87780556,
+            "bytes_total": 4467232,
+            "modes": {
+              "RUN": 198439,
+              "INDEX": 24987,
+              "DIFF2": 509216,
+              "DIFF4": 66920,
+              "RAW": 64438
+            },
+            "lookups": 665561,
+            "hits": 24987,
+            "hit_rate": 0.0375427647,
+            "index_share": 0.0289201389,
+            "dictionary_writes": 864000,
+            "overwrites": 685606,
+            "collisions": 685606,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 427578,
+            "run_writes": 198439,
+            "hit_rewrites": 24987,
+            "miss_writes": 640574
+          },
+          "delta_bpp": -0.0280590278,
+          "delta_hits": 3942,
+          "delta_hit_rate": 0.005922823
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 3.90263194,
+            "bytes_total": 4495832,
+            "modes": {
+              "RUN": 198439,
+              "INDEX": 21554,
+              "DIFF2": 511412,
+              "DIFF4": 66917,
+              "RAW": 65678
+            },
+            "lookups": 665561,
+            "hits": 21554,
+            "hit_rate": 0.03238471,
+            "index_share": 0.0249467593,
+            "dictionary_writes": 644007,
+            "overwrites": 643943,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 427577
+          },
+          "write_all": {
+            "bpp": 3.87483681,
+            "bytes_total": 4463812,
+            "modes": {
+              "RUN": 198439,
+              "INDEX": 25194,
+              "DIFF2": 509231,
+              "DIFF4": 66911,
+              "RAW": 64225
+            },
+            "lookups": 665561,
+            "hits": 25194,
+            "hit_rate": 0.0378537805,
+            "index_share": 0.0291597222,
+            "dictionary_writes": 864000,
+            "overwrites": 863936,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 427578,
+            "run_writes": 198439,
+            "hit_rewrites": 25194,
+            "miss_writes": 640367
+          },
+          "delta_bpp": -0.0277951389,
+          "delta_hits": 3640,
+          "delta_hit_rate": 0.00546907045
+        }
+      }
+    },
+    {
+      "id": "real/win_img28/i420",
+      "label": "win_img28/i420",
+      "source": "real",
+      "family": "i420",
+      "content": "real",
+      "layout": "planar I420 (external raw)",
+      "width": 3840,
+      "height": 2400,
+      "pixels": 9216000,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 5.40189236,
+            "bytes_total": 6222980,
+            "modes": {
+              "RUN": 141100,
+              "INDEX": 14662,
+              "DIFF2": 248047,
+              "DIFF4": 374533,
+              "RAW": 85658
+            },
+            "lookups": 722900,
+            "hits": 14662,
+            "hit_rate": 0.0202821967,
+            "index_share": 0.0169699074,
+            "dictionary_writes": 708238,
+            "overwrites": 708174,
+            "collisions": 708174,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 598292
+          },
+          "write_all": {
+            "bpp": 5.38621875,
+            "bytes_total": 6204924,
+            "modes": {
+              "RUN": 141100,
+              "INDEX": 17982,
+              "DIFF2": 245219,
+              "DIFF4": 374392,
+              "RAW": 85307
+            },
+            "lookups": 722900,
+            "hits": 17982,
+            "hit_rate": 0.0248748098,
+            "index_share": 0.0208125,
+            "dictionary_writes": 864000,
+            "overwrites": 725075,
+            "collisions": 725075,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 598301,
+            "run_writes": 141100,
+            "hit_rewrites": 17982,
+            "miss_writes": 704918
+          },
+          "delta_bpp": -0.0156736111,
+          "delta_hits": 3320,
+          "delta_hit_rate": 0.00459261309
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 5.39549306,
+            "bytes_total": 6215608,
+            "modes": {
+              "RUN": 141100,
+              "INDEX": 16437,
+              "DIFF2": 246352,
+              "DIFF4": 374447,
+              "RAW": 85664
+            },
+            "lookups": 722900,
+            "hits": 16437,
+            "hit_rate": 0.0227375847,
+            "index_share": 0.0190243056,
+            "dictionary_writes": 706463,
+            "overwrites": 706399,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 598292
+          },
+          "write_all": {
+            "bpp": 5.37729861,
+            "bytes_total": 6194648,
+            "modes": {
+              "RUN": 141100,
+              "INDEX": 20337,
+              "DIFF2": 242988,
+              "DIFF4": 374313,
+              "RAW": 85262
+            },
+            "lookups": 722900,
+            "hits": 20337,
+            "hit_rate": 0.0281325218,
+            "index_share": 0.0235381944,
+            "dictionary_writes": 864000,
+            "overwrites": 863936,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 598301,
+            "run_writes": 141100,
+            "hit_rewrites": 20337,
+            "miss_writes": 702563
+          },
+          "delta_bpp": -0.0181944444,
+          "delta_hits": 3900,
+          "delta_hit_rate": 0.00539493706
+        }
+      }
+    },
+    {
+      "id": "real/win_img50/i420",
+      "label": "win_img50/i420",
+      "source": "real",
+      "family": "i420",
+      "content": "real",
+      "layout": "planar I420 (external raw)",
+      "width": 280,
+      "height": 175,
+      "pixels": 49000,
+      "pipelines": {
+        "direct_fmix": {
+          "baseline": {
+            "bpp": 8.97746939,
+            "bytes_total": 54987,
+            "modes": {
+              "RUN": 36,
+              "INDEX": 33,
+              "DIFF2": 983,
+              "DIFF4": 1267,
+              "RAW": 2064
+            },
+            "lookups": 4347,
+            "hits": 33,
+            "hit_rate": 0.00759144237,
+            "index_share": 0.00752908966,
+            "dictionary_writes": 4314,
+            "overwrites": 4250,
+            "collisions": 4250,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 4269
+          },
+          "write_all": {
+            "bpp": 8.97746939,
+            "bytes_total": 54987,
+            "modes": {
+              "RUN": 36,
+              "INDEX": 33,
+              "DIFF2": 983,
+              "DIFF4": 1267,
+              "RAW": 2064
+            },
+            "lookups": 4347,
+            "hits": 33,
+            "hit_rate": 0.00759144237,
+            "index_share": 0.00752908966,
+            "dictionary_writes": 4383,
+            "overwrites": 4267,
+            "collisions": 4267,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 4273,
+            "run_writes": 36,
+            "hit_rewrites": 33,
+            "miss_writes": 4314
+          },
+          "delta_bpp": 0,
+          "delta_hits": 0,
+          "delta_hit_rate": 0
+        },
+        "fifo": {
+          "baseline": {
+            "bpp": 8.95983673,
+            "bytes_total": 54879,
+            "modes": {
+              "RUN": 36,
+              "INDEX": 54,
+              "DIFF2": 968,
+              "DIFF4": 1261,
+              "RAW": 2064
+            },
+            "lookups": 4347,
+            "hits": 54,
+            "hit_rate": 0.0124223602,
+            "index_share": 0.0123203285,
+            "dictionary_writes": 4293,
+            "overwrites": 4229,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 4269
+          },
+          "write_all": {
+            "bpp": 8.94873469,
+            "bytes_total": 54811,
+            "modes": {
+              "RUN": 36,
+              "INDEX": 69,
+              "DIFF2": 955,
+              "DIFF4": 1259,
+              "RAW": 2064
+            },
+            "lookups": 4347,
+            "hits": 69,
+            "hit_rate": 0.0158730159,
+            "index_share": 0.015742642,
+            "dictionary_writes": 4383,
+            "overwrites": 4319,
+            "collisions": 0,
+            "final_occupied_slots": 64,
+            "distinct_inserted_contents": 4273,
+            "run_writes": 36,
+            "hit_rewrites": 69,
+            "miss_writes": 4278
+          },
+          "delta_bpp": -0.0111020408,
+          "delta_hits": 15,
+          "delta_hit_rate": 0.00345065562
+        }
+      }
+    }
+  ]
+}

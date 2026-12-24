@@ -1,0 +1,167 @@
+{
+  "checks_passed": 14,
+  "checks_total": 14,
+  "passed": true,
+  "checks": [
+    {
+      "name": "real raw files match manifest.json SHA-256",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": ""
+    },
+    {
+      "name": "real raw file sizes and image dims match manifest",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": ""
+    },
+    {
+      "name": "tool internal checks passed (see tool_checks.json)",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": ""
+    },
+    {
+      "name": "NV12 deinterleaved logical samples equal I420 (tool_checks)",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": ""
+    },
+    {
+      "name": "E2 invariants: histogram sums, mode sums, byte breakdown, sample conservation",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": ""
+    },
+    {
+      "name": "E2 gen/yuv420/photo mode shares reproduce PLAN.md 探索值 0.27/93.30/6.43 (%)",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": "{'DIFF2': 0.27, 'DIFF4': 93.3, 'RAW': 6.43}"
+    },
+    {
+      "name": "E3 invariants: modes/bytes, lookups=full-RUN, hits=INDEX, inserts=full-RUN-INDEX, none==E2",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": ""
+    },
+    {
+      "name": "E3b invariants: baseline==E3, write_all writes every full block (RUN+INDEX-hit+miss), deltas",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": ""
+    },
+    {
+      "name": "E1 invariants: QOI self-vs-reference bytes equal, chunk byte formula, block summary matches E3; QOY encode ok",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": ""
+    },
+    {
+      "name": "E4 invariants: identity==E2, totals sums, cross G/A match identity, dict none consistent",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": ""
+    },
+    {
+      "name": "E5 invariants: sample conservation for N=8/16/32, cost formula, N=16 none == E2",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": ""
+    },
+    {
+      "name": "E2b invariants: needed-bits histogram sums, tier sums, byte model, totals=sum(components), (a)==E2 diff4_only, (b)==E2 baseline",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": ""
+    },
+    {
+      "name": "E6 invariants: lower row geometry, hist->mean_abs, fallback counts, block costs, LEFT==baseline",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": ""
+    },
+    {
+      "name": "E8 invariants: complete/eligible geometry, repeats==run totals, buckets, secondary superset",
+      "ok": true,
+      "bad_count": 0,
+      "bad": [],
+      "detail": ""
+    }
+  ],
+  "manifest_sha256": {
+    "win_img0/rgb24": "005958c6a9f0c40bf99ac102c4c1b8f8d475f1834a4be74d316da9cb4a6e6b0f",
+    "win_img0/i420": "2dd5d5fc144c0a50983975666b45a1ecd29e4cc9c14160c18fb7b52677472278",
+    "win_img0/nv12": "d345f6958d28f53f3d8ea5c50c3a6900072def90e5a6d42af9d59cf8c3a49293",
+    "win_img28/rgb24": "1bd6499f775ea9d4cbe58b0fdbc3b34db94d3514d125f6455753b521f5f36f32",
+    "win_img28/i420": "b0f3d385575167a57d7306d1a384da1e854eab2099b73b95f44a556ddd494093",
+    "win_img28/nv12": "89a1503ca9ac29cd684aafc485ccd2c190d9eb945f11670177d07e42f77e4724",
+    "win_img50/rgb24": "43316c812ce1ebcd3b07004a1e0ea6dcf2a7a9628fc110aa86e770fe2435bbae",
+    "win_img50/i420": "ce4491ae2980c803eafbb40f45ba44ea33547a173e7e1f6c950ee52e60d28304",
+    "win_img50/nv12": "780f93d4c2c31db5334e33dfff4cfee1603f3ab76e05df55b30e7d127fe4a602"
+  },
+  "result_sha256": {
+    "TABLES.md": "71a24d900b676f9bf599ecb4bc5e0bc9b8cb0002a3fd91b550aa501ac09cedd2",
+    "e1_pixel_vs_block.csv": "7f9701851c51f50caf33b47161b23cbf3254f3ec08b032b437c2238b47f68a5f",
+    "e1_pixel_vs_block.json": "f219770678a8fafbaa45cece29c0ae5bd5b602dab06c452f1d03a6e0db24c3e0",
+    "e2_component_residuals.csv": "9eb7812a18240f34a5a333fdb8cf241cece84cbb19265e76f36c5033213a4061",
+    "e2_image_totals.csv": "4403d92b49d972cb32fde57b04cb8aa008b21cfdce0f2205c6094c521a9e0fb5",
+    "e2_residual_histograms.csv": "fb42e139a15a60d2f61249a9d9e04cc8f0548a4d2169547f27e873152a9b6359",
+    "e2_residuals_and_blocks.json": "646582d167ffa4487ca3a21ed8705d0f2e473837f79a23132a2f92b1fa4223ea",
+    "e2b_tier_width.csv": "f8eec949a59aea6d15925b1e4365fe177052bab62d7a00454084cc14bee1a16e",
+    "e2b_tier_width.json": "955cdc4dc24d47596999433415c0cfdf8b98b19ddcf8ce56071039a44e8d4bbb",
+    "e3_dictionary.csv": "6dfc4d12684da154c7e14f2be540d931d3ff7eb62227070768295a3eeb39caad",
+    "e3_dictionary.json": "6f7c2a0a29324964ddb3f2a4ca22e25fafcd5839834d89bd8fefaa281649da98",
+    "e3b_write_policy.csv": "f82ad8041507d0e2ba34f770af7e03bf4d836b67b583fdf5822d59a4e49503e3",
+    "e3b_write_policy.json": "ff85959bf13f891f3a0f6ab49ae0d1ac26d04002358459565e142a0deac03a77",
+    "e4_rgb_transform.json": "162bf7f7c6bb9c530a99fb88c0901dbe8f1b138948fbb44f6448dd51a58d9444",
+    "e4_transform_channels.csv": "f5281680ba6700c42f1fa2df95aac36d6e1aa16e929b0c666520419e442a1bd0",
+    "e4_transform_totals.csv": "1dac2826c548fd6212458e739a46c02ca66173eb8902c93acc9c97e0464db430",
+    "e5_block_size.csv": "77494ccb0ba490477648f513f1f479953f710080d1ad6e8b8caf104761f5f5a9",
+    "e5_block_size.json": "c325a177cf35fde8d5560f762223e99c76b169664ead7000a8e248d9d9eb4a16",
+    "e6_predict_y.json": "d0ca892858efa093857e22fb84d7c398c615f1d291c8fe3e16fe74853a456adf",
+    "e6_predictors.csv": "e235e0bd46558c264b674cca26b59ed4bea40e6bd297a28f40d498d0637d66ab",
+    "e8_group_match.json": "8789b5a7f6e746e5da50857aa8409c782219bcdddb9cd8cd9a753f7005d5f4e2",
+    "e8_group_repeat.csv": "b12389d6b0b836d05da93cf49a75bbe44670f84c7b59b603f142a2c95ae6336a",
+    "tool_checks.json": "4c4d70415b444246ea21503460033335f4d588495f97cf0c9d84c40396d3ee02"
+  },
+  "source_sha256": {
+    "stats_tool.cpp": "2603c004fcfd9cbaab07b42298113279e6ebc9a494c05530a1c6ab9bb083107a",
+    "summarize.py": "6f02ee99662d1155b95373e2518972f898fad485438131b725d1c764551dd48d"
+  },
+  "image_ids": [
+    "gen/rgb/photo_4ch",
+    "gen/rgb/photo_3ch",
+    "gen/rgb/ui_4ch",
+    "gen/rgb/ui_3ch",
+    "gen/rgb/gradient_3ch",
+    "gen/rgb/noise_4ch",
+    "gen/rgb/noise_3ch",
+    "gen/rgb/alpha_4ch",
+    "gen/yuv420/noise",
+    "gen/yuv420/gradient",
+    "gen/yuv420/ui",
+    "gen/yuv420/photo",
+    "gen/yuv420/alpha",
+    "real/win_img0/rgb24",
+    "real/win_img28/rgb24",
+    "real/win_img50/rgb24",
+    "real/win_img0/i420",
+    "real/win_img28/i420",
+    "real/win_img50/i420"
+  ],
+  "note": "JSON/CSV/TABLES 均由 stats_tool.cpp + summarize.py 生成；不记录时间戳，重跑字节级一致。"
+}

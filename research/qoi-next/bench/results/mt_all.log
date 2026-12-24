@@ -1,0 +1,79 @@
+qoi_next_bench: scenarios=25 samples=25 warmup=3 cpu=0 suite=mt
+perf: cycles=4 instructions=6 branches=7 branch_misses=8
+[mt] gen/photo/rgb24              rows= 8 slices=128 st=40.2 MP/s  mt2=75.7 mt4=122.3 mt8=208.1
+[mt] gen/photo/rgb24              rows=16 slices= 64 st=41.4 MP/s  mt2=69.5 mt4=127.5 mt8=209.6
+[mt] gen/photo/rgb24              rows=32 slices= 32 st=40.0 MP/s  mt2=75.2 mt4=127.8 mt8=193.7
+[mt] gen/ui/rgb24                 rows= 8 slices=128 st=81.1 MP/s  mt2=140.8 mt4=202.4 mt8=335.7
+[mt] gen/ui/rgb24                 rows=16 slices= 64 st=76.8 MP/s  mt2=115.6 mt4=214.5 mt8=343.7
+[mt] gen/ui/rgb24                 rows=32 slices= 32 st=71.1 MP/s  mt2=130.0 mt4=205.5 mt8=333.1
+[mt] gen/gradient/rgb24           rows= 8 slices=128 st=48.5 MP/s  mt2=88.9 mt4=137.0 mt8=230.1
+[mt] gen/gradient/rgb24           rows=16 slices= 64 st=49.3 MP/s  mt2=90.8 mt4=151.2 mt8=249.7
+[mt] gen/gradient/rgb24           rows=32 slices= 32 st=48.5 MP/s  mt2=94.6 mt4=139.7 mt8=207.3
+[mt] gen/noise/rgb24              rows= 8 slices=128 st=64.4 MP/s  mt2=132.1 mt4=214.5 mt8=289.5
+[mt] gen/noise/rgb24              rows=16 slices= 64 st=60.3 MP/s  mt2=115.9 mt4=175.4 mt8=251.8
+[mt] gen/noise/rgb24              rows=32 slices= 32 st=65.2 MP/s  mt2=90.1 mt4=131.6 mt8=179.7
+[mt] gen/alpha/rgba32             rows= 8 slices=128 st=30.9 MP/s  mt2=41.5 mt4=72.1 mt8=109.9
+[mt] gen/alpha/rgba32             rows=16 slices= 64 st=30.2 MP/s  mt2=31.7 mt4=61.1 mt8=124.0
+[mt] gen/alpha/rgba32             rows=32 slices= 32 st=29.4 MP/s  mt2=37.5 mt4=72.1 mt8=118.1
+[mt] gen/noise/i420               rows= 8 slices=128 st=155.3 MP/s  mt2=156.8 mt4=294.1 mt8=293.1
+[mt] gen/noise/i420               rows=16 slices= 64 st=164.1 MP/s  mt2=122.3 mt4=157.1 mt8=231.1
+[mt] gen/noise/i420               rows=32 slices= 32 st=141.9 MP/s  mt2=188.9 mt4=320.9 mt8=251.7
+[mt] gen/noise/nv12               rows= 8 slices=128 st=86.9 MP/s  mt2=191.2 mt4=366.6 mt8=315.1
+[mt] gen/noise/nv12               rows=16 slices= 64 st=143.7 MP/s  mt2=234.9 mt4=369.0 mt8=611.5
+[mt] gen/noise/nv12               rows=32 slices= 32 st=162.1 MP/s  mt2=231.0 mt4=381.2 mt8=610.6
+[mt] gen/gradient/i420            rows= 8 slices=128 st=126.9 MP/s  mt2=197.8 mt4=323.3 mt8=361.3
+[mt] gen/gradient/i420            rows=16 slices= 64 st=116.2 MP/s  mt2=201.9 mt4=331.1 mt8=378.0
+[mt] gen/gradient/i420            rows=32 slices= 32 st=130.9 MP/s  mt2=190.4 mt4=317.7 mt8=289.5
+[mt] gen/gradient/nv12            rows= 8 slices=128 st=103.8 MP/s  mt2=175.4 mt4=321.3 mt8=127.2
+[mt] gen/gradient/nv12            rows=16 slices= 64 st=96.6 MP/s  mt2=211.3 mt4=322.7 mt8=434.4
+[mt] gen/gradient/nv12            rows=32 slices= 32 st=115.5 MP/s  mt2=217.1 mt4=338.5 mt8=537.1
+[mt] gen/ui/i420                  rows= 8 slices=128 st=200.5 MP/s  mt2=288.5 mt4=462.3 mt8=543.5
+[mt] gen/ui/i420                  rows=16 slices= 64 st=194.7 MP/s  mt2=317.6 mt4=437.9 mt8=760.3
+[mt] gen/ui/i420                  rows=32 slices= 32 st=185.4 MP/s  mt2=238.5 mt4=329.7 mt8=153.7
+[mt] gen/ui/nv12                  rows= 8 slices=128 st=149.4 MP/s  mt2=268.3 mt4=452.6 mt8=801.4
+[mt] gen/ui/nv12                  rows=16 slices= 64 st=186.2 MP/s  mt2=272.7 mt4=454.0 mt8=860.8
+[mt] gen/ui/nv12                  rows=32 slices= 32 st=183.8 MP/s  mt2=290.7 mt4=457.5 mt8=564.1
+[mt] gen/photo/i420               rows= 8 slices=128 st=81.3 MP/s  mt2=146.8 mt4=237.7 mt8=305.9
+[mt] gen/photo/i420               rows=16 slices= 64 st=94.8 MP/s  mt2=169.2 mt4=264.9 mt8=422.2
+[mt] gen/photo/i420               rows=32 slices= 32 st=87.7 MP/s  mt2=146.1 mt4=244.6 mt8=482.3
+[mt] gen/photo/nv12               rows= 8 slices=128 st=98.0 MP/s  mt2=177.1 mt4=296.0 mt8=492.0
+[mt] gen/photo/nv12               rows=16 slices= 64 st=95.1 MP/s  mt2=185.0 mt4=311.3 mt8=502.5
+[mt] gen/photo/nv12               rows=32 slices= 32 st=96.0 MP/s  mt2=203.5 mt4=263.0 mt8=488.1
+[mt] gen/alpha/i420               rows= 8 slices=128 st=92.2 MP/s  mt2=151.8 mt4=248.8 mt8=395.3
+[mt] gen/alpha/i420               rows=16 slices= 64 st=93.8 MP/s  mt2=182.4 mt4=252.2 mt8=477.3
+[mt] gen/alpha/i420               rows=32 slices= 32 st=93.1 MP/s  mt2=171.6 mt4=250.6 mt8=498.6
+[mt] gen/alpha/nv12               rows= 8 slices=128 st=104.3 MP/s  mt2=202.0 mt4=393.0 mt8=504.9
+[mt] gen/alpha/nv12               rows=16 slices= 64 st=100.2 MP/s  mt2=197.4 mt4=312.1 mt8=506.7
+[mt] gen/alpha/nv12               rows=32 slices= 32 st=107.6 MP/s  mt2=202.6 mt4=254.8 mt8=501.5
+[mt] gen/alpha/yuva420p           rows= 8 slices=128 st=61.8 MP/s  mt2=119.1 mt4=154.3 mt8=301.6
+[mt] gen/alpha/yuva420p           rows=16 slices= 64 st=61.8 MP/s  mt2=119.7 mt4=184.4 mt8=296.4
+[mt] gen/alpha/yuva420p           rows=32 slices= 32 st=60.3 MP/s  mt2=126.4 mt4=217.4 mt8=297.5
+[mt] real/win_img0/rgb24          rows= 8 slices=300 st=45.7 MP/s  mt2=86.9 mt4=140.9 mt8=245.0
+[mt] real/win_img0/rgb24          rows=16 slices=150 st=45.7 MP/s  mt2=83.2 mt4=147.6 mt8=221.6
+[mt] real/win_img0/rgb24          rows=32 slices= 75 st=45.0 MP/s  mt2=80.9 mt4=144.8 mt8=237.1
+[mt] real/win_img0/i420           rows= 8 slices=300 st=112.7 MP/s  mt2=202.4 mt4=350.5 mt8=550.7
+[mt] real/win_img0/i420           rows=16 slices=150 st=113.0 MP/s  mt2=188.1 mt4=331.7 mt8=538.7
+[mt] real/win_img0/i420           rows=32 slices= 75 st=114.6 MP/s  mt2=215.3 mt4=353.3 mt8=522.7
+[mt] real/win_img0/nv12           rows= 8 slices=300 st=108.5 MP/s  mt2=203.6 mt4=323.5 mt8=548.6
+[mt] real/win_img0/nv12           rows=16 slices=150 st=112.7 MP/s  mt2=202.9 mt4=346.6 mt8=561.3
+[mt] real/win_img0/nv12           rows=32 slices= 75 st=114.4 MP/s  mt2=216.0 mt4=314.0 mt8=547.1
+[mt] real/win_img28/rgb24         rows= 8 slices=300 st=45.0 MP/s  mt2=78.4 mt4=143.7 mt8=238.0
+[mt] real/win_img28/rgb24         rows=16 slices=150 st=45.1 MP/s  mt2=85.7 mt4=138.9 mt8=237.9
+[mt] real/win_img28/rgb24         rows=32 slices= 75 st=46.0 MP/s  mt2=88.8 mt4=148.1 mt8=228.2
+[mt] real/win_img28/i420          rows= 8 slices=300 st=110.2 MP/s  mt2=186.5 mt4=306.1 mt8=555.5
+[mt] real/win_img28/i420          rows=16 slices=150 st=106.4 MP/s  mt2=209.7 mt4=304.0 mt8=539.9
+[mt] real/win_img28/i420          rows=32 slices= 75 st=108.0 MP/s  mt2=212.3 mt4=332.6 mt8=519.5
+[mt] real/win_img28/nv12          rows= 8 slices=300 st=110.3 MP/s  mt2=211.6 mt4=331.0 mt8=559.6
+[mt] real/win_img28/nv12          rows=16 slices=150 st=111.5 MP/s  mt2=203.7 mt4=236.7 mt8=331.5
+[mt] real/win_img28/nv12          rows=32 slices= 75 st=110.6 MP/s  mt2=203.4 mt4=364.8 mt8=519.9
+[mt] real/win_img50/rgb24         rows= 8 slices= 22 st=58.6 MP/s  mt2=113.6 mt4=215.2 mt8=224.4
+[mt] real/win_img50/rgb24         rows=16 slices= 11 st=60.7 MP/s  mt2=111.6 mt4=208.9 mt8=188.8
+[mt] real/win_img50/rgb24         rows=32 slices=  6 st=60.8 MP/s  mt2=108.3 mt4=167.2 mt8=172.4
+[mt] real/win_img50/i420          rows= 8 slices= 22 st=97.5 MP/s  mt2=242.2 mt4=271.3 mt8=528.0
+[mt] real/win_img50/i420          rows=16 slices= 11 st=116.6 MP/s  mt2=257.8 mt4=459.2 mt8=380.7
+[mt] real/win_img50/i420          rows=32 slices=  6 st=120.7 MP/s  mt2=229.9 mt4=274.2 mt8=391.1
+[mt] real/win_img50/nv12          rows= 8 slices= 22 st=131.8 MP/s  mt2=211.6 mt4=413.2 mt8=507.8
+[mt] real/win_img50/nv12          rows=16 slices= 11 st=117.6 MP/s  mt2=186.0 mt4=284.4 mt8=416.7
+[mt] real/win_img50/nv12          rows=32 slices=  6 st=136.8 MP/s  mt2=229.6 mt4=335.6 mt8=437.9
+wrote research/qoi-next/bench/results/mt_all.json
+loadavg start=2.10 1.77 1.52 8/711 1821585 end=3.71 2.72 1.94 2/701 1823156

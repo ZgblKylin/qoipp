@@ -1,0 +1,8 @@
+# binary: /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-arm64/arm64_error_test
+# QEMU_CPU=cortex-a76
+# timeout_seconds=180
+decode truncation prefixes: len=848 mismatches=0
+ERROR-SUMMARY pass=1085 fail=0
+
+# exit_code=0
+# elapsed_seconds=0

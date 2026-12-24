@@ -1,0 +1,14 @@
+open cycles           type=0 config=0 => fd=3 errno=0 (Success)
+open instructions     type=0 config=1 => fd=4 errno=0 (Success)
+open branches         type=0 config=4 => fd=6 errno=0 (Success)
+open branch-misses    type=0 config=5 => fd=7 errno=0 (Success)
+open cache-refs       type=0 config=2 => fd=8 errno=0 (Success)
+open cache-misses     type=0 config=3 => fd=9 errno=0 (Success)
+open task-clock       type=1 config=1 => fd=11 errno=0 (Success)
+open cpu-clock        type=1 config=0 => fd=12 errno=0 (Success)
+open ctx-switches     type=1 config=3 => fd=13 errno=0 (Success)
+open page-faults      type=1 config=2 => fd=14 errno=0 (Success)
+cycles=1025927780  tsc=900.7M  tsc_GHz=3.6001  ratio_cycles_per_tsc=1.1390
+instructions=800006303
+ctx_switches=0
+acc=19999999900000000

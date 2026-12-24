@@ -1,0 +1,4 @@
+functional exit_code=0 elapsed_seconds=2
+errors exit_code=0 elapsed_seconds=0
+cxx exit_code=0 elapsed_seconds=0
+proto-selftest exit_code=0 elapsed_seconds=2

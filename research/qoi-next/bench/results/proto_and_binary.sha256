@@ -1,0 +1,4 @@
+9dcd57d468d17241d293242a1d4abaf872ae6c85c80e944d756f9ca21d4db934  research/qoi-next/prototype/qoi_next_proto.c
+88d45e503bc4848b5ab6b31e3e6a306a116c8920e633d12a890ed04c69023862  research/qoi-next/prototype/qoi_next_proto.h
+cf1eb86b4508734754d0b1ac84c4bb946004ef71b306c067e39e8d94bd7bfe14  bin/qoi-next-research/build/bench-b/qoi_next_bench
+d51fb6c8ad75cd4abc355176d48e9f52c78a0d7d9581459e47f800f93439c921  bin/qoi-next-research/build/bench-b/qoi_next_proto.o

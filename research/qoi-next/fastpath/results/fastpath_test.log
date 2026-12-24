@@ -1,0 +1,4 @@
+[photo] rgb24 verified (checks so far 4845, failures 0)
+[photo] i420 verified (checks so far 4866, failures 0)
+[photo] nv12 verified (checks so far 4887, failures 0)
+fastpath_test: 4887 checks, 0 failures

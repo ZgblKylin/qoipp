@@ -1,0 +1,10 @@
+qoi_next_bench: scenarios=3 samples=25 warmup=3 cpu=0 suite=core
+perf: cycles=4 instructions=6 branches=7 branch_misses=8
+[core] real/win_img50/rgb24           ops=24
+       proto-default bps=19.109 enc=42.4 MP/s dec=59.4 MP/s cycles/B(enc,dec)=34.120,24.196
+[core] real/win_img50/i420            ops=28
+       proto-default bps=8.978 enc=73.3 MP/s dec=115.4 MP/s cycles/B(enc,dec)=32.857,23.352
+[core] real/win_img50/nv12            ops=28
+       proto-default bps=8.978 enc=90.4 MP/s dec=122.2 MP/s cycles/B(enc,dec)=31.377,21.802
+wrote research/qoi-next/bench/results/core_real_small.json
+loadavg start=1.04 1.55 1.16 1/707 1818899 end=1.04 1.54 1.16 2/707 1818930

@@ -1,0 +1,23 @@
+{
+  "nv12_matches_i420": {
+    "win_img0": {
+      "y_equals_i420_y": true,
+      "u_equals_i420_u": true,
+      "v_equals_i420_v": true
+    },
+    "win_img28": {
+      "y_equals_i420_y": true,
+      "u_equals_i420_u": true,
+      "v_equals_i420_v": true
+    },
+    "win_img50": {
+      "y_equals_i420_y": true,
+      "u_equals_i420_u": true,
+      "v_equals_i420_v": true
+    }
+  },
+  "failures": [],
+  "passed": true,
+  "image_count": 19,
+  "image_ids": ["gen/rgb/photo_4ch", "gen/rgb/photo_3ch", "gen/rgb/ui_4ch", "gen/rgb/ui_3ch", "gen/rgb/gradient_3ch", "gen/rgb/noise_4ch", "gen/rgb/noise_3ch", "gen/rgb/alpha_4ch", "gen/yuv420/noise", "gen/yuv420/gradient", "gen/yuv420/ui", "gen/yuv420/photo", "gen/yuv420/alpha", "real/win_img0/rgb24", "real/win_img28/rgb24", "real/win_img50/rgb24", "real/win_img0/i420", "real/win_img28/i420", "real/win_img50/i420"]
+}

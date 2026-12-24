@@ -1,0 +1,359 @@
+// Correctness and robustness checks for the QOI Next fast-path decoder.
+#include "qoi_next_proto.h"
+#include "qn_fast_decode.hpp"
+#include "qn_fast_encode.hpp"
+
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <string>
+#include <vector>
+
+#include "bench_image.hpp"
+#include "qoypp_bench_image.hpp"
+
+namespace {
+
+enum Fmt { F_RGB24 = 0, F_I420 = 1, F_NV12 = 2 };
+
+const char* fmt_name(int f) {
+    return f == F_RGB24 ? "rgb24" : (f == F_I420 ? "i420" : "nv12");
+}
+
+struct Frame {
+    uint32_t w = 0, h = 0;
+    int fmt = F_RGB24;
+    std::vector<uint8_t> raw;
+};
+
+std::size_t frame_size(int fmt, uint32_t w, uint32_t h) {
+    if (fmt == F_RGB24) return (std::size_t)w * h * 3u;
+    const uint32_t cw = (w + 1u) / 2u, ch = (h + 1u) / 2u;
+    return (std::size_t)w * h + 2u * (std::size_t)cw * ch;
+}
+
+uint32_t g_rng = 0x12345678u;
+uint32_t rng32() {
+    g_rng ^= g_rng << 13; g_rng ^= g_rng >> 17; g_rng ^= g_rng << 5;
+    return g_rng;
+}
+
+// Deterministic row-block generator: block boundaries at multiples of 16 cover
+// the encoder's 16-sample blocks and tails for arbitrary widths.
+void fill_plane(uint8_t* p, uint32_t w, uint32_t h, std::size_t stride, uint32_t seed) {
+    g_rng = seed ? seed : 1u;
+    for (uint32_t y = 0; y < h; ++y) {
+        uint8_t* row = p + (std::size_t)y * stride;
+        for (uint32_t x = 0; x < w; x += 16u) {
+            const uint32_t len = (w - x) < 16u ? (w - x) : 16u;
+            const uint32_t mode = rng32() & 7u;
+            uint8_t* o = row + x;
+            if (mode == 0u) {
+                const uint8_t c = (uint8_t)rng32();
+                for (uint32_t i = 0; i < len; ++i) o[i] = c;
+            } else if (mode == 1u) {
+                uint8_t v = x ? row[x - 1u] : (y ? p[(std::size_t)(y - 1u) * stride + 0u] : 0u);
+                for (uint32_t i = 0; i < len; ++i) {
+                    v = (uint8_t)(v + (int)(rng32() % 4u) - 2);
+                    o[i] = v;
+                }
+            } else if (mode == 2u) {
+                uint8_t v = x ? row[x - 1u] : (uint8_t)rng32();
+                for (uint32_t i = 0; i < len; ++i) {
+                    v = (uint8_t)(v + (int)(rng32() % 17u) - 8);
+                    o[i] = v;
+                }
+            } else if (mode == 3u) {
+                for (uint32_t i = 0; i < len; ++i) o[i] = (uint8_t)rng32();
+            } else if (mode == 4u && x >= 16u && len == 16u) {
+                std::memcpy(o, row + x - 16u, len);
+            } else if (mode == 5u && y > 0u && len == 16u) {
+                std::memcpy(o, p + (std::size_t)(y - 1u) * stride + x, len);
+            } else if (mode == 6u) {
+                uint8_t v = x ? row[x - 1u] : 0u;
+                for (uint32_t i = 0; i < len; ++i) { v++; o[i] = v; }
+            } else {
+                const uint8_t c = (uint8_t)(rng32() & 0xFFu);
+                for (uint32_t i = 0; i < len; ++i) o[i] = (uint8_t)(c + i);
+            }
+        }
+    }
+}
+
+void fill_frame(Frame& f, int pattern) {
+    f.raw.assign(frame_size(f.fmt, f.w, f.h), 0u);
+    const uint32_t cw = (f.w + 1u) / 2u, ch = (f.h + 1u) / 2u;
+    if (pattern == 0) {
+        return;  // all zero: RUN-only path
+    }
+    if (f.fmt == F_RGB24) {
+        std::vector<uint8_t> r((std::size_t)f.w * f.h), g(r.size()), b(r.size());
+        fill_plane(r.data(), f.w, f.h, f.w, 0x9E3779B1u + (uint32_t)pattern);
+        fill_plane(g.data(), f.w, f.h, f.w, 0x85EBCA77u + (uint32_t)pattern);
+        fill_plane(b.data(), f.w, f.h, f.w, 0xC2B2AE3Du + (uint32_t)pattern);
+        for (std::size_t i = 0; i < r.size(); ++i) {
+            f.raw[3u * i + 0u] = r[i];
+            f.raw[3u * i + 1u] = g[i];
+            f.raw[3u * i + 2u] = b[i];
+        }
+    } else {
+        fill_plane(f.raw.data(), f.w, f.h, f.w, 0x27D4EB2Fu + (uint32_t)pattern);
+        std::vector<uint8_t> u((std::size_t)cw * ch), v(u.size());
+        fill_plane(u.data(), cw, ch, cw, 0x165667B1u + (uint32_t)pattern);
+        fill_plane(v.data(), cw, ch, cw, 0xD3A2646Cu + (uint32_t)pattern);
+        uint8_t* dst = f.raw.data() + (std::size_t)f.w * f.h;
+        if (f.fmt == F_I420) {
+            std::memcpy(dst, u.data(), u.size());
+            std::memcpy(dst + u.size(), v.data(), v.size());
+        } else {
+            for (std::size_t i = 0; i < u.size(); ++i) {
+                dst[2u * i + 0u] = u[i];
+                dst[2u * i + 1u] = v[i];
+            }
+        }
+    }
+}
+
+void bind_desc(qn_desc& d, const Frame& f, uint8_t* data, const qn_options& opt) {
+    std::memset(&d, 0, sizeof d);
+    d.width = f.w; d.height = f.h; d.options = opt;
+    d.format = f.fmt == F_RGB24 ? QN_FMT_RGB24 : (f.fmt == F_I420 ? QN_FMT_I420 : QN_FMT_NV12);
+    const uint32_t cw = (f.w + 1u) / 2u, ch = (f.h + 1u) / 2u;
+    if (f.fmt == F_RGB24) {
+        d.planes[0].data = data;
+        d.planes[0].stride = (std::size_t)f.w * 3u;
+        d.planes[0].capacity = f.raw.size();
+    } else if (f.fmt == F_I420) {
+        const std::size_t ys = (std::size_t)f.w * f.h, cs = (std::size_t)cw * ch;
+        d.planes[0].data = data; d.planes[0].stride = f.w; d.planes[0].capacity = ys;
+        d.planes[1].data = data + ys; d.planes[1].stride = cw; d.planes[1].capacity = cs;
+        d.planes[2].data = data + ys + cs; d.planes[2].stride = cw; d.planes[2].capacity = cs;
+    } else {
+        const std::size_t ys = (std::size_t)f.w * f.h, cs = (std::size_t)cw * ch * 2u;
+        d.planes[0].data = data; d.planes[0].stride = f.w; d.planes[0].capacity = ys;
+        d.planes[1].data = data + ys; d.planes[1].stride = (std::size_t)cw * 2u; d.planes[1].capacity = cs;
+    }
+}
+
+int fast_decode(int fmt, const uint8_t* src, std::size_t n, uint8_t* dst, std::size_t cap,
+                uint32_t w, uint32_t h, int unpack, int dict) {
+    if (fmt == F_RGB24) return qnfast::decode_rgb24(src, n, dst, cap, w, h, unpack, dict);
+    if (fmt == F_I420) return qnfast::decode_i420(src, n, dst, cap, w, h, unpack, dict);
+    return qnfast::decode_nv12(src, n, dst, cap, w, h, unpack, dict);
+}
+
+int g_checks = 0;
+int g_fail = 0;
+
+void check(bool cond, const std::string& what) {
+    g_checks++;
+    if (!cond) {
+        g_fail++;
+        if (g_fail <= 100) std::printf("FAIL: %s\n", what.c_str());
+    }
+}
+
+struct Stream {
+    std::vector<uint8_t> bytes;
+    std::size_t size = 0;
+};
+
+void encode_stream(const Frame& f, qn_options opt, Stream& s) {
+    qn_desc d;
+    bind_desc(d, f, const_cast<uint8_t*>(f.raw.data()), opt);
+    std::size_t bound = qn_encode_bound(&d);
+    if (bound == 0) { check(false, "encode_bound failed"); return; }
+    s.bytes.assign(bound, 0xA5u);
+    std::size_t n = 0;
+    const int e = qn_encode(&d, s.bytes.data(), s.bytes.size(), &n);
+    check(e == QN_OK, std::string("qn_encode status ") + qn_error_str(e) + " " + fmt_name(f.fmt));
+    s.size = n;
+    s.bytes.resize(n);
+}
+
+void check_fast_encode(const Frame& f, const Stream& proto, int dict, const std::string& tag, const char* dname) {
+    const std::size_t cap = 32u + f.raw.size() + f.raw.size() / 16u + 128u;
+    std::vector<uint8_t> out(cap, 0xA5u);
+    std::size_t n = 0;
+    int e;
+    if (f.fmt == F_RGB24) e = qnfast::encode_rgb24(f.raw.data(), f.w, f.h, out.data(), out.size(), &n, dict);
+    else if (f.fmt == F_I420) e = qnfast::encode_i420(f.raw.data(), f.w, f.h, out.data(), out.size(), &n, dict);
+    else e = qnfast::encode_nv12(f.raw.data(), f.w, f.h, out.data(), out.size(), &n, dict);
+    check(e == qnfast::DEC_OK, std::string("fast encode status ") + tag + " " + fmt_name(f.fmt) + " " + dname);
+    check(n == proto.size && n <= out.size() && std::memcmp(out.data(), proto.bytes.data(), proto.size) == 0,
+          std::string("fast encode bit-exact ") + tag + " " + fmt_name(f.fmt) + " " + dname);
+    if (proto.size > 0u) {
+        if (f.fmt == F_RGB24) e = qnfast::encode_rgb24(f.raw.data(), f.w, f.h, out.data(), proto.size - 1u, &n, dict);
+        else if (f.fmt == F_I420) e = qnfast::encode_i420(f.raw.data(), f.w, f.h, out.data(), proto.size - 1u, &n, dict);
+        else e = qnfast::encode_nv12(f.raw.data(), f.w, f.h, out.data(), proto.size - 1u, &n, dict);
+        check(e == qnfast::DEC_ERR_CAPACITY, std::string("fast encode capacity ") + tag + " " + fmt_name(f.fmt));
+    }
+}
+
+void verify_frame(const Frame& f, const std::string& tag, bool photo) {
+    qn_options opt; qn_options_default(&opt);
+    Stream direct, fifo, none;
+    encode_stream(f, opt, direct);
+    qn_options fo = opt; fo.dict = QN_DICT_FIFO;
+    encode_stream(f, fo, fifo);
+    qn_options no = opt; no.dict = QN_DICT_NONE;
+    encode_stream(f, no, none);
+    const Stream* streams[3] = {&direct, &fifo, &none};
+    const char* snames[3] = {"direct", "fifo", "none"};
+    const int dicts[3] = {QN_DICT_DIRECT, QN_DICT_FIFO, QN_DICT_NONE};
+    check_fast_encode(f, direct, QN_DICT_DIRECT, tag, "direct");
+    check_fast_encode(f, none, QN_DICT_NONE, tag, "none");
+
+    // Prototype decode cross-check (byte-exact output).
+    for (int k = 0; k < 3; ++k) {
+        const Stream& s = *streams[k];
+        qn_options dobj; qn_options_default(&dobj); dobj.dict = (uint8_t)dicts[k];
+        std::vector<uint8_t> dec(f.raw.size(), 0xCCu);
+        qn_desc dd; bind_desc(dd, f, dec.data(), dobj);
+        std::size_t consumed = 0;
+        int e = qn_decode(s.bytes.data(), s.size, &dd, &consumed);
+        check(e == QN_OK && consumed == s.size && dec == f.raw,
+              "proto decode " + tag + " " + fmt_name(f.fmt) + " " + snames[k]);
+    }
+
+    // Dedicated decoder: all unpack variants on their matching dictionary stream.
+    for (int di = 0; di < 3; ++di) {
+        const Stream& s = *streams[di];
+        const int dict = dicts[di];
+        for (int u = 0; u <= 2; ++u) {
+            std::vector<uint8_t> dec(f.raw.size(), 0xCCu);
+            int e = fast_decode(f.fmt, s.bytes.data(), s.size, dec.data(), dec.size(), f.w, f.h, u, dict);
+            check(e == qnfast::DEC_OK && dec == f.raw,
+                  "fast decode " + tag + " " + fmt_name(f.fmt) + " " + qnfast::unpack_kind_name(u) + " " + snames[di] +
+                  (e == qnfast::DEC_OK ? "" : std::string(" err=") + qnfast::decode_status_name(e)));
+            // Cross-check: dedicated output equals prototype output (already both equal raw).
+            if (e == qnfast::DEC_OK && dec != f.raw) check(false, "dedicated mismatch " + tag);
+            if (photo) continue;
+            // Capacity must be enforced.
+            e = fast_decode(f.fmt, s.bytes.data(), s.size, dec.data(), dec.size() - 1u, f.w, f.h, u, dict);
+            check(e == qnfast::DEC_ERR_CAPACITY, "capacity check " + tag + " " + fmt_name(f.fmt));
+        }
+    }
+    if (!photo) {
+        // Error-path checks on the default stream.
+        std::vector<uint8_t> dec(f.raw.size(), 0xCCu);
+        auto expect_err = [&](std::vector<uint8_t> bad, int u, const std::string& what) {
+            int e = fast_decode(f.fmt, bad.data(), bad.size(), dec.data(), dec.size(), f.w, f.h, u, QN_DICT_DIRECT);
+            check(e != qnfast::DEC_OK, "expected error: " + what + " " + tag);
+        };
+        {
+            std::vector<uint8_t> bad = direct.bytes;
+            if (!bad.empty()) bad[0] ^= 1u;
+            expect_err(bad, 2, "magic");
+        }
+        {
+            std::vector<uint8_t> bad = direct.bytes; bad[4] = 2u;
+            expect_err(bad, 2, "version");
+        }
+        {
+            std::vector<uint8_t> bad = direct.bytes; bad[16] ^= 8u;
+            expect_err(bad, 2, "rgb_transform flag");
+        }
+        {
+            std::vector<uint8_t> bad = direct.bytes; bad[20] = 1u;
+            expect_err(bad, 2, "slice_rows");
+        }
+        {
+            std::vector<uint8_t> bad = direct.bytes; bad[24] ^= 1u;
+            expect_err(bad, 2, "total_tags");
+        }
+        {
+            std::vector<uint8_t> bad = direct.bytes;
+            if (bad.size() > 1) bad.pop_back();
+            expect_err(bad, 2, "truncated");
+        }
+        {
+            std::vector<uint8_t> bad = direct.bytes; bad.push_back(0u);
+            expect_err(bad, 2, "trailing");
+        }
+        {
+            // First full block tag lives at offset 32 for these sizes; if the first
+            // block is a tail, skip this mutation (no tag byte exists).
+            const std::size_t first = 32u;
+            const bool has_full = (f.w >= (f.fmt == F_RGB24 ? 16u : 32u));
+            if (has_full && direct.bytes.size() > first) {
+                {
+                    std::vector<uint8_t> bad = direct.bytes; bad[first] = 0x04u;
+                    expect_err(bad, 2, "invalid tag 0x04");
+                }
+                {
+                    std::vector<uint8_t> bad = direct.bytes; bad[first] = 0x40u;
+                    int e = fast_decode(f.fmt, bad.data(), bad.size(), dec.data(), dec.size(), f.w, f.h, 2, QN_DICT_DIRECT);
+                    check(e == qnfast::DEC_ERR_INDEX, "index-uninitialized " + tag);
+                }
+            }
+        }
+    }
+}
+
+void make_generated_photo(Frame& f, int fmt, uint32_t dim) {
+    f.w = dim; f.h = dim; f.fmt = fmt;
+    if (fmt == F_RGB24) {
+        const std::vector<qoipp_bench::image_spec> specs = qoipp_bench::image_specs();
+        for (std::size_t i = 0; i < specs.size(); ++i) {
+            if (specs[i].id == "photo_3ch") {
+                qoipp_bench::image_case img = qoipp_bench::generate_image(specs[i], dim);
+                f.raw = img.pixels;
+                break;
+            }
+        }
+    } else {
+        const std::vector<qoypp_bench::image_spec> specs = qoypp_bench::image_specs();
+        for (std::size_t i = 0; i < specs.size(); ++i) {
+            if (specs[i].id == "photo") {
+                const qoypp_bench::planar_image p = qoypp_bench::generate_planar(specs[i], dim, dim);
+                const qoypp_bench::layout_image li = qoypp_bench::make_layout_image(
+                    p, fmt == F_I420 ? qoypp_bench::layout_kind::yuv420p : qoypp_bench::layout_kind::nv12);
+                f.raw.clear();
+                f.raw.insert(f.raw.end(), li.y.begin(), li.y.end());
+                if (fmt == F_I420) {
+                    f.raw.insert(f.raw.end(), li.u.begin(), li.u.end());
+                    f.raw.insert(f.raw.end(), li.v.begin(), li.v.end());
+                } else {
+                    f.raw.insert(f.raw.end(), li.uv.begin(), li.uv.end());
+                }
+                break;
+            }
+        }
+    }
+    if (f.raw.size() != frame_size(fmt, dim, dim)) {
+        std::fprintf(stderr, "photo fixture generation failed\n");
+        std::exit(2);
+    }
+}
+
+} // namespace
+
+int main(int argc, char** argv) {
+    const bool quick = (argc > 1 && std::strcmp(argv[1], "--quick") == 0);
+    const uint32_t sizes[][2] = {
+        {1, 1}, {2, 2}, {15, 1}, {16, 1}, {17, 1}, {31, 3}, {32, 2}, {33, 3},
+        {37, 19}, {47, 3}, {48, 3}, {63, 5}, {64, 64}, {280, 175}
+    };
+    const int nfmt = quick ? 1 : 3;
+    for (int fmt = 0; fmt < nfmt; ++fmt) {
+        for (std::size_t si = 0; si < sizeof(sizes) / sizeof(sizes[0]); ++si) {
+            Frame f; f.w = sizes[si][0]; f.h = sizes[si][1]; f.fmt = fmt;
+            for (int pat = 0; pat < 3; ++pat) {
+                fill_frame(f, pat);
+                std::string tag = std::to_string(f.w) + "x" + std::to_string(f.h) + "/pat" + std::to_string(pat);
+                verify_frame(f, tag, false);
+            }
+        }
+    }
+    if (!quick) {
+        for (int fmt = 0; fmt < 3; ++fmt) {
+            Frame f; make_generated_photo(f, fmt, 1024u);
+            verify_frame(f, "generated-photo-1024", true);
+            std::printf("[photo] %s verified (checks so far %d, failures %d)\n", fmt_name(fmt), g_checks, g_fail);
+        }
+    }
+    std::printf("fastpath_test: %d checks, %d failures\n", g_checks, g_fail);
+    return g_fail == 0 ? 0 : 1;
+}

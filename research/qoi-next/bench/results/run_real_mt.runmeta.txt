@@ -1,0 +1,4 @@
+start_utc=2026-12-24T15:46:24Z loadavg=1.04 1.55 1.16 1/707 1818898
+after core_real_small utc=2026-12-24T15:46:30Z loadavg=1.04 1.54 1.16 1/707 1818932
+after core_real_big utc=2026-12-24T15:59:59Z loadavg=2.10 1.77 1.52 4/715 1821580
+after mt_all utc=2026-12-24T16:03:08Z loadavg=3.71 2.72 1.94 1/701 1823158
