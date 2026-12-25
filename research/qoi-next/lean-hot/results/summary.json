@@ -1,0 +1,4986 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "file": "round1.json",
+   "loadavg_start": "2.41 2.47 1.52 3/721 1891776",
+   "loadavg_end": "3.10 2.64 1.61 3/728 1891884",
+   "samples": 25,
+   "warmup": 3,
+   "cpu_pinned": 1,
+   "perf_available": true,
+   "perf_multiplexed": false,
+   "simd_layout": 2,
+   "compiler": "g++ 16.2.1 20260810",
+   "build_flags": "-O2 -DNDEBUG -std=c++14 (GCC)",
+   "host": {
+    "cpu_model": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+    "nproc": 16,
+    "kernel": "6.18.58.1-microsoft-standard-WSL2"
+   },
+   "tsc_ghz": 3.59991
+  },
+  {
+   "round": 2,
+   "file": "round2.json",
+   "loadavg_start": "3.10 2.64 1.61 3/728 1891887",
+   "loadavg_end": "3.07 2.67 1.65 3/717 1891961",
+   "samples": 25,
+   "warmup": 3,
+   "cpu_pinned": 1,
+   "perf_available": true,
+   "perf_multiplexed": false,
+   "simd_layout": 2,
+   "compiler": "g++ 16.2.1 20260810",
+   "build_flags": "-O2 -DNDEBUG -std=c++14 (GCC)",
+   "host": {
+    "cpu_model": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+    "nproc": 16,
+    "kernel": "6.18.58.1-microsoft-standard-WSL2"
+   },
+   "tsc_ghz": 3.59997
+  },
+  {
+   "round": 3,
+   "file": "round3.json",
+   "loadavg_start": "3.07 2.67 1.65 4/717 1891964",
+   "loadavg_end": "2.71 2.62 1.66 2/711 1892078",
+   "samples": 25,
+   "warmup": 3,
+   "cpu_pinned": 1,
+   "perf_available": true,
+   "perf_multiplexed": false,
+   "simd_layout": 2,
+   "compiler": "g++ 16.2.1 20260810",
+   "build_flags": "-O2 -DNDEBUG -std=c++14 (GCC)",
+   "host": {
+    "cpu_model": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+    "nproc": 16,
+    "kernel": "6.18.58.1-microsoft-standard-WSL2"
+   },
+   "tsc_ghz": 3.59997
+  }
+ ],
+ "scenarios": {
+  "photo/nv12": {
+   "input_bytes": 1572864,
+   "pixels": 1048576,
+   "streams": {
+    "2_4": {
+     "policy": "2_4",
+     "mask": 5,
+     "flags": 23556,
+     "stream_bytes": 934312,
+     "payload_bytes": 934280,
+     "bpp": 7.128235,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 264,
+      "t3": 0,
+      "t4": 91715,
+      "t5": 0,
+      "t6": 0,
+      "raw": 6325,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4": {
+     "policy": "2_3_4",
+     "mask": 7,
+     "flags": 31748,
+     "stream_bytes": 878658,
+     "payload_bytes": 878626,
+     "bpp": 6.703629,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 264,
+      "t3": 27827,
+      "t4": 63888,
+      "t5": 0,
+      "t6": 0,
+      "raw": 6325,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_4_5": {
+     "policy": "2_4_5",
+     "mask": 13,
+     "flags": 56324,
+     "stream_bytes": 908650,
+     "payload_bytes": 908618,
+     "bpp": 6.932449,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 264,
+      "t3": 0,
+      "t4": 91715,
+      "t5": 4277,
+      "t6": 0,
+      "raw": 2048,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4_5": {
+     "policy": "2_3_4_5",
+     "mask": 15,
+     "flags": 64516,
+     "stream_bytes": 852996,
+     "payload_bytes": 852964,
+     "bpp": 6.507843,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 264,
+      "t3": 27827,
+      "t4": 63888,
+      "t5": 4277,
+      "t6": 0,
+      "raw": 2048,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "full": {
+     "policy": "full",
+     "mask": 31,
+     "flags": 130052,
+     "stream_bytes": 852996,
+     "payload_bytes": 852964,
+     "bpp": 6.507843,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 264,
+      "t3": 27827,
+      "t4": 63888,
+      "t5": 4277,
+      "t6": 0,
+      "raw": 2048,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    }
+   },
+   "decode": {
+    "2_4": {
+     "bpp": 7.128235,
+     "bytes": 934312,
+     "mpps_rounds": [
+      2852.4918,
+      3554.4949,
+      3430.0818
+     ],
+     "p95_us_rounds": [
+      508.46,
+      469.08,
+      487.62
+     ],
+     "instr_rounds": [
+      2.305696,
+      2.305696,
+      2.305696
+     ],
+     "miss_rounds": [
+      0.003906,
+      0.003918,
+      0.003916
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 3430.0818,
+     "min_round_mpps": 2852.4918,
+     "instr_per_input_byte": 2.305696,
+     "branch_misses_per_input_byte": 0.003916,
+     "ref_mpps_rounds": [
+      2796.9485,
+      2873.5982,
+      2839.361
+     ],
+     "ref_p95_us_rounds": [
+      708.92,
+      608.18,
+      613.74
+     ],
+     "ref_instr_per_input_byte": 2.733531,
+     "ref_branch_misses_per_input_byte": 0.003714,
+     "ref_ge2000_rounds": 3,
+     "speedup_rounds": [
+      1.0198585351142504,
+      1.2369491670756199,
+      1.2080470922859052
+     ],
+     "median_speedup": 1.2080470922859052,
+     "instr_ratio_ref_over_hot": 1.185555684704315,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4": {
+     "bpp": 6.703629,
+     "bytes": 878658,
+     "mpps_rounds": [
+      2225.3311,
+      2320.8853,
+      2370.1989
+     ],
+     "p95_us_rounds": [
+      895.42,
+      852.84,
+      732.22
+     ],
+     "instr_rounds": [
+      3.337107,
+      3.337107,
+      3.337107
+     ],
+     "miss_rounds": [
+      0.007631,
+      0.007642,
+      0.007632
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 2320.8853,
+     "min_round_mpps": 2225.3311,
+     "instr_per_input_byte": 3.337107,
+     "branch_misses_per_input_byte": 0.007632,
+     "ref_mpps_rounds": [
+      2089.213,
+      2113.6384,
+      2081.7471
+     ],
+     "ref_p95_us_rounds": [
+      915.56,
+      721.34,
+      817.76
+     ],
+     "ref_instr_per_input_byte": 3.693787,
+     "ref_branch_misses_per_input_byte": 0.0085,
+     "ref_ge2000_rounds": 3,
+     "speedup_rounds": [
+      1.0651528111303155,
+      1.0980522023066954,
+      1.1385623642756604
+     ],
+     "median_speedup": 1.0980522023066954,
+     "instr_ratio_ref_over_hot": 1.106882997758238,
+     "meets_6_7_bpp": true,
+     "pass_all_rounds_ge2000_and_6_7bpp": true
+    },
+    "2_4_5": {
+     "bpp": 6.932449,
+     "bytes": 908650,
+     "mpps_rounds": [
+      3060.6421,
+      3136.6318,
+      3097.7134
+     ],
+     "p95_us_rounds": [
+      594.16,
+      561.6,
+      600.2
+     ],
+     "instr_rounds": [
+      2.585411,
+      2.585411,
+      2.585411
+     ],
+     "miss_rounds": [
+      0.003659,
+      0.003639,
+      0.003614
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 3097.7134,
+     "min_round_mpps": 3060.6421,
+     "instr_per_input_byte": 2.585411,
+     "branch_misses_per_input_byte": 0.003639,
+     "ref_mpps_rounds": [
+      2660.0101,
+      2630.6473,
+      2587.1601
+     ],
+     "ref_p95_us_rounds": [
+      642.98,
+      675.88,
+      675.76
+     ],
+     "ref_instr_per_input_byte": 3.007872,
+     "ref_branch_misses_per_input_byte": 0.003675,
+     "ref_ge2000_rounds": 3,
+     "speedup_rounds": [
+      1.1506129619583023,
+      1.1923422041411633,
+      1.1973412082228696
+     ],
+     "median_speedup": 1.1923422041411633,
+     "instr_ratio_ref_over_hot": 1.1634018730484244,
+     "meets_6_7_bpp": true,
+     "pass_all_rounds_ge2000_and_6_7bpp": true
+    },
+    "2_3_4_5": {
+     "bpp": 6.507843,
+     "bytes": 852996,
+     "mpps_rounds": [
+      1907.1953,
+      2094.6384,
+      2111.9355
+     ],
+     "p95_us_rounds": [
+      878.82,
+      834.16,
+      804.46
+     ],
+     "instr_rounds": [
+      3.748358,
+      3.748358,
+      3.748358
+     ],
+     "miss_rounds": [
+      0.008854,
+      0.008818,
+      0.00885
+     ],
+     "ge2000_rounds": 2,
+     "median_of_round_medians_mpps": 2094.6384,
+     "min_round_mpps": 1907.1953,
+     "instr_per_input_byte": 3.748358,
+     "branch_misses_per_input_byte": 0.00885,
+     "ref_mpps_rounds": [
+      2025.8423,
+      2111.0852,
+      1959.2227
+     ],
+     "ref_p95_us_rounds": [
+      857.64,
+      846.6,
+      942.54
+     ],
+     "ref_instr_per_input_byte": 3.966604,
+     "ref_branch_misses_per_input_byte": 0.00829,
+     "ref_ge2000_rounds": 2,
+     "speedup_rounds": [
+      0.9414332497648016,
+      0.9922093149059071,
+      1.077945605673107
+     ],
+     "median_speedup": 0.9922093149059071,
+     "instr_ratio_ref_over_hot": 1.058224427869483,
+     "meets_6_7_bpp": true,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "full": {
+     "bpp": 6.507843,
+     "bytes": 852996,
+     "mpps_rounds": [
+      1996.527,
+      2088.7968,
+      1957.3941
+     ],
+     "p95_us_rounds": [
+      821.26,
+      825.14,
+      957.72
+     ],
+     "instr_rounds": [
+      3.969828,
+      3.969828,
+      3.969828
+     ],
+     "miss_rounds": [
+      0.008342,
+      0.008324,
+      0.008293
+     ],
+     "ge2000_rounds": 1,
+     "median_of_round_medians_mpps": 1996.527,
+     "min_round_mpps": 1957.3941,
+     "instr_per_input_byte": 3.969828,
+     "branch_misses_per_input_byte": 0.008324,
+     "ref_mpps_rounds": [
+      1789.6842,
+      1990.8411,
+      2013.3948
+     ],
+     "ref_p95_us_rounds": [
+      882.26,
+      947.82,
+      905.12
+     ],
+     "ref_instr_per_input_byte": 4.108326,
+     "ref_branch_misses_per_input_byte": 0.007936,
+     "ref_ge2000_rounds": 1,
+     "speedup_rounds": [
+      1.1155750271472475,
+      1.0492031734727598,
+      0.9721859319394288
+     ],
+     "median_speedup": 1.0492031734727598,
+     "instr_ratio_ref_over_hot": 1.0348876576012864,
+     "meets_6_7_bpp": true,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    }
+   },
+   "encode": {
+    "2_4": {
+     "bytes": 934312,
+     "bpp": 7.128235,
+     "mpps_rounds": [
+      2117.0523,
+      2288.9675,
+      2251.6126
+     ],
+     "p95_us_rounds": [
+      823.42,
+      755.02,
+      626.62
+     ],
+     "instr_per_input_byte": 3.292406,
+     "branch_misses_per_input_byte": 0.004318,
+     "time_ratio_rounds": [
+      0.4417194328012129,
+      0.5005463286713286,
+      0.49924957118353347
+     ],
+     "instr_ratio_rounds": [
+      0.4363668799149004,
+      0.43636693774983304,
+      0.43636693774983304
+     ],
+     "bytes_ratio": 0.5960553546684768,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      935.1431,
+      1145.7343,
+      1124.1166
+     ],
+     "lz4_encode_instr_per_input_byte": 7.54504,
+     "lz4_bytes": 1567492
+    },
+    "2_3_4": {
+     "bytes": 878658,
+     "bpp": 6.703629,
+     "mpps_rounds": [
+      1258.7947,
+      1549.3144,
+      1592.3705
+     ],
+     "p95_us_rounds": [
+      1330.54,
+      1079.0,
+      866.72
+     ],
+     "instr_per_input_byte": 5.268112,
+     "branch_misses_per_input_byte": 0.008374,
+     "time_ratio_rounds": [
+      0.7428877196111656,
+      0.7395104895104895,
+      0.7059391080617495
+     ],
+     "instr_ratio_rounds": [
+      0.6982217856735304,
+      0.698221878214032,
+      0.698221878214032
+     ],
+     "bytes_ratio": 0.5605502292834669,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      935.1431,
+      1145.7343,
+      1124.1166
+     ],
+     "lz4_encode_instr_per_input_byte": 7.54504,
+     "lz4_bytes": 1567492
+    },
+    "2_4_5": {
+     "bytes": 908650,
+     "bpp": 6.932449,
+     "mpps_rounds": [
+      1467.7716,
+      2312.1852,
+      2370.1989
+     ],
+     "p95_us_rounds": [
+      952.0,
+      657.64,
+      656.4
+     ],
+     "instr_per_input_byte": 3.875774,
+     "branch_misses_per_input_byte": 0.004705,
+     "time_ratio_rounds": [
+      0.6371176313207884,
+      0.4955201048951049,
+      0.47427101200686106
+     ],
+     "instr_ratio_rounds": [
+      0.5136849488293038,
+      0.5136850169117725,
+      0.5136850169117725
+     ],
+     "bytes_ratio": 0.5796839792483789,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      935.1431,
+      1145.7343,
+      1124.1166
+     ],
+     "lz4_encode_instr_per_input_byte": 7.54504,
+     "lz4_bytes": 1567492
+    },
+    "2_3_4_5": {
+     "bytes": 852996,
+     "bpp": 6.507843,
+     "mpps_rounds": [
+      1116.3377,
+      1458.3811,
+      1525.4233
+     ],
+     "p95_us_rounds": [
+      1492.52,
+      1081.32,
+      1204.16
+     ],
+     "instr_per_input_byte": 5.87005,
+     "branch_misses_per_input_byte": 0.008132,
+     "time_ratio_rounds": [
+      0.8376883973958797,
+      0.7856206293706294,
+      0.7369210977701544
+     ],
+     "instr_ratio_rounds": [
+      0.7780010738178891,
+      0.7780011769321302,
+      0.7780011769321302
+     ],
+     "bytes_ratio": 0.544178853863369,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      935.1431,
+      1145.7343,
+      1124.1166
+     ],
+     "lz4_encode_instr_per_input_byte": 7.54504,
+     "lz4_bytes": 1567492
+    },
+    "full": {
+     "bytes": 852996,
+     "bpp": 6.507843,
+     "mpps_rounds": [
+      1384.2587,
+      1520.5568,
+      1486.2877
+     ],
+     "p95_us_rounds": [
+      1377.12,
+      1133.48,
+      1249.24
+     ],
+     "instr_per_input_byte": 5.880148,
+     "branch_misses_per_input_byte": 0.00816,
+     "time_ratio_rounds": [
+      0.6755551591902257,
+      0.7534965034965035,
+      0.7563250428816467
+     ],
+     "instr_ratio_rounds": [
+      0.779339436326456,
+      0.7793395396180802,
+      0.7793395396180802
+     ],
+     "bytes_ratio": 0.544178853863369,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      935.1431,
+      1145.7343,
+      1124.1166
+     ],
+     "lz4_encode_instr_per_input_byte": 7.54504,
+     "lz4_bytes": 1567492
+    }
+   },
+   "controls": {
+    "memcpy": {
+     "decode_mpps_rounds": [
+      11942.779,
+      11497.5439,
+      18961.5913
+     ],
+     "encode_mpps_rounds": [
+      7784.5286,
+      10101.8882,
+      9995.9581
+     ],
+     "decode_instr_per_input_byte": 0.000349,
+     "encode_instr_per_input_byte": 0.000351,
+     "bytes": 1572864,
+     "bpp": 12.0
+    },
+    "LZ4": {
+     "decode_mpps_rounds": [
+      6164.468,
+      6995.1701,
+      7992.1951
+     ],
+     "encode_mpps_rounds": [
+      935.1431,
+      1145.7343,
+      1124.1166
+     ],
+     "decode_instr_per_input_byte": 0.209955,
+     "encode_instr_per_input_byte": 7.54504,
+     "bytes": 1567492,
+     "bpp": 11.959015
+    },
+    "qoypp": {
+     "decode_mpps_rounds": [
+      590.1154,
+      638.4802,
+      589.22
+     ],
+     "encode_mpps_rounds": [
+      366.8659,
+      380.153,
+      383.8969
+     ],
+     "decode_instr_per_input_byte": 12.084644,
+     "encode_instr_per_input_byte": 16.124259,
+     "bytes": 773389,
+     "bpp": 5.90049
+    }
+   }
+  },
+  "photo/i420": {
+   "input_bytes": 1572864,
+   "pixels": 1048576,
+   "streams": {
+    "2_4": {
+     "policy": "2_4",
+     "mask": 5,
+     "flags": 23556,
+     "stream_bytes": 934312,
+     "payload_bytes": 934280,
+     "bpp": 7.128235,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 264,
+      "t3": 0,
+      "t4": 91715,
+      "t5": 0,
+      "t6": 0,
+      "raw": 6325,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4": {
+     "policy": "2_3_4",
+     "mask": 7,
+     "flags": 31748,
+     "stream_bytes": 878658,
+     "payload_bytes": 878626,
+     "bpp": 6.703629,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 264,
+      "t3": 27827,
+      "t4": 63888,
+      "t5": 0,
+      "t6": 0,
+      "raw": 6325,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_4_5": {
+     "policy": "2_4_5",
+     "mask": 13,
+     "flags": 56324,
+     "stream_bytes": 908650,
+     "payload_bytes": 908618,
+     "bpp": 6.932449,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 264,
+      "t3": 0,
+      "t4": 91715,
+      "t5": 4277,
+      "t6": 0,
+      "raw": 2048,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4_5": {
+     "policy": "2_3_4_5",
+     "mask": 15,
+     "flags": 64516,
+     "stream_bytes": 852996,
+     "payload_bytes": 852964,
+     "bpp": 6.507843,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 264,
+      "t3": 27827,
+      "t4": 63888,
+      "t5": 4277,
+      "t6": 0,
+      "raw": 2048,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "full": {
+     "policy": "full",
+     "mask": 31,
+     "flags": 130052,
+     "stream_bytes": 852996,
+     "payload_bytes": 852964,
+     "bpp": 6.507843,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 264,
+      "t3": 27827,
+      "t4": 63888,
+      "t5": 4277,
+      "t6": 0,
+      "raw": 2048,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    }
+   },
+   "decode": {
+    "2_4": {
+     "bpp": 7.128235,
+     "bytes": 934312,
+     "mpps_rounds": [
+      3167.9033,
+      3530.5589,
+      3517.531
+     ],
+     "p95_us_rounds": [
+      504.44,
+      466.02,
+      471.14
+     ],
+     "instr_rounds": [
+      2.253939,
+      2.253939,
+      2.253939
+     ],
+     "miss_rounds": [
+      0.003919,
+      0.003911,
+      0.003918
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 3517.531,
+     "min_round_mpps": 3167.9033,
+     "instr_per_input_byte": 2.253939,
+     "branch_misses_per_input_byte": 0.003918,
+     "ref_mpps_rounds": [
+      2362.1897,
+      3054.4014,
+      2816.4813
+     ],
+     "ref_p95_us_rounds": [
+      646.36,
+      528.1,
+      624.6
+     ],
+     "ref_instr_per_input_byte": 2.682748,
+     "ref_branch_misses_per_input_byte": 0.003698,
+     "ref_ge2000_rounds": 3,
+     "speedup_rounds": [
+      1.3410875934307902,
+      1.1558922478230922,
+      1.2489097655290664
+     ],
+     "median_speedup": 1.2489097655290664,
+     "instr_ratio_ref_over_hot": 1.1902487156928383,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4": {
+     "bpp": 6.703629,
+     "bytes": 878658,
+     "mpps_rounds": [
+      2251.6126,
+      2497.2041,
+      2467.2376
+     ],
+     "p95_us_rounds": [
+      722.06,
+      709.02,
+      752.18
+     ],
+     "instr_rounds": [
+      3.284698,
+      3.284698,
+      3.284698
+     ],
+     "miss_rounds": [
+      0.008029,
+      0.008013,
+      0.00799
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 2467.2376,
+     "min_round_mpps": 2251.6126,
+     "instr_per_input_byte": 3.284698,
+     "branch_misses_per_input_byte": 0.008013,
+     "ref_mpps_rounds": [
+      1624.6917,
+      2245.3448,
+      2128.6561
+     ],
+     "ref_p95_us_rounds": [
+      927.24,
+      798.92,
+      898.02
+     ],
+     "ref_instr_per_input_byte": 3.643655,
+     "ref_branch_misses_per_input_byte": 0.008533,
+     "ref_ge2000_rounds": 2,
+     "speedup_rounds": [
+      1.3858706854968237,
+      1.112169542958391,
+      1.1590588071036931
+     ],
+     "median_speedup": 1.1590588071036931,
+     "instr_ratio_ref_over_hot": 1.1092815838777264,
+     "meets_6_7_bpp": true,
+     "pass_all_rounds_ge2000_and_6_7bpp": true
+    },
+    "2_4_5": {
+     "bpp": 6.932449,
+     "bytes": 908650,
+     "mpps_rounds": [
+      2590.3557,
+      3063.3246,
+      3068.7035
+     ],
+     "p95_us_rounds": [
+      633.86,
+      554.5,
+      634.14
+     ],
+     "instr_rounds": [
+      2.531281,
+      2.531281,
+      2.531281
+     ],
+     "miss_rounds": [
+      0.004115,
+      0.004144,
+      0.004148
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 3063.3246,
+     "min_round_mpps": 2590.3557,
+     "instr_per_input_byte": 2.531281,
+     "branch_misses_per_input_byte": 0.004144,
+     "ref_mpps_rounds": [
+      1912.4129,
+      2827.1124,
+      2868.881
+     ],
+     "ref_p95_us_rounds": [
+      1073.34,
+      627.6,
+      708.18
+     ],
+     "ref_instr_per_input_byte": 2.956437,
+     "ref_branch_misses_per_input_byte": 0.003599,
+     "ref_ge2000_rounds": 2,
+     "speedup_rounds": [
+      1.3544960400549484,
+      1.0835524615151488,
+      1.0696517213505894
+     ],
+     "median_speedup": 1.0835524615151488,
+     "instr_ratio_ref_over_hot": 1.1679608071960403,
+     "meets_6_7_bpp": true,
+     "pass_all_rounds_ge2000_and_6_7bpp": true
+    },
+    "2_3_4_5": {
+     "bpp": 6.507843,
+     "bytes": 852996,
+     "mpps_rounds": [
+      1873.4608,
+      2240.547,
+      1736.9157
+     ],
+     "p95_us_rounds": [
+      829.76,
+      803.96,
+      930.96
+     ],
+     "instr_rounds": [
+      3.713979,
+      3.713979,
+      3.713979
+     ],
+     "miss_rounds": [
+      0.008198,
+      0.008337,
+      0.008219
+     ],
+     "ge2000_rounds": 1,
+     "median_of_round_medians_mpps": 1873.4608,
+     "min_round_mpps": 1736.9157,
+     "instr_per_input_byte": 3.713979,
+     "branch_misses_per_input_byte": 0.008219,
+     "ref_mpps_rounds": [
+      1674.5065,
+      1984.436,
+      1846.4096
+     ],
+     "ref_p95_us_rounds": [
+      915.04,
+      850.88,
+      943.72
+     ],
+     "ref_instr_per_input_byte": 3.915171,
+     "ref_branch_misses_per_input_byte": 0.00819,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.1188136922729175,
+      1.1290598437037023,
+      0.940699019329189
+     ],
+     "median_speedup": 1.1188136922729175,
+     "instr_ratio_ref_over_hot": 1.0541715502430142,
+     "meets_6_7_bpp": true,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "full": {
+     "bpp": 6.507843,
+     "bytes": 852996,
+     "mpps_rounds": [
+      1965.0975,
+      2013.7814,
+      1914.1585
+     ],
+     "p95_us_rounds": [
+      925.94,
+      843.8,
+      944.9
+     ],
+     "instr_rounds": [
+      3.947915,
+      3.947915,
+      3.947915
+     ],
+     "miss_rounds": [
+      0.008336,
+      0.008384,
+      0.00839
+     ],
+     "ge2000_rounds": 1,
+     "median_of_round_medians_mpps": 1965.0975,
+     "min_round_mpps": 1914.1585,
+     "instr_per_input_byte": 3.947915,
+     "branch_misses_per_input_byte": 0.008384,
+     "ref_mpps_rounds": [
+      1639.681,
+      2033.7005,
+      1978.8186
+     ],
+     "ref_p95_us_rounds": [
+      936.42,
+      844.6,
+      907.04
+     ],
+     "ref_instr_per_input_byte": 4.056892,
+     "ref_branch_misses_per_input_byte": 0.007922,
+     "ref_ge2000_rounds": 1,
+     "speedup_rounds": [
+      1.1984632986538235,
+      0.9902054899430865,
+      0.9673238870910148
+     ],
+     "median_speedup": 0.9902054899430865,
+     "instr_ratio_ref_over_hot": 1.0276036844764895,
+     "meets_6_7_bpp": true,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    }
+   },
+   "encode": {
+    "2_4": {
+     "bytes": 934312,
+     "bpp": 7.128235,
+     "mpps_rounds": [
+      1879.1685,
+      2337.9621,
+      2116.6249
+     ],
+     "p95_us_rounds": [
+      1002.64,
+      732.98,
+      764.62
+     ],
+     "instr_per_input_byte": 3.148689,
+     "branch_misses_per_input_byte": 0.004923,
+     "time_ratio_rounds": [
+      0.32949512843224094,
+      0.2936746987951807,
+      0.3221904266389178
+     ],
+     "instr_ratio_rounds": [
+      0.3075342391497035,
+      0.3075342391497035,
+      0.3075342391497035
+     ],
+     "bytes_ratio": 0.6121674498570339,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      619.1769,
+      686.6003,
+      681.9563
+     ],
+     "lz4_encode_instr_per_input_byte": 10.238499,
+     "lz4_bytes": 1526236
+    },
+    "2_3_4": {
+     "bytes": 878658,
+     "bpp": 6.703629,
+     "mpps_rounds": [
+      1188.8617,
+      1378.9795,
+      1490.0895
+     ],
+     "p95_us_rounds": [
+      1237.66,
+      1164.24,
+      1091.72
+     ],
+     "instr_per_input_byte": 5.20744,
+     "branch_misses_per_input_byte": 0.00813,
+     "time_ratio_rounds": [
+      0.520814880425155,
+      0.4979046621267679,
+      0.4576612903225806
+     ],
+     "instr_ratio_rounds": [
+      0.5086136161169719,
+      0.5086136161169719,
+      0.5086136161169719
+     ],
+     "bytes_ratio": 0.5757025781071866,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      619.1769,
+      686.6003,
+      681.9563
+     ],
+     "lz4_encode_instr_per_input_byte": 10.238499,
+     "lz4_bytes": 1526236
+    },
+    "2_4_5": {
+     "bytes": 908650,
+     "bpp": 6.932449,
+     "mpps_rounds": [
+      1825.8332,
+      1905.8088,
+      1987.8218
+     ],
+     "p95_us_rounds": [
+      874.5,
+      827.98,
+      795.86
+     ],
+     "instr_per_input_byte": 3.803266,
+     "branch_misses_per_input_byte": 0.004754,
+     "time_ratio_rounds": [
+      0.3391201653380573,
+      0.3602671555788371,
+      0.34306711758584807
+     ],
+     "instr_ratio_rounds": [
+      0.3714671457212625,
+      0.3714671457212625,
+      0.3714671457212625
+     ],
+     "bytes_ratio": 0.5953535364124553,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      619.1769,
+      686.6003,
+      681.9563
+     ],
+     "lz4_encode_instr_per_input_byte": 10.238499,
+     "lz4_bytes": 1526236
+    },
+    "2_3_4_5": {
+     "bytes": 852996,
+     "bpp": 6.507843,
+     "mpps_rounds": [
+      1285.6498,
+      1311.3757,
+      1384.8072
+     ],
+     "p95_us_rounds": [
+      1310.24,
+      1226.56,
+      1280.3
+     ],
+     "instr_per_input_byte": 5.810653,
+     "branch_misses_per_input_byte": 0.008165,
+     "time_ratio_rounds": [
+      0.4816061411278417,
+      0.5235725510738607,
+      0.4924557752341311
+     ],
+     "instr_ratio_rounds": [
+      0.5675297716979805,
+      0.5675297716979805,
+      0.5675297716979805
+     ],
+     "bytes_ratio": 0.5588886646626079,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      619.1769,
+      686.6003,
+      681.9563
+     ],
+     "lz4_encode_instr_per_input_byte": 10.238499,
+     "lz4_bytes": 1526236
+    },
+    "full": {
+     "bytes": 852996,
+     "bpp": 6.507843,
+     "mpps_rounds": [
+      1240.4779,
+      1318.7976,
+      1379.1609
+     ],
+     "p95_us_rounds": [
+      1352.1,
+      1272.2,
+      1241.44
+     ],
+     "instr_per_input_byte": 5.820909,
+     "branch_misses_per_input_byte": 0.008287,
+     "time_ratio_rounds": [
+      0.49914378506052554,
+      0.5206259821896281,
+      0.49447190426638915
+     ],
+     "instr_ratio_rounds": [
+      0.5685314810305692,
+      0.5685314810305692,
+      0.5685314810305692
+     ],
+     "bytes_ratio": 0.5588886646626079,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      619.1769,
+      686.6003,
+      681.9563
+     ],
+     "lz4_encode_instr_per_input_byte": 10.238499,
+     "lz4_bytes": 1526236
+    }
+   },
+   "controls": {
+    "memcpy": {
+     "decode_mpps_rounds": [
+      9655.3959,
+      16461.1617,
+      19239.9266
+     ],
+     "encode_mpps_rounds": [
+      7399.9718,
+      8931.6525,
+      7653.8394
+     ],
+     "decode_instr_per_input_byte": 0.000349,
+     "encode_instr_per_input_byte": 0.000351,
+     "bytes": 1572864,
+     "bpp": 12.0
+    },
+    "LZ4": {
+     "decode_mpps_rounds": [
+      3619.5236,
+      4687.4207,
+      4541.256
+     ],
+     "encode_mpps_rounds": [
+      619.1769,
+      686.6003,
+      681.9563
+     ],
+     "decode_instr_per_input_byte": 0.744836,
+     "encode_instr_per_input_byte": 10.238499,
+     "bytes": 1526236,
+     "bpp": 11.644257
+    },
+    "qoypp": {
+     "decode_mpps_rounds": [
+      563.8415,
+      550.3758,
+      596.969
+     ],
+     "encode_mpps_rounds": [
+      338.567,
+      345.5401,
+      346.7513
+     ],
+     "decode_instr_per_input_byte": 12.584016,
+     "encode_instr_per_input_byte": 15.66363,
+     "bytes": 773389,
+     "bpp": 5.90049
+    }
+   }
+  },
+  "ui/nv12": {
+   "input_bytes": 1572864,
+   "pixels": 1048576,
+   "streams": {
+    "2_4": {
+     "policy": "2_4",
+     "mask": 5,
+     "flags": 23556,
+     "stream_bytes": 303232,
+     "payload_bytes": 303200,
+     "bpp": 2.313477,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 83210,
+      "t2": 576,
+      "t3": 0,
+      "t4": 3712,
+      "t5": 0,
+      "t6": 0,
+      "raw": 10806,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4": {
+     "policy": "2_3_4",
+     "mask": 7,
+     "flags": 31748,
+     "stream_bytes": 299254,
+     "payload_bytes": 299222,
+     "bpp": 2.283127,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 83210,
+      "t2": 576,
+      "t3": 1989,
+      "t4": 1723,
+      "t5": 0,
+      "t6": 0,
+      "raw": 10806,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_4_5": {
+     "policy": "2_4_5",
+     "mask": 13,
+     "flags": 56324,
+     "stream_bytes": 290866,
+     "payload_bytes": 290834,
+     "bpp": 2.219131,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 83210,
+      "t2": 576,
+      "t3": 0,
+      "t4": 3712,
+      "t5": 2061,
+      "t6": 0,
+      "raw": 8745,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4_5": {
+     "policy": "2_3_4_5",
+     "mask": 15,
+     "flags": 64516,
+     "stream_bytes": 286888,
+     "payload_bytes": 286856,
+     "bpp": 2.188782,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 83210,
+      "t2": 576,
+      "t3": 1989,
+      "t4": 1723,
+      "t5": 2061,
+      "t6": 0,
+      "raw": 8745,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "full": {
+     "policy": "full",
+     "mask": 31,
+     "flags": 130052,
+     "stream_bytes": 286084,
+     "payload_bytes": 286052,
+     "bpp": 2.182648,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 83210,
+      "t2": 576,
+      "t3": 1989,
+      "t4": 1723,
+      "t5": 2061,
+      "t6": 201,
+      "raw": 8544,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    }
+   },
+   "decode": {
+    "2_4": {
+     "bpp": 2.313477,
+     "bytes": 303232,
+     "mpps_rounds": [
+      6512.8944,
+      7118.6422,
+      7099.3636
+     ],
+     "p95_us_rounds": [
+      274.7,
+      269.44,
+      218.6
+     ],
+     "instr_rounds": [
+      1.047681,
+      1.047681,
+      1.047681
+     ],
+     "miss_rounds": [
+      0.000751,
+      0.000736,
+      0.000739
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 7099.3636,
+     "min_round_mpps": 6512.8944,
+     "instr_per_input_byte": 1.047681,
+     "branch_misses_per_input_byte": 0.000739,
+     "ref_mpps_rounds": [
+      2098.411,
+      2304.0563,
+      2132.5524
+     ],
+     "ref_p95_us_rounds": [
+      889.28,
+      764.46,
+      848.42
+     ],
+     "ref_instr_per_input_byte": 4.369365,
+     "ref_branch_misses_per_input_byte": 0.000815,
+     "ref_ge2000_rounds": 3,
+     "speedup_rounds": [
+      3.10372677230533,
+      3.0896129578083658,
+      3.3290453261547053
+     ],
+     "median_speedup": 3.10372677230533,
+     "instr_ratio_ref_over_hot": 4.170510871152574,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4": {
+     "bpp": 2.283127,
+     "bytes": 299254,
+     "mpps_rounds": [
+      5652.7008,
+      6401.5629,
+      5880.9647
+     ],
+     "p95_us_rounds": [
+      304.2,
+      293.54,
+      229.76
+     ],
+     "instr_rounds": [
+      1.150624,
+      1.150624,
+      1.150624
+     ],
+     "miss_rounds": [
+      0.0008,
+      0.000782,
+      0.00081
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 5880.9647,
+     "min_round_mpps": 5652.7008,
+     "instr_per_input_byte": 1.150624,
+     "branch_misses_per_input_byte": 0.0008,
+     "ref_mpps_rounds": [
+      1933.2153,
+      1950.8391,
+      1902.3512
+     ],
+     "ref_p95_us_rounds": [
+      1234.5,
+      941.98,
+      846.42
+     ],
+     "ref_instr_per_input_byte": 4.595909,
+     "ref_branch_misses_per_input_byte": 0.000834,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      2.9239892732071793,
+      3.281440740038479,
+      3.091419029251802
+     ],
+     "median_speedup": 3.091419029251802,
+     "instr_ratio_ref_over_hot": 3.994275280195789,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_4_5": {
+     "bpp": 2.219131,
+     "bytes": 290866,
+     "mpps_rounds": [
+      5988.4409,
+      6848.9615,
+      6730.2696
+     ],
+     "p95_us_rounds": [
+      276.16,
+      207.36,
+      282.56
+     ],
+     "instr_rounds": [
+      1.214757,
+      1.214757,
+      1.214757
+     ],
+     "miss_rounds": [
+      0.000733,
+      0.000702,
+      0.000708
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 6730.2696,
+     "min_round_mpps": 5988.4409,
+     "instr_per_input_byte": 1.214757,
+     "branch_misses_per_input_byte": 0.000708,
+     "ref_mpps_rounds": [
+      1582.9952,
+      1936.4284,
+      1786.9393
+     ],
+     "ref_p95_us_rounds": [
+      1238.16,
+      956.96,
+      919.44
+     ],
+     "ref_instr_per_input_byte": 4.682393,
+     "ref_branch_misses_per_input_byte": 0.000853,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      3.782981085476443,
+      3.536904075565097,
+      3.7663672179575434
+     ],
+     "median_speedup": 3.7663672179575434,
+     "instr_ratio_ref_over_hot": 3.8545923176404826,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4_5": {
+     "bpp": 2.188782,
+     "bytes": 286888,
+     "mpps_rounds": [
+      5050.9441,
+      5736.1926,
+      5152.7076
+     ],
+     "p95_us_rounds": [
+      376.82,
+      307.02,
+      259.96
+     ],
+     "instr_rounds": [
+      1.730787,
+      1.730787,
+      1.730787
+     ],
+     "miss_rounds": [
+      0.000882,
+      0.000867,
+      0.000926
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 5152.7076,
+     "min_round_mpps": 5050.9441,
+     "instr_per_input_byte": 1.730787,
+     "branch_misses_per_input_byte": 0.000882,
+     "ref_mpps_rounds": [
+      1628.9824,
+      1917.6591,
+      1808.8253
+     ],
+     "ref_p95_us_rounds": [
+      1000.92,
+      1035.24,
+      839.58
+     ],
+     "ref_instr_per_input_byte": 4.910577,
+     "ref_branch_misses_per_input_byte": 0.000839,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      3.1006744455925364,
+      2.9912472972907436,
+      2.8486485676643287
+     ],
+     "median_speedup": 2.9912472972907436,
+     "instr_ratio_ref_over_hot": 2.837193138150448,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "full": {
+     "bpp": 2.182648,
+     "bytes": 286084,
+     "mpps_rounds": [
+      4192.6269,
+      4557.0448,
+      4324.0247
+     ],
+     "p95_us_rounds": [
+      400.28,
+      408.3,
+      387.22
+     ],
+     "instr_rounds": [
+      1.890965,
+      1.890965,
+      1.890965
+     ],
+     "miss_rounds": [
+      0.000921,
+      0.000919,
+      0.000908
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 4324.0247,
+     "min_round_mpps": 4192.6269,
+     "instr_per_input_byte": 1.890965,
+     "branch_misses_per_input_byte": 0.000919,
+     "ref_mpps_rounds": [
+      1469.829,
+      1652.602,
+      1613.4421
+     ],
+     "ref_p95_us_rounds": [
+      1227.62,
+      1114.66,
+      869.42
+     ],
+     "ref_instr_per_input_byte": 5.093206,
+     "ref_branch_misses_per_input_byte": 0.000853,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      2.8524589595116168,
+      2.7574968443702716,
+      2.6799999206665053
+     ],
+     "median_speedup": 2.7574968443702716,
+     "instr_ratio_ref_over_hot": 2.6934427659951403,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    }
+   },
+   "encode": {
+    "2_4": {
+     "bytes": 303232,
+     "bpp": 2.313477,
+     "mpps_rounds": [
+      3422.2454,
+      4483.0098,
+      3876.4362
+     ],
+     "p95_us_rounds": [
+      447.66,
+      432.88,
+      370.84
+     ],
+     "instr_per_input_byte": 1.755243,
+     "branch_misses_per_input_byte": 0.001297,
+     "time_ratio_rounds": [
+      1.5093596059113301,
+      2.1015274034141957,
+      1.9701383831026948
+     ],
+     "instr_ratio_rounds": [
+      1.6989220355978945,
+      1.6989220355978945,
+      1.6989220355978945
+     ],
+     "bytes_ratio": 36.28913355672571,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      5165.399,
+      9421.168,
+      7637.1158
+     ],
+     "lz4_encode_instr_per_input_byte": 1.033151,
+     "lz4_bytes": 8356
+    },
+    "2_3_4": {
+     "bytes": 299254,
+     "bpp": 2.283127,
+     "mpps_rounds": [
+      3392.352,
+      3976.3974,
+      3454.9456
+     ],
+     "p95_us_rounds": [
+      594.42,
+      504.38,
+      422.18
+     ],
+     "instr_per_input_byte": 1.917557,
+     "branch_misses_per_input_byte": 0.001377,
+     "time_ratio_rounds": [
+      1.5226600985221674,
+      2.3692722371967654,
+      2.210487982520029
+     ],
+     "instr_ratio_rounds": [
+      1.8560278216833745,
+      1.8560278216833745,
+      1.8560278216833745
+     ],
+     "bytes_ratio": 35.81306845380565,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      5165.399,
+      9421.168,
+      7637.1158
+     ],
+     "lz4_encode_instr_per_input_byte": 1.033151,
+     "lz4_bytes": 8356
+    },
+    "2_4_5": {
+     "bytes": 290866,
+     "bpp": 2.219131,
+     "mpps_rounds": [
+      3618.2747,
+      4146.208,
+      3484.7989
+     ],
+     "p95_us_rounds": [
+      544.02,
+      480.1,
+      418.36
+     ],
+     "instr_per_input_byte": 2.084698,
+     "branch_misses_per_input_byte": 0.001861,
+     "time_ratio_rounds": [
+      1.4275862068965517,
+      2.2722371967654986,
+      2.191551347414421
+     ],
+     "instr_ratio_rounds": [
+      2.0178057224936143,
+      2.0178057224936143,
+      2.0178057224936143
+     ],
+     "bytes_ratio": 34.80923887027286,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      5165.399,
+      9421.168,
+      7637.1158
+     ],
+     "lz4_encode_instr_per_input_byte": 1.033151,
+     "lz4_bytes": 8356
+    },
+    "2_3_4_5": {
+     "bytes": 286888,
+     "bpp": 2.188782,
+     "mpps_rounds": [
+      2990.8043,
+      3714.4031,
+      3309.899
+     ],
+     "p95_us_rounds": [
+      559.46,
+      534.64,
+      554.7
+     ],
+     "instr_per_input_byte": 2.256751,
+     "branch_misses_per_input_byte": 0.001457,
+     "time_ratio_rounds": [
+      1.7270935960591134,
+      2.536388140161725,
+      2.3073561544064094
+     ],
+     "instr_ratio_rounds": [
+      2.1843380106102592,
+      2.1843380106102592,
+      2.1843380106102592
+     ],
+     "bytes_ratio": 34.333173767352804,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      5165.399,
+      9421.168,
+      7637.1158
+     ],
+     "lz4_encode_instr_per_input_byte": 1.033151,
+     "lz4_bytes": 8356
+    },
+    "full": {
+     "bytes": 286084,
+     "bpp": 2.182648,
+     "mpps_rounds": [
+      2723.574,
+      3775.9309,
+      2905.4475
+     ],
+     "p95_us_rounds": [
+      712.66,
+      577.6,
+      546.8
+     ],
+     "instr_per_input_byte": 2.328525,
+     "branch_misses_per_input_byte": 0.001614,
+     "time_ratio_rounds": [
+      1.896551724137931,
+      2.495058400718778,
+      2.6285506190823016
+     ],
+     "instr_ratio_rounds": [
+      2.253808978552022,
+      2.253808978552022,
+      2.253808978552022
+     ],
+     "bytes_ratio": 34.23695548109143,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      5165.399,
+      9421.168,
+      7637.1158
+     ],
+     "lz4_encode_instr_per_input_byte": 1.033151,
+     "lz4_bytes": 8356
+    }
+   },
+   "controls": {
+    "memcpy": {
+     "decode_mpps_rounds": [
+      9263.0389,
+      20440.078,
+      16461.1617
+     ],
+     "encode_mpps_rounds": [
+      11072.6082,
+      12834.4676,
+      11702.8571
+     ],
+     "decode_instr_per_input_byte": 0.000349,
+     "encode_instr_per_input_byte": 0.000351,
+     "bytes": 1572864,
+     "bpp": 12.0
+    },
+    "LZ4": {
+     "decode_mpps_rounds": [
+      16487.044,
+      18791.6846,
+      18460.8451
+     ],
+     "encode_mpps_rounds": [
+      5165.399,
+      9421.168,
+      7637.1158
+     ],
+     "decode_instr_per_input_byte": 0.235634,
+     "encode_instr_per_input_byte": 1.033151,
+     "bytes": 8356,
+     "bpp": 0.063751
+    },
+    "qoypp": {
+     "decode_mpps_rounds": [
+      8289.1383,
+      8716.3425,
+      8511.1688
+     ],
+     "encode_mpps_rounds": [
+      1136.4214,
+      1475.2054,
+      1290.7139
+     ],
+     "decode_instr_per_input_byte": 0.821115,
+     "encode_instr_per_input_byte": 6.42683,
+     "bytes": 30795,
+     "bpp": 0.234947
+    }
+   }
+  },
+  "gradient/nv12": {
+   "input_bytes": 1572864,
+   "pixels": 1048576,
+   "streams": {
+    "2_4": {
+     "policy": "2_4",
+     "mask": 5,
+     "flags": 23556,
+     "stream_bytes": 388612,
+     "payload_bytes": 388580,
+     "bpp": 2.964874,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 31744,
+      "t2": 64525,
+      "t3": 0,
+      "t4": 48,
+      "t5": 0,
+      "t6": 0,
+      "raw": 1987,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4": {
+     "policy": "2_3_4",
+     "mask": 7,
+     "flags": 31748,
+     "stream_bytes": 388580,
+     "payload_bytes": 388548,
+     "bpp": 2.96463,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 31744,
+      "t2": 64525,
+      "t3": 16,
+      "t4": 32,
+      "t5": 0,
+      "t6": 0,
+      "raw": 1987,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_4_5": {
+     "policy": "2_4_5",
+     "mask": 13,
+     "flags": 56324,
+     "stream_bytes": 388228,
+     "payload_bytes": 388196,
+     "bpp": 2.961945,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 31744,
+      "t2": 64525,
+      "t3": 0,
+      "t4": 48,
+      "t5": 64,
+      "t6": 0,
+      "raw": 1923,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4_5": {
+     "policy": "2_3_4_5",
+     "mask": 15,
+     "flags": 64516,
+     "stream_bytes": 388196,
+     "payload_bytes": 388164,
+     "bpp": 2.9617,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 31744,
+      "t2": 64525,
+      "t3": 16,
+      "t4": 32,
+      "t5": 64,
+      "t6": 0,
+      "raw": 1923,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "full": {
+     "policy": "full",
+     "mask": 31,
+     "flags": 130052,
+     "stream_bytes": 387684,
+     "payload_bytes": 387652,
+     "bpp": 2.957794,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 31744,
+      "t2": 64525,
+      "t3": 16,
+      "t4": 32,
+      "t5": 64,
+      "t6": 128,
+      "raw": 1795,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    }
+   },
+   "decode": {
+    "2_4": {
+     "bpp": 2.964874,
+     "bytes": 388612,
+     "mpps_rounds": [
+      3472.106,
+      3586.1012,
+      3341.5424
+     ],
+     "p95_us_rounds": [
+      550.68,
+      532.6,
+      571.86
+     ],
+     "instr_rounds": [
+      2.725729,
+      2.725729,
+      2.725729
+     ],
+     "miss_rounds": [
+      0.000386,
+      0.000382,
+      0.000381
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 3472.106,
+     "min_round_mpps": 3341.5424,
+     "instr_per_input_byte": 2.725729,
+     "branch_misses_per_input_byte": 0.000382,
+     "ref_mpps_rounds": [
+      2281.497,
+      2576.987,
+      2488.3151
+     ],
+     "ref_p95_us_rounds": [
+      756.58,
+      795.72,
+      741.22
+     ],
+     "ref_instr_per_input_byte": 3.931492,
+     "ref_branch_misses_per_input_byte": 0.000374,
+     "ref_ge2000_rounds": 3,
+     "speedup_rounds": [
+      1.521854291283311,
+      1.3915868415323787,
+      1.342893590928255
+     ],
+     "median_speedup": 1.3915868415323787,
+     "instr_ratio_ref_over_hot": 1.4423634924821946,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4": {
+     "bpp": 2.96463,
+     "bytes": 388580,
+     "mpps_rounds": [
+      3287.0721,
+      3513.9946,
+      3214.5187
+     ],
+     "p95_us_rounds": [
+      536.16,
+      564.34,
+      629.0
+     ],
+     "instr_rounds": [
+      2.757884,
+      2.757884,
+      2.757884
+     ],
+     "miss_rounds": [
+      0.000386,
+      0.000382,
+      0.00039
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 3287.0721,
+     "min_round_mpps": 3214.5187,
+     "instr_per_input_byte": 2.757884,
+     "branch_misses_per_input_byte": 0.000386,
+     "ref_mpps_rounds": [
+      2260.8366,
+      2419.9769,
+      2292.4705
+     ],
+     "ref_p95_us_rounds": [
+      890.74,
+      819.1,
+      750.62
+     ],
+     "ref_instr_per_input_byte": 4.097642,
+     "ref_branch_misses_per_input_byte": 0.00038,
+     "ref_ge2000_rounds": 3,
+     "speedup_rounds": [
+      1.4539184742497533,
+      1.4520777450396323,
+      1.4022072257854574
+     ],
+     "median_speedup": 1.4520777450396323,
+     "instr_ratio_ref_over_hot": 1.4857920057551368,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_4_5": {
+     "bpp": 2.961945,
+     "bytes": 388228,
+     "mpps_rounds": [
+      3337.2884,
+      3333.0451,
+      3075.905
+     ],
+     "p95_us_rounds": [
+      530.16,
+      573.94,
+      535.74
+     ],
+     "instr_rounds": [
+      2.872867,
+      2.872867,
+      2.872867
+     ],
+     "miss_rounds": [
+      0.000388,
+      0.000382,
+      0.00039
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 3333.0451,
+     "min_round_mpps": 3075.905,
+     "instr_per_input_byte": 2.872867,
+     "branch_misses_per_input_byte": 0.000388,
+     "ref_mpps_rounds": [
+      2191.8395,
+      2394.0091,
+      2425.5748
+     ],
+     "ref_p95_us_rounds": [
+      792.34,
+      757.96,
+      853.88
+     ],
+     "ref_instr_per_input_byte": 4.14193,
+     "ref_branch_misses_per_input_byte": 0.000378,
+     "ref_ge2000_rounds": 3,
+     "speedup_rounds": [
+      1.522597069721574,
+      1.3922441230486549,
+      1.2681138507870384
+     ],
+     "median_speedup": 1.3922441230486549,
+     "instr_ratio_ref_over_hot": 1.4417409507645151,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4_5": {
+     "bpp": 2.9617,
+     "bytes": 388196,
+     "mpps_rounds": [
+      3353.2971,
+      3491.7616,
+      3175.5784
+     ],
+     "p95_us_rounds": [
+      586.6,
+      562.4,
+      469.64
+     ],
+     "instr_rounds": [
+      3.193712,
+      3.193712,
+      3.193712
+     ],
+     "miss_rounds": [
+      0.000397,
+      0.000394,
+      0.000396
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 3353.2971,
+     "min_round_mpps": 3175.5784,
+     "instr_per_input_byte": 3.193712,
+     "branch_misses_per_input_byte": 0.000396,
+     "ref_mpps_rounds": [
+      2097.5715,
+      2352.6498,
+      2194.5919
+     ],
+     "ref_p95_us_rounds": [
+      796.48,
+      788.42,
+      767.58
+     ],
+     "ref_instr_per_input_byte": 4.308429,
+     "ref_branch_misses_per_input_byte": 0.000386,
+     "ref_ge2000_rounds": 3,
+     "speedup_rounds": [
+      1.598656875343701,
+      1.484182473736635,
+      1.4470017865280556
+     ],
+     "median_speedup": 1.484182473736635,
+     "instr_ratio_ref_over_hot": 1.3490349161101565,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "full": {
+     "bpp": 2.957794,
+     "bytes": 387684,
+     "mpps_rounds": [
+      2821.7869,
+      3033.1964,
+      2958.7359
+     ],
+     "p95_us_rounds": [
+      561.78,
+      649.78,
+      630.42
+     ],
+     "instr_rounds": [
+      3.387384,
+      3.387384,
+      3.387384
+     ],
+     "miss_rounds": [
+      0.000401,
+      0.000397,
+      0.000397
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 2958.7359,
+     "min_round_mpps": 2821.7869,
+     "instr_per_input_byte": 3.387384,
+     "branch_misses_per_input_byte": 0.000397,
+     "ref_mpps_rounds": [
+      2028.9783,
+      2262.7881,
+      2139.951
+     ],
+     "ref_p95_us_rounds": [
+      985.24,
+      882.08,
+      848.56
+     ],
+     "ref_instr_per_input_byte": 4.48753,
+     "ref_branch_misses_per_input_byte": 0.000398,
+     "ref_ge2000_rounds": 3,
+     "speedup_rounds": [
+      1.3907427694027088,
+      1.3404686015451466,
+      1.382618527246652
+     ],
+     "median_speedup": 1.382618527246652,
+     "instr_ratio_ref_over_hot": 1.3247774683944895,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    }
+   },
+   "encode": {
+    "2_4": {
+     "bytes": 388612,
+     "bpp": 2.964874,
+     "mpps_rounds": [
+      623.262,
+      772.7163,
+      769.5406
+     ],
+     "p95_us_rounds": [
+      2083.72,
+      2130.06,
+      1805.16
+     ],
+     "instr_per_input_byte": 9.595795,
+     "branch_misses_per_input_byte": 0.001259,
+     "time_ratio_rounds": [
+      8.072936660268715,
+      8.654336734693878,
+      8.101070154577883
+     ],
+     "instr_ratio_rounds": [
+      7.986201122386391,
+      7.98620029012598,
+      7.98620029012598
+     ],
+     "bytes_ratio": 19.033746387814077,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      5031.5547,
+      6687.3469,
+      6234.1023
+     ],
+     "lz4_encode_instr_per_input_byte": 1.201547,
+     "lz4_bytes": 20417
+    },
+    "2_3_4": {
+     "bytes": 388580,
+     "bpp": 2.96463,
+     "mpps_rounds": [
+      737.2915,
+      768.7507,
+      746.105
+     ],
+     "p95_us_rounds": [
+      2097.0,
+      2096.42,
+      1770.56
+     ],
+     "instr_per_input_byte": 9.566345,
+     "branch_misses_per_input_byte": 0.001361,
+     "time_ratio_rounds": [
+      6.824376199616123,
+      8.698979591836734,
+      8.355529131985731
+     ],
+     "instr_ratio_rounds": [
+      7.961690221023398,
+      7.961690221023398,
+      7.961690221023398
+     ],
+     "bytes_ratio": 19.03217906646422,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      5031.5547,
+      6687.3469,
+      6234.1023
+     ],
+     "lz4_encode_instr_per_input_byte": 1.201547,
+     "lz4_bytes": 20417
+    },
+    "2_4_5": {
+     "bytes": 388228,
+     "bpp": 2.961945,
+     "mpps_rounds": [
+      693.8698,
+      840.8789,
+      795.2192
+     ],
+     "p95_us_rounds": [
+      2296.54,
+      2092.0,
+      1884.88
+     ],
+     "instr_per_input_byte": 9.624546,
+     "branch_misses_per_input_byte": 0.00156,
+     "time_ratio_rounds": [
+      7.251439539347409,
+      7.95280612244898,
+      7.8394768133174795
+     ],
+     "instr_ratio_rounds": [
+      8.010128609201306,
+      8.010128609201306,
+      8.010128609201306
+     ],
+     "bytes_ratio": 19.01493853161581,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      5031.5547,
+      6687.3469,
+      6234.1023
+     ],
+     "lz4_encode_instr_per_input_byte": 1.201547,
+     "lz4_bytes": 20417
+    },
+    "2_3_4_5": {
+     "bytes": 388196,
+     "bpp": 2.9617,
+     "mpps_rounds": [
+      749.5718,
+      782.2275,
+      734.966
+     ],
+     "p95_us_rounds": [
+      2361.76,
+      2209.48,
+      1820.84
+     ],
+     "instr_per_input_byte": 9.554712,
+     "branch_misses_per_input_byte": 0.001434,
+     "time_ratio_rounds": [
+      6.712571976967371,
+      8.549107142857142,
+      8.48216409036861
+     ],
+     "instr_ratio_rounds": [
+      7.952008535662776,
+      7.952008535662776,
+      7.952008535662776
+     ],
+     "bytes_ratio": 19.013371210265955,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      5031.5547,
+      6687.3469,
+      6234.1023
+     ],
+     "lz4_encode_instr_per_input_byte": 1.201547,
+     "lz4_bytes": 20417
+    },
+    "full": {
+     "bytes": 387684,
+     "bpp": 2.957794,
+     "mpps_rounds": [
+      688.2226,
+      773.0011,
+      701.2479
+     ],
+     "p95_us_rounds": [
+      2215.9,
+      2089.2,
+      2078.46
+     ],
+     "instr_per_input_byte": 9.601943,
+     "branch_misses_per_input_byte": 0.001575,
+     "time_ratio_rounds": [
+      7.310940499040307,
+      8.651147959183673,
+      8.89001189060642
+     ],
+     "instr_ratio_rounds": [
+      7.9913170271325225,
+      7.9913170271325225,
+      7.9913170271325225
+     ],
+     "bytes_ratio": 18.988294068668267,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      5031.5547,
+      6687.3469,
+      6234.1023
+     ],
+     "lz4_encode_instr_per_input_byte": 1.201547,
+     "lz4_bytes": 20417
+    }
+   },
+   "controls": {
+    "memcpy": {
+     "decode_mpps_rounds": [
+      12913.4975,
+      20480.0,
+      16513.0079
+     ],
+     "encode_mpps_rounds": [
+      6516.9422,
+      9576.0365,
+      8497.3744
+     ],
+     "decode_instr_per_input_byte": 0.000349,
+     "encode_instr_per_input_byte": 0.000351,
+     "bytes": 1572864,
+     "bpp": 12.0
+    },
+    "LZ4": {
+     "decode_mpps_rounds": [
+      16384.0,
+      17802.6486,
+      16912.5161
+     ],
+     "encode_mpps_rounds": [
+      5031.5547,
+      6687.3469,
+      6234.1023
+     ],
+     "decode_instr_per_input_byte": 0.294444,
+     "encode_instr_per_input_byte": 1.201547,
+     "bytes": 20417,
+     "bpp": 0.155769
+    },
+    "qoypp": {
+     "decode_mpps_rounds": [
+      810.3996,
+      825.4554,
+      750.0007
+     ],
+     "encode_mpps_rounds": [
+      934.5597,
+      1037.475,
+      996.7452
+     ],
+     "decode_instr_per_input_byte": 11.34993,
+     "encode_instr_per_input_byte": 9.306283,
+     "bytes": 307907,
+     "bpp": 2.349144
+    }
+   }
+  },
+  "noise/nv12": {
+   "input_bytes": 1572864,
+   "pixels": 1048576,
+   "streams": {
+    "2_4": {
+     "policy": "2_4",
+     "mask": 5,
+     "flags": 23556,
+     "stream_bytes": 1671200,
+     "payload_bytes": 1671168,
+     "bpp": 12.750244,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 0,
+      "t3": 0,
+      "t4": 0,
+      "t5": 0,
+      "t6": 0,
+      "raw": 98304,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4": {
+     "policy": "2_3_4",
+     "mask": 7,
+     "flags": 31748,
+     "stream_bytes": 1671200,
+     "payload_bytes": 1671168,
+     "bpp": 12.750244,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 0,
+      "t3": 0,
+      "t4": 0,
+      "t5": 0,
+      "t6": 0,
+      "raw": 98304,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_4_5": {
+     "policy": "2_4_5",
+     "mask": 13,
+     "flags": 56324,
+     "stream_bytes": 1671200,
+     "payload_bytes": 1671168,
+     "bpp": 12.750244,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 0,
+      "t3": 0,
+      "t4": 0,
+      "t5": 0,
+      "t6": 0,
+      "raw": 98304,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4_5": {
+     "policy": "2_3_4_5",
+     "mask": 15,
+     "flags": 64516,
+     "stream_bytes": 1671200,
+     "payload_bytes": 1671168,
+     "bpp": 12.750244,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 0,
+      "t3": 0,
+      "t4": 0,
+      "t5": 0,
+      "t6": 0,
+      "raw": 98304,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "full": {
+     "policy": "full",
+     "mask": 31,
+     "flags": 130052,
+     "stream_bytes": 1671200,
+     "payload_bytes": 1671168,
+     "bpp": 12.750244,
+     "tags": {
+      "full_blocks": 98304,
+      "run": 0,
+      "t2": 0,
+      "t3": 0,
+      "t4": 0,
+      "t5": 0,
+      "t6": 0,
+      "raw": 98304,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    }
+   },
+   "decode": {
+    "2_4": {
+     "bpp": 12.750244,
+     "bytes": 1671200,
+     "mpps_rounds": [
+      2625.3781,
+      4165.9754,
+      4515.8312
+     ],
+     "p95_us_rounds": [
+      479.7,
+      482.34,
+      308.62
+     ],
+     "instr_rounds": [
+      1.541797,
+      1.541797,
+      1.541797
+     ],
+     "miss_rounds": [
+      0.000353,
+      0.000353,
+      0.000345
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 4165.9754,
+     "min_round_mpps": 2625.3781,
+     "instr_per_input_byte": 1.541797,
+     "branch_misses_per_input_byte": 0.000353,
+     "ref_mpps_rounds": [
+      1739.7976,
+      1909.9745,
+      1920.8207
+     ],
+     "ref_p95_us_rounds": [
+      1062.5,
+      973.02,
+      727.2
+     ],
+     "ref_instr_per_input_byte": 4.883272,
+     "ref_branch_misses_per_input_byte": 0.000353,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.5090135197335597,
+      2.1811680731863174,
+      2.3509904906793224
+     ],
+     "median_speedup": 2.1811680731863174,
+     "instr_ratio_ref_over_hot": 3.167260021909499,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4": {
+     "bpp": 12.750244,
+     "bytes": 1671200,
+     "mpps_rounds": [
+      3070.5007,
+      3709.1475,
+      4217.9244
+     ],
+     "p95_us_rounds": [
+      473.1,
+      519.12,
+      359.32
+     ],
+     "instr_rounds": [
+      1.573373,
+      1.573373,
+      1.573373
+     ],
+     "miss_rounds": [
+      0.000353,
+      0.00035,
+      0.000347
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 3709.1475,
+     "min_round_mpps": 3070.5007,
+     "instr_per_input_byte": 1.573373,
+     "branch_misses_per_input_byte": 0.00035,
+     "ref_mpps_rounds": [
+      1689.0722,
+      1654.4273,
+      1787.8534
+     ],
+     "ref_p95_us_rounds": [
+      1208.2,
+      1052.3,
+      844.44
+     ],
+     "ref_instr_per_input_byte": 5.048961,
+     "ref_branch_misses_per_input_byte": 0.000356,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.8178623151810798,
+      2.2419525475673665,
+      2.3592115550413695
+     ],
+     "median_speedup": 2.2419525475673665,
+     "instr_ratio_ref_over_hot": 3.2090044763701937,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_4_5": {
+     "bpp": 12.750244,
+     "bytes": 1671200,
+     "mpps_rounds": [
+      2995.9314,
+      3921.3762,
+      4133.1336
+     ],
+     "p95_us_rounds": [
+      544.08,
+      428.56,
+      366.82
+     ],
+     "instr_rounds": [
+      1.603642,
+      1.603642,
+      1.603642
+     ],
+     "miss_rounds": [
+      0.00035,
+      0.000349,
+      0.000343
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 3921.3762,
+     "min_round_mpps": 2995.9314,
+     "instr_per_input_byte": 1.603642,
+     "branch_misses_per_input_byte": 0.000349,
+     "ref_mpps_rounds": [
+      1623.6854,
+      1745.2996,
+      1719.2589
+     ],
+     "ref_p95_us_rounds": [
+      1157.16,
+      1010.72,
+      964.04
+     ],
+     "ref_instr_per_input_byte": 5.164846,
+     "ref_branch_misses_per_input_byte": 0.000355,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.845142784433487,
+      2.2468212334432436,
+      2.4040204764971698
+     ],
+     "median_speedup": 2.2468212334432436,
+     "instr_ratio_ref_over_hot": 3.22069763700377,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4_5": {
+     "bpp": 12.750244,
+     "bytes": 1671200,
+     "mpps_rounds": [
+      2801.432,
+      4433.7252,
+      4549.1367
+     ],
+     "p95_us_rounds": [
+      666.24,
+      384.0,
+      329.72
+     ],
+     "instr_rounds": [
+      1.853645,
+      1.853645,
+      1.853645
+     ],
+     "miss_rounds": [
+      0.000352,
+      0.000348,
+      0.000345
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 4433.7252,
+     "min_round_mpps": 2801.432,
+     "instr_per_input_byte": 1.853645,
+     "branch_misses_per_input_byte": 0.000348,
+     "ref_mpps_rounds": [
+      1569.9596,
+      1724.348,
+      1687.4413
+     ],
+     "ref_p95_us_rounds": [
+      1312.26,
+      1048.24,
+      827.74
+     ],
+     "ref_instr_per_input_byte": 5.330863,
+     "ref_branch_misses_per_input_byte": 0.000351,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.7843975093371829,
+      2.571247335224676,
+      2.695878487743544
+     ],
+     "median_speedup": 2.571247335224676,
+     "instr_ratio_ref_over_hot": 2.8758813041332076,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "full": {
+     "bpp": 12.750244,
+     "bytes": 1671200,
+     "mpps_rounds": [
+      2911.0938,
+      3452.6704,
+      3724.9591
+     ],
+     "p95_us_rounds": [
+      626.1,
+      467.1,
+      488.1
+     ],
+     "instr_rounds": [
+      1.999803,
+      1.999803,
+      1.999803
+     ],
+     "miss_rounds": [
+      0.00036,
+      0.000352,
+      0.000345
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 3452.6704,
+     "min_round_mpps": 2911.0938,
+     "instr_per_input_byte": 1.999803,
+     "branch_misses_per_input_byte": 0.000352,
+     "ref_mpps_rounds": [
+      1381.5231,
+      1493.698,
+      1460.6157
+     ],
+     "ref_p95_us_rounds": [
+      1333.4,
+      1185.68,
+      1095.56
+     ],
+     "ref_instr_per_input_byte": 5.507946,
+     "ref_branch_misses_per_input_byte": 0.000353,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      2.1071625946753985,
+      2.3114916134318984,
+      2.5502663705449695
+     ],
+     "median_speedup": 2.3114916134318984,
+     "instr_ratio_ref_over_hot": 2.7542442930628663,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    }
+   },
+   "encode": {
+    "2_4": {
+     "bytes": 1671200,
+     "bpp": 12.750244,
+     "mpps_rounds": [
+      1827.7427,
+      2585.8841,
+      2669.4908
+     ],
+     "p95_us_rounds": [
+      874.58,
+      705.02,
+      566.02
+     ],
+     "instr_per_input_byte": 2.931783,
+     "branch_misses_per_input_byte": 0.001236,
+     "time_ratio_rounds": [
+      1.2123837700760778,
+      0.9684738476235969,
+      0.9036116862203819
+     ],
+     "instr_ratio_rounds": [
+      2.7695562430626075,
+      2.7695562430626075,
+      2.7695562430626075
+     ],
+     "bytes_ratio": 1.0624480680190544,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      2215.9256,
+      2504.3611,
+      2412.1831
+     ],
+     "lz4_encode_instr_per_input_byte": 1.058575,
+     "lz4_bytes": 1572971
+    },
+    "2_3_4": {
+     "bytes": 1671200,
+     "bpp": 12.750244,
+     "mpps_rounds": [
+      1909.279,
+      2517.5894,
+      2434.5856
+     ],
+     "p95_us_rounds": [
+      812.9,
+      730.44,
+      894.46
+     ],
+     "instr_per_input_byte": 3.360498,
+     "branch_misses_per_input_byte": 0.001296,
+     "time_ratio_rounds": [
+      1.1606086221470837,
+      0.9947456412705995,
+      0.9907982516678169
+     ],
+     "instr_ratio_rounds": [
+      3.1745488038164513,
+      3.1745488038164513,
+      3.1745488038164513
+     ],
+     "bytes_ratio": 1.0624480680190544,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      2215.9256,
+      2504.3611,
+      2412.1831
+     ],
+     "lz4_encode_instr_per_input_byte": 1.058575,
+     "lz4_bytes": 1572971
+    },
+    "2_4_5": {
+     "bytes": 1671200,
+     "bpp": 12.750244,
+     "mpps_rounds": [
+      2252.58,
+      2690.0359,
+      2669.4908
+     ],
+     "p95_us_rounds": [
+      700.58,
+      694.4,
+      500.54
+     ],
+     "instr_per_input_byte": 3.431786,
+     "branch_misses_per_input_byte": 0.001493,
+     "time_ratio_rounds": [
+      0.9837278106508875,
+      0.9309768330546931,
+      0.9036116862203819
+     ],
+     "instr_ratio_rounds": [
+      3.2418921663557136,
+      3.2418921663557136,
+      3.2418921663557136
+     ],
+     "bytes_ratio": 1.0624480680190544,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      2215.9256,
+      2504.3611,
+      2412.1831
+     ],
+     "lz4_encode_instr_per_input_byte": 1.058575,
+     "lz4_bytes": 1572971
+    },
+    "2_3_4_5": {
+     "bytes": 1671200,
+     "bpp": 12.750244,
+     "mpps_rounds": [
+      1922.2291,
+      2466.0771,
+      2326.0337
+     ],
+     "p95_us_rounds": [
+      798.14,
+      755.24,
+      692.46
+     ],
+     "instr_per_input_byte": 3.8605,
+     "branch_misses_per_input_byte": 0.001336,
+     "time_ratio_rounds": [
+      1.1527895181741337,
+      1.0155242417005015,
+      1.037037037037037
+     ],
+     "instr_ratio_rounds": [
+      3.646883782443379,
+      3.646883782443379,
+      3.646883782443379
+     ],
+     "bytes_ratio": 1.0624480680190544,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      2215.9256,
+      2504.3611,
+      2412.1831
+     ],
+     "lz4_encode_instr_per_input_byte": 1.058575,
+     "lz4_bytes": 1572971
+    },
+    "full": {
+     "bytes": 1671200,
+     "bpp": 12.750244,
+     "mpps_rounds": [
+      1888.3054,
+      2292.4705,
+      2104.729
+     ],
+     "p95_us_rounds": [
+      1000.68,
+      850.48,
+      885.14
+     ],
+     "instr_per_input_byte": 4.360181,
+     "branch_misses_per_input_byte": 0.001446,
+     "time_ratio_rounds": [
+      1.1734995773457313,
+      1.0924289467399093,
+      1.146077754773407
+     ],
+     "instr_ratio_rounds": [
+      4.118915523226979,
+      4.118915523226979,
+      4.118915523226979
+     ],
+     "bytes_ratio": 1.0624480680190544,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      2215.9256,
+      2504.3611,
+      2412.1831
+     ],
+     "lz4_encode_instr_per_input_byte": 1.058575,
+     "lz4_bytes": 1572971
+    }
+   },
+   "controls": {
+    "memcpy": {
+     "decode_mpps_rounds": [
+      9429.6403,
+      18927.3646,
+      19275.2941
+     ],
+     "encode_mpps_rounds": [
+      6880.4199,
+      11560.9261,
+      10200.1556
+     ],
+     "decode_instr_per_input_byte": 0.000349,
+     "encode_instr_per_input_byte": 0.000351,
+     "bytes": 1572864,
+     "bpp": 12.0
+    },
+    "LZ4": {
+     "decode_mpps_rounds": [
+      6541.335,
+      9157.869,
+      7937.7441
+     ],
+     "encode_mpps_rounds": [
+      2215.9256,
+      2504.3611,
+      2412.1831
+     ],
+     "decode_instr_per_input_byte": 0.002938,
+     "encode_instr_per_input_byte": 1.058575,
+     "bytes": 1572971,
+     "bpp": 12.000816
+    },
+    "qoypp": {
+     "decode_mpps_rounds": [
+      601.8344,
+      675.5418,
+      679.3935
+     ],
+     "encode_mpps_rounds": [
+      435.8715,
+      447.1539,
+      461.4399
+     ],
+     "decode_instr_per_input_byte": 10.141476,
+     "encode_instr_per_input_byte": 18.164265,
+     "bytes": 1826837,
+     "bpp": 13.93766
+    }
+   }
+  },
+  "real/win_img0/nv12": {
+   "input_bytes": 13824000,
+   "pixels": 9216000,
+   "streams": {
+    "2_4": {
+     "policy": "2_4",
+     "mask": 5,
+     "flags": 23556,
+     "stream_bytes": 4591800,
+     "payload_bytes": 4591768,
+     "bpp": 3.985937,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 198439,
+      "t2": 531756,
+      "t3": 0,
+      "t4": 67517,
+      "t5": 0,
+      "t6": 0,
+      "raw": 66288,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4": {
+     "policy": "2_3_4",
+     "mask": 7,
+     "flags": 31748,
+     "stream_bytes": 4498354,
+     "payload_bytes": 4498322,
+     "bpp": 3.904821,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 198439,
+      "t2": 531756,
+      "t3": 46723,
+      "t4": 20794,
+      "t5": 0,
+      "t6": 0,
+      "raw": 66288,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_4_5": {
+     "policy": "2_4_5",
+     "mask": 13,
+     "flags": 56324,
+     "stream_bytes": 4456446,
+     "payload_bytes": 4456414,
+     "bpp": 3.868443,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 198439,
+      "t2": 531756,
+      "t3": 0,
+      "t4": 67517,
+      "t5": 22559,
+      "t6": 0,
+      "raw": 43729,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4_5": {
+     "policy": "2_3_4_5",
+     "mask": 15,
+     "flags": 64516,
+     "stream_bytes": 4363000,
+     "payload_bytes": 4362968,
+     "bpp": 3.787326,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 198439,
+      "t2": 531756,
+      "t3": 46723,
+      "t4": 20794,
+      "t5": 22559,
+      "t6": 0,
+      "raw": 43729,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "full": {
+     "policy": "full",
+     "mask": 31,
+     "flags": 130052,
+     "stream_bytes": 4274164,
+     "payload_bytes": 4274132,
+     "bpp": 3.710212,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 198439,
+      "t2": 531756,
+      "t3": 46723,
+      "t4": 20794,
+      "t5": 22559,
+      "t6": 22209,
+      "raw": 21520,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    }
+   },
+   "decode": {
+    "2_4": {
+     "bpp": 3.985937,
+     "bytes": 4591800,
+     "mpps_rounds": [
+      1654.6078,
+      2327.449,
+      2245.1217
+     ],
+     "p95_us_rounds": [
+      6456.06,
+      6099.22,
+      5011.0
+     ],
+     "instr_rounds": [
+      2.753154,
+      2.753154,
+      2.753154
+     ],
+     "miss_rounds": [
+      0.012694,
+      0.012555,
+      0.012485
+     ],
+     "ge2000_rounds": 2,
+     "median_of_round_medians_mpps": 2245.1217,
+     "min_round_mpps": 1654.6078,
+     "instr_per_input_byte": 2.753154,
+     "branch_misses_per_input_byte": 0.012555,
+     "ref_mpps_rounds": [
+      1673.7192,
+      1876.2597,
+      1835.3813
+     ],
+     "ref_p95_us_rounds": [
+      7529.14,
+      8290.6,
+      7242.42
+     ],
+     "ref_instr_per_input_byte": 3.851635,
+     "ref_branch_misses_per_input_byte": 0.012703,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      0.9885814777054598,
+      1.2404727341316344,
+      1.2232453823082976
+     ],
+     "median_speedup": 1.2232453823082976,
+     "instr_ratio_ref_over_hot": 1.3989900310698202,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4": {
+     "bpp": 3.904821,
+     "bytes": 4498354,
+     "mpps_rounds": [
+      2008.6746,
+      2211.1324,
+      1997.4858
+     ],
+     "p95_us_rounds": [
+      6539.0,
+      7163.26,
+      5172.34
+     ],
+     "instr_rounds": [
+      2.976461,
+      2.976461,
+      2.976461
+     ],
+     "miss_rounds": [
+      0.013377,
+      0.013355,
+      0.013357
+     ],
+     "ge2000_rounds": 2,
+     "median_of_round_medians_mpps": 2008.6746,
+     "min_round_mpps": 1997.4858,
+     "instr_per_input_byte": 2.976461,
+     "branch_misses_per_input_byte": 0.013357,
+     "ref_mpps_rounds": [
+      1643.8649,
+      1648.8648,
+      1567.1604
+     ],
+     "ref_p95_us_rounds": [
+      8484.3,
+      9308.16,
+      8018.18
+     ],
+     "ref_instr_per_input_byte": 4.181327,
+     "ref_branch_misses_per_input_byte": 0.013064,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.221921947478774,
+      1.3410028523866844,
+      1.274589250723793
+     ],
+     "median_speedup": 1.274589250723793,
+     "instr_ratio_ref_over_hot": 1.4047981814644974,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_4_5": {
+     "bpp": 3.868443,
+     "bytes": 4456446,
+     "mpps_rounds": [
+      2083.1826,
+      2108.3455,
+      1991.8734
+     ],
+     "p95_us_rounds": [
+      6765.84,
+      6668.72,
+      5579.28
+     ],
+     "instr_rounds": [
+      3.022607,
+      3.022607,
+      3.022607
+     ],
+     "miss_rounds": [
+      0.013909,
+      0.0139,
+      0.013839
+     ],
+     "ge2000_rounds": 2,
+     "median_of_round_medians_mpps": 2083.1826,
+     "min_round_mpps": 1991.8734,
+     "instr_per_input_byte": 3.022607,
+     "branch_misses_per_input_byte": 0.0139,
+     "ref_mpps_rounds": [
+      1485.9483,
+      1705.435,
+      1704.2996
+     ],
+     "ref_p95_us_rounds": [
+      9576.72,
+      7497.0,
+      6592.0
+     ],
+     "ref_instr_per_input_byte": 4.111284,
+     "ref_branch_misses_per_input_byte": 0.013967,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.401921318527704,
+      1.2362508685467344,
+      1.1687343000021826
+     ],
+     "median_speedup": 1.2362508685467344,
+     "instr_ratio_ref_over_hot": 1.3601781508479271,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4_5": {
+     "bpp": 3.787326,
+     "bytes": 4363000,
+     "mpps_rounds": [
+      1763.1866,
+      1907.1664,
+      1852.6858
+     ],
+     "p95_us_rounds": [
+      6836.04,
+      7508.84,
+      6293.1
+     ],
+     "instr_rounds": [
+      3.502197,
+      3.502197,
+      3.502197
+     ],
+     "miss_rounds": [
+      0.015576,
+      0.015509,
+      0.015572
+     ],
+     "ge2000_rounds": 0,
+     "median_of_round_medians_mpps": 1852.6858,
+     "min_round_mpps": 1763.1866,
+     "instr_per_input_byte": 3.502197,
+     "branch_misses_per_input_byte": 0.015572,
+     "ref_mpps_rounds": [
+      1408.0763,
+      1485.1342,
+      1540.931
+     ],
+     "ref_p95_us_rounds": [
+      9657.5,
+      9327.5,
+      6852.66
+     ],
+     "ref_instr_per_input_byte": 4.439264,
+     "ref_branch_misses_per_input_byte": 0.014394,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.2521953533341907,
+      1.2841710870303842,
+      1.2023158726769725
+     ],
+     "median_speedup": 1.2521953533341907,
+     "instr_ratio_ref_over_hot": 1.2675654739010969,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "full": {
+     "bpp": 3.710212,
+     "bytes": 4274164,
+     "mpps_rounds": [
+      1392.4816,
+      1628.0672,
+      1641.2302
+     ],
+     "p95_us_rounds": [
+      8405.26,
+      8026.4,
+      7254.7
+     ],
+     "instr_rounds": [
+      3.816191,
+      3.816191,
+      3.816191
+     ],
+     "miss_rounds": [
+      0.016012,
+      0.015851,
+      0.015849
+     ],
+     "ge2000_rounds": 0,
+     "median_of_round_medians_mpps": 1628.0672,
+     "min_round_mpps": 1392.4816,
+     "instr_per_input_byte": 3.816191,
+     "branch_misses_per_input_byte": 0.015851,
+     "ref_mpps_rounds": [
+      1172.5489,
+      1474.8196,
+      1434.8435
+     ],
+     "ref_p95_us_rounds": [
+      9883.88,
+      9567.88,
+      7923.28
+     ],
+     "ref_instr_per_input_byte": 4.665385,
+     "ref_branch_misses_per_input_byte": 0.015165,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.1875680408723253,
+      1.1039093866124372,
+      1.1438391713103206
+     ],
+     "median_speedup": 1.1438391713103206,
+     "instr_ratio_ref_over_hot": 1.2225239774424288,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    }
+   },
+   "encode": {
+    "2_4": {
+     "bytes": 4591800,
+     "bpp": 3.985937,
+     "mpps_rounds": [
+      574.245,
+      646.1247,
+      638.9262
+     ],
+     "p95_us_rounds": [
+      21791.98,
+      19967.34,
+      15611.52
+     ],
+     "instr_per_input_byte": 9.296555,
+     "branch_misses_per_input_byte": 0.024117,
+     "time_ratio_rounds": [
+      0.577238345640203,
+      0.5729693902145095,
+      0.5862161459180024
+     ],
+     "instr_ratio_rounds": [
+      1.0425868381718315,
+      1.0425868381718315,
+      1.0425868381718315
+     ],
+     "bytes_ratio": 0.9389479358093166,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      331.4762,
+      370.2097,
+      374.5489
+     ],
+     "lz4_encode_instr_per_input_byte": 8.916816,
+     "lz4_bytes": 4890367
+    },
+    "2_3_4": {
+     "bytes": 4498354,
+     "bpp": 3.904821,
+     "mpps_rounds": [
+      523.6245,
+      609.1129,
+      627.2759
+     ],
+     "p95_us_rounds": [
+      20445.84,
+      17719.06,
+      20096.88
+     ],
+     "instr_per_input_byte": 9.614058,
+     "branch_misses_per_input_byte": 0.025957,
+     "time_ratio_rounds": [
+      0.6330418769265077,
+      0.6077850084357677,
+      0.5971039113047436
+     ],
+     "instr_ratio_rounds": [
+      1.0781940549182578,
+      1.0781940549182578,
+      1.0781940549182578
+     ],
+     "bytes_ratio": 0.9198397584475766,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      331.4762,
+      370.2097,
+      374.5489
+     ],
+     "lz4_encode_instr_per_input_byte": 8.916816,
+     "lz4_bytes": 4890367
+    },
+    "2_4_5": {
+     "bytes": 4456446,
+     "bpp": 3.868443,
+     "mpps_rounds": [
+      523.5025,
+      621.3927,
+      638.9971
+     ],
+     "p95_us_rounds": [
+      21076.28,
+      18567.08,
+      16310.08
+     ],
+     "instr_per_input_byte": 9.691509,
+     "branch_misses_per_input_byte": 0.025278,
+     "time_ratio_rounds": [
+      0.6331893435576864,
+      0.5957740821081385,
+      0.586151120070228
+     ],
+     "instr_ratio_rounds": [
+      1.086880002906867,
+      1.086880002906867,
+      1.086880002906867
+     ],
+     "bytes_ratio": 0.9112702584489057,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      331.4762,
+      370.2097,
+      374.5489
+     ],
+     "lz4_encode_instr_per_input_byte": 8.916816,
+     "lz4_bytes": 4890367
+    },
+    "2_3_4_5": {
+     "bytes": 4363000,
+     "bpp": 3.787326,
+     "mpps_rounds": [
+      496.9185,
+      627.0454,
+      621.7784
+     ],
+     "p95_us_rounds": [
+      23796.46,
+      20917.58,
+      17235.4
+     ],
+     "instr_per_input_byte": 9.972955,
+     "branch_misses_per_input_byte": 0.026583,
+     "time_ratio_rounds": [
+      0.6670635077635786,
+      0.5904033100345465,
+      0.602383197320935
+     ],
+     "instr_ratio_rounds": [
+      1.1184435116750193,
+      1.1184435116750193,
+      1.1184435116750193
+     ],
+     "bytes_ratio": 0.8921620810871659,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      331.4762,
+      370.2097,
+      374.5489
+     ],
+     "lz4_encode_instr_per_input_byte": 8.916816,
+     "lz4_bytes": 4890367
+    },
+    "full": {
+     "bytes": 4274164,
+     "bpp": 3.710212,
+     "mpps_rounds": [
+      500.5703,
+      601.8416,
+      596.8448
+     ],
+     "p95_us_rounds": [
+      22096.28,
+      20259.46,
+      20411.68
+     ],
+     "instr_per_input_byte": 10.361415,
+     "branch_misses_per_input_byte": 0.027821,
+     "time_ratio_rounds": [
+      0.6621971089346794,
+      0.6151281433277095,
+      0.6275482004096629
+     ],
+     "instr_ratio_rounds": [
+      1.1620083895417377,
+      1.1620083895417377,
+      1.1620083895417377
+     ],
+     "bytes_ratio": 0.8739965732633154,
+     "all3_rounds": 0,
+     "all3_flags": [
+      false,
+      false,
+      false
+     ],
+     "lz4_encode_mpps_rounds": [
+      331.4762,
+      370.2097,
+      374.5489
+     ],
+     "lz4_encode_instr_per_input_byte": 8.916816,
+     "lz4_bytes": 4890367
+    }
+   },
+   "controls": {
+    "memcpy": {
+     "decode_mpps_rounds": [
+      7107.2723,
+      9452.3077,
+      8921.5876
+     ],
+     "encode_mpps_rounds": [
+      5798.4145,
+      8683.6898,
+      8662.4683
+     ],
+     "decode_instr_per_input_byte": 0.110032,
+     "encode_instr_per_input_byte": 0.110032,
+     "bytes": 13824000,
+     "bpp": 12.0
+    },
+    "LZ4": {
+     "decode_mpps_rounds": [
+      1564.2875,
+      1734.3521,
+      1664.7098
+     ],
+     "encode_mpps_rounds": [
+      331.4762,
+      370.2097,
+      374.5489
+     ],
+     "decode_instr_per_input_byte": 3.236585,
+     "encode_instr_per_input_byte": 8.916816,
+     "bytes": 4890367,
+     "bpp": 4.24511
+    },
+    "qoypp": {
+     "decode_mpps_rounds": [
+      476.2471,
+      537.9124,
+      520.99
+     ],
+     "encode_mpps_rounds": [
+      345.6657,
+      392.715,
+      407.9031
+     ],
+     "decode_instr_per_input_byte": 10.393148,
+     "encode_instr_per_input_byte": 12.03694,
+     "bytes": 3826237,
+     "bpp": 3.321386
+    }
+   }
+  },
+  "real/win_img28/nv12": {
+   "input_bytes": 13824000,
+   "pixels": 9216000,
+   "streams": {
+    "2_4": {
+     "policy": "2_4",
+     "mask": 5,
+     "flags": 23556,
+     "stream_bytes": 6288156,
+     "payload_bytes": 6288124,
+     "bpp": 5.458469,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 141100,
+      "t2": 261337,
+      "t3": 0,
+      "t4": 375779,
+      "t5": 0,
+      "t6": 0,
+      "raw": 85784,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4": {
+     "policy": "2_3_4",
+     "mask": 7,
+     "flags": 31748,
+     "stream_bytes": 5762814,
+     "payload_bytes": 5762782,
+     "bpp": 5.002443,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 141100,
+      "t2": 261337,
+      "t3": 262671,
+      "t4": 113108,
+      "t5": 0,
+      "t6": 0,
+      "raw": 85784,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_4_5": {
+     "policy": "2_4_5",
+     "mask": 13,
+     "flags": 56324,
+     "stream_bytes": 6057162,
+     "payload_bytes": 6057130,
+     "bpp": 5.257953,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 141100,
+      "t2": 261337,
+      "t3": 0,
+      "t4": 375779,
+      "t5": 38499,
+      "t6": 0,
+      "raw": 47285,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4_5": {
+     "policy": "2_3_4_5",
+     "mask": 15,
+     "flags": 64516,
+     "stream_bytes": 5531820,
+     "payload_bytes": 5531788,
+     "bpp": 4.801927,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 141100,
+      "t2": 261337,
+      "t3": 262671,
+      "t4": 113108,
+      "t5": 38499,
+      "t6": 0,
+      "raw": 47285,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "full": {
+     "policy": "full",
+     "mask": 31,
+     "flags": 130052,
+     "stream_bytes": 5419392,
+     "payload_bytes": 5419360,
+     "bpp": 4.704333,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 141100,
+      "t2": 261337,
+      "t3": 262671,
+      "t4": 113108,
+      "t5": 38499,
+      "t6": 28107,
+      "raw": 19178,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    }
+   },
+   "decode": {
+    "2_4": {
+     "bpp": 5.458469,
+     "bytes": 6288156,
+     "mpps_rounds": [
+      1986.2069,
+      1961.9364,
+      2150.6079
+     ],
+     "p95_us_rounds": [
+      7823.12,
+      6076.76,
+      5849.1
+     ],
+     "instr_rounds": [
+      2.419713,
+      2.419713,
+      2.419713
+     ],
+     "miss_rounds": [
+      0.019083,
+      0.019104,
+      0.019078
+     ],
+     "ge2000_rounds": 1,
+     "median_of_round_medians_mpps": 1986.2069,
+     "min_round_mpps": 1961.9364,
+     "instr_per_input_byte": 2.419713,
+     "branch_misses_per_input_byte": 0.019083,
+     "ref_mpps_rounds": [
+      1697.2063,
+      1584.9758,
+      1711.6749
+     ],
+     "ref_p95_us_rounds": [
+      7945.76,
+      7734.14,
+      7540.96
+     ],
+     "ref_instr_per_input_byte": 3.4322,
+     "ref_branch_misses_per_input_byte": 0.019139,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.1702801833813603,
+      1.237833662823117,
+      1.2564347937800573
+     ],
+     "median_speedup": 1.237833662823117,
+     "instr_ratio_ref_over_hot": 1.4184326818924393,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4": {
+     "bpp": 5.002443,
+     "bytes": 5762814,
+     "mpps_rounds": [
+      1387.1371,
+      1489.3101,
+      1535.2324
+     ],
+     "p95_us_rounds": [
+      9271.98,
+      8753.7,
+      8247.5
+     ],
+     "instr_rounds": [
+      3.532885,
+      3.532885,
+      3.532885
+     ],
+     "miss_rounds": [
+      0.025792,
+      0.025769,
+      0.025793
+     ],
+     "ge2000_rounds": 0,
+     "median_of_round_medians_mpps": 1489.3101,
+     "min_round_mpps": 1387.1371,
+     "instr_per_input_byte": 3.532885,
+     "branch_misses_per_input_byte": 0.025792,
+     "ref_mpps_rounds": [
+      1273.0513,
+      1298.5586,
+      1340.2752
+     ],
+     "ref_p95_us_rounds": [
+      10180.92,
+      10628.54,
+      11950.04
+     ],
+     "ref_instr_per_input_byte": 4.514514,
+     "ref_branch_misses_per_input_byte": 0.025604,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.0896160272567177,
+      1.1468947955063404,
+      1.1454605740671766
+     ],
+     "median_speedup": 1.1454605740671766,
+     "instr_ratio_ref_over_hot": 1.2778547844042476,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_4_5": {
+     "bpp": 5.257953,
+     "bytes": 6057162,
+     "mpps_rounds": [
+      1763.4565,
+      1945.0835,
+      1979.7216
+     ],
+     "p95_us_rounds": [
+      7141.68,
+      6464.08,
+      6417.2
+     ],
+     "instr_rounds": [
+      2.742479,
+      2.742479,
+      2.742479
+     ],
+     "miss_rounds": [
+      0.020418,
+      0.02042,
+      0.020337
+     ],
+     "ge2000_rounds": 0,
+     "median_of_round_medians_mpps": 1945.0835,
+     "min_round_mpps": 1763.4565,
+     "instr_per_input_byte": 2.742479,
+     "branch_misses_per_input_byte": 0.020418,
+     "ref_mpps_rounds": [
+      1450.6761,
+      1542.401,
+      1668.7188
+     ],
+     "ref_p95_us_rounds": [
+      8936.14,
+      7122.26,
+      7155.48
+     ],
+     "ref_instr_per_input_byte": 3.713383,
+     "ref_branch_misses_per_input_byte": 0.020212,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.2156100869105102,
+      1.2610751030374072,
+      1.1863722036331106
+     ],
+     "median_speedup": 1.2156100869105102,
+     "instr_ratio_ref_over_hot": 1.3540242240688078,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4_5": {
+     "bpp": 4.801927,
+     "bytes": 5531820,
+     "mpps_rounds": [
+      1213.0146,
+      1374.8657,
+      1361.2194
+     ],
+     "p95_us_rounds": [
+      9237.68,
+      9435.44,
+      7761.94
+     ],
+     "instr_rounds": [
+      4.052947,
+      4.052947,
+      4.052947
+     ],
+     "miss_rounds": [
+      0.028255,
+      0.028098,
+      0.028101
+     ],
+     "ge2000_rounds": 0,
+     "median_of_round_medians_mpps": 1361.2194,
+     "min_round_mpps": 1213.0146,
+     "instr_per_input_byte": 4.052947,
+     "branch_misses_per_input_byte": 0.028101,
+     "ref_mpps_rounds": [
+      987.612,
+      1216.0236,
+      1266.9434
+     ],
+     "ref_p95_us_rounds": [
+      11453.28,
+      10338.76,
+      11813.04
+     ],
+     "ref_instr_per_input_byte": 4.782101,
+     "ref_branch_misses_per_input_byte": 0.02687,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.2282299121517357,
+      1.130624191833119,
+      1.0744121639530226
+     ],
+     "median_speedup": 1.130624191833119,
+     "instr_ratio_ref_over_hot": 1.1799071145021143,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "full": {
+     "bpp": 4.704333,
+     "bytes": 5419392,
+     "mpps_rounds": [
+      1059.9561,
+      1135.9126,
+      1221.1313
+     ],
+     "p95_us_rounds": [
+      10949.4,
+      10085.32,
+      8671.1
+     ],
+     "instr_rounds": [
+      4.381469,
+      4.381469,
+      4.381469
+     ],
+     "miss_rounds": [
+      0.029161,
+      0.028835,
+      0.028786
+     ],
+     "ge2000_rounds": 0,
+     "median_of_round_medians_mpps": 1135.9126,
+     "min_round_mpps": 1059.9561,
+     "instr_per_input_byte": 4.381469,
+     "branch_misses_per_input_byte": 0.028835,
+     "ref_mpps_rounds": [
+      945.9487,
+      1109.2655,
+      1204.454
+     ],
+     "ref_p95_us_rounds": [
+      11980.64,
+      10602.04,
+      10233.68
+     ],
+     "ref_instr_per_input_byte": 4.996332,
+     "ref_branch_misses_per_input_byte": 0.027999,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.1205217576809399,
+      1.0240222922285063,
+      1.0138463569384966
+     ],
+     "median_speedup": 1.0240222922285063,
+     "instr_ratio_ref_over_hot": 1.140332614472452,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    }
+   },
+   "encode": {
+    "2_4": {
+     "bytes": 6288156,
+     "bpp": 5.458469,
+     "mpps_rounds": [
+      811.7964,
+      870.5756,
+      899.8067
+     ],
+     "p95_us_rounds": [
+      14091.68,
+      13680.2,
+      11705.76
+     ],
+     "instr_per_input_byte": 6.12083,
+     "branch_misses_per_input_byte": 0.023875,
+     "time_ratio_rounds": [
+      0.44355969883919466,
+      0.4400899627510975,
+      0.42070370583354555
+     ],
+     "instr_ratio_rounds": [
+      0.5566243456117531,
+      0.5566243456117531,
+      0.5566243456117531
+     ],
+     "bytes_ratio": 0.8562273608508466,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      360.0802,
+      383.1316,
+      378.552
+     ],
+     "lz4_encode_instr_per_input_byte": 10.996339,
+     "lz4_bytes": 7344026
+    },
+    "2_3_4": {
+     "bytes": 5762814,
+     "bpp": 5.002443,
+     "mpps_rounds": [
+      657.9567,
+      739.3502,
+      731.6434
+     ],
+     "p95_us_rounds": [
+      17011.92,
+      17152.58,
+      16406.36
+     ],
+     "instr_per_input_byte": 7.928902,
+     "branch_misses_per_input_byte": 0.031207,
+     "time_ratio_rounds": [
+      0.5472702906506527,
+      0.5182004123985633,
+      0.5173995908878063
+     ],
+     "instr_ratio_rounds": [
+      0.7210492510280012,
+      0.7210492510280012,
+      0.7210492510280012
+     ],
+     "bytes_ratio": 0.7846941173683208,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      360.0802,
+      383.1316,
+      378.552
+     ],
+     "lz4_encode_instr_per_input_byte": 10.996339,
+     "lz4_bytes": 7344026
+    },
+    "2_4_5": {
+     "bytes": 6057162,
+     "bpp": 5.257953,
+     "mpps_rounds": [
+      803.3683,
+      880.6414,
+      877.4803
+     ],
+     "p95_us_rounds": [
+      14322.02,
+      14038.94,
+      13783.72
+     ],
+     "instr_per_input_byte": 6.762915,
+     "branch_misses_per_input_byte": 0.024728,
+     "time_ratio_rounds": [
+      0.4482130786933028,
+      0.43505969801782624,
+      0.43140798672439146
+     ],
+     "instr_ratio_rounds": [
+      0.6150151427670608,
+      0.6150151427670608,
+      0.6150151427670608
+     ],
+     "bytes_ratio": 0.8247740408326442,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      360.0802,
+      383.1316,
+      378.552
+     ],
+     "lz4_encode_instr_per_input_byte": 10.996339,
+     "lz4_bytes": 7344026
+    },
+    "2_3_4_5": {
+     "bytes": 5531820,
+     "bpp": 4.801927,
+     "mpps_rounds": [
+      647.9418,
+      660.7778,
+      693.3024
+     ],
+     "p95_us_rounds": [
+      18306.38,
+      18083.84,
+      15551.44
+     ],
+     "instr_per_input_byte": 8.554548,
+     "branch_misses_per_input_byte": 0.032075,
+     "time_ratio_rounds": [
+      0.5557292053308744,
+      0.5798190767593455,
+      0.546012799132485
+     ],
+     "instr_ratio_rounds": [
+      0.777945096090617,
+      0.777945096090617,
+      0.777945096090617
+     ],
+     "bytes_ratio": 0.7532407973501183,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      360.0802,
+      383.1316,
+      378.552
+     ],
+     "lz4_encode_instr_per_input_byte": 10.996339,
+     "lz4_bytes": 7344026
+    },
+    "full": {
+     "bytes": 5419392,
+     "bpp": 4.704333,
+     "mpps_rounds": [
+      625.2671,
+      678.93,
+      650.9854
+     ],
+     "p95_us_rounds": [
+      17410.06,
+      16660.36,
+      19302.2
+     ],
+     "instr_per_input_byte": 9.026883,
+     "branch_misses_per_input_byte": 0.03378,
+     "time_ratio_rounds": [
+      0.575882130005509,
+      0.5643167154449914,
+      0.5815061572206659
+     ],
+     "instr_ratio_rounds": [
+      0.8208989373645174,
+      0.8208989373645174,
+      0.8208989373645174
+     ],
+     "bytes_ratio": 0.7379320280184193,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      360.0802,
+      383.1316,
+      378.552
+     ],
+     "lz4_encode_instr_per_input_byte": 10.996339,
+     "lz4_bytes": 7344026
+    }
+   },
+   "controls": {
+    "memcpy": {
+     "decode_mpps_rounds": [
+      7286.5275,
+      8226.3679,
+      8921.5876
+     ],
+     "encode_mpps_rounds": [
+      7987.5195,
+      8652.7087,
+      9171.9745
+     ],
+     "decode_instr_per_input_byte": 0.086324,
+     "encode_instr_per_input_byte": 0.086324,
+     "bytes": 13824000,
+     "bpp": 12.0
+    },
+    "LZ4": {
+     "decode_mpps_rounds": [
+      1444.582,
+      1851.2344,
+      1842.2052
+     ],
+     "encode_mpps_rounds": [
+      360.0802,
+      383.1316,
+      378.552
+     ],
+     "decode_instr_per_input_byte": 3.363011,
+     "encode_instr_per_input_byte": 10.996339,
+     "bytes": 7344026,
+     "bpp": 6.375023
+    },
+    "qoypp": {
+     "decode_mpps_rounds": [
+      478.9996,
+      517.8488,
+      539.5121
+     ],
+     "encode_mpps_rounds": [
+      376.7168,
+      406.8228,
+      413.4107
+     ],
+     "decode_instr_per_input_byte": 11.449185,
+     "encode_instr_per_input_byte": 14.143416,
+     "bytes": 5147533,
+     "bpp": 4.468345
+    }
+   }
+  },
+  "real/win_img28/i420": {
+   "input_bytes": 13824000,
+   "pixels": 9216000,
+   "streams": {
+    "2_4": {
+     "policy": "2_4",
+     "mask": 5,
+     "flags": 23556,
+     "stream_bytes": 6288156,
+     "payload_bytes": 6288124,
+     "bpp": 5.458469,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 141100,
+      "t2": 261337,
+      "t3": 0,
+      "t4": 375779,
+      "t5": 0,
+      "t6": 0,
+      "raw": 85784,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4": {
+     "policy": "2_3_4",
+     "mask": 7,
+     "flags": 31748,
+     "stream_bytes": 5762814,
+     "payload_bytes": 5762782,
+     "bpp": 5.002443,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 141100,
+      "t2": 261337,
+      "t3": 262671,
+      "t4": 113108,
+      "t5": 0,
+      "t6": 0,
+      "raw": 85784,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_4_5": {
+     "policy": "2_4_5",
+     "mask": 13,
+     "flags": 56324,
+     "stream_bytes": 6057162,
+     "payload_bytes": 6057130,
+     "bpp": 5.257953,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 141100,
+      "t2": 261337,
+      "t3": 0,
+      "t4": 375779,
+      "t5": 38499,
+      "t6": 0,
+      "raw": 47285,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "2_3_4_5": {
+     "policy": "2_3_4_5",
+     "mask": 15,
+     "flags": 64516,
+     "stream_bytes": 5531820,
+     "payload_bytes": 5531788,
+     "bpp": 4.801927,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 141100,
+      "t2": 261337,
+      "t3": 262671,
+      "t4": 113108,
+      "t5": 38499,
+      "t6": 0,
+      "raw": 47285,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    },
+    "full": {
+     "policy": "full",
+     "mask": 31,
+     "flags": 130052,
+     "stream_bytes": 5419392,
+     "payload_bytes": 5419360,
+     "bpp": 4.704333,
+     "tags": {
+      "full_blocks": 864000,
+      "run": 141100,
+      "t2": 261337,
+      "t3": 262671,
+      "t4": 113108,
+      "t5": 38499,
+      "t6": 28107,
+      "raw": 19178,
+      "tail_blocks": 0,
+      "tail_samples": 0
+     }
+    }
+   },
+   "decode": {
+    "2_4": {
+     "bpp": 5.458469,
+     "bytes": 6288156,
+     "mpps_rounds": [
+      2192.563,
+      2279.6082,
+      2125.5593
+     ],
+     "p95_us_rounds": [
+      5391.48,
+      5318.84,
+      6070.62
+     ],
+     "instr_rounds": [
+      2.367716,
+      2.367716,
+      2.367716
+     ],
+     "miss_rounds": [
+      0.019077,
+      0.019065,
+      0.019031
+     ],
+     "ge2000_rounds": 3,
+     "median_of_round_medians_mpps": 2192.563,
+     "min_round_mpps": 2125.5593,
+     "instr_per_input_byte": 2.367716,
+     "branch_misses_per_input_byte": 0.019065,
+     "ref_mpps_rounds": [
+      1834.3584,
+      1793.0659,
+      1605.8547
+     ],
+     "ref_p95_us_rounds": [
+      7316.54,
+      6151.34,
+      8129.94
+     ],
+     "ref_instr_per_input_byte": 3.375418,
+     "ref_branch_misses_per_input_byte": 0.019142,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.1952751436142468,
+      1.271346580178676,
+      1.323631147948815
+     ],
+     "median_speedup": 1.271346580178676,
+     "instr_ratio_ref_over_hot": 1.4256008744291966,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4": {
+     "bpp": 5.002443,
+     "bytes": 5762814,
+     "mpps_rounds": [
+      1589.7604,
+      1577.4339,
+      1477.6572
+     ],
+     "p95_us_rounds": [
+      8458.88,
+      8452.28,
+      9570.66
+     ],
+     "instr_rounds": [
+      3.480715,
+      3.480715,
+      3.480715
+     ],
+     "miss_rounds": [
+      0.026109,
+      0.026093,
+      0.025963
+     ],
+     "ge2000_rounds": 0,
+     "median_of_round_medians_mpps": 1577.4339,
+     "min_round_mpps": 1477.6572,
+     "instr_per_input_byte": 3.480715,
+     "branch_misses_per_input_byte": 0.026093,
+     "ref_mpps_rounds": [
+      1378.7326,
+      1296.2572,
+      1326.6349
+     ],
+     "ref_p95_us_rounds": [
+      8932.34,
+      10561.74,
+      10303.22
+     ],
+     "ref_instr_per_input_byte": 4.457906,
+     "ref_branch_misses_per_input_byte": 0.025529,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.153059266169524,
+      1.2169142821347492,
+      1.1138386303571541
+     ],
+     "median_speedup": 1.153059266169524,
+     "instr_ratio_ref_over_hot": 1.2807443298287853,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_4_5": {
+     "bpp": 5.257953,
+     "bytes": 6057162,
+     "mpps_rounds": [
+      2271.9093,
+      2107.7187,
+      1912.4697
+     ],
+     "p95_us_rounds": [
+      5752.0,
+      6122.24,
+      6367.52
+     ],
+     "instr_rounds": [
+      2.651305,
+      2.651305,
+      2.651305
+     ],
+     "miss_rounds": [
+      0.020247,
+      0.020313,
+      0.020325
+     ],
+     "ge2000_rounds": 2,
+     "median_of_round_medians_mpps": 2107.7187,
+     "min_round_mpps": 1912.4697,
+     "instr_per_input_byte": 2.651305,
+     "branch_misses_per_input_byte": 0.020313,
+     "ref_mpps_rounds": [
+      1671.8367,
+      1577.083,
+      1574.6579
+     ],
+     "ref_p95_us_rounds": [
+      8246.32,
+      7579.64,
+      7218.26
+     ],
+     "ref_instr_per_input_byte": 3.656591,
+     "ref_branch_misses_per_input_byte": 0.02039,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.3589301514914702,
+      1.3364665651712686,
+      1.2145302798785693
+     ],
+     "median_speedup": 1.3364665651712686,
+     "instr_ratio_ref_over_hot": 1.379166485938057,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "2_3_4_5": {
+     "bpp": 4.801927,
+     "bytes": 5531820,
+     "mpps_rounds": [
+      1451.773,
+      1469.7158,
+      1344.0868
+     ],
+     "p95_us_rounds": [
+      8199.06,
+      9174.02,
+      10266.18
+     ],
+     "instr_rounds": [
+      4.024734,
+      4.024734,
+      4.024734
+     ],
+     "miss_rounds": [
+      0.028074,
+      0.028123,
+      0.028224
+     ],
+     "ge2000_rounds": 0,
+     "median_of_round_medians_mpps": 1451.773,
+     "min_round_mpps": 1344.0868,
+     "instr_per_input_byte": 4.024734,
+     "branch_misses_per_input_byte": 0.028123,
+     "ref_mpps_rounds": [
+      1275.3768,
+      1170.8209,
+      1185.8104
+     ],
+     "ref_p95_us_rounds": [
+      10151.78,
+      10806.54,
+      10347.9
+     ],
+     "ref_instr_per_input_byte": 4.725309,
+     "ref_branch_misses_per_input_byte": 0.026876,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.1383090863813736,
+      1.2552866112998153,
+      1.1334753009418705
+     ],
+     "median_speedup": 1.1383090863813736,
+     "instr_ratio_ref_over_hot": 1.174067404206092,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    },
+    "full": {
+     "bpp": 4.704333,
+     "bytes": 5419392,
+     "mpps_rounds": [
+      1286.127,
+      1290.5213,
+      1208.4814
+     ],
+     "p95_us_rounds": [
+      9805.2,
+      10766.78,
+      10916.92
+     ],
+     "instr_rounds": [
+      4.367071,
+      4.367071,
+      4.367071
+     ],
+     "miss_rounds": [
+      0.028947,
+      0.028927,
+      0.029033
+     ],
+     "ge2000_rounds": 0,
+     "median_of_round_medians_mpps": 1286.127,
+     "min_round_mpps": 1208.4814,
+     "instr_per_input_byte": 4.367071,
+     "branch_misses_per_input_byte": 0.028947,
+     "ref_mpps_rounds": [
+      1271.4881,
+      1147.4389,
+      1167.1437
+     ],
+     "ref_p95_us_rounds": [
+      10794.1,
+      10895.24,
+      9899.56
+     ],
+     "ref_instr_per_input_byte": 4.939553,
+     "ref_branch_misses_per_input_byte": 0.027993,
+     "ref_ge2000_rounds": 0,
+     "speedup_rounds": [
+      1.0115132025223044,
+      1.1246971843119489,
+      1.0354178324399985
+     ],
+     "median_speedup": 1.0354178324399985,
+     "instr_ratio_ref_over_hot": 1.1310906097015596,
+     "meets_6_7_bpp": false,
+     "pass_all_rounds_ge2000_and_6_7bpp": false
+    }
+   },
+   "encode": {
+    "2_4": {
+     "bytes": 6288156,
+     "bpp": 5.458469,
+     "mpps_rounds": [
+      938.0821,
+      983.9951,
+      900.0
+     ],
+     "p95_us_rounds": [
+      12417.78,
+      11146.8,
+      12853.16
+     ],
+     "instr_per_input_byte": 5.954815,
+     "branch_misses_per_input_byte": 0.023922,
+     "time_ratio_rounds": [
+      0.40700049299246427,
+      0.3912271614633372,
+      0.41832628633290436
+     ],
+     "instr_ratio_rounds": [
+      0.5453384976799269,
+      0.5453384976799269,
+      0.5453384976799269
+     ],
+     "bytes_ratio": 0.8646783134075855,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      381.7999,
+      384.9656,
+      376.4937
+     ],
+     "lz4_encode_instr_per_input_byte": 10.919484,
+     "lz4_bytes": 7272249
+    },
+    "2_3_4": {
+     "bytes": 5762814,
+     "bpp": 5.002443,
+     "mpps_rounds": [
+      739.92,
+      789.4263,
+      742.2621
+     ],
+     "p95_us_rounds": [
+      18003.02,
+      15824.62,
+      14069.14
+     ],
+     "instr_per_input_byte": 7.824603,
+     "branch_misses_per_input_byte": 0.03088,
+     "time_ratio_rounds": [
+      0.5160015411193001,
+      0.48765236133969375,
+      0.5072247073962866
+     ],
+     "instr_ratio_rounds": [
+      0.7165725962875168,
+      0.7165725962875168,
+      0.7165725962875168
+     ],
+     "bytes_ratio": 0.7924390377722215,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      381.7999,
+      384.9656,
+      376.4937
+     ],
+     "lz4_encode_instr_per_input_byte": 10.919484,
+     "lz4_bytes": 7272249
+    },
+    "2_4_5": {
+     "bytes": 6057162,
+     "bpp": 5.257953,
+     "mpps_rounds": [
+      890.108,
+      949.2028,
+      873.3393
+     ],
+     "p95_us_rounds": [
+      13678.88,
+      15470.0,
+      12918.68
+     ],
+     "instr_per_input_byte": 6.638936,
+     "branch_misses_per_input_byte": 0.025154,
+     "time_ratio_rounds": [
+      0.42893658625503867,
+      0.40556729797241414,
+      0.4310966766754499
+     ],
+     "instr_ratio_rounds": [
+      0.6079899013543131,
+      0.6079899013543131,
+      0.6079899013543131
+     ],
+     "bytes_ratio": 0.8329145495430643,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      381.7999,
+      384.9656,
+      376.4937
+     ],
+     "lz4_encode_instr_per_input_byte": 10.919484,
+     "lz4_bytes": 7272249
+    },
+    "2_3_4_5": {
+     "bytes": 5531820,
+     "bpp": 4.801927,
+     "mpps_rounds": [
+      708.5524,
+      739.1249,
+      732.3586
+     ],
+     "p95_us_rounds": [
+      15324.92,
+      17611.6,
+      14915.66
+     ],
+     "instr_per_input_byte": 8.459084,
+     "branch_misses_per_input_byte": 0.031996,
+     "time_ratio_rounds": [
+      0.538844906227862,
+      0.5208397730975196,
+      0.5140837878137958
+     ],
+     "instr_ratio_rounds": [
+      0.7746779976050151,
+      0.7746779976050151,
+      0.7746779976050151
+     ],
+     "bytes_ratio": 0.7606752739077004,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      381.7999,
+      384.9656,
+      376.4937
+     ],
+     "lz4_encode_instr_per_input_byte": 10.919484,
+     "lz4_bytes": 7272249
+    },
+    "full": {
+     "bytes": 5419392,
+     "bpp": 4.704333,
+     "mpps_rounds": [
+      662.1736,
+      717.6452,
+      691.238
+     ],
+     "p95_us_rounds": [
+      18002.74,
+      16635.06,
+      15692.4
+     ],
+     "instr_per_input_byte": 8.918337,
+     "branch_misses_per_input_byte": 0.03303,
+     "time_ratio_rounds": [
+      0.5765857579034149,
+      0.5364288757633732,
+      0.5446657270666094
+     ],
+     "instr_ratio_rounds": [
+      0.8167361204980015,
+      0.8167361204980015,
+      0.8167361204980015
+     ],
+     "bytes_ratio": 0.7452154072282179,
+     "all3_rounds": 3,
+     "all3_flags": [
+      true,
+      true,
+      true
+     ],
+     "lz4_encode_mpps_rounds": [
+      381.7999,
+      384.9656,
+      376.4937
+     ],
+     "lz4_encode_instr_per_input_byte": 10.919484,
+     "lz4_bytes": 7272249
+    }
+   },
+   "controls": {
+    "memcpy": {
+     "decode_mpps_rounds": [
+      8055.9441,
+      8560.2824,
+      8019.4918
+     ],
+     "encode_mpps_rounds": [
+      8167.3166,
+      9325.1037,
+      8678.7833
+     ],
+     "decode_instr_per_input_byte": 0.086324,
+     "encode_instr_per_input_byte": 0.086324,
+     "bytes": 13824000,
+     "bpp": 12.0
+    },
+    "LZ4": {
+     "decode_mpps_rounds": [
+      1836.8079,
+      1878.4778,
+      1739.9184
+     ],
+     "encode_mpps_rounds": [
+      381.7999,
+      384.9656,
+      376.4937
+     ],
+     "decode_instr_per_input_byte": 3.355401,
+     "encode_instr_per_input_byte": 10.919484,
+     "bytes": 7272249,
+     "bpp": 6.312716
+    },
+    "qoypp": {
+     "decode_mpps_rounds": [
+      483.4293,
+      490.0798,
+      472.3949
+     ],
+     "encode_mpps_rounds": [
+      397.0617,
+      406.5894,
+      411.5498
+     ],
+     "decode_instr_per_input_byte": 11.985443,
+     "encode_instr_per_input_byte": 13.617666,
+     "bytes": 5147533,
+     "bpp": 4.468345
+    }
+   }
+  }
+ }
+}

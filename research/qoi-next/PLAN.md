@@ -1,6 +1,6 @@
 # QOI Next 调研与方案评估计划
 
-第一轮实验约定和 E1–E13 矩阵见下文。结果见[第一轮评估](../../docs/qoi-next-evaluation.md)和[第二轮验证](../../docs/qoi-next-validation-2.md)。第三轮结果见[第三轮验证报告](../../docs/qoi-next-validation-3.md)，后续迭代仍从[第三轮验证](#第三轮验证)的候选与判据出发。
+第一轮实验约定和 E1–E13 矩阵见下文。结果见[第一轮评估](../../docs/qoi-next-evaluation.md)和[第二轮验证](../../docs/qoi-next-validation-2.md)。第三轮结果见[第三轮验证报告](../../docs/qoi-next-validation-3.md)，第四轮结果见[第四轮验证报告](../../docs/qoi-next-validation-4.md)，后续迭代仍从[第三轮验证](#第三轮验证)的候选与判据出发。
 
 ## 第一轮目标与边界
 

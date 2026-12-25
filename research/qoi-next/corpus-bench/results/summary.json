@@ -1,0 +1,791 @@
+{
+  "tool": "summarize_bench.py",
+  "schema": 1,
+  "corpus": {
+    "tool": "verify_corpus.py",
+    "data_dir": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/data/round3",
+    "manifest_sha256": "b562c0e517924d4a995de1765c54becbf3417657cdaf9a4f09d35671e09f1cff",
+    "dataset_tsv_sha256": "22169bd3a9e6845329d3d86ce92899a558a1cb6b3c054f026a80333a405e187f",
+    "items_total": 37,
+    "opaque": 22,
+    "alpha": 15,
+    "pixels": 160719944,
+    "raw_files": 126,
+    "raw_bytes": 991692560,
+    "raw_files_sha256_verified": 126,
+    "dataset_rows": 89,
+    "odd_width_or_height_items": [
+      {
+        "name": "real_shot_game_character",
+        "width": 891,
+        "height": 800
+      },
+      {
+        "name": "real_ribbon_oddh",
+        "width": 3840,
+        "height": 2401
+      },
+      {
+        "name": "real_ribbon_oddw",
+        "width": 3839,
+        "height": 2400
+      },
+      {
+        "name": "real_paper_grey_oddw",
+        "width": 3841,
+        "height": 2400
+      },
+      {
+        "name": "real_silk_dark",
+        "width": 2736,
+        "height": 1539
+      },
+      {
+        "name": "real_silk_light",
+        "width": 2736,
+        "height": 1539
+      }
+    ],
+    "alpha_items": [
+      "real_icon_answer",
+      "real_icon_ignore",
+      "real_icon_ribbon",
+      "real_icon_family",
+      "real_icon_tinytile",
+      "real_icon_splash",
+      "real_icon_icecream",
+      "real_ui_card_paused",
+      "syn_text_strip_aa",
+      "syn_alpha_ramp",
+      "syn_alpha_radial",
+      "syn_sprite_flat",
+      "syn_icon_antialiased",
+      "syn_flat_transparent",
+      "syn_flat_semitransparent"
+    ],
+    "checks": [
+      {
+        "name": "manifest_sha256 == locked",
+        "ok": true,
+        "detail": "b562c0e517924d4a995de1765c54becbf3417657cdaf9a4f09d35671e09f1cff"
+      },
+      {
+        "name": "dataset_tsv_sha256 == locked",
+        "ok": true,
+        "detail": "22169bd3a9e6845329d3d86ce92899a558a1cb6b3c054f026a80333a405e187f"
+      },
+      {
+        "name": "37 manifest items",
+        "ok": true,
+        "detail": 37
+      },
+      {
+        "name": "22 opaque items",
+        "ok": true,
+        "detail": 22
+      },
+      {
+        "name": "15 alpha items",
+        "ok": true,
+        "detail": 15
+      },
+      {
+        "name": "total pixels 160,719,944",
+        "ok": true,
+        "detail": 160719944
+      },
+      {
+        "name": "126 raw entries in manifest",
+        "ok": true,
+        "detail": 126
+      },
+      {
+        "name": "126 raw files on disk",
+        "ok": true,
+        "detail": 126
+      },
+      {
+        "name": "raw bytes == 991,692,560",
+        "ok": true,
+        "detail": 991692560
+      },
+      {
+        "name": "all 126 raw files sha256 match manifest",
+        "ok": true,
+        "detail": {
+          "hashed": 126,
+          "bad": []
+        }
+      },
+      {
+        "name": "dataset.tsv 89 data rows",
+        "ok": true,
+        "detail": 89
+      },
+      {
+        "name": "dataset.tsv row count == 37*2 + 15 rgba32",
+        "ok": true,
+        "detail": 89
+      }
+    ],
+    "checks_total": 12,
+    "failures": 0,
+    "all_ok": true
+  },
+  "verification": {
+    "checks_total": 4136,
+    "failures": 0,
+    "all_ok": true,
+    "streams": 132,
+    "items_total": 37,
+    "items_opaque": 22,
+    "alpha_items_excluded": 15,
+    "nv12_i420_stream_equality_checks": 44,
+    "nv12_i420_stream_equality_failures": 0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "samples": 25,
+      "warmup": 3,
+      "cpu_requested": 3,
+      "pinned_cpu": 3,
+      "loadavg_start": "2.99 1.85 0.92 2/716 1890354",
+      "loadavg_end": "2.93 2.03 1.05 4/727 1890583",
+      "verification": {
+        "samples_verified_total": 3300,
+        "warmup_verified_total": 396,
+        "preencode_roundtrips": 264,
+        "failures": 0
+      },
+      "compiler": "g++ 16.2.1 20260810",
+      "build_flags": "-O2 -std=c++14 -DNDEBUG -Wall -Wextra -Wno-unused-parameter; SSE2 baseline; QNL_SIMD_LAYOUT=2 default",
+      "qnl_simd_layout": 2
+    },
+    {
+      "round": 2,
+      "samples": 25,
+      "warmup": 3,
+      "cpu_requested": 3,
+      "pinned_cpu": 3,
+      "loadavg_start": "2.93 2.03 1.05 4/727 1890585",
+      "loadavg_end": "3.14 2.37 1.25 2/718 1890851",
+      "verification": {
+        "samples_verified_total": 3300,
+        "warmup_verified_total": 396,
+        "preencode_roundtrips": 264,
+        "failures": 0
+      },
+      "compiler": "g++ 16.2.1 20260810",
+      "build_flags": "-O2 -std=c++14 -DNDEBUG -Wall -Wextra -Wno-unused-parameter; SSE2 baseline; QNL_SIMD_LAYOUT=2 default",
+      "qnl_simd_layout": 2
+    },
+    {
+      "round": 3,
+      "samples": 25,
+      "warmup": 3,
+      "cpu_requested": 3,
+      "pinned_cpu": 3,
+      "loadavg_start": "3.14 2.37 1.25 2/718 1890853",
+      "loadavg_end": "3.25 2.58 1.42 2/720 1891141",
+      "verification": {
+        "samples_verified_total": 3300,
+        "warmup_verified_total": 396,
+        "preencode_roundtrips": 264,
+        "failures": 0
+      },
+      "compiler": "g++ 16.2.1 20260810",
+      "build_flags": "-O2 -std=c++14 -DNDEBUG -Wall -Wextra -Wno-unused-parameter; SSE2 baseline; QNL_SIMD_LAYOUT=2 default",
+      "qnl_simd_layout": 2
+    }
+  ],
+  "item_loadavg": [
+    {
+      "name": "real_land_lake_forest",
+      "before": "2.99 1.85 0.92 2/716 1890354",
+      "after": "2.99 1.85 0.92 1/712 1890362"
+    },
+    {
+      "name": "real_land_sunrise",
+      "before": "2.99 1.85 0.92 1/712 1890362",
+      "after": "2.91 1.86 0.93 1/716 1890378"
+    },
+    {
+      "name": "real_land_mountains",
+      "before": "2.91 1.86 0.93 1/716 1890378",
+      "after": "2.76 1.84 0.93 1/710 1890399"
+    },
+    {
+      "name": "real_land_sunset_hires",
+      "before": "2.76 1.84 0.93 1/710 1890399",
+      "after": "2.65 1.85 0.94 2/712 1890453"
+    },
+    {
+      "name": "real_shot_game_character",
+      "before": "2.65 1.85 0.94 2/712 1890453",
+      "after": "2.65 1.85 0.94 2/712 1890453"
+    },
+    {
+      "name": "real_glow_purple",
+      "before": "2.65 1.85 0.94 3/712 1890453",
+      "after": "2.59 1.85 0.95 3/712 1890453"
+    },
+    {
+      "name": "real_glow_green",
+      "before": "2.59 1.85 0.95 2/712 1890453",
+      "after": "2.55 1.85 0.95 3/712 1890461"
+    },
+    {
+      "name": "real_ribbon_orange",
+      "before": "2.55 1.85 0.95 2/712 1890461",
+      "after": "2.50 1.85 0.96 2/712 1890469"
+    },
+    {
+      "name": "real_ribbon_oddh",
+      "before": "2.50 1.85 0.96 2/712 1890469",
+      "after": "2.54 1.87 0.97 3/723 1890507"
+    },
+    {
+      "name": "real_ribbon_oddw",
+      "before": "2.54 1.87 0.97 3/723 1890507",
+      "after": "2.66 1.91 0.98 3/720 1890515"
+    },
+    {
+      "name": "real_paper_pink",
+      "before": "2.66 1.91 0.98 3/720 1890515",
+      "after": "2.69 1.93 1.00 3/720 1890523"
+    },
+    {
+      "name": "real_paper_grey_oddw",
+      "before": "2.69 1.93 1.00 3/720 1890523",
+      "after": "2.71 1.95 1.01 3/720 1890531"
+    },
+    {
+      "name": "real_paper_pale_blue",
+      "before": "2.71 1.95 1.01 3/720 1890531",
+      "after": "2.74 1.96 1.02 3/719 1890531"
+    },
+    {
+      "name": "real_bloom_dark_1200",
+      "before": "2.74 1.96 1.02 3/719 1890531",
+      "after": "2.74 1.96 1.02 4/732 1890567"
+    },
+    {
+      "name": "real_bloom_bright_uhd",
+      "before": "2.74 1.96 1.02 3/732 1890567",
+      "after": "2.84 2.00 1.03 4/727 1890567"
+    },
+    {
+      "name": "real_flat_blue",
+      "before": "2.84 2.00 1.03 4/727 1890567",
+      "after": "2.84 2.00 1.03 4/727 1890575"
+    },
+    {
+      "name": "real_silk_dark",
+      "before": "2.84 2.00 1.03 5/727 1890575",
+      "after": "2.84 2.00 1.03 4/727 1890575"
+    },
+    {
+      "name": "real_silk_light",
+      "before": "2.84 2.00 1.03 4/727 1890575",
+      "after": "2.93 2.03 1.05 4/727 1890583"
+    },
+    {
+      "name": "syn_ui_dashboard_light",
+      "before": "2.93 2.03 1.05 4/727 1890583",
+      "after": "2.93 2.03 1.05 4/727 1890583"
+    },
+    {
+      "name": "syn_ui_dashboard_dark",
+      "before": "2.93 2.03 1.05 4/727 1890583",
+      "after": "2.93 2.03 1.05 4/727 1890583"
+    },
+    {
+      "name": "syn_ui_code_editor_dark",
+      "before": "2.93 2.03 1.05 4/727 1890583",
+      "after": "2.93 2.03 1.05 4/727 1890583"
+    },
+    {
+      "name": "syn_chart_vector",
+      "before": "2.93 2.03 1.05 4/727 1890583",
+      "after": "2.93 2.03 1.05 4/727 1890583"
+    }
+  ],
+  "model_crosscheck": {
+    "comparisons": 1584,
+    "model_comparisons": 1320,
+    "tail_comparisons": 264,
+    "mismatches": 0,
+    "tail_mismatches": 0,
+    "mismatch_list": [],
+    "tail_mismatch_list": [],
+    "note": "Each of 132 streams: payload bytes, RUN/T2..T6/RAW, T7==0, bpp_32h vs corpus tiers.csv 2_4 / 2_4_5; tail blocks/samples vs baseline.csv tails (NV12 shares I420 model). Actual payload must equal model bytes and actual counts equal model counts."
+  },
+  "recompute_check": {
+    "comparisons": 792,
+    "mismatches": 0,
+    "mismatch_list": []
+  },
+  "criterion": {
+    "definition": "6.0 <= bpp <= 7.0 (32 B header included) AND median decode MP/s >= 2000 in each of the 3 rounds (25 samples each, CPU3)",
+    "by_policy": {
+      "2_4": {
+        "streams": 66,
+        "in_6_7": 4,
+        "all_rounds_ge2g": 2,
+        "any_round_ge2g": 7,
+        "meets_both": 0,
+        "meet_list": [],
+        "in_band_speed_fail": [
+          {
+            "name": "real_land_lake_forest",
+            "layout": "i420",
+            "bpp": 6.055611,
+            "mpps": [
+              1683.5,
+              1744.03,
+              1699.37
+            ]
+          },
+          {
+            "name": "real_land_lake_forest",
+            "layout": "nv12",
+            "bpp": 6.055611,
+            "mpps": [
+              1691.07,
+              1699.43,
+              1664.35
+            ]
+          },
+          {
+            "name": "real_glow_purple",
+            "layout": "rgb24",
+            "bpp": 6.833434,
+            "mpps": [
+              518.93,
+              497.88,
+              503.06
+            ]
+          },
+          {
+            "name": "real_paper_pale_blue",
+            "layout": "rgb24",
+            "bpp": 6.812764,
+            "mpps": [
+              553.24,
+              528.81,
+              551.23
+            ]
+          }
+        ],
+        "above_7_speed_ok": [],
+        "below_6_speed_ok": [
+          {
+            "name": "syn_ui_code_editor_dark",
+            "layout": "nv12",
+            "bpp": 1.8755,
+            "mpps": [
+              2155.79,
+              2070.78,
+              2105.26
+            ]
+          },
+          {
+            "name": "syn_chart_vector",
+            "layout": "i420",
+            "bpp": 3.686867,
+            "mpps": [
+              2134.76,
+              2121.08,
+              2196.29
+            ]
+          }
+        ],
+        "any_round_ge2g_list": [
+          {
+            "name": "real_flat_blue",
+            "layout": "nv12",
+            "bpp": 0.883444,
+            "rounds_ge2g": 1,
+            "mpps": [
+              1537.95,
+              2096.26,
+              1898.95
+            ]
+          },
+          {
+            "name": "syn_ui_dashboard_light",
+            "layout": "nv12",
+            "bpp": 2.879111,
+            "rounds_ge2g": 2,
+            "mpps": [
+              2074.33,
+              1973.41,
+              2006.41
+            ]
+          },
+          {
+            "name": "syn_ui_dashboard_dark",
+            "layout": "i420",
+            "bpp": 2.346178,
+            "rounds_ge2g": 1,
+            "mpps": [
+              2044.29,
+              1825.1,
+              1926.16
+            ]
+          },
+          {
+            "name": "syn_ui_dashboard_dark",
+            "layout": "nv12",
+            "bpp": 2.346178,
+            "rounds_ge2g": 1,
+            "mpps": [
+              2144.45,
+              1950.69,
+              1944.37
+            ]
+          },
+          {
+            "name": "syn_ui_code_editor_dark",
+            "layout": "i420",
+            "bpp": 1.8755,
+            "rounds_ge2g": 2,
+            "mpps": [
+              2054.57,
+              1884.08,
+              2042.69
+            ]
+          },
+          {
+            "name": "syn_ui_code_editor_dark",
+            "layout": "nv12",
+            "bpp": 1.8755,
+            "rounds_ge2g": 3,
+            "mpps": [
+              2155.79,
+              2070.78,
+              2105.26
+            ]
+          },
+          {
+            "name": "syn_chart_vector",
+            "layout": "i420",
+            "bpp": 3.686867,
+            "rounds_ge2g": 3,
+            "mpps": [
+              2134.76,
+              2121.08,
+              2196.29
+            ]
+          }
+        ]
+      },
+      "2_4_5": {
+        "streams": 66,
+        "in_6_7": 2,
+        "all_rounds_ge2g": 0,
+        "any_round_ge2g": 0,
+        "meets_both": 0,
+        "meet_list": [],
+        "in_band_speed_fail": [
+          {
+            "name": "real_glow_purple",
+            "layout": "rgb24",
+            "bpp": 6.796476,
+            "mpps": [
+              526.82,
+              491.69,
+              490.22
+            ]
+          },
+          {
+            "name": "real_paper_pale_blue",
+            "layout": "rgb24",
+            "bpp": 6.735696,
+            "mpps": [
+              534.95,
+              494.99,
+              499.94
+            ]
+          }
+        ],
+        "above_7_speed_ok": [],
+        "below_6_speed_ok": [],
+        "any_round_ge2g_list": []
+      }
+    },
+    "by_policy_layout": {
+      "2_4/rgb24": {
+        "streams": 22,
+        "in_6_7": 2,
+        "all_rounds_ge2g": 0,
+        "meets_both": 0
+      },
+      "2_4/i420": {
+        "streams": 22,
+        "in_6_7": 1,
+        "all_rounds_ge2g": 1,
+        "meets_both": 0
+      },
+      "2_4/nv12": {
+        "streams": 22,
+        "in_6_7": 1,
+        "all_rounds_ge2g": 1,
+        "meets_both": 0
+      },
+      "2_4_5/rgb24": {
+        "streams": 22,
+        "in_6_7": 2,
+        "all_rounds_ge2g": 0,
+        "meets_both": 0
+      },
+      "2_4_5/i420": {
+        "streams": 22,
+        "in_6_7": 0,
+        "all_rounds_ge2g": 0,
+        "meets_both": 0
+      },
+      "2_4_5/nv12": {
+        "streams": 22,
+        "in_6_7": 0,
+        "all_rounds_ge2g": 0,
+        "meets_both": 0
+      }
+    }
+  },
+  "comparison_2_4_5_vs_2_4": {
+    "streams": 66,
+    "streams_with_bpp_gain": 63,
+    "streams_no_bpp_gain": 3,
+    "streams_bpp_regression": 0,
+    "total_bytes_saved": 12367464,
+    "savings_equals_6xT5_all": true,
+    "total_t5_count": 2061244,
+    "slower_all_rounds": 57,
+    "faster_all_rounds": 1,
+    "mixed_speed": 8,
+    "speed_ratio_min": 0.6689,
+    "speed_ratio_max": 1.0663,
+    "speed_ratio_median": 0.9052,
+    "meet_2_4": 0,
+    "meet_2_4_5": 0
+  },
+  "quiet_retest": {
+    "available": true,
+    "rounds": [
+      {
+        "round": 1,
+        "samples": 25,
+        "warmup": 3,
+        "loadavg_start": "0.69 1.62 1.53 2/706 1893391",
+        "loadavg_end": "2.18 1.91 1.65 2/715 1893721",
+        "verification": {
+          "samples_verified_total": 3300,
+          "warmup_verified_total": 396,
+          "preencode_roundtrips": 264,
+          "failures": 0
+        }
+      },
+      {
+        "round": 2,
+        "samples": 25,
+        "warmup": 3,
+        "loadavg_start": "2.18 1.91 1.65 2/715 1893723",
+        "loadavg_end": "2.09 1.95 1.68 2/712 1893874",
+        "verification": {
+          "samples_verified_total": 3300,
+          "warmup_verified_total": 396,
+          "preencode_roundtrips": 264,
+          "failures": 0
+        }
+      },
+      {
+        "round": 3,
+        "samples": 25,
+        "warmup": 3,
+        "loadavg_start": "2.09 1.95 1.68 2/712 1893876",
+        "loadavg_end": "2.23 2.01 1.72 2/711 1894019",
+        "verification": {
+          "samples_verified_total": 3300,
+          "warmup_verified_total": 396,
+          "preencode_roundtrips": 264,
+          "failures": 0
+        }
+      }
+    ],
+    "criterion": {
+      "definition": "same 6.0 <= bpp <= 7.0 (32 B header included) AND median decode MP/s >= 2000 in each of 3 quiet rounds (25 samples, CPU3)",
+      "by_policy": {
+        "2_4": {
+          "streams": 66,
+          "in_6_7": 4,
+          "all_rounds_ge2g": 1,
+          "any_round_ge2g": 8,
+          "meets_both": 0,
+          "meet_list": [],
+          "in_band_speed_fail": [
+            {
+              "name": "real_land_lake_forest",
+              "layout": "i420",
+              "bpp": 6.055611,
+              "mpps": [
+                1689.21,
+                1579.62,
+                1734.45
+              ]
+            },
+            {
+              "name": "real_land_lake_forest",
+              "layout": "nv12",
+              "bpp": 6.055611,
+              "mpps": [
+                1710.98,
+                1698.49,
+                1693.59
+              ]
+            },
+            {
+              "name": "real_glow_purple",
+              "layout": "rgb24",
+              "bpp": 6.833434,
+              "mpps": [
+                501.82,
+                508.43,
+                531.96
+              ]
+            },
+            {
+              "name": "real_paper_pale_blue",
+              "layout": "rgb24",
+              "bpp": 6.812764,
+              "mpps": [
+                519.72,
+                543.45,
+                516.13
+              ]
+            }
+          ],
+          "all_rounds_ge2g_list": [
+            {
+              "name": "syn_ui_dashboard_dark",
+              "layout": "nv12",
+              "bpp": 2.346178,
+              "mpps": [
+                2012.58,
+                2029.6,
+                2147.33
+              ]
+            }
+          ]
+        },
+        "2_4_5": {
+          "streams": 66,
+          "in_6_7": 2,
+          "all_rounds_ge2g": 0,
+          "any_round_ge2g": 0,
+          "meets_both": 0,
+          "meet_list": [],
+          "in_band_speed_fail": [
+            {
+              "name": "real_glow_purple",
+              "layout": "rgb24",
+              "bpp": 6.796476,
+              "mpps": [
+                459.18,
+                495.04,
+                502.3
+              ]
+            },
+            {
+              "name": "real_paper_pale_blue",
+              "layout": "rgb24",
+              "bpp": 6.735696,
+              "mpps": [
+                510.9,
+                496.11,
+                502.57
+              ]
+            }
+          ],
+          "all_rounds_ge2g_list": []
+        }
+      },
+      "by_policy_layout": {
+        "2_4/rgb24": {
+          "streams": 22,
+          "in_6_7": 2,
+          "all_rounds_ge2g": 0,
+          "meets_both": 0
+        },
+        "2_4/i420": {
+          "streams": 22,
+          "in_6_7": 1,
+          "all_rounds_ge2g": 0,
+          "meets_both": 0
+        },
+        "2_4/nv12": {
+          "streams": 22,
+          "in_6_7": 1,
+          "all_rounds_ge2g": 1,
+          "meets_both": 0
+        },
+        "2_4_5/rgb24": {
+          "streams": 22,
+          "in_6_7": 2,
+          "all_rounds_ge2g": 0,
+          "meets_both": 0
+        },
+        "2_4_5/i420": {
+          "streams": 22,
+          "in_6_7": 0,
+          "all_rounds_ge2g": 0,
+          "meets_both": 0
+        },
+        "2_4_5/nv12": {
+          "streams": 22,
+          "in_6_7": 0,
+          "all_rounds_ge2g": 0,
+          "meets_both": 0
+        }
+      }
+    },
+    "comparison": {
+      "streams": 66,
+      "slower_all_rounds": 64,
+      "faster_all_rounds": 0,
+      "mixed": 2,
+      "median_ratio": 0.9016
+    }
+  },
+  "alpha": {
+    "covered": false,
+    "codec_supports_alpha": false,
+    "opaque_alpha_items_excluded": 15,
+    "alpha_item_names": [
+      "real_icon_answer",
+      "real_icon_ignore",
+      "real_icon_ribbon",
+      "real_icon_family",
+      "real_icon_tinytile",
+      "real_icon_splash",
+      "real_icon_icecream",
+      "real_ui_card_paused",
+      "syn_text_strip_aa",
+      "syn_alpha_ramp",
+      "syn_alpha_radial",
+      "syn_sprite_flat",
+      "syn_icon_antialiased",
+      "syn_flat_transparent",
+      "syn_flat_semitransparent"
+    ],
+    "diagnostic_flattened_alpha": true,
+    "diagnostic_note": "Only the already-flattened RGB24/I420/NV12 raw files were measured (alpha dropped). NOT alpha lossless coverage; use only as a diagnostic appendix.",
+    "diagnostic_rounds": 1,
+    "diagnostic_samples_per_stream": 25,
+    "diagnostic_streams": 90,
+    "diagnostic_streams_verified_per_sample": 2250,
+    "diagnostic_loadavg_start": "3.03 2.61 1.60 4/725 1891857",
+    "diagnostic_loadavg_end": "3.03 2.61 1.60 3/724 1891866"
+  }
+}

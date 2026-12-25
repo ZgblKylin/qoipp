@@ -1,6 +1,6 @@
 # QOI Next 调研与评估证据索引
 
-本目录是 [qoi-next-plan.md](../../qoi-next-plan.md) 方向的调研与方案评估证据。第一轮综合结论见 [docs/qoi-next-evaluation.md](../../docs/qoi-next-evaluation.md)，第二轮验证与 CUDA 适配见 [docs/qoi-next-validation-2.md](../../docs/qoi-next-validation-2.md)，第三轮验证见 [docs/qoi-next-validation-3.md](../../docs/qoi-next-validation-3.md)。
+本目录是 [qoi-next-plan.md](../../qoi-next-plan.md) 方向的调研与方案评估证据。第一轮综合结论见 [docs/qoi-next-evaluation.md](../../docs/qoi-next-evaluation.md)，第二轮验证与 CUDA 适配见 [docs/qoi-next-validation-2.md](../../docs/qoi-next-validation-2.md)，第三轮验证见 [docs/qoi-next-validation-3.md](../../docs/qoi-next-validation-3.md)，第四轮验证见 [docs/qoi-next-validation-4.md](../../docs/qoi-next-validation-4.md)。
 
 **继续调研**请从[第三轮验证](PLAN.md#第三轮验证)开始。先在同一套 YUV 基准中对比 6 块共享标签、精简位宽和完整多档位。候选表区分了字节估算与编解码实测。
 
@@ -23,5 +23,9 @@
 | [tag-sep/REPORT.md](tag-sep/REPORT.md) | 第三轮：E10 隐式批长/前缀和局部标签（零字节但有 CPU 开销） |
 | [cuda-round3/REPORT.md](cuda-round3/REPORT.md) | 第三轮：同构建 CPU hotpath 对照、外部行偏移、D2H 隔离、峰值显存与固定消费者代理 |
 | [corpus/REPORT.md](corpus/REPORT.md) | 第三轮：37 项扩充验证素材（17 壁纸+1 截图+8 透明系统资产+11 合成夹具）与基线统计 |
+| [lean-hot/REPORT.md](lean-hot/REPORT.md) | 第四轮：hotpath 合并进 {2,4,5}；photo/UI/gradient/noise 3/3≥2G，真实4K仍0–2/3 |
+| [shared-hybrid/REPORT.md](shared-hybrid/REPORT.md) | 第四轮：共享标签 N=6 + {2,4,5} → shared245 6.4914 bpp、3/3≥2G，仅 DIFF4 密集内容可选 |
+| [corpus-bench/REPORT.md](corpus-bench/REPORT.md) | 第四轮：22 不透明项×3布局复测 {2,4,5}；63/66流省字节、与QOI/QOY差距、奇尺寸/alpha缺口 |
+| [dict-opt/REPORT.md](dict-opt/REPORT.md) | 第四轮：FIFO 哈希桶编码查找、QND-H1 低成本 direct、命中损失与按内容字典选择 |
 
 过程草稿、独立复核记录与运行日志已清理；复核结论已并入综合报告与各验证计数。大型原始图像与构建产物位于被 `.gitignore` 的 `/bin/` 下，不纳入版本控制；`analysis/prepare_real.py` 可重建辅助真实图原始数据。

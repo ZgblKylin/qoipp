@@ -1,0 +1,18 @@
+[matrix] i420 done (checks 23400 fail 0)
+[matrix] nv12 done (checks 46800 fail 0)
+[crafted] done (checks 48620 fail 0)
+[group-syntax] done (checks 49146 fail 0)
+[generated] photo/nv12 verified (checks 49365 fail 0)
+[generated] photo/i420 verified (checks 49584 fail 0)
+[generated] ui/nv12 verified (checks 49803 fail 0)
+[generated] gradient/nv12 verified (checks 50022 fail 0)
+[generated] noise/nv12 verified (checks 50241 fail 0)
+[real] win_img28/i420 verified (checks 50460 fail 0)
+[real] win_img28/nv12 verified (checks 50679 fail 0)
+[layout] conversion done (checks 52416 fail 0)
+[errors-header] done (checks 53118 fail 0)
+[errors-payload] done (checks 53205 fail 0)
+[prefixes] cases=53764 bad=0 mismatch=0
+[writer] done (checks 53365 fail 0)
+[guard] done (checks 53581 fail 0)
+hybrid_codec_test: 53581 checks, 0 failures
