@@ -1,0 +1,14 @@
+E10 WSL CUDA driver probe (2026-12-25, re-run after benchmarks)
+command: wsl.exe -- bash -lc 'cd /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next && python3 research/qoi-next/cuda/wsl_cuda_probe.py; command -v nvcc; ls /dev/dxg /usr/lib/wsl/lib/libcuda.so.1'
+
+cuInit=0 driver_version=13050 (=13.5)
+device_count=1
+device 0: name=NVIDIA GeForce RTX 2080 Ti cc=7.5 SMs=68 total_mem=11810701312
+primary_ctx retained, free_mem=10595860480 total_mem=11810701312
+
+nvcc: not found (NO_NVCC in WSL)
+/dev/dxg present
+/usr/lib/wsl/lib/libcuda.so.1 present
+
+Reference for the previously validated Windows native CUDA path: research/qoi-next/cuda/results/env_windows.txt and env_wsl.txt.
+E10 did not implement or run a GPU kernel; these probes only establish device/driver availability.

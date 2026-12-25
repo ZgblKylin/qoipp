@@ -1,0 +1,47 @@
+== date ==
+2026-12-25T02:10:28.2083623+08:00
+== OS ==
+
+Caption        : Microsoft Windows 11 专业工作站版 Insider Preview
+Version        : 10.0.28120
+BuildNumber    : 28120
+OSArchitecture : 64 位
+
+
+== CPU ==
+
+Name                      : Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz
+NumberOfCores             : 8
+NumberOfLogicalProcessors : 16
+MaxClockSpeed             : 3600
+
+
+== memory ==
+total_kb=33466520 free_kb=8157604
+== nvidia-smi ==
+name, memory.total [MiB], memory.used [MiB], driver_version, compute_cap, clocks.current.sm [MHz], clocks.max.sm [MHz], clocks.current.memory [MHz], pstate, power.draw [W]
+NVIDIA GeForce RTX 2080 Ti, 11264 MiB, 3499 MiB, 621.24, 7.5, 795 MHz, 2190 MHz, 810 MHz, P5, 47.23 W
+== clang++ ==
+clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+Target: x86_64-pc-windows-msvc
+Thread model: posix
+InstalledDir: C:\Program Files\LLVM\bin
+== CUDA 13.3 nvcc (known broken with VS18; recorded for reference) ==
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Jun__9_14:30:19_Pacific_Daylight_Time_2026
+Cuda compilation tools, release 13.3, V13.3.73
+Build cuda_13.3.r13.3/compiler.38244171_0
+== python ==
+Python 3.10.11
+== WSL ==
+Linux Desktop-ZgblKylin 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+nproc=16
+g++ (GCC) 16.2.1 20260810
+gcc (GCC) 16.2.1 20260810
+Python 3.14.10
+ 02:10:30 up 13 days, 13:48,  2 users,  load average: 0.71, 1.82, 1.30
+== working tree commit ==
+9bd3ffd
+?? research/qoi-next/cuda-round3/
+== end ==

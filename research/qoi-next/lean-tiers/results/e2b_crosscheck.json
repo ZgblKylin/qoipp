@@ -1,0 +1,1061 @@
+{
+ "all_ok": true,
+ "self_ok": true,
+ "rounds_checked": [
+  "bench_round1.json",
+  "bench_round2.json",
+  "bench_round3.json"
+ ],
+ "records": [
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "photo/nv12",
+   "e2b_id": "gen/yuv420/photo",
+   "policy": "2_4",
+   "mask": 5,
+   "ok": true,
+   "got_stream_bytes": 934312,
+   "exp_stream_bytes": 934312,
+   "got_payload_bytes": 934280,
+   "exp_payload_bytes": 934280,
+   "got_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 0,
+    "t4": 91715,
+    "t5": 0,
+    "t6": 0,
+    "raw": 6325
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 0,
+    "t4": 91715,
+    "t5": 0,
+    "t6": 0,
+    "raw": 6325
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "photo/nv12",
+   "e2b_id": "gen/yuv420/photo",
+   "policy": "2_3_4",
+   "mask": 7,
+   "ok": true,
+   "got_stream_bytes": 878658,
+   "exp_stream_bytes": 878658,
+   "got_payload_bytes": 878626,
+   "exp_payload_bytes": 878626,
+   "got_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 27827,
+    "t4": 63888,
+    "t5": 0,
+    "t6": 0,
+    "raw": 6325
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 27827,
+    "t4": 63888,
+    "t5": 0,
+    "t6": 0,
+    "raw": 6325
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "photo/nv12",
+   "e2b_id": "gen/yuv420/photo",
+   "policy": "2_4_5",
+   "mask": 13,
+   "ok": true,
+   "got_stream_bytes": 908650,
+   "exp_stream_bytes": 908650,
+   "got_payload_bytes": 908618,
+   "exp_payload_bytes": 908618,
+   "got_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 0,
+    "t4": 91715,
+    "t5": 4277,
+    "t6": 0,
+    "raw": 2048
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 0,
+    "t4": 91715,
+    "t5": 4277,
+    "t6": 0,
+    "raw": 2048
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "photo/nv12",
+   "e2b_id": "gen/yuv420/photo",
+   "policy": "2_3_4_5",
+   "mask": 15,
+   "ok": true,
+   "got_stream_bytes": 852996,
+   "exp_stream_bytes": 852996,
+   "got_payload_bytes": 852964,
+   "exp_payload_bytes": 852964,
+   "got_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 27827,
+    "t4": 63888,
+    "t5": 4277,
+    "t6": 0,
+    "raw": 2048
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 27827,
+    "t4": 63888,
+    "t5": 4277,
+    "t6": 0,
+    "raw": 2048
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "photo/nv12",
+   "e2b_id": "gen/yuv420/photo",
+   "policy": "full",
+   "mask": 31,
+   "ok": true,
+   "got_stream_bytes": 852996,
+   "exp_stream_bytes": 852996,
+   "got_payload_bytes": 852964,
+   "exp_payload_bytes": 852964,
+   "got_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 27827,
+    "t4": 63888,
+    "t5": 4277,
+    "t6": 0,
+    "raw": 2048
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 27827,
+    "t4": 63888,
+    "t5": 4277,
+    "t6": 0,
+    "raw": 2048
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "photo/i420",
+   "e2b_id": "gen/yuv420/photo",
+   "policy": "2_4",
+   "mask": 5,
+   "ok": true,
+   "got_stream_bytes": 934312,
+   "exp_stream_bytes": 934312,
+   "got_payload_bytes": 934280,
+   "exp_payload_bytes": 934280,
+   "got_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 0,
+    "t4": 91715,
+    "t5": 0,
+    "t6": 0,
+    "raw": 6325
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 0,
+    "t4": 91715,
+    "t5": 0,
+    "t6": 0,
+    "raw": 6325
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "photo/i420",
+   "e2b_id": "gen/yuv420/photo",
+   "policy": "2_3_4",
+   "mask": 7,
+   "ok": true,
+   "got_stream_bytes": 878658,
+   "exp_stream_bytes": 878658,
+   "got_payload_bytes": 878626,
+   "exp_payload_bytes": 878626,
+   "got_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 27827,
+    "t4": 63888,
+    "t5": 0,
+    "t6": 0,
+    "raw": 6325
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 27827,
+    "t4": 63888,
+    "t5": 0,
+    "t6": 0,
+    "raw": 6325
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "photo/i420",
+   "e2b_id": "gen/yuv420/photo",
+   "policy": "2_4_5",
+   "mask": 13,
+   "ok": true,
+   "got_stream_bytes": 908650,
+   "exp_stream_bytes": 908650,
+   "got_payload_bytes": 908618,
+   "exp_payload_bytes": 908618,
+   "got_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 0,
+    "t4": 91715,
+    "t5": 4277,
+    "t6": 0,
+    "raw": 2048
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 0,
+    "t4": 91715,
+    "t5": 4277,
+    "t6": 0,
+    "raw": 2048
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "photo/i420",
+   "e2b_id": "gen/yuv420/photo",
+   "policy": "2_3_4_5",
+   "mask": 15,
+   "ok": true,
+   "got_stream_bytes": 852996,
+   "exp_stream_bytes": 852996,
+   "got_payload_bytes": 852964,
+   "exp_payload_bytes": 852964,
+   "got_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 27827,
+    "t4": 63888,
+    "t5": 4277,
+    "t6": 0,
+    "raw": 2048
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 27827,
+    "t4": 63888,
+    "t5": 4277,
+    "t6": 0,
+    "raw": 2048
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "photo/i420",
+   "e2b_id": "gen/yuv420/photo",
+   "policy": "full",
+   "mask": 31,
+   "ok": true,
+   "got_stream_bytes": 852996,
+   "exp_stream_bytes": 852996,
+   "got_payload_bytes": 852964,
+   "exp_payload_bytes": 852964,
+   "got_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 27827,
+    "t4": 63888,
+    "t5": 4277,
+    "t6": 0,
+    "raw": 2048
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 264,
+    "t3": 27827,
+    "t4": 63888,
+    "t5": 4277,
+    "t6": 0,
+    "raw": 2048
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "ui/nv12",
+   "e2b_id": "gen/yuv420/ui",
+   "policy": "2_4",
+   "mask": 5,
+   "ok": true,
+   "got_stream_bytes": 303232,
+   "exp_stream_bytes": 303232,
+   "got_payload_bytes": 303200,
+   "exp_payload_bytes": 303200,
+   "got_tags": {
+    "run": 83210,
+    "t2": 576,
+    "t3": 0,
+    "t4": 3712,
+    "t5": 0,
+    "t6": 0,
+    "raw": 10806
+   },
+   "exp_tags": {
+    "run": 83210,
+    "t2": 576,
+    "t3": 0,
+    "t4": 3712,
+    "t5": 0,
+    "t6": 0,
+    "raw": 10806
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "ui/nv12",
+   "e2b_id": "gen/yuv420/ui",
+   "policy": "2_3_4",
+   "mask": 7,
+   "ok": true,
+   "got_stream_bytes": 299254,
+   "exp_stream_bytes": 299254,
+   "got_payload_bytes": 299222,
+   "exp_payload_bytes": 299222,
+   "got_tags": {
+    "run": 83210,
+    "t2": 576,
+    "t3": 1989,
+    "t4": 1723,
+    "t5": 0,
+    "t6": 0,
+    "raw": 10806
+   },
+   "exp_tags": {
+    "run": 83210,
+    "t2": 576,
+    "t3": 1989,
+    "t4": 1723,
+    "t5": 0,
+    "t6": 0,
+    "raw": 10806
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "ui/nv12",
+   "e2b_id": "gen/yuv420/ui",
+   "policy": "2_4_5",
+   "mask": 13,
+   "ok": true,
+   "got_stream_bytes": 290866,
+   "exp_stream_bytes": 290866,
+   "got_payload_bytes": 290834,
+   "exp_payload_bytes": 290834,
+   "got_tags": {
+    "run": 83210,
+    "t2": 576,
+    "t3": 0,
+    "t4": 3712,
+    "t5": 2061,
+    "t6": 0,
+    "raw": 8745
+   },
+   "exp_tags": {
+    "run": 83210,
+    "t2": 576,
+    "t3": 0,
+    "t4": 3712,
+    "t5": 2061,
+    "t6": 0,
+    "raw": 8745
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "ui/nv12",
+   "e2b_id": "gen/yuv420/ui",
+   "policy": "2_3_4_5",
+   "mask": 15,
+   "ok": true,
+   "got_stream_bytes": 286888,
+   "exp_stream_bytes": 286888,
+   "got_payload_bytes": 286856,
+   "exp_payload_bytes": 286856,
+   "got_tags": {
+    "run": 83210,
+    "t2": 576,
+    "t3": 1989,
+    "t4": 1723,
+    "t5": 2061,
+    "t6": 0,
+    "raw": 8745
+   },
+   "exp_tags": {
+    "run": 83210,
+    "t2": 576,
+    "t3": 1989,
+    "t4": 1723,
+    "t5": 2061,
+    "t6": 0,
+    "raw": 8745
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "ui/nv12",
+   "e2b_id": "gen/yuv420/ui",
+   "policy": "full",
+   "mask": 31,
+   "ok": true,
+   "got_stream_bytes": 286084,
+   "exp_stream_bytes": 286084,
+   "got_payload_bytes": 286052,
+   "exp_payload_bytes": 286052,
+   "got_tags": {
+    "run": 83210,
+    "t2": 576,
+    "t3": 1989,
+    "t4": 1723,
+    "t5": 2061,
+    "t6": 201,
+    "raw": 8544
+   },
+   "exp_tags": {
+    "run": 83210,
+    "t2": 576,
+    "t3": 1989,
+    "t4": 1723,
+    "t5": 2061,
+    "t6": 201,
+    "raw": 8544
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "gradient/nv12",
+   "e2b_id": "gen/yuv420/gradient",
+   "policy": "2_4",
+   "mask": 5,
+   "ok": true,
+   "got_stream_bytes": 388612,
+   "exp_stream_bytes": 388612,
+   "got_payload_bytes": 388580,
+   "exp_payload_bytes": 388580,
+   "got_tags": {
+    "run": 31744,
+    "t2": 64525,
+    "t3": 0,
+    "t4": 48,
+    "t5": 0,
+    "t6": 0,
+    "raw": 1987
+   },
+   "exp_tags": {
+    "run": 31744,
+    "t2": 64525,
+    "t3": 0,
+    "t4": 48,
+    "t5": 0,
+    "t6": 0,
+    "raw": 1987
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "gradient/nv12",
+   "e2b_id": "gen/yuv420/gradient",
+   "policy": "2_3_4",
+   "mask": 7,
+   "ok": true,
+   "got_stream_bytes": 388580,
+   "exp_stream_bytes": 388580,
+   "got_payload_bytes": 388548,
+   "exp_payload_bytes": 388548,
+   "got_tags": {
+    "run": 31744,
+    "t2": 64525,
+    "t3": 16,
+    "t4": 32,
+    "t5": 0,
+    "t6": 0,
+    "raw": 1987
+   },
+   "exp_tags": {
+    "run": 31744,
+    "t2": 64525,
+    "t3": 16,
+    "t4": 32,
+    "t5": 0,
+    "t6": 0,
+    "raw": 1987
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "gradient/nv12",
+   "e2b_id": "gen/yuv420/gradient",
+   "policy": "2_4_5",
+   "mask": 13,
+   "ok": true,
+   "got_stream_bytes": 388228,
+   "exp_stream_bytes": 388228,
+   "got_payload_bytes": 388196,
+   "exp_payload_bytes": 388196,
+   "got_tags": {
+    "run": 31744,
+    "t2": 64525,
+    "t3": 0,
+    "t4": 48,
+    "t5": 64,
+    "t6": 0,
+    "raw": 1923
+   },
+   "exp_tags": {
+    "run": 31744,
+    "t2": 64525,
+    "t3": 0,
+    "t4": 48,
+    "t5": 64,
+    "t6": 0,
+    "raw": 1923
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "gradient/nv12",
+   "e2b_id": "gen/yuv420/gradient",
+   "policy": "2_3_4_5",
+   "mask": 15,
+   "ok": true,
+   "got_stream_bytes": 388196,
+   "exp_stream_bytes": 388196,
+   "got_payload_bytes": 388164,
+   "exp_payload_bytes": 388164,
+   "got_tags": {
+    "run": 31744,
+    "t2": 64525,
+    "t3": 16,
+    "t4": 32,
+    "t5": 64,
+    "t6": 0,
+    "raw": 1923
+   },
+   "exp_tags": {
+    "run": 31744,
+    "t2": 64525,
+    "t3": 16,
+    "t4": 32,
+    "t5": 64,
+    "t6": 0,
+    "raw": 1923
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "gradient/nv12",
+   "e2b_id": "gen/yuv420/gradient",
+   "policy": "full",
+   "mask": 31,
+   "ok": true,
+   "got_stream_bytes": 387684,
+   "exp_stream_bytes": 387684,
+   "got_payload_bytes": 387652,
+   "exp_payload_bytes": 387652,
+   "got_tags": {
+    "run": 31744,
+    "t2": 64525,
+    "t3": 16,
+    "t4": 32,
+    "t5": 64,
+    "t6": 128,
+    "raw": 1795
+   },
+   "exp_tags": {
+    "run": 31744,
+    "t2": 64525,
+    "t3": 16,
+    "t4": 32,
+    "t5": 64,
+    "t6": 128,
+    "raw": 1795
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "noise/nv12",
+   "e2b_id": "gen/yuv420/noise",
+   "policy": "2_4",
+   "mask": 5,
+   "ok": true,
+   "got_stream_bytes": 1671200,
+   "exp_stream_bytes": 1671200,
+   "got_payload_bytes": 1671168,
+   "exp_payload_bytes": 1671168,
+   "got_tags": {
+    "run": 0,
+    "t2": 0,
+    "t3": 0,
+    "t4": 0,
+    "t5": 0,
+    "t6": 0,
+    "raw": 98304
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 0,
+    "t3": 0,
+    "t4": 0,
+    "t5": 0,
+    "t6": 0,
+    "raw": 98304
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "noise/nv12",
+   "e2b_id": "gen/yuv420/noise",
+   "policy": "2_3_4",
+   "mask": 7,
+   "ok": true,
+   "got_stream_bytes": 1671200,
+   "exp_stream_bytes": 1671200,
+   "got_payload_bytes": 1671168,
+   "exp_payload_bytes": 1671168,
+   "got_tags": {
+    "run": 0,
+    "t2": 0,
+    "t3": 0,
+    "t4": 0,
+    "t5": 0,
+    "t6": 0,
+    "raw": 98304
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 0,
+    "t3": 0,
+    "t4": 0,
+    "t5": 0,
+    "t6": 0,
+    "raw": 98304
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "noise/nv12",
+   "e2b_id": "gen/yuv420/noise",
+   "policy": "2_4_5",
+   "mask": 13,
+   "ok": true,
+   "got_stream_bytes": 1671200,
+   "exp_stream_bytes": 1671200,
+   "got_payload_bytes": 1671168,
+   "exp_payload_bytes": 1671168,
+   "got_tags": {
+    "run": 0,
+    "t2": 0,
+    "t3": 0,
+    "t4": 0,
+    "t5": 0,
+    "t6": 0,
+    "raw": 98304
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 0,
+    "t3": 0,
+    "t4": 0,
+    "t5": 0,
+    "t6": 0,
+    "raw": 98304
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "noise/nv12",
+   "e2b_id": "gen/yuv420/noise",
+   "policy": "2_3_4_5",
+   "mask": 15,
+   "ok": true,
+   "got_stream_bytes": 1671200,
+   "exp_stream_bytes": 1671200,
+   "got_payload_bytes": 1671168,
+   "exp_payload_bytes": 1671168,
+   "got_tags": {
+    "run": 0,
+    "t2": 0,
+    "t3": 0,
+    "t4": 0,
+    "t5": 0,
+    "t6": 0,
+    "raw": 98304
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 0,
+    "t3": 0,
+    "t4": 0,
+    "t5": 0,
+    "t6": 0,
+    "raw": 98304
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "noise/nv12",
+   "e2b_id": "gen/yuv420/noise",
+   "policy": "full",
+   "mask": 31,
+   "ok": true,
+   "got_stream_bytes": 1671200,
+   "exp_stream_bytes": 1671200,
+   "got_payload_bytes": 1671168,
+   "exp_payload_bytes": 1671168,
+   "got_tags": {
+    "run": 0,
+    "t2": 0,
+    "t3": 0,
+    "t4": 0,
+    "t5": 0,
+    "t6": 0,
+    "raw": 98304
+   },
+   "exp_tags": {
+    "run": 0,
+    "t2": 0,
+    "t3": 0,
+    "t4": 0,
+    "t5": 0,
+    "t6": 0,
+    "raw": 98304
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "real/win_img28/nv12",
+   "e2b_id": "real/win_img28/i420",
+   "policy": "2_4",
+   "mask": 5,
+   "ok": true,
+   "got_stream_bytes": 6288156,
+   "exp_stream_bytes": 6288156,
+   "got_payload_bytes": 6288124,
+   "exp_payload_bytes": 6288124,
+   "got_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 0,
+    "t4": 375779,
+    "t5": 0,
+    "t6": 0,
+    "raw": 85784
+   },
+   "exp_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 0,
+    "t4": 375779,
+    "t5": 0,
+    "t6": 0,
+    "raw": 85784
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "real/win_img28/nv12",
+   "e2b_id": "real/win_img28/i420",
+   "policy": "2_3_4",
+   "mask": 7,
+   "ok": true,
+   "got_stream_bytes": 5762814,
+   "exp_stream_bytes": 5762814,
+   "got_payload_bytes": 5762782,
+   "exp_payload_bytes": 5762782,
+   "got_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 262671,
+    "t4": 113108,
+    "t5": 0,
+    "t6": 0,
+    "raw": 85784
+   },
+   "exp_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 262671,
+    "t4": 113108,
+    "t5": 0,
+    "t6": 0,
+    "raw": 85784
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "real/win_img28/nv12",
+   "e2b_id": "real/win_img28/i420",
+   "policy": "2_4_5",
+   "mask": 13,
+   "ok": true,
+   "got_stream_bytes": 6057162,
+   "exp_stream_bytes": 6057162,
+   "got_payload_bytes": 6057130,
+   "exp_payload_bytes": 6057130,
+   "got_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 0,
+    "t4": 375779,
+    "t5": 38499,
+    "t6": 0,
+    "raw": 47285
+   },
+   "exp_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 0,
+    "t4": 375779,
+    "t5": 38499,
+    "t6": 0,
+    "raw": 47285
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "real/win_img28/nv12",
+   "e2b_id": "real/win_img28/i420",
+   "policy": "2_3_4_5",
+   "mask": 15,
+   "ok": true,
+   "got_stream_bytes": 5531820,
+   "exp_stream_bytes": 5531820,
+   "got_payload_bytes": 5531788,
+   "exp_payload_bytes": 5531788,
+   "got_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 262671,
+    "t4": 113108,
+    "t5": 38499,
+    "t6": 0,
+    "raw": 47285
+   },
+   "exp_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 262671,
+    "t4": 113108,
+    "t5": 38499,
+    "t6": 0,
+    "raw": 47285
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "real/win_img28/nv12",
+   "e2b_id": "real/win_img28/i420",
+   "policy": "full",
+   "mask": 31,
+   "ok": true,
+   "got_stream_bytes": 5419392,
+   "exp_stream_bytes": 5419392,
+   "got_payload_bytes": 5419360,
+   "exp_payload_bytes": 5419360,
+   "got_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 262671,
+    "t4": 113108,
+    "t5": 38499,
+    "t6": 28107,
+    "raw": 19178
+   },
+   "exp_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 262671,
+    "t4": 113108,
+    "t5": 38499,
+    "t6": 28107,
+    "raw": 19178
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "real/win_img28/i420",
+   "e2b_id": "real/win_img28/i420",
+   "policy": "2_4",
+   "mask": 5,
+   "ok": true,
+   "got_stream_bytes": 6288156,
+   "exp_stream_bytes": 6288156,
+   "got_payload_bytes": 6288124,
+   "exp_payload_bytes": 6288124,
+   "got_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 0,
+    "t4": 375779,
+    "t5": 0,
+    "t6": 0,
+    "raw": 85784
+   },
+   "exp_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 0,
+    "t4": 375779,
+    "t5": 0,
+    "t6": 0,
+    "raw": 85784
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "real/win_img28/i420",
+   "e2b_id": "real/win_img28/i420",
+   "policy": "2_3_4",
+   "mask": 7,
+   "ok": true,
+   "got_stream_bytes": 5762814,
+   "exp_stream_bytes": 5762814,
+   "got_payload_bytes": 5762782,
+   "exp_payload_bytes": 5762782,
+   "got_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 262671,
+    "t4": 113108,
+    "t5": 0,
+    "t6": 0,
+    "raw": 85784
+   },
+   "exp_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 262671,
+    "t4": 113108,
+    "t5": 0,
+    "t6": 0,
+    "raw": 85784
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "real/win_img28/i420",
+   "e2b_id": "real/win_img28/i420",
+   "policy": "2_4_5",
+   "mask": 13,
+   "ok": true,
+   "got_stream_bytes": 6057162,
+   "exp_stream_bytes": 6057162,
+   "got_payload_bytes": 6057130,
+   "exp_payload_bytes": 6057130,
+   "got_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 0,
+    "t4": 375779,
+    "t5": 38499,
+    "t6": 0,
+    "raw": 47285
+   },
+   "exp_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 0,
+    "t4": 375779,
+    "t5": 38499,
+    "t6": 0,
+    "raw": 47285
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "real/win_img28/i420",
+   "e2b_id": "real/win_img28/i420",
+   "policy": "2_3_4_5",
+   "mask": 15,
+   "ok": true,
+   "got_stream_bytes": 5531820,
+   "exp_stream_bytes": 5531820,
+   "got_payload_bytes": 5531788,
+   "exp_payload_bytes": 5531788,
+   "got_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 262671,
+    "t4": 113108,
+    "t5": 38499,
+    "t6": 0,
+    "raw": 47285
+   },
+   "exp_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 262671,
+    "t4": 113108,
+    "t5": 38499,
+    "t6": 0,
+    "raw": 47285
+   }
+  },
+  {
+   "round_file": "bench_round1.json",
+   "scenario": "real/win_img28/i420",
+   "e2b_id": "real/win_img28/i420",
+   "policy": "full",
+   "mask": 31,
+   "ok": true,
+   "got_stream_bytes": 5419392,
+   "exp_stream_bytes": 5419392,
+   "got_payload_bytes": 5419360,
+   "exp_payload_bytes": 5419360,
+   "got_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 262671,
+    "t4": 113108,
+    "t5": 38499,
+    "t6": 28107,
+    "raw": 19178
+   },
+   "exp_tags": {
+    "run": 141100,
+    "t2": 261337,
+    "t3": 262671,
+    "t4": 113108,
+    "t5": 38499,
+    "t6": 28107,
+    "raw": 19178
+   }
+  }
+ ]
+}

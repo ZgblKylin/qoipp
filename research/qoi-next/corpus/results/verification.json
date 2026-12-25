@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "check_count": 7,
+  "comparison_count_against_existing_stats_tool": 324,
+  "reference_files": {
+    "e1": "research/qoi-next/analysis/results/e1_pixel_vs_block.json",
+    "e2": "research/qoi-next/analysis/results/e2_residuals_and_blocks.json",
+    "e2b": "research/qoi-next/analysis/results/e2b_tier_width.json"
+  },
+  "checks": [
+    {
+      "name": "manifest: 126 raw files + all 37 source files match recorded size + sha256 (37 items)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dataset.tsv: 89 rows cover every item/layout (alpha items have rgba32+rgb24+i420)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "NV12 vs I420 logical samples: Y, U, V equal for all 37 items",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "internal checks passed: corpus_stats.json (89 rows)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "internal checks passed: validation_real_stats.json (6 rows)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "corpus_stats covers 89 rows = 89 expected rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "existing stats_tool match on win_img0/win_img28/win_img50 (rgb24+i420): 324 comparisons",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[matrix] 864 encode/decode combos (scalar+SIMD) passed
+[generated-small] 90 combos passed
+[slices] 114 even-slice combos passed; odd slice_rows rejected
+[truncation] 16493 strict prefixes rejected, scalar==SIMD status
+[header/corruption] 74 malformed cases checked (scalar+SIMD, same status)
+[capacity/guards] exact fit, short cap, decoder cap, null/dimension checks done
+[prototype] 26/26 baseline payloads byte-identical to prototype qn_encode; mutual rejection checked
+[counts] photo 1024x1024/i420 | base 934312 B (7.1282 bpp) [RUN 0 D2 264 D4 91715 RAW 6325] | shared 876506 B (6.6872 bpp) [groups 16384 diff4 12365 mixed 4019 raw 0; explicit tags 24114] | sharedraw 876452 B (6.6868 bpp) [graw 9]
+[counts] photo 1024x1024/nv12 | base 934312 B (7.1282 bpp) [RUN 0 D2 264 D4 91715 RAW 6325] | shared 876506 B (6.6872 bpp) [groups 16384 diff4 12365 mixed 4019 raw 0; explicit tags 24114] | sharedraw 876452 B (6.6868 bpp) [graw 9]
+[counts] noise 1024x1024/i420 | base 1671200 B (12.7502 bpp) [RUN 0 D2 0 D4 0 RAW 98304] | shared 1687584 B (12.8752 bpp) [groups 16384 diff4 0 mixed 16384 raw 0; explicit tags 98304] | sharedraw 1589280 B (12.1252 bpp) [graw 16384]
+[counts] noise 1024x1024/nv12 | base 1671200 B (12.7502 bpp) [RUN 0 D2 0 D4 0 RAW 98304] | shared 1687584 B (12.8752 bpp) [groups 16384 diff4 0 mixed 16384 raw 0; explicit tags 98304] | sharedraw 1589280 B (12.1252 bpp) [graw 16384]
+[counts] ui 1024x1024/i420 | base 303232 B (2.3135 bpp) [RUN 83210 D2 576 D4 3712 RAW 10806] | shared 319616 B (2.4385 bpp) [groups 16384 diff4 0 mixed 16384 raw 0; explicit tags 98304] | sharedraw 319106 B (2.4346 bpp) [graw 85]
+[counts] ui 1024x1024/nv12 | base 303232 B (2.3135 bpp) [RUN 83210 D2 576 D4 3712 RAW 10806] | shared 319616 B (2.4385 bpp) [groups 16384 diff4 0 mixed 16384 raw 0; explicit tags 98304] | sharedraw 319106 B (2.4346 bpp) [graw 85]
+[counts] photo 280x175/i420 | base 46503 B (7.5923 bpp) [RUN 0 D2 16 D4 3920 RAW 447] | shared 44067 B (7.1946 bpp) [groups 696 diff4 522 mixed 174 raw 0; explicit tags 1251] | sharedraw 44061 B (7.1936 bpp) [graw 1]
+[counts] photo 280x175/nv12 | base 46503 B (7.5923 bpp) [RUN 0 D2 16 D4 3920 RAW 447] | shared 44067 B (7.1946 bpp) [groups 696 diff4 522 mixed 174 raw 0; explicit tags 1251] | sharedraw 44061 B (7.1936 bpp) [graw 1]
+[cross-layout] 27 NV12/I420 encode/decode pairs logical-identical
+[mmap-guards] 18 guarded-input encodes and 36 guarded-stream decodes survived page-end protection
+[single-pass] append-only header-first writer verified on truncated-cap encode
+[memory] sizeof(BlockRec)=18 B, 6-block encoder group buffer=108 B; decoder left state=4 B (+32 B UV temp for NV12); codec headers make no heap allocation; static DIFF2 LUT=1024 B
+RESULT: 33875 checks, 0 failures

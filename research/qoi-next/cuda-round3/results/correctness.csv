@@ -1,0 +1,16 @@
+round,scenario,verify_ok,mismatches,cpu_checks,cpu_failures,consumer_checks,consumer_failures,consumer_ok,verify_entries,device_errors
+main,photo/nv12,True,0,9,0,24576,0,True,12,0
+main,photo/i420,True,0,9,0,24576,0,True,12,0
+main,win_img28/nv12,True,0,9,0,24576,0,True,12,0
+main,win_img28/i420,True,0,9,0,24576,0,True,12,0
+main,win_img0/nv12,True,0,9,0,24576,0,True,12,0
+repeat1,photo/nv12,True,0,9,0,24576,0,True,12,0
+repeat1,photo/i420,True,0,9,0,24576,0,True,12,0
+repeat1,win_img28/nv12,True,0,9,0,24576,0,True,12,0
+repeat1,win_img28/i420,True,0,9,0,24576,0,True,12,0
+repeat1,win_img0/nv12,True,0,9,0,24576,0,True,12,0
+repeat2,photo/nv12,True,0,9,0,24576,0,True,12,0
+repeat2,photo/i420,True,0,9,0,24576,0,True,12,0
+repeat2,win_img28/nv12,True,0,9,0,24576,0,True,12,0
+repeat2,win_img28/i420,True,0,9,0,24576,0,True,12,0
+repeat2,win_img0/nv12,True,0,9,0,24576,0,True,12,0

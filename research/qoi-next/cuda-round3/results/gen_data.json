@@ -1,0 +1,19 @@
+{
+  "items": [
+    {"name": "photo", "layout": "nv12", "width": 1024, "height": 1024, "dict": "none", "raw_bytes": 1572864, "stream_file": "photo_nv12.none.qn", "stream_bytes": 934312, "bpp": 7.1282, "flags": 4, "total_tags": 98304, "proto_roundtrip": "ok"},
+    {"name": "photo", "layout": "nv12", "width": 1024, "height": 1024, "dict": "direct", "raw_bytes": 1572864, "stream_file": "photo_nv12.direct.qn", "stream_bytes": 934312, "bpp": 7.1282, "flags": 5, "total_tags": 98304, "proto_roundtrip": "ok"},
+    {"name": "photo", "layout": "nv12", "width": 1024, "height": 1024, "dict": "fifo", "raw_bytes": 1572864, "stream_file": "photo_nv12.fifo.qn", "stream_bytes": 934312, "bpp": 7.1282, "flags": 6, "total_tags": 98304, "proto_roundtrip": "ok"},
+    {"name": "photo", "layout": "i420", "width": 1024, "height": 1024, "dict": "none", "raw_bytes": 1572864, "stream_file": "photo_i420.none.qn", "stream_bytes": 934312, "bpp": 7.1282, "flags": 4, "total_tags": 98304, "proto_roundtrip": "ok"},
+    {"name": "photo", "layout": "i420", "width": 1024, "height": 1024, "dict": "direct", "raw_bytes": 1572864, "stream_file": "photo_i420.direct.qn", "stream_bytes": 934312, "bpp": 7.1282, "flags": 5, "total_tags": 98304, "proto_roundtrip": "ok"},
+    {"name": "photo", "layout": "i420", "width": 1024, "height": 1024, "dict": "fifo", "raw_bytes": 1572864, "stream_file": "photo_i420.fifo.qn", "stream_bytes": 934312, "bpp": 7.1282, "flags": 6, "total_tags": 98304, "proto_roundtrip": "ok"},
+    {"name": "win_img28", "layout": "nv12", "width": 3840, "height": 2400, "dict": "none", "raw_bytes": 13824000, "stream_file": "win_img28_nv12.none.qn", "stream_bytes": 6288156, "bpp": 5.4585, "flags": 4, "total_tags": 864000, "proto_roundtrip": "ok"},
+    {"name": "win_img28", "layout": "nv12", "width": 3840, "height": 2400, "dict": "direct", "raw_bytes": 13824000, "stream_file": "win_img28_nv12.direct.qn", "stream_bytes": 6222696, "bpp": 5.4016, "flags": 5, "total_tags": 864000, "proto_roundtrip": "ok"},
+    {"name": "win_img28", "layout": "nv12", "width": 3840, "height": 2400, "dict": "fifo", "raw_bytes": 13824000, "stream_file": "win_img28_nv12.fifo.qn", "stream_bytes": 6215640, "bpp": 5.3955, "flags": 6, "total_tags": 864000, "proto_roundtrip": "ok"},
+    {"name": "win_img28", "layout": "i420", "width": 3840, "height": 2400, "dict": "none", "raw_bytes": 13824000, "stream_file": "win_img28_i420.none.qn", "stream_bytes": 6288156, "bpp": 5.4585, "flags": 4, "total_tags": 864000, "proto_roundtrip": "ok"},
+    {"name": "win_img28", "layout": "i420", "width": 3840, "height": 2400, "dict": "direct", "raw_bytes": 13824000, "stream_file": "win_img28_i420.direct.qn", "stream_bytes": 6222696, "bpp": 5.4016, "flags": 5, "total_tags": 864000, "proto_roundtrip": "ok"},
+    {"name": "win_img28", "layout": "i420", "width": 3840, "height": 2400, "dict": "fifo", "raw_bytes": 13824000, "stream_file": "win_img28_i420.fifo.qn", "stream_bytes": 6215640, "bpp": 5.3955, "flags": 6, "total_tags": 864000, "proto_roundtrip": "ok"},
+    {"name": "win_img0", "layout": "nv12", "width": 3840, "height": 2400, "dict": "none", "raw_bytes": 13824000, "stream_file": "win_img0_nv12.none.qn", "stream_bytes": 4591800, "bpp": 3.9859, "flags": 4, "total_tags": 864000, "proto_roundtrip": "ok"},
+    {"name": "win_img0", "layout": "nv12", "width": 3840, "height": 2400, "dict": "direct", "raw_bytes": 13824000, "stream_file": "win_img0_nv12.direct.qn", "stream_bytes": 4499488, "bpp": 3.9058, "flags": 5, "total_tags": 864000, "proto_roundtrip": "ok"},
+    {"name": "win_img0", "layout": "nv12", "width": 3840, "height": 2400, "dict": "fifo", "raw_bytes": 13824000, "stream_file": "win_img0_nv12.fifo.qn", "stream_bytes": 4495864, "bpp": 3.9027, "flags": 6, "total_tags": 864000, "proto_roundtrip": "ok"}
+  ]
+}
