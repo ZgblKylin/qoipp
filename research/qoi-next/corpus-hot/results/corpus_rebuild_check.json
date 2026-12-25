@@ -1,0 +1,131 @@
+{
+  "tool": "verify_corpus.py",
+  "data_dir": "bin/qoi-next-research/data/round3",
+  "manifest_sha256": "b562c0e517924d4a995de1765c54becbf3417657cdaf9a4f09d35671e09f1cff",
+  "dataset_tsv_sha256": "22169bd3a9e6845329d3d86ce92899a558a1cb6b3c054f026a80333a405e187f",
+  "items_total": 37,
+  "opaque": 22,
+  "alpha": 15,
+  "pixels": 160719944,
+  "raw_files": 126,
+  "raw_bytes": 991692560,
+  "raw_files_sha256_verified": 126,
+  "dataset_rows": 89,
+  "odd_width_or_height_items": [
+    {
+      "name": "real_shot_game_character",
+      "width": 891,
+      "height": 800
+    },
+    {
+      "name": "real_ribbon_oddh",
+      "width": 3840,
+      "height": 2401
+    },
+    {
+      "name": "real_ribbon_oddw",
+      "width": 3839,
+      "height": 2400
+    },
+    {
+      "name": "real_paper_grey_oddw",
+      "width": 3841,
+      "height": 2400
+    },
+    {
+      "name": "real_silk_dark",
+      "width": 2736,
+      "height": 1539
+    },
+    {
+      "name": "real_silk_light",
+      "width": 2736,
+      "height": 1539
+    }
+  ],
+  "alpha_items": [
+    "real_icon_answer",
+    "real_icon_ignore",
+    "real_icon_ribbon",
+    "real_icon_family",
+    "real_icon_tinytile",
+    "real_icon_splash",
+    "real_icon_icecream",
+    "real_ui_card_paused",
+    "syn_text_strip_aa",
+    "syn_alpha_ramp",
+    "syn_alpha_radial",
+    "syn_sprite_flat",
+    "syn_icon_antialiased",
+    "syn_flat_transparent",
+    "syn_flat_semitransparent"
+  ],
+  "checks": [
+    {
+      "name": "manifest_sha256 == locked",
+      "ok": true,
+      "detail": "b562c0e517924d4a995de1765c54becbf3417657cdaf9a4f09d35671e09f1cff"
+    },
+    {
+      "name": "dataset_tsv_sha256 == locked",
+      "ok": true,
+      "detail": "22169bd3a9e6845329d3d86ce92899a558a1cb6b3c054f026a80333a405e187f"
+    },
+    {
+      "name": "37 manifest items",
+      "ok": true,
+      "detail": 37
+    },
+    {
+      "name": "22 opaque items",
+      "ok": true,
+      "detail": 22
+    },
+    {
+      "name": "15 alpha items",
+      "ok": true,
+      "detail": 15
+    },
+    {
+      "name": "total pixels 160,719,944",
+      "ok": true,
+      "detail": 160719944
+    },
+    {
+      "name": "126 raw entries in manifest",
+      "ok": true,
+      "detail": 126
+    },
+    {
+      "name": "126 raw files on disk",
+      "ok": true,
+      "detail": 126
+    },
+    {
+      "name": "raw bytes == 991,692,560",
+      "ok": true,
+      "detail": 991692560
+    },
+    {
+      "name": "all 126 raw files sha256 match manifest",
+      "ok": true,
+      "detail": {
+        "hashed": 126,
+        "bad": []
+      }
+    },
+    {
+      "name": "dataset.tsv 89 data rows",
+      "ok": true,
+      "detail": 89
+    },
+    {
+      "name": "dataset.tsv row count == 37*2 + 15 rgba32",
+      "ok": true,
+      "detail": 89
+    }
+  ],
+  "checks_total": 12,
+  "failures": 0,
+  "all_ok": true
+}

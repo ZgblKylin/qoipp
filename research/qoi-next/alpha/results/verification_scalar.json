@@ -1,0 +1,16 @@
+{
+  "schema": "qoi-next-alpha-verification-v1",
+  "generated_utc": "2026-12-25T17:14:28Z",
+  "compiler": "16.2.1 20260810",
+  "checks": 93954, "failures": 0,
+  "sections": {
+    "matrix": {"checks": 60888, "failures": 0},
+    "truncation": {"checks": 25548, "failures": 0, "prefixes": 12774, "decode_calls": 25548},
+    "errors": {"checks": 2447, "failures": 0, "mutation_cases": 1314},
+    "corpus": {"checks": 5071, "failures": 0, "items": 15, "pixels": 6839496}
+  },
+  "prototype_parity": {"cases": 522, "header_eq": 522, "payload_eq": 522, "patched_full_eq": 522, "cross_decode": 522, "flags_rejected": 522},
+  "policy_relation": {"cases": 1386, "raw_to_diff5": 54552, "raw_to_diff6": 7752, "bytes_saved": 358320},
+  "alpha0_lean_parity_cases": 1170,
+  "failures_sample": []
+}

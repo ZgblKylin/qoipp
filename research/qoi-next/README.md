@@ -1,6 +1,6 @@
 # QOI Next 调研与评估证据索引
 
-本目录是 [qoi-next-plan.md](../../qoi-next-plan.md) 方向的调研与方案评估证据。第一轮综合结论见 [docs/qoi-next-evaluation.md](../../docs/qoi-next-evaluation.md)，第二轮验证与 CUDA 适配见 [docs/qoi-next-validation-2.md](../../docs/qoi-next-validation-2.md)，第三轮验证见 [docs/qoi-next-validation-3.md](../../docs/qoi-next-validation-3.md)，第四轮验证见 [docs/qoi-next-validation-4.md](../../docs/qoi-next-validation-4.md)。
+本目录是 [qoi-next-plan.md](../../qoi-next-plan.md) 方向的调研与方案评估证据。第一轮综合结论见 [docs/qoi-next-evaluation.md](../../docs/qoi-next-evaluation.md)，第二轮验证与 CUDA 适配见 [docs/qoi-next-validation-2.md](../../docs/qoi-next-validation-2.md)，第三轮验证见 [docs/qoi-next-validation-3.md](../../docs/qoi-next-validation-3.md)，第四轮验证见 [docs/qoi-next-validation-4.md](../../docs/qoi-next-validation-4.md)，第五轮验证见 [docs/qoi-next-validation-5.md](../../docs/qoi-next-validation-5.md)。
 
 **继续调研**请从[第三轮验证](PLAN.md#第三轮验证)开始。先在同一套 YUV 基准中对比 6 块共享标签、精简位宽和完整多档位。候选表区分了字节估算与编解码实测。
 
@@ -27,5 +27,10 @@
 | [shared-hybrid/REPORT.md](shared-hybrid/REPORT.md) | 第四轮：共享标签 N=6 + {2,4,5} → shared245 6.4914 bpp、3/3≥2G，仅 DIFF4 密集内容可选 |
 | [corpus-bench/REPORT.md](corpus-bench/REPORT.md) | 第四轮：22 不透明项×3布局复测 {2,4,5}；63/66流省字节、与QOI/QOY差距、奇尺寸/alpha缺口 |
 | [dict-opt/REPORT.md](dict-opt/REPORT.md) | 第四轮：FIFO 哈希桶编码查找、QND-H1 低成本 direct、命中损失与按内容字典选择 |
+| [corpus-hot/REPORT.md](corpus-hot/REPORT.md) | 第五轮：lean-hot {2,4,5} 37 项语料复测；quiet 热路径较 cold 1.14×、真实4K仍边缘 |
+| [geometry/REPORT.md](geometry/REPORT.md) | 第五轮：任意宽高 420 SIMD；奇尺寸 2.54–5.63×、645,627 checks/0 |
+| [alpha/REPORT.md](alpha/REPORT.md) | 第五轮：RGBA32/YUVA420P/NV12A alpha 支持、93,954 checks/0、透明语料 bpp/成本 |
+| [dict-tiers/REPORT.md](dict-tiers/REPORT.md) | 第五轮：严格单遍 FIFO/direct-fast 与 {2,4,5} 集成；按内容字典选择 |
+| [isa-opt/REPORT.md](isa-opt/REPORT.md) | 第五轮：constexpr LUT/pshufb/AVX2 专用解码；低负载真实4K 3/3≥2G；AArch64 QEMU 正确性 |
 
 过程草稿、独立复核记录与运行日志已清理；复核结论已并入综合报告与各验证计数。大型原始图像与构建产物位于被 `.gitignore` 的 `/bin/` 下，不纳入版本控制；`analysis/prepare_real.py` 可重建辅助真实图原始数据。

@@ -1,0 +1,8 @@
+quiet_retest_start=2026-12-25T17:10:53Z loadavg=4.02 4.82 3.96 3/750 15286
+quiet1 utc=2026-12-25T17:10:53Z loadavg_before=4.02 4.82 3.96 3/752 15290
+quiet1 loadavg_after=3.82 4.67 3.94 6/750 15563
+quiet2 utc=2026-12-25T17:11:31Z loadavg_before=3.82 4.67 3.94 4/755 15572
+quiet2 loadavg_after=4.14 4.63 3.96 6/759 15995
+quiet3 utc=2026-12-25T17:12:11Z loadavg_before=4.14 4.63 3.96 7/759 15999
+quiet3 loadavg_after=4.63 4.71 4.02 5/754 16164
+quiet_retest_done=2026-12-25T17:12:51Z loadavg=4.63 4.71 4.02 4/754 16168

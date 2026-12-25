@@ -1,0 +1,34 @@
+{
+  "schema": "qoi-next-isa-opt-v1", "variant": "opt_avx2_d2", "header_kind": "isa",
+  "round": 0, "generated_utc": "2026-12-25T17:02:16Z",
+  "host": {"cpu_model": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz", "nproc": 16, "kernel": "6.18.58.1-microsoft-standard-WSL2"},
+  "compiler": "g++ 16.2.1 20260810", "build_flags": "-O2 -mavx2 -std=c++14 -DNDEBUG -DQN_ISA_DISPATCH=2 (GCC)", "baseline_build_flags": "-O2 -std=c++14 -DNDEBUG (SSE2, separate TU, untouched lean-hot decoder)",
+  "policy": "2_4_5", "unpack": "simd", "tsc_ghz": 3.59997, "cpu_pinned": 5, "sched_getcpu_start": 5,
+  "samples": 5, "warmup": 2, "perf_available": true, "perf_multiplexed": false, "loadavg_at_start": "5.28 4.67 3.25 7/766 11462", "vmhwm_kb_start": 4088,
+  "model_notes": "decode-only comparison of {2,4,5} SIMD decode: sse2-baseline = untouched lean-hot decoder in a separate -O2 SSE2 translation unit, isa = header under test for this variant; identical pre-encoded streams; every timed sample byte-verified; bpp includes the 32-byte header; instr/B, branch-miss/B and cycles/B are normalized per raw-frame input byte",
+  "scenarios": [
+  {
+    "id": "photo/nv12", "content": "photo", "layout": "nv12", "width": 1024, "height": 1024, "cw": 512, "ch": 512,
+    "input_bytes": 1572864, "pixels": 1048576, "encoded_bytes": 908650, "bpp": 6.932449, "stream_sha256": "505a53cfd2ba63a4d5e93945f2b269c449b51e781e967fdcbd73eafffac8d75a", "expected_full_tags": 98304,
+    "tags": {"full_blocks": 98304, "run": 0, "t2": 264, "t3": 0, "t4": 91715, "t5": 4277, "t6": 0, "raw": 2048, "tail_blocks": 0, "tail_samples": 0},
+    "loadavg_before": "5.28 4.67 3.25 5/765 11475", "loadavg_after": "5.28 4.67 3.25 5/765 11475",
+    "ops": [
+      {"name": "sse2-baseline", "kind": 0, "encoded_bytes": 908650, "bpp": 6.932449, "decode": {"valid": true, "samples": 5, "median_ns": 627300.0, "min_ns": 390800.0, "p5_ns": 415640.0, "p95_ns": 663500.0, "max_ns": 666400.0, "mpps": 1671.5702, "median_tsc": 2253128.0, "median_hw_cycles": 2413408.0, "median_hw_instr": 4066476.0, "median_branches": 167216.0, "median_branch_misses": 5920.0, "tsc_cycles_per_input_byte": 1.432500, "hw_cycles_per_input_byte": 1.534403, "instr_per_input_byte": 2.585396, "branches_per_input_byte": 0.106313, "branch_misses_per_input_byte": 0.003764, "samples_ns": [651900.0, 627300.0, 666400.0, 390800.0, 515000.0], "samples_hw_cycles": [2418297, 2435480, 2413408, 1722231, 2270669], "samples_hw_instr": [4067237, 4066476, 4066476, 4066476, 4066476], "samples_branch_misses": [6249, 5920, 6006, 5854, 5592]}},
+      {"name": "isa", "kind": 1, "encoded_bytes": 908650, "bpp": 6.932449, "decode": {"valid": true, "samples": 5, "median_ns": 403400.0, "min_ns": 341700.0, "p5_ns": 352060.0, "p95_ns": 452060.0, "max_ns": 457000.0, "mpps": 2599.3456, "median_tsc": 1450982.0, "median_hw_cycles": 1781121.0, "median_hw_instr": 2894656.0, "median_branches": 162673.0, "median_branch_misses": 5803.0, "tsc_cycles_per_input_byte": 0.922510, "hw_cycles_per_input_byte": 1.132406, "instr_per_input_byte": 1.840373, "branches_per_input_byte": 0.103425, "branch_misses_per_input_byte": 0.003689, "samples_ns": [457000.0, 393500.0, 432300.0, 341700.0, 403400.0], "samples_hw_cycles": [2016396, 1735475, 1909890, 1408869, 1781121], "samples_hw_instr": [2894656, 2894656, 2894656, 2894656, 2894656], "samples_branch_misses": [5803, 5602, 5821, 5596, 5830]}}
+    ]
+  },
+  {
+    "id": "real/win_img28/nv12", "content": "real-win_img28", "layout": "nv12", "width": 3840, "height": 2400, "cw": 1920, "ch": 1200,
+    "input_bytes": 13824000, "pixels": 9216000, "encoded_bytes": 6057162, "bpp": 5.257953, "stream_sha256": "1fd0f0b4343655b28d994f4a0be8fd62897a49e4c5dd33600d90a1dc2a985405", "expected_full_tags": 864000,
+    "tags": {"full_blocks": 864000, "run": 141100, "t2": 261337, "t3": 0, "t4": 375779, "t5": 38499, "t6": 0, "raw": 47285, "tail_blocks": 0, "tail_samples": 0},
+    "loadavg_before": "5.28 4.67 3.25 4/765 11475", "loadavg_after": "5.42 4.71 3.27 6/765 11475",
+    "ops": [
+      {"name": "sse2-baseline", "kind": 0, "encoded_bytes": 6057162, "bpp": 5.257953, "decode": {"valid": true, "samples": 5, "median_ns": 8051100.0, "min_ns": 6005500.0, "p5_ns": 6156200.0, "p95_ns": 8956480.0, "max_ns": 9132000.0, "mpps": 1144.6883, "median_tsc": 28976309.0, "median_hw_cycles": 27697018.0, "median_hw_instr": 37912002.0, "median_branches": 2902355.0, "median_branch_misses": 283581.0, "tsc_cycles_per_input_byte": 2.096087, "hw_cycles_per_input_byte": 2.003546, "instr_per_input_byte": 2.742477, "branches_per_input_byte": 0.209950, "branch_misses_per_input_byte": 0.020514, "samples_ns": [6005500.0, 8254400.0, 9132000.0, 8051100.0, 6759000.0], "samples_hw_cycles": [25811357, 28795987, 26558496, 27697018, 28951544], "samples_hw_instr": [37912001, 37912002, 37912002, 37912002, 37912002], "samples_branch_misses": [283150, 283581, 285205, 288138, 283156]}},
+      {"name": "isa", "kind": 1, "encoded_bytes": 6057162, "bpp": 5.257953, "decode": {"valid": true, "samples": 5, "median_ns": 5231600.0, "min_ns": 4905800.0, "p5_ns": 4941120.0, "p95_ns": 9127820.0, "max_ns": 9936300.0, "mpps": 1761.6026, "median_tsc": 18826764.0, "median_hw_cycles": 22305976.0, "median_hw_instr": 26665045.0, "median_branches": 2602516.0, "median_branch_misses": 282568.0, "tsc_cycles_per_input_byte": 1.361890, "hw_cycles_per_input_byte": 1.613569, "instr_per_input_byte": 1.928895, "branches_per_input_byte": 0.188261, "branch_misses_per_input_byte": 0.020440, "samples_ns": [5893900.0, 5231600.0, 5082400.0, 4905800.0, 9936300.0], "samples_hw_cycles": [23129026, 22447316, 21473958, 21225756, 22305976], "samples_hw_instr": [26665045, 26665045, 26665044, 26665044, 26665045], "samples_branch_misses": [282471, 281973, 283278, 282568, 291083]}}
+    ]
+  }
+  ],
+  "loadavg_at_end": "5.42 4.71 3.27 5/765 11475",
+  "vmhwm_kb_end": 107472,
+  "perf_multiplexed_any": false
+}

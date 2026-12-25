@@ -1,0 +1,8 @@
+/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-isa-opt/arm64/arm64_min_driver: ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=0fbd9e420373e2a94ebe0a17c7f8cae67819c495, for GNU/Linux 3.7.0, with debug_info, not stripped
+8e6ff77a264ce881dee8d08d0368bd5c5c6a052c7c33c6f2943d05c98e3cee3e  /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-isa-opt/arm64/arm64_min_driver
+size_bytes=2480016
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              EXEC (Executable file)
+  Machine:                           AArch64
+no PT_INTERP: statically linked

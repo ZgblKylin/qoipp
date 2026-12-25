@@ -1,0 +1,8 @@
+/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-isa-opt/arm64/isa_codec_test: ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=95c33f728e3a78e6759dbac11b19b909b93253a6, for GNU/Linux 3.7.0, with debug_info, not stripped
+01f704e1a39200dc2ca5d837cfadca2b8ef49ec194c2ce4d55a7f9d3ee06e7cc  /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-isa-opt/arm64/isa_codec_test
+size_bytes=10888808
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Type:                              EXEC (Executable file)
+  Machine:                           AArch64
+no PT_INTERP: statically linked
