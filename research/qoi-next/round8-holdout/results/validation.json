@@ -1,0 +1,25 @@
+{
+ "schema": "qoi-next-round8-holdout-validation-v1",
+ "items": 59,
+ "streams": 134,
+ "by_category": {
+  "window": 3,
+  "screen": 16,
+  "game": 16,
+  "photo": 24
+ },
+ "source_files_checked": 59,
+ "raw_files_checked": 134,
+ "source_sha_intersection_round6_7": 0,
+ "raw_sha_intersection_round6_7": 0,
+ "baseline_rows": 134,
+ "baseline_log_verified_line": true,
+ "estimate_rows": 118,
+ "actual_rows": {
+  "yuv8": 59,
+  "rgb8": 59
+ },
+ "source_folder_shared_with_round6_7_items": 52,
+ "issues": [],
+ "passed": true
+}

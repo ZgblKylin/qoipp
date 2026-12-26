@@ -1,0 +1,11 @@
+toggle,from,to,subset,n_pairs,near_delta_pp_mean,near_delta_pp_min,near_delta_pp_max,qoi_bpp_delta_mean,maskup_delta_pp_mean,maskup_delta_pp_min,maskup_delta_pp_max,gw8_delta_pp_mean
+backdrop,flat,acrylic,all,36,12.853,10.833,15.322,1.7808,22.06,5.61,48.82,-115.09
+shadow,0,1,all,36,4.638,3.245,5.953,0.4815,-12.2,-29.48,-2.9,-72.88
+blur_px,0,0.8,all,36,1.369,0.364,2.281,0.7314,-1.93,-18.85,23.6,-102.51
+aa,bin,gray,all,24,0.069,0.018,0.103,0.2226,3.34,-4.14,19.53,-57.98
+aa,gray,ss4,all,24,0.026,-0.011,0.07,0.0658,0.16,-1.38,2.59,-8.26
+aa,bin,ss4,all,24,0.095,0.03,0.158,0.2884,3.5,-5.52,20.97,-66.24
+aa,bin,gray,"flat,noBlur,noShadow",3,0.089,0.068,0.103,0.3368,16.2,11.32,19.53,-296.15
+aa,gray,ss4,"flat,noBlur,noShadow",3,0.05,0.017,0.07,0.0946,0.91,0.21,1.44,-35.48
+blur_px,0,0.8,"flat,noShadow",9,2.147,1.973,2.281,0.7686,-5.97,-18.85,14.51,-249.86
+shadow,0,1,"flat,noBlur",9,5.887,5.843,5.953,0.6245,-27.19,-29.48,-25.56,-209.17

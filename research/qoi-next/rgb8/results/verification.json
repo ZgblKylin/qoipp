@@ -1,0 +1,19 @@
+{
+  "expected_streams": 105,
+  "final_stream_rows": 105,
+  "maskup_byte_equal": 105,
+  "maskup_bit_equal": 105,
+  "win_vs_ref": 105,
+  "tie_vs_ref": 0,
+  "lose_vs_ref": 0,
+  "roundtrip_exact": 105,
+  "stats_match": 105,
+  "mode_bits_match": 105,
+  "mode_counts_match": 105,
+  "ref_maskup_bytes_equal_to_rgb_csv": 105,
+  "unit_test_checks_O2": 3105,
+  "unit_test_failures_O2": 0,
+  "unit_test_checks_asan": 3105,
+  "unit_test_failures_asan": 0,
+  "failures": []
+}

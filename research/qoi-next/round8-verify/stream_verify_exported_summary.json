@@ -1,0 +1,20 @@
+{
+ "n": {
+  "rgb": 105,
+  "i420": 175
+ },
+ "all_checks_ok": {
+  "rgb": 105,
+  "i420": 175
+ },
+ "overhead_32": {
+  "rgb": 105,
+  "i420": 175
+ },
+ "actual_eq_estimate": {
+  "rgb": 105,
+  "i420": 175
+ },
+ "diffs_vs_own_generated": [],
+ "errs": []
+}

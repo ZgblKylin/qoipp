@@ -1,0 +1,20 @@
+{
+ "schema": "qoi-next-round8-holdout-actual-yuv8-v1",
+ "generated_utc": "2026-12-26T11:44:52Z",
+ "source_results": "research/qoi-next/yuv8/results/round8_holdout.csv (yuv8-codec); independent decode by round8-holdout CLI",
+ "streams": 59,
+ "two_roundtrip_and_sha_verified": 59,
+ "estimate_equal_actual": 59,
+ "independent_cli_decode_sha_match": 59,
+ "qoy_bytes": 217455550,
+ "actual_bytes": 176862032,
+ "estimate_up_bytes": 176862032,
+ "delta_bytes": -40593518,
+ "delta_pct": -18.6675,
+ "strict_smaller": 59,
+ "equal": 0,
+ "strict_larger": 0,
+ "overhead_bytes_all_32": true,
+ "bad": [],
+ "decoded_with_cli": true
+}

@@ -1,0 +1,41 @@
+{
+ "rgb8": {
+  "official_rows": 59,
+  "ours_rows": 59,
+  "ids_equal": true,
+  "fields_compared": [
+   "actual_bytes",
+   "ref_bytes",
+   "maskup_bytes",
+   "payload_bits",
+   "stream_sha256",
+   "payload_crc32",
+   "header_crc32",
+   "roundtrip/stats_match/mode_bits_match/maskup_equal"
+  ],
+  "mismatches": [],
+  "all_equal": true,
+  "official_summary_actual_bytes": 373124116,
+  "official_summary_ref_bytes": 445288855,
+  "official_summary_wins": 59
+ },
+ "yuv8": {
+  "official_rows": 59,
+  "ours_rows": 59,
+  "ids_equal": true,
+  "fields_compared": [
+   "encoded_bytes",
+   "qoy_ref",
+   "payload_bits",
+   "raw_bytes",
+   "roundtrip_exact/bits_match/single_pass_ok flag"
+  ],
+  "mismatches": [],
+  "all_equal": true,
+  "stream_sha_compare": {
+   "listed": 59,
+   "matched": 59,
+   "mismatched": []
+  }
+ }
+}

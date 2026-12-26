@@ -1,0 +1,12 @@
+{
+  "items": 175,
+  "reps": 2,
+  "raw_bytes": 1302163776,
+  "encode_ns_sum": 52499691563,
+  "decode_ns_sum": 28945846721,
+  "encode_MBps": 24.803265261804334,
+  "decode_MBps": 44.9862043612388,
+  "encode_median_MBps": 25.36,
+  "decode_median_MBps": 48.033,
+  "note": "scalar g++ -O2; taskset -c 2; min of 2 measured reps after one warm-up; includes harness allocations and memory copies"
+}

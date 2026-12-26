@@ -1,0 +1,169 @@
+{
+  "boundary": {
+    "checks": 917,
+    "passed": 917,
+    "suites": {
+      "fixed_width": {
+        "checks": 135,
+        "passed": 135
+      },
+      "layout": {
+        "checks": 15,
+        "passed": 15
+      },
+      "odd_geometry": {
+        "checks": 160,
+        "passed": 160
+      },
+      "rice": {
+        "checks": 63,
+        "passed": 63
+      },
+      "run": {
+        "checks": 211,
+        "passed": 211
+      },
+      "unit": {
+        "checks": 277,
+        "passed": 277
+      },
+      "up": {
+        "checks": 56,
+        "passed": 56
+      }
+    }
+  },
+  "errors": {
+    "cases": 5664,
+    "passed": 5664,
+    "by_scope_test": {
+      "corpus/append_trailing": {
+        "cases": 175,
+        "passed": 175
+      },
+      "corpus/bitflip": {
+        "cases": 1750,
+        "passed": 1750
+      },
+      "corpus/truncate_suffix": {
+        "cases": 1225,
+        "passed": 1225
+      },
+      "synthetic/append_trailing": {
+        "cases": 6,
+        "passed": 6
+      },
+      "synthetic/bad_dimensions_h0": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/bad_dimensions_w0": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/bad_magic": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/bad_reserved": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/bad_version": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/bitflip": {
+        "cases": 2208,
+        "passed": 2208
+      },
+      "synthetic/capacity_max_raw_bytes": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/crc_field_flip": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/dimension_limit": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/illegal_nested_tag": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/nonzero_padding": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/overlong_unary": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/payload_bit_flip_no_crc": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/payload_bits_minus1": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/payload_bits_plus1": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/payload_bits_plus8": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/raw_size_mismatch": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/run_crosses_row_one_block": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/run_crosses_row_with_tail": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/total_bytes_minus1": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/truncate_prefix": {
+        "cases": 276,
+        "passed": 276
+      },
+      "synthetic/truncated_payload_tag_only": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/u_out_of_range": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/unsupported_flags": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/unsupported_layout": {
+        "cases": 1,
+        "passed": 1
+      },
+      "synthetic/up_on_first_row": {
+        "cases": 1,
+        "passed": 1
+      }
+    }
+  },
+  "trace": {
+    "cases": 175,
+    "single_pass_ok": 175,
+    "all_rows_read_equals_encoded": 175,
+    "all_bytes_read_once": 175,
+    "all_header_first_tail_last": 175
+  }
+}

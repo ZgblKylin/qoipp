@@ -1,0 +1,306 @@
+{
+  "codec": "QNRG v1 RGB24 8-pixel four-mode (GW8 / long RUN / MASK+QOI / COPY_UP)",
+  "round": "rate8",
+  "format": {
+    "magic": "QNRG",
+    "version": 1,
+    "header_bytes": 20,
+    "tail_bytes": 12,
+    "fixed_overhead_bytes": 32,
+    "copyup_history_budget_bytes": 49152,
+    "run_max_groups": 256
+  },
+  "corpus": {
+    "streams": 105,
+    "main": 48,
+    "holdout": 57,
+    "pixels": 554747610,
+    "raw_bytes": 1664242830
+  },
+  "comparison": {
+    "win_vs_ref": 105,
+    "tie_vs_ref": 0,
+    "lose_vs_ref": 0,
+    "ref_bytes": 654652821,
+    "actual_bytes": 556877414,
+    "maskup_target_bytes": 556877414,
+    "saved_bytes": 97775407,
+    "saved_pct": 14.93546,
+    "worst_margin_pct": 1.938254,
+    "worst_margin_id": "hgame12",
+    "worst_margin_ref_bytes": 9830653,
+    "worst_margin_actual_bytes": 9640110,
+    "worst_margin_saved_bytes": 190543,
+    "best_margin_pct": 44.194937,
+    "best_margin_id": "win14",
+    "min_abs_saving_id": "win09",
+    "min_abs_saving_bytes": 8639,
+    "max_abs_saving_id": "hphoto05",
+    "max_abs_saving_bytes": 3078013
+  },
+  "maskup": {
+    "equal_streams": 105,
+    "bit_equal_streams": 105,
+    "est_total_bits": 4454992051,
+    "actual_total_bits": 4454992051,
+    "bit_delta_total": 0
+  },
+  "roundtrip": {
+    "exact_streams": 105,
+    "stats_match_streams": 105,
+    "mode_bits_match_streams": 105,
+    "mode_counts_match_streams": 105
+  },
+  "modes": {
+    "groups": 69328613,
+    "gw8_groups": 43585928,
+    "run_groups": 10770768,
+    "mask_groups": 13097836,
+    "copy_up_groups": 1874081,
+    "flat_groups": 10770768,
+    "run_codes": 1411150,
+    "changed_pixels": 383910316,
+    "raw_tail_pixels": 118706,
+    "qoi_index": 25130734,
+    "qoi_diff": 23771639,
+    "qoi_luma": 9048746,
+    "qoi_rgb": 2053442,
+    "gw8_bits": 3686624104,
+    "run_bits": 14111500,
+    "mask_bits": 745785260,
+    "copy_up_bits": 5622243,
+    "tail_bits": 2848944,
+    "copyup_row_budget_bytes": 49152,
+    "est_ties_gw8_mask": 43964214
+  },
+  "timing": {
+    "note": "single-run scalar baseline on CPU1; in-memory encode/decode, excludes file I/O; not a SIMD result",
+    "encode_seconds_total": 24.929278,
+    "decode_seconds_total": 19.826231,
+    "encode_raw_MBps_aggregate": 66.759,
+    "decode_raw_MBps_aggregate": 83.941,
+    "encode_raw_MBps_median_stream": 64.032,
+    "decode_raw_MBps_median_stream": 83.499,
+    "cpu": 1
+  },
+  "by_family": [
+    {
+      "family": "win",
+      "streams": 16,
+      "wins": 16,
+      "maskup_equal": 16,
+      "ref_bytes": 12427715,
+      "actual_bytes": 9689719,
+      "save_bytes": 2737996,
+      "save_pct": 22.031371,
+      "worst_margin_pct": 10.378689,
+      "worst_id": "win10"
+    },
+    {
+      "family": "game",
+      "streams": 16,
+      "wins": 16,
+      "maskup_equal": 16,
+      "ref_bytes": 100043474,
+      "actual_bytes": 90278600,
+      "save_bytes": 9764874,
+      "save_pct": 9.760631,
+      "worst_margin_pct": 5.209754,
+      "worst_id": "game15"
+    },
+    {
+      "family": "photo",
+      "streams": 16,
+      "wins": 16,
+      "maskup_equal": 16,
+      "ref_bytes": 162549034,
+      "actual_bytes": 134482650,
+      "save_bytes": 28066384,
+      "save_pct": 17.266411,
+      "worst_margin_pct": 13.876245,
+      "worst_id": "photo12"
+    },
+    {
+      "family": "hwin",
+      "streams": 1,
+      "wins": 1,
+      "maskup_equal": 1,
+      "ref_bytes": 1571764,
+      "actual_bytes": 1212634,
+      "save_bytes": 359130,
+      "save_pct": 22.84885,
+      "worst_margin_pct": 22.84885,
+      "worst_id": "hwin00"
+    },
+    {
+      "family": "hscreen",
+      "streams": 16,
+      "wins": 16,
+      "maskup_equal": 16,
+      "ref_bytes": 46167344,
+      "actual_bytes": 38493562,
+      "save_bytes": 7673782,
+      "save_pct": 16.621667,
+      "worst_margin_pct": 4.447923,
+      "worst_id": "hscreen02"
+    },
+    {
+      "family": "hgame",
+      "streams": 16,
+      "wins": 16,
+      "maskup_equal": 16,
+      "ref_bytes": 98481650,
+      "actual_bytes": 89694311,
+      "save_bytes": 8787339,
+      "save_pct": 8.922819,
+      "worst_margin_pct": 1.938254,
+      "worst_id": "hgame12"
+    },
+    {
+      "family": "hphoto",
+      "streams": 24,
+      "wins": 24,
+      "maskup_equal": 24,
+      "ref_bytes": 233411840,
+      "actual_bytes": 193025938,
+      "save_bytes": 40385902,
+      "save_pct": 17.302422,
+      "worst_margin_pct": 3.010216,
+      "worst_id": "hphoto20"
+    }
+  ],
+  "by_split": [
+    {
+      "split": "main",
+      "streams": 48,
+      "wins": 48,
+      "ref_bytes": 275020223,
+      "actual_bytes": 234450969,
+      "save_bytes": 40569254,
+      "save_pct": 14.751371,
+      "worst_margin_pct": 5.209754,
+      "worst_id": "game15"
+    },
+    {
+      "split": "holdout",
+      "streams": 57,
+      "wins": 57,
+      "ref_bytes": 379632598,
+      "actual_bytes": 322426445,
+      "save_bytes": 57206153,
+      "save_pct": 15.06882,
+      "worst_margin_pct": 1.938254,
+      "worst_id": "hgame12"
+    }
+  ],
+  "closest_wins": [
+    {
+      "id": "hgame12",
+      "family": "hgame",
+      "split": "holdout",
+      "ref_bytes": 9830653,
+      "actual_bytes": 9640110,
+      "save_bytes": 190543,
+      "margin_pct": 1.938254
+    },
+    {
+      "id": "hphoto20",
+      "family": "hphoto",
+      "split": "holdout",
+      "ref_bytes": 4056154,
+      "actual_bytes": 3934055,
+      "save_bytes": 122099,
+      "margin_pct": 3.010216
+    },
+    {
+      "id": "hscreen02",
+      "family": "hscreen",
+      "split": "holdout",
+      "ref_bytes": 589039,
+      "actual_bytes": 562839,
+      "save_bytes": 26200,
+      "margin_pct": 4.447923
+    },
+    {
+      "id": "hgame14",
+      "family": "hgame",
+      "split": "holdout",
+      "ref_bytes": 10569058,
+      "actual_bytes": 10051809,
+      "save_bytes": 517249,
+      "margin_pct": 4.893993
+    },
+    {
+      "id": "game15",
+      "family": "game",
+      "split": "main",
+      "ref_bytes": 10710372,
+      "actual_bytes": 10152388,
+      "save_bytes": 557984,
+      "margin_pct": 5.209754
+    },
+    {
+      "id": "hgame13",
+      "family": "hgame",
+      "split": "holdout",
+      "ref_bytes": 10862583,
+      "actual_bytes": 10294492,
+      "save_bytes": 568091,
+      "margin_pct": 5.229797
+    },
+    {
+      "id": "game12",
+      "family": "game",
+      "split": "main",
+      "ref_bytes": 10947888,
+      "actual_bytes": 10366019,
+      "save_bytes": 581869,
+      "margin_pct": 5.314897
+    },
+    {
+      "id": "game14",
+      "family": "game",
+      "split": "main",
+      "ref_bytes": 10777376,
+      "actual_bytes": 10199821,
+      "save_bytes": 577555,
+      "margin_pct": 5.358958
+    },
+    {
+      "id": "hgame15",
+      "family": "hgame",
+      "split": "holdout",
+      "ref_bytes": 10856960,
+      "actual_bytes": 10185476,
+      "save_bytes": 671484,
+      "margin_pct": 6.184825
+    },
+    {
+      "id": "game13",
+      "family": "game",
+      "split": "main",
+      "ref_bytes": 10863957,
+      "actual_bytes": 10184458,
+      "save_bytes": 679499,
+      "margin_pct": 6.254618
+    }
+  ],
+  "verification": {
+    "unit_test_checks_O2": 3105,
+    "unit_test_failures_O2": 0,
+    "unit_test_pass_O2": true,
+    "unit_test_checks_asan": 3105,
+    "unit_test_failures_asan": 0,
+    "unit_test_pass_asan": true,
+    "ref_rows": 105,
+    "ref_maskup_equal": 105,
+    "measure_log_win_vs_ref": 105,
+    "measure_log_roundtrip_exact": 105
+  },
+  "limitations": [
+    "同一批 105 条 RGB24 流（round6/round7 的 48 main + 57 holdout）；没有新增独立留出素材。",
+    "只实现了标量参考实现；速度数字仅作简单基线，未做 AVX2/NEON/CUDA 或纯性能优化。",
+    "COPY_UP 仅在一行宽度*3 <= 49152 B 时可用，且只允许整组 8 像素复制正上方同位置一行；不做多行历史检索。",
+    "32 B 固定头尾开销；尾随/截断错误分类依赖文法解码回退路径，畸形码流可能先命中其他语义错误码。"
+  ]
+}

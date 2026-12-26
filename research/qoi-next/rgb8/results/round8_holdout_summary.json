@@ -1,0 +1,212 @@
+{
+  "codec": "QNRG v1 RGB24 8-pixel four-mode (same codec as main 105)",
+  "corpus": {
+    "name": "round8 holdout",
+    "streams": 59,
+    "pixels": 387102382,
+    "raw_bytes": 1161307146,
+    "families": {
+      "r8win": 3,
+      "r8screen": 16,
+      "r8game": 16,
+      "r8photo": 24
+    }
+  },
+  "comparison": {
+    "win_vs_ref": 59,
+    "tie_vs_ref": 0,
+    "lose_vs_ref": 0,
+    "ref_bytes": 445288855,
+    "actual_bytes": 373124116,
+    "maskup_target_bytes": 373124116,
+    "saved_bytes": 72164739,
+    "saved_pct": 16.206276,
+    "worst_margin_pct": 4.617499,
+    "worst_margin_id": "r8game14",
+    "worst_margin_ref_bytes": 10652454,
+    "worst_margin_actual_bytes": 10160577,
+    "best_margin_pct": 38.302108,
+    "best_margin_id": "r8win01"
+  },
+  "maskup": {
+    "equal_streams": 59,
+    "bit_equal_streams": 59,
+    "actual_total_bits": 2984977607,
+    "est_total_bits": 2984977607
+  },
+  "roundtrip": {
+    "exact_streams": 59,
+    "stats_match_streams": 59,
+    "mode_bits_match_streams": 59
+  },
+  "modes": {
+    "groups": 48378234,
+    "gw8_groups": 30304173,
+    "run_groups": 8691974,
+    "mask_groups": 8323221,
+    "copy_up_groups": 1058866,
+    "flat_groups": 8691974,
+    "run_codes": 780284,
+    "changed_pixels": 263619373,
+    "raw_tail_pixels": 76510,
+    "qoi_index": 18932655,
+    "qoi_diff": 13526182,
+    "qoi_luma": 5497953,
+    "qoi_rgb": 1603632,
+    "gw8_bits": 2481652330,
+    "run_bits": 7802840,
+    "mask_bits": 490509599,
+    "copy_up_bits": 3176598,
+    "tail_bits": 1836240,
+    "est_ties_gw8_mask": 30487263
+  },
+  "by_family": [
+    {
+      "family": "r8win",
+      "streams": 3,
+      "wins": 3,
+      "ref_bytes": 3654839,
+      "actual_bytes": 2796023,
+      "save_bytes": 858816,
+      "save_pct": 23.498053,
+      "worst_margin_pct": 11.3161,
+      "worst_id": "r8win00"
+    },
+    {
+      "family": "r8screen",
+      "streams": 16,
+      "wins": 16,
+      "ref_bytes": 45639946,
+      "actual_bytes": 39137374,
+      "save_bytes": 6502572,
+      "save_pct": 14.247545,
+      "worst_margin_pct": 7.397321,
+      "worst_id": "r8screen02"
+    },
+    {
+      "family": "r8game",
+      "streams": 16,
+      "wins": 16,
+      "ref_bytes": 115651227,
+      "actual_bytes": 104159675,
+      "save_bytes": 11491552,
+      "save_pct": 9.936386,
+      "worst_margin_pct": 4.617499,
+      "worst_id": "r8game14"
+    },
+    {
+      "family": "r8photo",
+      "streams": 24,
+      "wins": 24,
+      "ref_bytes": 280342843,
+      "actual_bytes": 227031044,
+      "save_bytes": 53311799,
+      "save_pct": 19.016643,
+      "worst_margin_pct": 14.674302,
+      "worst_id": "r8photo03"
+    }
+  ],
+  "closest_wins": [
+    {
+      "id": "r8game14",
+      "family": "r8game",
+      "ref_bytes": 10652454,
+      "actual_bytes": 10160577,
+      "save_bytes": 491877,
+      "margin_pct": 4.617499
+    },
+    {
+      "id": "r8game15",
+      "family": "r8game",
+      "ref_bytes": 10550408,
+      "actual_bytes": 10031398,
+      "save_bytes": 519010,
+      "margin_pct": 4.919336
+    },
+    {
+      "id": "r8game13",
+      "family": "r8game",
+      "ref_bytes": 10710162,
+      "actual_bytes": 10148959,
+      "save_bytes": 561203,
+      "margin_pct": 5.239911
+    },
+    {
+      "id": "r8game12",
+      "family": "r8game",
+      "ref_bytes": 10706827,
+      "actual_bytes": 10135981,
+      "save_bytes": 570846,
+      "margin_pct": 5.331608
+    },
+    {
+      "id": "r8screen02",
+      "family": "r8screen",
+      "ref_bytes": 3319080,
+      "actual_bytes": 3073557,
+      "save_bytes": 245523,
+      "margin_pct": 7.397321
+    },
+    {
+      "id": "r8screen04",
+      "family": "r8screen",
+      "ref_bytes": 1161028,
+      "actual_bytes": 1073102,
+      "save_bytes": 87926,
+      "margin_pct": 7.573116
+    },
+    {
+      "id": "r8screen07",
+      "family": "r8screen",
+      "ref_bytes": 2192897,
+      "actual_bytes": 2019149,
+      "save_bytes": 173748,
+      "margin_pct": 7.923218
+    },
+    {
+      "id": "r8screen06",
+      "family": "r8screen",
+      "ref_bytes": 829126,
+      "actual_bytes": 758116,
+      "save_bytes": 71010,
+      "margin_pct": 8.56444
+    },
+    {
+      "id": "r8game02",
+      "family": "r8game",
+      "ref_bytes": 9347762,
+      "actual_bytes": 8468805,
+      "save_bytes": 878957,
+      "margin_pct": 9.40286
+    },
+    {
+      "id": "r8screen00",
+      "family": "r8screen",
+      "ref_bytes": 4442135,
+      "actual_bytes": 4021749,
+      "save_bytes": 420386,
+      "margin_pct": 9.463603
+    }
+  ],
+  "sha256_streams": 59,
+  "timing_note": "round8 timing ran on CPU2 concurrently with main stream export; not used as baseline",
+  "source": {
+    "dataset_items": "research/qoi-next/round8-holdout/results/dataset_items.csv",
+    "upstream_baseline": "research/qoi-next/round8-holdout/results/upstream_baseline.csv",
+    "est_review_rate7": "research/qoi-next/round8-holdout/results/est_review_rate7.csv"
+  },
+  "verification": {
+    "measure_log": [
+      "59",
+      "59",
+      "59"
+    ],
+    "ref_log": [
+      "59",
+      "59",
+      "59",
+      "0"
+    ],
+    "failures": []
+  }
+}

@@ -1,0 +1,17 @@
+id_a,id_b,layout,near_a_pct,near_b_pct,near_diff_pp,maskup_delta_a_pct,maskup_delta_b_pct,maskup_delta_diff_pp,config_a,config_b,qoi_bpp_a,qoi_bpp_b
+uic000,uic016,A,0.0555,0.213,0.158,-38.5721,-17.6022,20.97,bin/blur0/shadow0/flat,ss4/blur0/shadow0/flat,0.410555,0.841516
+uic002,uic018,A,5.9188,6.0763,0.157,-64.1284,-44.3786,19.75,bin/blur0/shadow1/flat,ss4/blur0/shadow1/flat,1.002141,1.452453
+uic000,uic008,A,0.0555,0.1506,0.095,-38.5721,-19.0407,19.53,bin/blur0/shadow0/flat,gray/blur0/shadow0/flat,0.410555,0.750406
+uic026,uic042,B,5.9223,6.06,0.138,-60.7544,-42.5474,18.21,bin/blur0/shadow1/flat,ss4/blur0/shadow1/flat,1.0325,1.513109
+uic024,uic040,B,0.0787,0.2164,0.138,-34.6545,-16.687,17.97,bin/blur0/shadow0/flat,ss4/blur0/shadow0/flat,0.430883,0.890758
+uic024,uic032,B,0.0787,0.1466,0.068,-34.6545,-16.8923,17.76,bin/blur0/shadow0/flat,gray/blur0/shadow0/flat,0.430883,0.765188
+uic002,uic010,A,5.9188,6.0139,0.095,-64.1284,-46.9678,17.16,bin/blur0/shadow1/flat,gray/blur0/shadow1/flat,1.002141,1.359094
+uic026,uic034,B,5.9223,5.9901,0.068,-60.7544,-44.9019,15.85,bin/blur0/shadow1/flat,gray/blur0/shadow1/flat,1.0325,1.388148
+uic050,uic066,C,6.0337,6.1539,0.12,-59.497,-44.7331,14.76,bin/blur0/shadow1/flat,ss4/blur0/shadow1/flat,1.102734,1.522992
+uic050,uic058,C,6.0337,6.137,0.103,-59.497,-46.5542,12.94,bin/blur0/shadow1/flat,gray/blur0/shadow1/flat,1.102734,1.458766
+uic048,uic064,C,0.0809,0.2011,0.12,-30.0161,-17.6145,12.4,bin/blur0/shadow0/flat,ss4/blur0/shadow0/flat,0.460664,0.864211
+uic048,uic056,C,0.0809,0.1842,0.103,-30.0161,-18.6974,11.32,bin/blur0/shadow0/flat,gray/blur0/shadow0/flat,0.460664,0.796984
+uic067,uic071,C,18.1852,18.5552,0.37,-14.652,-23.0739,8.42,ss4/blur0/shadow1/acrylic,ss4/blur0.8/shadow1/acrylic,3.133203,3.886125
+uic063,uic067,C,18.5414,18.1852,0.356,-22.94,-14.652,8.29,gray/blur0.8/shadow1/acrylic,ss4/blur0/shadow1/acrylic,3.864633,3.133203
+uic059,uic071,C,18.1771,18.5552,0.378,-14.8461,-23.0739,8.23,gray/blur0/shadow1/acrylic,ss4/blur0.8/shadow1/acrylic,3.07657,3.886125
+uic059,uic063,C,18.1771,18.5414,0.364,-14.8461,-22.94,8.09,gray/blur0/shadow1/acrylic,gray/blur0.8/shadow1/acrylic,3.07657,3.864633

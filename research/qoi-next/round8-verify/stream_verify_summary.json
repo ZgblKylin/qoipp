@@ -1,0 +1,75 @@
+{
+ "rgb": {
+  "n": 105,
+  "header_ok": 105,
+  "container_ok": 105,
+  "decode_ok": 105,
+  "raw_equal": 105,
+  "reencode_equal": 105,
+  "overhead_32": 105,
+  "actual_eq_expected": 105,
+  "mismatch_expected": [],
+  "wins": 105,
+  "losers": [],
+  "total_actual": 556877414,
+  "total_expected": 556877414,
+  "total_ref": 654652821,
+  "total_ratio": -0.14935459508239102,
+  "errors": []
+ },
+ "i420": {
+  "n": 175,
+  "header_ok": 175,
+  "container_ok": 175,
+  "decode_ok": 175,
+  "raw_equal": 175,
+  "reencode_equal": 175,
+  "overhead_32": 175,
+  "actual_eq_expected": 175,
+  "mismatch_expected": [],
+  "wins": 169,
+  "losers": [
+   [
+    "win07",
+    146589,
+    146026,
+    563
+   ],
+   [
+    "win08",
+    58890,
+    51024,
+    7866
+   ],
+   [
+    "win09",
+    79880,
+    77348,
+    2532
+   ],
+   [
+    "win10",
+    107219,
+    106113,
+    1106
+   ],
+   [
+    "win12",
+    111167,
+    109442,
+    1725
+   ],
+   [
+    "hphoto01",
+    82661,
+    74142,
+    8519
+   ]
+  ],
+  "total_actual": 419488078,
+  "total_expected": 419488078,
+  "total_ref": 527679088,
+  "total_ratio": -0.2050318317712071,
+  "errors": []
+ }
+}

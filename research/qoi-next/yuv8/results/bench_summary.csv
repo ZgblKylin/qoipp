@@ -1,0 +1,2 @@
+items,reps,raw_bytes,encode_ns_sum,decode_ns_sum,encode_MBps,decode_MBps,encode_median_MBps,decode_median_MBps,note
+175,2,1302163776,52499691563,28945846721,24.803265261804334,44.9862043612388,25.36,48.033,scalar g++ -O2; taskset -c 2; min of 2 measured reps after one warm-up; includes harness allocations and memory copies

@@ -1,0 +1,22 @@
+response,model,predictors,n,r2,coefficients
+near_share_pct,layout_only,layout,72,0.0035,intercept=10.954;layout=B=-0.90244;layout=C=-0.81635
+near_share_pct,aa_only,aa,72,0.0,intercept=10.326;aa=gray=0.068779;aa=ss4=0.094629
+near_share_pct,blur_only,blur,72,0.0098,intercept=9.6963;blur=0.8=1.3692
+near_share_pct,shadow_only,shadow,72,0.1126,intercept=8.0622;shadow=1=4.6375
+near_share_pct,backdrop_only,backdrop,72,0.8649,intercept=3.9543;backdrop=acrylic=12.853
+near_share_pct,all_main_effects,layout+aa+blur+shadow+backdrop,72,0.9909,intercept=1.4694;layout=B=-0.90244;layout=C=-0.81635;aa=gray=0.068779;aa=ss4=0.094629;blur=0.8=1.3692;shadow=1=4.6375;backdrop=acrylic=12.853
+near_share_pct,main_plus_2way,all main + all 2-way,72,1.0,
+maskup_delta_pct,near_only,near_share_pct,72,0.2901,intercept=-37.373;near_share_pct=1.1309
+maskup_delta_pct,eq_only,eq_share_pct,72,0.2229,intercept=52.367;eq_share_pct=-0.92311
+maskup_delta_pct,near_plus_eq,near_share_pct+eq_share_pct,72,0.313,intercept=-135.38;near_share_pct=2.19;eq_share_pct=1.0298
+maskup_delta_pct,near_plus_eq_plus_nearRunMean,near_share_pct+eq_share_pct+near_run_mean,72,0.8571,intercept=-147.45;near_share_pct=2.6458;eq_share_pct=1.4471;near_run_mean=-14.321
+maskup_delta_pct,near_plus_eq_plus_nearGe4,near_share_pct+eq_share_pct+near_ge4_pct,72,0.8502,intercept=-122.94;near_share_pct=2.4579;eq_share_pct=1.0837;near_ge4_pct=-0.5386
+maskup_delta_pct,factor_main_effects,layout+aa+blur+shadow+backdrop,72,0.7985,intercept=-32.777;intercept=4.1624;near_share_pct=-1.4607;eq_share_pct=3.3353;near_ge4_pct=3.4966
+maskup_delta_pct,near_eq_nearRunMean_plus_factors,near+eq+near_run_mean+factor dummies,72,0.922,intercept=-57.194;near_share_pct=0.12779;eq_share_pct=0.46538;near_run_mean=-12.186;intercept=4.9003;intercept=-1.7574;near_share_pct=3.1863;eq_share_pct=3.0072;near_ge4_pct=-1.9146
+gw8_delta_pct,near_only,near_share_pct,72,0.3832,intercept=236.86;near_share_pct=-10.815
+gw8_delta_pct,eq_only,eq_share_pct,72,0.4736,intercept=-821.47;eq_share_pct=11.196
+gw8_delta_pct,near_plus_eq,near_share_pct+eq_share_pct,72,0.493,intercept=-1545.1;near_share_pct=8.4401;eq_share_pct=18.723
+gw8_delta_pct,near_plus_eq_plus_nearRunMean,near_share_pct+eq_share_pct+near_run_mean,72,0.5363,intercept=-1573.4;near_share_pct=9.5105;eq_share_pct=19.702;near_run_mean=-33.627
+gw8_delta_pct,near_plus_eq_plus_nearGe4,near_share_pct+eq_share_pct+near_ge4_pct,72,0.5279,intercept=-1518.7;near_share_pct=9.0089;eq_share_pct=18.837;near_ge4_pct=-1.1435
+gw8_delta_pct,factor_main_effects,layout+aa+blur+shadow+backdrop,72,0.6293,intercept=290.5;intercept=-4.0031;near_share_pct=66.22;eq_share_pct=-57.975;near_ge4_pct=-66.238
+gw8_delta_pct,near_eq_nearRunMean_plus_factors,near+eq+near_run_mean+factor dummies,72,0.7363,intercept=-2161.5;near_share_pct=-12.52;eq_share_pct=26.269;near_run_mean=-38.662;intercept=-28.118;intercept=74.198;near_share_pct=-39.746;eq_share_pct=-42.699;near_ge4_pct=41.509

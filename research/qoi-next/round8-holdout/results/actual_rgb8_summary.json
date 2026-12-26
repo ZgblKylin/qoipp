@@ -1,0 +1,23 @@
+{
+ "schema": "qoi-next-round8-holdout-actual-rgb8-v1",
+ "generated_utc": "2026-12-26T11:53:51Z",
+ "source": "rgb8_cli (rgb8-codec build) roundtrip on CPU4 by round8-holdout; streams in ignored bin/qoi-next-research/data/round8/actual_rgb8/streams",
+ "streams": 59,
+ "roundtrip_exact": 59,
+ "stats_match": 59,
+ "independent_cli_decode_sha_match": 59,
+ "estimate_equal_actual": 59,
+ "info_metadata_valid": 59,
+ "qoi_bytes": 445288855,
+ "actual_bytes": 373124116,
+ "estimate_maskUp_bytes": 373124116,
+ "delta_bytes": -72164739,
+ "delta_pct": -16.2063,
+ "strict_smaller": 59,
+ "equal": 0,
+ "strict_larger": 0,
+ "overhead_bytes_min": 32,
+ "overhead_bytes_max": 32,
+ "bad": [],
+ "seconds": 309.2
+}

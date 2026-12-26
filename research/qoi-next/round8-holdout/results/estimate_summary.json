@@ -1,0 +1,1501 @@
+{
+ "schema": "qoi-next-round8-holdout-estimate-summary-v1",
+ "generated_utc": "2026-12-26T11:43:09Z",
+ "rule": "review-rate7 rgb.ps1 maskUp (rgb24) and i420.ps1 up (i420); estimator port verified 105/105 RGB rows x 25 cols and 175/175 I420 rows x 6 cols against review-rate7/rgb.csv,i420.csv",
+ "mismatch_ref_est_vs_qoi_baseline": [],
+ "csv_rows": 118,
+ "rgb24": {
+  "candidate": "maskUp",
+  "all": {
+   "streams": 59,
+   "pixels": 387102382,
+   "upstream_bytes": 445288855,
+   "candidate_bytes": 373124116,
+   "upstream_bpp": 9.202503,
+   "candidate_bpp": 7.71112,
+   "delta_bytes": -72164739,
+   "delta_pct": -16.2063,
+   "strict_smaller": 59,
+   "equal": 0,
+   "strict_larger": 0,
+   "worst_win": {
+    "id": "r8game14",
+    "save_pct": 4.6175
+   },
+   "best_win": {
+    "id": "r8win01",
+    "save_pct": 38.3021
+   }
+  },
+  "by_category": [
+   {
+    "category": "game",
+    "streams": 16,
+    "pixels": 100839276,
+    "upstream_bytes": 115651227,
+    "candidate_bytes": 104159675,
+    "upstream_bpp": 9.175094,
+    "candidate_bpp": 8.263421,
+    "delta_bytes": -11491552,
+    "delta_pct": -9.9364,
+    "strict_smaller": 16,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8game14",
+     "save_pct": 4.6175
+    },
+    "best_win": {
+     "id": "r8game06",
+     "save_pct": 20.7189
+    }
+   },
+   {
+    "category": "photo",
+    "streams": 24,
+    "pixels": 189758406,
+    "upstream_bytes": 280342843,
+    "candidate_bytes": 227031044,
+    "upstream_bpp": 11.818938,
+    "candidate_bpp": 9.571372,
+    "delta_bytes": -53311799,
+    "delta_pct": -19.0166,
+    "strict_smaller": 24,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo03",
+     "save_pct": 14.6743
+    },
+    "best_win": {
+     "id": "r8photo00",
+     "save_pct": 28.8561
+    }
+   },
+   {
+    "category": "screen",
+    "streams": 16,
+    "pixels": 92151750,
+    "upstream_bytes": 45639946,
+    "candidate_bytes": 39137374,
+    "upstream_bpp": 3.962156,
+    "candidate_bpp": 3.397646,
+    "delta_bytes": -6502572,
+    "delta_pct": -14.2475,
+    "strict_smaller": 16,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8screen02",
+     "save_pct": 7.3973
+    },
+    "best_win": {
+     "id": "r8screen08",
+     "save_pct": 22.4148
+    }
+   },
+   {
+    "category": "window",
+    "streams": 3,
+    "pixels": 4352950,
+    "upstream_bytes": 3654839,
+    "candidate_bytes": 2796023,
+    "upstream_bpp": 6.716988,
+    "candidate_bpp": 5.138626,
+    "delta_bytes": -858816,
+    "delta_pct": -23.4981,
+    "strict_smaller": 3,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8win00",
+     "save_pct": 11.3161
+    },
+    "best_win": {
+     "id": "r8win01",
+     "save_pct": 38.3021
+    }
+   }
+  ],
+  "by_group": [
+   {
+    "category": "game",
+    "group": "game0",
+    "streams": 4,
+    "pixels": 22108500,
+    "upstream_bytes": 26552375,
+    "candidate_bytes": 23925543,
+    "upstream_bpp": 9.608024,
+    "candidate_bpp": 8.6575,
+    "delta_bytes": -2626832,
+    "delta_pct": -9.893,
+    "strict_smaller": 4,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8game02",
+     "save_pct": 9.4029
+    },
+    "best_win": {
+     "id": "r8game01",
+     "save_pct": 11.4721
+    }
+   },
+   {
+    "category": "game",
+    "group": "game1",
+    "streams": 4,
+    "pixels": 21542400,
+    "upstream_bytes": 24427392,
+    "candidate_bytes": 20513736,
+    "upstream_bpp": 9.071373,
+    "candidate_bpp": 7.617995,
+    "delta_bytes": -3913656,
+    "delta_pct": -16.0216,
+    "strict_smaller": 4,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8game05",
+     "save_pct": 11.1545
+    },
+    "best_win": {
+     "id": "r8game06",
+     "save_pct": 20.7189
+    }
+   },
+   {
+    "category": "game",
+    "group": "game2",
+    "streams": 4,
+    "pixels": 24010776,
+    "upstream_bytes": 22051609,
+    "candidate_bytes": 19243481,
+    "upstream_bpp": 7.347237,
+    "candidate_bpp": 6.411615,
+    "delta_bytes": -2808128,
+    "delta_pct": -12.7343,
+    "strict_smaller": 4,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8game08",
+     "save_pct": 10.488
+    },
+    "best_win": {
+     "id": "r8game09",
+     "save_pct": 14.2127
+    }
+   },
+   {
+    "category": "game",
+    "group": "game3",
+    "streams": 4,
+    "pixels": 33177600,
+    "upstream_bytes": 42619851,
+    "candidate_bytes": 40476915,
+    "upstream_bpp": 10.276777,
+    "candidate_bpp": 9.760059,
+    "delta_bytes": -2142936,
+    "delta_pct": -5.028,
+    "strict_smaller": 4,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8game14",
+     "save_pct": 4.6175
+    },
+    "best_win": {
+     "id": "r8game12",
+     "save_pct": 5.3316
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_camroll8",
+    "streams": 2,
+    "pixels": 29748736,
+    "upstream_bytes": 32183414,
+    "candidate_bytes": 25315908,
+    "upstream_bpp": 8.654731,
+    "candidate_bpp": 6.807928,
+    "delta_bytes": -6867506,
+    "delta_pct": -21.3386,
+    "strict_smaller": 2,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo22",
+     "save_pct": 19.844
+    },
+    "best_win": {
+     "id": "r8photo23",
+     "save_pct": 28.0782
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_g2010",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 20958687,
+    "candidate_bytes": 17364528,
+    "upstream_bpp": 16.798989,
+    "candidate_bpp": 13.918167,
+    "delta_bytes": -3594159,
+    "delta_pct": -17.1488,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo01",
+     "save_pct": 17.1488
+    },
+    "best_win": {
+     "id": "r8photo01",
+     "save_pct": 17.1488
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_g2011",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 13971354,
+    "candidate_bytes": 11674020,
+    "upstream_bpp": 11.198441,
+    "candidate_bpp": 9.357062,
+    "delta_bytes": -2297334,
+    "delta_pct": -16.4432,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo06",
+     "save_pct": 16.4432
+    },
+    "best_win": {
+     "id": "r8photo06",
+     "save_pct": 16.4432
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_g2013",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 15541582,
+    "candidate_bytes": 12893807,
+    "upstream_bpp": 12.457024,
+    "candidate_bpp": 10.334756,
+    "delta_bytes": -2647775,
+    "delta_pct": -17.0367,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo02",
+     "save_pct": 17.0367
+    },
+    "best_win": {
+     "id": "r8photo02",
+     "save_pct": 17.0367
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_g2014a",
+    "streams": 1,
+    "pixels": 786432,
+    "upstream_bytes": 1595190,
+    "candidate_bytes": 1361107,
+    "upstream_bpp": 16.227112,
+    "candidate_bpp": 13.845896,
+    "delta_bytes": -234083,
+    "delta_pct": -14.6743,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo03",
+     "save_pct": 14.6743
+    },
+    "best_win": {
+     "id": "r8photo03",
+     "save_pct": 14.6743
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_g2014b",
+    "streams": 1,
+    "pixels": 786432,
+    "upstream_bytes": 1463297,
+    "candidate_bytes": 1154798,
+    "upstream_bpp": 14.885427,
+    "candidate_bpp": 11.747213,
+    "delta_bytes": -308499,
+    "delta_pct": -21.0825,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo04",
+     "save_pct": 21.0825
+    },
+    "best_win": {
+     "id": "r8photo04",
+     "save_pct": 21.0825
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_g2016",
+    "streams": 1,
+    "pixels": 5904384,
+    "upstream_bytes": 9926955,
+    "candidate_bytes": 8224607,
+    "upstream_bpp": 13.450284,
+    "candidate_bpp": 11.143729,
+    "delta_bytes": -1702348,
+    "delta_pct": -17.1487,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo05",
+     "save_pct": 17.1487
+    },
+    "best_win": {
+     "id": "r8photo05",
+     "save_pct": 17.1487
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_gamp",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 17887428,
+    "candidate_bytes": 14779866,
+    "upstream_bpp": 14.337286,
+    "candidate_bpp": 11.846486,
+    "delta_bytes": -3107562,
+    "delta_pct": -17.3729,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo10",
+     "save_pct": 17.3729
+    },
+    "best_win": {
+     "id": "r8photo10",
+     "save_pct": 17.3729
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_gcats",
+    "streams": 1,
+    "pixels": 4223120,
+    "upstream_bytes": 5938846,
+    "candidate_bytes": 4606371,
+    "upstream_bpp": 11.250158,
+    "candidate_bpp": 8.726005,
+    "delta_bytes": -1332475,
+    "delta_pct": -22.4366,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo11",
+     "save_pct": 22.4366
+    },
+    "best_win": {
+     "id": "r8photo11",
+     "save_pct": 22.4366
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_gclass",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 13812178,
+    "candidate_bytes": 11333370,
+    "upstream_bpp": 11.070857,
+    "candidate_bpp": 9.084021,
+    "delta_bytes": -2478808,
+    "delta_pct": -17.9465,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo07",
+     "save_pct": 17.9465
+    },
+    "best_win": {
+     "id": "r8photo07",
+     "save_pct": 17.9465
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_gtonghai",
+    "streams": 1,
+    "pixels": 1310720,
+    "upstream_bytes": 3439717,
+    "candidate_bytes": 2759839,
+    "upstream_bpp": 20.994366,
+    "candidate_bpp": 16.84472,
+    "delta_bytes": -679878,
+    "delta_pct": -19.7655,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo08",
+     "save_pct": 19.7655
+    },
+    "best_win": {
+     "id": "r8photo08",
+     "save_pct": 19.7655
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_gxilongtan",
+    "streams": 1,
+    "pixels": 1310720,
+    "upstream_bytes": 2267485,
+    "candidate_bytes": 1910792,
+    "upstream_bpp": 13.83963,
+    "candidate_bpp": 11.662549,
+    "delta_bytes": -356693,
+    "delta_pct": -15.7308,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo09",
+     "save_pct": 15.7308
+    },
+    "best_win": {
+     "id": "r8photo09",
+     "save_pct": 15.7308
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_newA",
+    "streams": 1,
+    "pixels": 10656000,
+    "upstream_bytes": 16953115,
+    "candidate_bytes": 14157737,
+    "upstream_bpp": 12.727564,
+    "candidate_bpp": 10.628932,
+    "delta_bytes": -2795378,
+    "delta_pct": -16.4889,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo12",
+     "save_pct": 16.4889
+    },
+    "best_win": {
+     "id": "r8photo12",
+     "save_pct": 16.4889
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_newB",
+    "streams": 1,
+    "pixels": 9717760,
+    "upstream_bytes": 14116961,
+    "candidate_bytes": 11105676,
+    "upstream_bpp": 11.621576,
+    "candidate_bpp": 9.142581,
+    "delta_bytes": -3011285,
+    "delta_pct": -21.331,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo13",
+     "save_pct": 21.331
+    },
+    "best_win": {
+     "id": "r8photo13",
+     "save_pct": 21.331
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_newC",
+    "streams": 1,
+    "pixels": 4096000,
+    "upstream_bytes": 6147293,
+    "candidate_bytes": 5177623,
+    "upstream_bpp": 12.006432,
+    "candidate_bpp": 10.112545,
+    "delta_bytes": -969670,
+    "delta_pct": -15.7739,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo14",
+     "save_pct": 15.7739
+    },
+    "best_win": {
+     "id": "r8photo14",
+     "save_pct": 15.7739
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_newD",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 14386614,
+    "candidate_bytes": 11622035,
+    "upstream_bpp": 11.531284,
+    "candidate_bpp": 9.315394,
+    "delta_bytes": -2764579,
+    "delta_pct": -19.2163,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo15",
+     "save_pct": 19.2163
+    },
+    "best_win": {
+     "id": "r8photo15",
+     "save_pct": 19.2163
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_newE",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 19183295,
+    "candidate_bytes": 15784091,
+    "upstream_bpp": 15.375961,
+    "candidate_bpp": 12.651402,
+    "delta_bytes": -3399204,
+    "delta_pct": -17.7196,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo16",
+     "save_pct": 17.7196
+    },
+    "best_win": {
+     "id": "r8photo16",
+     "save_pct": 17.7196
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_newF",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 13883135,
+    "candidate_bytes": 11363612,
+    "upstream_bpp": 11.127731,
+    "candidate_bpp": 9.108261,
+    "delta_bytes": -2519523,
+    "delta_pct": -18.1481,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo17",
+     "save_pct": 18.1481
+    },
+    "best_win": {
+     "id": "r8photo17",
+     "save_pct": 18.1481
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_root",
+    "streams": 1,
+    "pixels": 7786038,
+    "upstream_bytes": 10504981,
+    "candidate_bytes": 7473651,
+    "upstream_bpp": 10.79366,
+    "candidate_bpp": 7.679029,
+    "delta_bytes": -3031330,
+    "delta_pct": -28.8561,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo00",
+     "save_pct": 28.8561
+    },
+    "best_win": {
+     "id": "r8photo00",
+     "save_pct": 28.8561
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_selfie8",
+    "streams": 4,
+    "pixels": 33584640,
+    "upstream_bytes": 46181316,
+    "candidate_bytes": 36967606,
+    "upstream_bpp": 11.00058,
+    "candidate_bpp": 8.805836,
+    "delta_bytes": -9213710,
+    "delta_pct": -19.9512,
+    "strict_smaller": 4,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo19",
+     "save_pct": 19.5414
+    },
+    "best_win": {
+     "id": "r8photo21",
+     "save_pct": 21.5275
+    }
+   },
+   {
+    "category": "screen",
+    "group": "screen_desktop4k8",
+    "streams": 8,
+    "pixels": 73728000,
+    "upstream_bytes": 21387193,
+    "candidate_bytes": 17397256,
+    "upstream_bpp": 2.320659,
+    "candidate_bpp": 1.887723,
+    "delta_bytes": -3989937,
+    "delta_pct": -18.6557,
+    "strict_smaller": 8,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8screen10",
+     "save_pct": 16.362
+    },
+    "best_win": {
+     "id": "r8screen08",
+     "save_pct": 22.4148
+    }
+   },
+   {
+    "category": "screen",
+    "group": "screen_snip8",
+    "streams": 8,
+    "pixels": 18423750,
+    "upstream_bytes": 24252753,
+    "candidate_bytes": 21740118,
+    "upstream_bpp": 10.531082,
+    "candidate_bpp": 9.44004,
+    "delta_bytes": -2512635,
+    "delta_pct": -10.3602,
+    "strict_smaller": 8,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8screen02",
+     "save_pct": 7.3973
+    },
+    "best_win": {
+     "id": "r8screen03",
+     "save_pct": 18.8087
+    }
+   },
+   {
+    "category": "window",
+    "group": "window_cua_r8",
+    "streams": 3,
+    "pixels": 4352950,
+    "upstream_bytes": 3654839,
+    "candidate_bytes": 2796023,
+    "upstream_bpp": 6.716988,
+    "candidate_bpp": 5.138626,
+    "delta_bytes": -858816,
+    "delta_pct": -23.4981,
+    "strict_smaller": 3,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8win00",
+     "save_pct": 11.3161
+    },
+    "best_win": {
+     "id": "r8win01",
+     "save_pct": 38.3021
+    }
+   }
+  ]
+ },
+ "i420": {
+  "candidate": "up",
+  "all": {
+   "streams": 59,
+   "pixels": 387102382,
+   "upstream_bytes": 217455550,
+   "candidate_bytes": 176862032,
+   "upstream_bpp": 4.494016,
+   "candidate_bpp": 3.655096,
+   "delta_bytes": -40593518,
+   "delta_pct": -18.6675,
+   "strict_smaller": 59,
+   "equal": 0,
+   "strict_larger": 0,
+   "worst_win": {
+    "id": "r8screen11",
+    "save_pct": 4.4166
+   },
+   "best_win": {
+    "id": "r8photo23",
+    "save_pct": 35.2662
+   }
+  },
+  "by_category": [
+   {
+    "category": "game",
+    "streams": 16,
+    "pixels": 100839276,
+    "upstream_bytes": 53153435,
+    "candidate_bytes": 39166352,
+    "upstream_bpp": 4.216884,
+    "candidate_bpp": 3.10723,
+    "delta_bytes": -13987083,
+    "delta_pct": -26.3145,
+    "strict_smaller": 16,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8game00",
+     "save_pct": 15.9115
+    },
+    "best_win": {
+     "id": "r8game09",
+     "save_pct": 33.1648
+    }
+   },
+   {
+    "category": "photo",
+    "streams": 24,
+    "pixels": 189758406,
+    "upstream_bytes": 135186891,
+    "candidate_bytes": 113374429,
+    "upstream_bpp": 5.699327,
+    "candidate_bpp": 4.779738,
+    "delta_bytes": -21812462,
+    "delta_pct": -16.135,
+    "strict_smaller": 24,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo14",
+     "save_pct": 8.0136
+    },
+    "best_win": {
+     "id": "r8photo23",
+     "save_pct": 35.2662
+    }
+   },
+   {
+    "category": "screen",
+    "streams": 16,
+    "pixels": 92151750,
+    "upstream_bytes": 27165178,
+    "candidate_bytes": 22756718,
+    "upstream_bpp": 2.358299,
+    "candidate_bpp": 1.975586,
+    "delta_bytes": -4408460,
+    "delta_pct": -16.2283,
+    "strict_smaller": 16,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8screen11",
+     "save_pct": 4.4166
+    },
+    "best_win": {
+     "id": "r8screen03",
+     "save_pct": 35.0483
+    }
+   },
+   {
+    "category": "window",
+    "streams": 3,
+    "pixels": 4352950,
+    "upstream_bytes": 1950046,
+    "candidate_bytes": 1564533,
+    "upstream_bpp": 3.583861,
+    "candidate_bpp": 2.875352,
+    "delta_bytes": -385513,
+    "delta_pct": -19.7694,
+    "strict_smaller": 3,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8win00",
+     "save_pct": 12.1704
+    },
+    "best_win": {
+     "id": "r8win01",
+     "save_pct": 23.0876
+    }
+   }
+  ],
+  "by_group": [
+   {
+    "category": "game",
+    "group": "game0",
+    "streams": 4,
+    "pixels": 22108500,
+    "upstream_bytes": 12264383,
+    "candidate_bytes": 9333269,
+    "upstream_bpp": 4.437889,
+    "candidate_bpp": 3.37726,
+    "delta_bytes": -2931114,
+    "delta_pct": -23.8994,
+    "strict_smaller": 4,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8game00",
+     "save_pct": 15.9115
+    },
+    "best_win": {
+     "id": "r8game02",
+     "save_pct": 31.2077
+    }
+   },
+   {
+    "category": "game",
+    "group": "game1",
+    "streams": 4,
+    "pixels": 21542400,
+    "upstream_bytes": 11447163,
+    "candidate_bytes": 8794169,
+    "upstream_bpp": 4.251026,
+    "candidate_bpp": 3.265808,
+    "delta_bytes": -2652994,
+    "delta_pct": -23.176,
+    "strict_smaller": 4,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8game05",
+     "save_pct": 21.4554
+    },
+    "best_win": {
+     "id": "r8game04",
+     "save_pct": 24.0065
+    }
+   },
+   {
+    "category": "game",
+    "group": "game2",
+    "streams": 4,
+    "pixels": 24010776,
+    "upstream_bytes": 10689199,
+    "candidate_bytes": 7750124,
+    "upstream_bpp": 3.561467,
+    "candidate_bpp": 2.582215,
+    "delta_bytes": -2939075,
+    "delta_pct": -27.4957,
+    "strict_smaller": 4,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8game08",
+     "save_pct": 24.8035
+    },
+    "best_win": {
+     "id": "r8game09",
+     "save_pct": 33.1648
+    }
+   },
+   {
+    "category": "game",
+    "group": "game3",
+    "streams": 4,
+    "pixels": 33177600,
+    "upstream_bytes": 18752690,
+    "candidate_bytes": 13288790,
+    "upstream_bpp": 4.521771,
+    "candidate_bpp": 3.20428,
+    "delta_bytes": -5463900,
+    "delta_pct": -29.1366,
+    "strict_smaller": 4,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8game14",
+     "save_pct": 28.2692
+    },
+    "best_win": {
+     "id": "r8game15",
+     "save_pct": 29.9422
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_camroll8",
+    "streams": 2,
+    "pixels": 29748736,
+    "upstream_bytes": 17761078,
+    "candidate_bytes": 14147119,
+    "upstream_bpp": 4.776291,
+    "candidate_bpp": 3.804429,
+    "delta_bytes": -3613959,
+    "delta_pct": -20.3476,
+    "strict_smaller": 2,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo22",
+     "save_pct": 16.6212
+    },
+    "best_win": {
+     "id": "r8photo23",
+     "save_pct": 35.2662
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_g2010",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 9847991,
+    "candidate_bytes": 8349636,
+    "upstream_bpp": 7.893447,
+    "candidate_bpp": 6.692473,
+    "delta_bytes": -1498355,
+    "delta_pct": -15.2148,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo01",
+     "save_pct": 15.2148
+    },
+    "best_win": {
+     "id": "r8photo01",
+     "save_pct": 15.2148
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_g2011",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 6333116,
+    "candidate_bytes": 5496386,
+    "upstream_bpp": 5.076174,
+    "candidate_bpp": 4.405511,
+    "delta_bytes": -836730,
+    "delta_pct": -13.212,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo06",
+     "save_pct": 13.212
+    },
+    "best_win": {
+     "id": "r8photo06",
+     "save_pct": 13.212
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_g2013",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 7518729,
+    "candidate_bytes": 6299051,
+    "upstream_bpp": 6.026477,
+    "candidate_bpp": 5.04887,
+    "delta_bytes": -1219678,
+    "delta_pct": -16.2219,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo02",
+     "save_pct": 16.2219
+    },
+    "best_win": {
+     "id": "r8photo02",
+     "save_pct": 16.2219
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_g2014a",
+    "streams": 1,
+    "pixels": 786432,
+    "upstream_bytes": 734925,
+    "candidate_bytes": 652308,
+    "upstream_bpp": 7.476044,
+    "candidate_bpp": 6.63562,
+    "delta_bytes": -82617,
+    "delta_pct": -11.2416,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo03",
+     "save_pct": 11.2416
+    },
+    "best_win": {
+     "id": "r8photo03",
+     "save_pct": 11.2416
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_g2014b",
+    "streams": 1,
+    "pixels": 786432,
+    "upstream_bytes": 606690,
+    "candidate_bytes": 523877,
+    "upstream_bpp": 6.17157,
+    "candidate_bpp": 5.329152,
+    "delta_bytes": -82813,
+    "delta_pct": -13.65,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo04",
+     "save_pct": 13.65
+    },
+    "best_win": {
+     "id": "r8photo04",
+     "save_pct": 13.65
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_g2016",
+    "streams": 1,
+    "pixels": 5904384,
+    "upstream_bytes": 4278367,
+    "candidate_bytes": 3633736,
+    "upstream_bpp": 5.796868,
+    "candidate_bpp": 4.923441,
+    "delta_bytes": -644631,
+    "delta_pct": -15.0672,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo05",
+     "save_pct": 15.0672
+    },
+    "best_win": {
+     "id": "r8photo05",
+     "save_pct": 15.0672
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_gamp",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 8542304,
+    "candidate_bytes": 7249913,
+    "upstream_bpp": 6.846902,
+    "candidate_bpp": 5.811013,
+    "delta_bytes": -1292391,
+    "delta_pct": -15.1293,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo10",
+     "save_pct": 15.1293
+    },
+    "best_win": {
+     "id": "r8photo10",
+     "save_pct": 15.1293
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_gcats",
+    "streams": 1,
+    "pixels": 4223120,
+    "upstream_bytes": 2990204,
+    "candidate_bytes": 2624530,
+    "upstream_bpp": 5.664445,
+    "candidate_bpp": 4.971737,
+    "delta_bytes": -365674,
+    "delta_pct": -12.2291,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo11",
+     "save_pct": 12.2291
+    },
+    "best_win": {
+     "id": "r8photo11",
+     "save_pct": 12.2291
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_gclass",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 6229773,
+    "candidate_bytes": 5325792,
+    "upstream_bpp": 4.993342,
+    "candidate_bpp": 4.268775,
+    "delta_bytes": -903981,
+    "delta_pct": -14.5107,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo07",
+     "save_pct": 14.5107
+    },
+    "best_win": {
+     "id": "r8photo07",
+     "save_pct": 14.5107
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_gtonghai",
+    "streams": 1,
+    "pixels": 1310720,
+    "upstream_bytes": 1393843,
+    "candidate_bytes": 1208058,
+    "upstream_bpp": 8.507343,
+    "candidate_bpp": 7.373401,
+    "delta_bytes": -185785,
+    "delta_pct": -13.329,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo08",
+     "save_pct": 13.329
+    },
+    "best_win": {
+     "id": "r8photo08",
+     "save_pct": 13.329
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_gxilongtan",
+    "streams": 1,
+    "pixels": 1310720,
+    "upstream_bytes": 937164,
+    "candidate_bytes": 830683,
+    "upstream_bpp": 5.719995,
+    "candidate_bpp": 5.070087,
+    "delta_bytes": -106481,
+    "delta_pct": -11.362,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo09",
+     "save_pct": 11.362
+    },
+    "best_win": {
+     "id": "r8photo09",
+     "save_pct": 11.362
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_newA",
+    "streams": 1,
+    "pixels": 10656000,
+    "upstream_bytes": 7397617,
+    "candidate_bytes": 6458597,
+    "upstream_bpp": 5.553767,
+    "candidate_bpp": 4.848797,
+    "delta_bytes": -939020,
+    "delta_pct": -12.6935,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo12",
+     "save_pct": 12.6935
+    },
+    "best_win": {
+     "id": "r8photo12",
+     "save_pct": 12.6935
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_newB",
+    "streams": 1,
+    "pixels": 9717760,
+    "upstream_bytes": 6574789,
+    "candidate_bytes": 5529488,
+    "upstream_bpp": 5.412596,
+    "candidate_bpp": 4.552068,
+    "delta_bytes": -1045301,
+    "delta_pct": -15.8986,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo13",
+     "save_pct": 15.8986
+    },
+    "best_win": {
+     "id": "r8photo13",
+     "save_pct": 15.8986
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_newC",
+    "streams": 1,
+    "pixels": 4096000,
+    "upstream_bytes": 2524252,
+    "candidate_bytes": 2321969,
+    "upstream_bpp": 4.93018,
+    "candidate_bpp": 4.535096,
+    "delta_bytes": -202283,
+    "delta_pct": -8.0136,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo14",
+     "save_pct": 8.0136
+    },
+    "best_win": {
+     "id": "r8photo14",
+     "save_pct": 8.0136
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_newD",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 6483336,
+    "candidate_bytes": 5656985,
+    "upstream_bpp": 5.19658,
+    "candidate_bpp": 4.534236,
+    "delta_bytes": -826351,
+    "delta_pct": -12.7458,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo15",
+     "save_pct": 12.7458
+    },
+    "best_win": {
+     "id": "r8photo15",
+     "save_pct": 12.7458
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_newE",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 9120434,
+    "candidate_bytes": 7722928,
+    "upstream_bpp": 7.310289,
+    "candidate_bpp": 6.190148,
+    "delta_bytes": -1397506,
+    "delta_pct": -15.3228,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo16",
+     "save_pct": 15.3228
+    },
+    "best_win": {
+     "id": "r8photo16",
+     "save_pct": 15.3228
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_newF",
+    "streams": 1,
+    "pixels": 9980928,
+    "upstream_bytes": 6163933,
+    "candidate_bytes": 4974761,
+    "upstream_bpp": 4.940569,
+    "candidate_bpp": 3.987414,
+    "delta_bytes": -1189172,
+    "delta_pct": -19.2924,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo17",
+     "save_pct": 19.2924
+    },
+    "best_win": {
+     "id": "r8photo17",
+     "save_pct": 19.2924
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_root",
+    "streams": 1,
+    "pixels": 7786038,
+    "upstream_bytes": 4990568,
+    "candidate_bytes": 3920452,
+    "upstream_bpp": 5.12771,
+    "candidate_bpp": 4.028187,
+    "delta_bytes": -1070116,
+    "delta_pct": -21.4428,
+    "strict_smaller": 1,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo00",
+     "save_pct": 21.4428
+    },
+    "best_win": {
+     "id": "r8photo00",
+     "save_pct": 21.4428
+    }
+   },
+   {
+    "category": "photo",
+    "group": "photo_selfie8",
+    "streams": 4,
+    "pixels": 33584640,
+    "upstream_bytes": 24757778,
+    "candidate_bytes": 20448160,
+    "upstream_bpp": 5.897405,
+    "candidate_bpp": 4.870836,
+    "delta_bytes": -4309618,
+    "delta_pct": -17.4071,
+    "strict_smaller": 4,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8photo18",
+     "save_pct": 14.2549
+    },
+    "best_win": {
+     "id": "r8photo20",
+     "save_pct": 18.3747
+    }
+   },
+   {
+    "category": "screen",
+    "group": "screen_desktop4k8",
+    "streams": 8,
+    "pixels": 73728000,
+    "upstream_bytes": 15452977,
+    "candidate_bytes": 13211066,
+    "upstream_bpp": 1.676755,
+    "candidate_bpp": 1.433492,
+    "delta_bytes": -2241911,
+    "delta_pct": -14.508,
+    "strict_smaller": 8,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8screen11",
+     "save_pct": 4.4166
+    },
+    "best_win": {
+     "id": "r8screen14",
+     "save_pct": 23.2706
+    }
+   },
+   {
+    "category": "screen",
+    "group": "screen_snip8",
+    "streams": 8,
+    "pixels": 18423750,
+    "upstream_bytes": 11712201,
+    "candidate_bytes": 9545652,
+    "upstream_bpp": 5.085697,
+    "candidate_bpp": 4.144933,
+    "delta_bytes": -2166549,
+    "delta_pct": -18.4982,
+    "strict_smaller": 8,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8screen04",
+     "save_pct": 13.1823
+    },
+    "best_win": {
+     "id": "r8screen03",
+     "save_pct": 35.0483
+    }
+   },
+   {
+    "category": "window",
+    "group": "window_cua_r8",
+    "streams": 3,
+    "pixels": 4352950,
+    "upstream_bytes": 1950046,
+    "candidate_bytes": 1564533,
+    "upstream_bpp": 3.583861,
+    "candidate_bpp": 2.875352,
+    "delta_bytes": -385513,
+    "delta_pct": -19.7694,
+    "strict_smaller": 3,
+    "equal": 0,
+    "strict_larger": 0,
+    "worst_win": {
+     "id": "r8win00",
+     "save_pct": 12.1704
+    },
+    "best_win": {
+     "id": "r8win01",
+     "save_pct": 23.0876
+    }
+   }
+  ]
+ },
+ "upstream_baseline_by_layout": {
+  "rgb24": {
+   "streams": 59,
+   "pixels": 387102382,
+   "bytes": 445288855,
+   "bpp": 9.202503
+  },
+  "i420": {
+   "streams": 59,
+   "pixels": 387102382,
+   "bytes": 217455550,
+   "bpp": 4.494016
+  },
+  "nv12": {
+   "streams": 16,
+   "pixels": 100839276,
+   "bytes": 53153435,
+   "bpp": 4.216884
+  }
+ }
+}

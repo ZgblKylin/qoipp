@@ -1,0 +1,163 @@
+{
+ "rgb": {
+  "user_rows": 105,
+  "user_unique": 105,
+  "expected_ids": 105,
+  "missing_in_user": [],
+  "extra_in_user": [],
+  "mismatches_maskUp": [],
+  "mismatches_ref_qoi": [],
+  "mismatches_userref_vs_rate8": [],
+  "wins": 105,
+  "ties": 0,
+  "loses": 0,
+  "loser_ids": [],
+  "total_ref": 654652821,
+  "total_est": 556877414,
+  "total_user_maskUp": 556877414,
+  "total_ratio": -0.14935459508239102,
+  "total_delta": -97775407,
+  "per_group": {
+   "win": {
+    "n": 16,
+    "wins": 16,
+    "ref": 12427715,
+    "est": 9689719,
+    "ratio": -0.2203137101228987
+   },
+   "game": {
+    "n": 16,
+    "wins": 16,
+    "ref": 100043474,
+    "est": 90278600,
+    "ratio": -0.09760630663425385
+   },
+   "photo": {
+    "n": 16,
+    "wins": 16,
+    "ref": 162549034,
+    "est": 134482650,
+    "ratio": -0.17266410823456513
+   },
+   "hwin": {
+    "n": 1,
+    "wins": 1,
+    "ref": 1571764,
+    "est": 1212634,
+    "ratio": -0.22848850081818894
+   },
+   "hscreen": {
+    "n": 16,
+    "wins": 16,
+    "ref": 46167344,
+    "est": 38493562,
+    "ratio": -0.16621666604862517
+   },
+   "hgame": {
+    "n": 16,
+    "wins": 16,
+    "ref": 98481650,
+    "est": 89694311,
+    "ratio": -0.08922818616463069
+   },
+   "hphoto": {
+    "n": 24,
+    "wins": 24,
+    "ref": 233411840,
+    "est": 193025938,
+    "ratio": -0.1730242219075091
+   }
+  }
+ },
+ "i420": {
+  "user_rows": 175,
+  "user_unique": 175,
+  "expected_ids": 175,
+  "missing_in_user": [],
+  "extra_in_user": [],
+  "mismatches_up": [],
+  "mismatches_other_cols": {
+   "gh16": [],
+   "run": [],
+   "copy": [],
+   "spanBits": [],
+   "span": []
+  },
+  "mismatches_userref_vs_rate8": [],
+  "wins": 169,
+  "ties": 0,
+  "loses": 6,
+  "loser_ids": [
+   "win07",
+   "win08",
+   "win09",
+   "win10",
+   "win12",
+   "hphoto01"
+  ],
+  "total_ref": 527679088,
+  "total_est": 419488078,
+  "total_user_up": 419488078,
+  "total_ratio": -0.2050318317712071,
+  "total_delta": -108191010,
+  "per_group": {
+   "auto": {
+    "n": 70,
+    "wins": 70,
+    "ref": 219899374,
+    "est": 169020405,
+    "ratio": -0.23137386921347036
+   },
+   "win": {
+    "n": 16,
+    "wins": 11,
+    "ref": 6711626,
+    "est": 5463664,
+    "ratio": -0.18594033696156487
+   },
+   "game": {
+    "n": 16,
+    "wins": 16,
+    "ref": 46265885,
+    "est": 34664331,
+    "ratio": -0.2507582855056161
+   },
+   "photo": {
+    "n": 16,
+    "wins": 16,
+    "ref": 75234192,
+    "est": 63984318,
+    "ratio": -0.14953139923400782
+   },
+   "hwin": {
+    "n": 1,
+    "wins": 1,
+    "ref": 779644,
+    "est": 597380,
+    "ratio": -0.23377849377408155
+   },
+   "hscreen": {
+    "n": 16,
+    "wins": 16,
+    "ref": 26568310,
+    "est": 21340452,
+    "ratio": -0.1967704381648664
+   },
+   "hgame": {
+    "n": 16,
+    "wins": 16,
+    "ref": 45293072,
+    "est": 33694267,
+    "ratio": -0.2560834248557925
+   },
+   "hphoto": {
+    "n": 24,
+    "wins": 23,
+    "ref": 106926985,
+    "est": 90723261,
+    "ratio": -0.15154008129940255
+   }
+  }
+ },
+ "notes": []
+}

@@ -1,0 +1,12 @@
+{
+  "expected_streams": 59,
+  "rows": 59,
+  "maskup_equal": 59,
+  "bits_equal": 59,
+  "win_vs_ref": 59,
+  "roundtrip_exact": 59,
+  "stats_match": 59,
+  "mode_bits_match": 59,
+  "stream_sha256_count": 59,
+  "failures": []
+}
