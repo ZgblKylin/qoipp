@@ -1,0 +1,6 @@
+[matrix] enc_cases=300 rgba_rt=150 yuva_rt=150 mode_mismatch=0
+[errors] checks=42 failures=0
+[truncation] checks=1539 failures=0
+
+===== alpha9_test summary =====
+checks=4881 failures=0

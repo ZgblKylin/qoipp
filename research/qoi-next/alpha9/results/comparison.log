@@ -1,0 +1,10 @@
+[compare] 5/45 real_icon_tinytile rgba=22925/39387 qoi=39387 WIN | yuva=26588 qoy4=23336 LOSE
+[compare] 10/45 syn_alpha_ramp rgba=521452/891522 qoi=891522 WIN | yuva=173419 qoy4=329364 WIN
+[compare] 15/45 syn_flat_semitransparent rgba=359/1085 qoi=1085 WIN | yuva=181 qoy4=34 LOSE
+[compare] 20/45 r9a01 rgba=3547808/4448813 qoi=4448813 WIN | yuva=1644726 qoy4=1931666 WIN
+[compare] 25/45 r9a06 rgba=710/735 qoi=735 WIN | yuva=1443 qoy4=655 LOSE
+[compare] 30/45 r9a11 rgba=717/805 qoi=805 WIN | yuva=1209 qoy4=798 LOSE
+[compare] 35/45 r9a16 rgba=2528/2663 qoi=2663 WIN | yuva=4665 qoy4=4023 LOSE
+[compare] 40/45 r9a21 rgba=1468375/1938922 qoi=1938922 WIN | yuva=724925 qoy4=1020501 WIN
+[compare] 45/45 r9a26 rgba=345988/424741 qoi=424741 WIN | yuva=268101 qoy4=436924 WIN
+[compare] wrote /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/alpha9/results/comparison.csv rows=45 failures=0

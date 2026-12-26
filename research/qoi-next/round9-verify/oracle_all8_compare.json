@@ -1,0 +1,45 @@
+{
+ "all8_vs_codec_matrix_expected": {
+  "base": {
+   "rows": 306,
+   "expected_bytes_mismatch": 0,
+   "payload_bits_mismatch": 0
+  },
+  "tail": {
+   "rows": 306,
+   "expected_bytes_mismatch": 0,
+   "payload_bits_mismatch": 0
+  },
+  "tagOnly": {
+   "rows": 306,
+   "expected_bytes_mismatch": 0,
+   "payload_bits_mismatch": 0
+  },
+  "tailTag": {
+   "rows": 306,
+   "expected_bytes_mismatch": 0,
+   "payload_bits_mismatch": 0
+  },
+  "rowOnly": {
+   "rows": 306,
+   "expected_bytes_mismatch": 0,
+   "payload_bits_mismatch": 0
+  },
+  "tailRow": {
+   "rows": 306,
+   "expected_bytes_mismatch": 0,
+   "payload_bits_mismatch": 0
+  },
+  "tagRow": {
+   "rows": 306,
+   "expected_bytes_mismatch": 0,
+   "payload_bits_mismatch": 0
+  },
+  "tailTagRow": {
+   "rows": 306,
+   "expected_bytes_mismatch": 0,
+   "payload_bits_mismatch": 0
+  }
+ },
+ "total_mismatches": 0
+}

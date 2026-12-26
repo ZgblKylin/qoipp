@@ -1,0 +1,30 @@
+{
+ "schema": "qoi-next-round9-newdata-alpha9-actual-reconcile-v1",
+ "alpha9_source": "research/qoi-next/alpha9/results/comparison.csv",
+ "round9_rows": 27,
+ "upstream_bytes_and_sha_match": true,
+ "bad": [],
+ "rgba32_candidate_bytes": 18548666,
+ "rgba32_qoi_bytes": 25548046,
+ "rgba32_wins": 23,
+ "rgba32_losses": 4,
+ "yuva420p_candidate_bytes": 9244546,
+ "yuva420p_qoy4_bytes": 11618036,
+ "yuva420p_wins": 10,
+ "yuva420p_losses": 17,
+ "roundtrip_counts": {
+  "rgba32": {
+   "exact": 27
+  },
+  "yuva": {
+   "exact": 27
+  },
+  "qoi": {
+   "exact": 27
+  },
+  "qoy4": {
+   "exact": 27
+  }
+ },
+ "errors_nonempty": []
+}

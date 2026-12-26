@@ -1,0 +1,43 @@
+codec,op,width,height,pixels,raw_bytes,stream_bytes,alloc_count,alloc_bytes,peak_live_bytes,live_allocs_end,time_ms,note
+yuv8,encode,64,15625,1000000,1500032,1055021,3,65664,65688,0,52.451,PayloadWriter 64KiB + prevRow(w)+curRow(w)
+yuv8,decode,64,15625,1000000,1500032,1055021,2,128,144,0,29.9674,prevRow(w)+curRow(w); output preallocated caller buffer
+yuv9,encode,64,15625,1000000,1500032,1056920,3,65664,65688,0,52.7084,same 64KiB+2*w row workspace (flags=7)
+yuv9,decode,64,15625,1000000,1500032,1056920,2,128,144,0,33.5321,same 2*w rows (flags=7)
+rgb8,encode,64,15625,1000000,3000000,2381543,0,0,0,0,34.6677,fixed 53776B Encoder; COPY_UP enabled
+rgb8,decode,64,15625,1000000,3000000,2381543,0,0,0,0,38.0934,caller raw output (3wh) + 49152B stack history; no heap
+yuv8,encode,640,1562,999680,1499520,1190466,3,66816,66840,0,42.7319,PayloadWriter 64KiB + prevRow(w)+curRow(w)
+yuv8,decode,640,1562,999680,1499520,1190466,2,1280,1296,0,24.019,prevRow(w)+curRow(w); output preallocated caller buffer
+yuv9,encode,640,1562,999680,1499520,1192681,3,66816,66840,0,38.6888,same 64KiB+2*w row workspace (flags=7)
+yuv9,decode,640,1562,999680,1499520,1192681,2,1280,1296,0,24.3426,same 2*w rows (flags=7)
+rgb8,encode,640,1562,999680,2999040,2305399,0,0,0,0,34.0605,fixed 53776B Encoder; COPY_UP enabled
+rgb8,decode,640,1562,999680,2999040,2305399,0,0,0,0,34.6031,caller raw output (3wh) + 49152B stack history; no heap
+yuv8,encode,1920,520,998400,1497600,1171710,3,69376,69400,0,48.8637,PayloadWriter 64KiB + prevRow(w)+curRow(w)
+yuv8,decode,1920,520,998400,1497600,1171710,2,3840,3856,0,35.7984,prevRow(w)+curRow(w); output preallocated caller buffer
+yuv9,encode,1920,520,998400,1497600,1176857,3,69376,69400,0,45.1254,same 64KiB+2*w row workspace (flags=7)
+yuv9,decode,1920,520,998400,1497600,1176857,2,3840,3856,0,25.8713,same 2*w rows (flags=7)
+rgb8,encode,1920,520,998400,2995200,2249921,0,0,0,0,34.091,fixed 53776B Encoder; COPY_UP enabled
+rgb8,decode,1920,520,998400,2995200,2249921,0,0,0,0,34.6647,caller raw output (3wh) + 49152B stack history; no heap
+yuv8,encode,4096,244,999424,1499136,1124033,3,73728,73752,0,49.0196,PayloadWriter 64KiB + prevRow(w)+curRow(w)
+yuv8,decode,4096,244,999424,1499136,1124033,2,8192,8208,0,28.2513,prevRow(w)+curRow(w); output preallocated caller buffer
+yuv9,encode,4096,244,999424,1499136,1124052,3,73728,73752,0,49.0086,same 64KiB+2*w row workspace (flags=7)
+yuv9,decode,4096,244,999424,1499136,1124052,2,8192,8208,0,32.2633,same 2*w rows (flags=7)
+rgb8,encode,4096,244,999424,2998272,2195807,0,0,0,0,35.6224,fixed 53776B Encoder; COPY_UP enabled
+rgb8,decode,4096,244,999424,2998272,2195807,0,0,0,0,45.2613,caller raw output (3wh) + 49152B stack history; no heap
+yuv8,encode,8192,122,999424,1499136,1085816,3,81920,81944,0,54.0532,PayloadWriter 64KiB + prevRow(w)+curRow(w)
+yuv8,decode,8192,122,999424,1499136,1085816,2,16384,16400,0,34.8691,prevRow(w)+curRow(w); output preallocated caller buffer
+yuv9,encode,8192,122,999424,1499136,1083145,3,81920,81944,0,45.4626,same 64KiB+2*w row workspace (flags=7)
+yuv9,decode,8192,122,999424,1499136,1083145,2,16384,16400,0,28.6807,same 2*w rows (flags=7)
+rgb8,encode,8192,122,999424,2998272,2114641,0,0,0,0,40.5266,fixed 53776B Encoder; COPY_UP enabled
+rgb8,decode,8192,122,999424,2998272,2114641,0,0,0,0,39.7075,caller raw output (3wh) + 49152B stack history; no heap
+yuv8,encode,16384,61,999424,1507328,1064383,3,98304,98328,0,46.8252,PayloadWriter 64KiB + prevRow(w)+curRow(w)
+yuv8,decode,16384,61,999424,1507328,1064383,2,32768,32784,0,32.9946,prevRow(w)+curRow(w); output preallocated caller buffer
+yuv9,encode,16384,61,999424,1507328,1064263,3,98304,98328,0,44.8319,same 64KiB+2*w row workspace (flags=7)
+yuv9,decode,16384,61,999424,1507328,1064263,2,32768,32784,0,30.9282,same 2*w rows (flags=7)
+rgb8,encode,16384,61,999424,2998272,2021019,0,0,0,0,34.5255,fixed 53776B Encoder; COPY_UP enabled
+rgb8,decode,16384,61,999424,2998272,2021019,0,0,0,0,41.8365,caller raw output (3wh) + 49152B stack history; no heap
+yuv8,encode,65536,15,983040,1507328,1019863,3,196608,196632,0,69.6538,PayloadWriter 64KiB + prevRow(w)+curRow(w)
+yuv8,decode,65536,15,983040,1507328,1019863,2,131072,131088,0,63.348,prevRow(w)+curRow(w); output preallocated caller buffer
+yuv9,encode,65536,15,983040,1507328,1019863,3,196608,196632,0,89.3438,same 64KiB+2*w row workspace (flags=7)
+yuv9,decode,65536,15,983040,1507328,1019863,2,131072,131088,0,67.9485,same 2*w rows (flags=7)
+rgb8,encode,65536,15,983040,2949120,1881682,0,0,0,0,52.763,fixed 53776B Encoder; COPY_UP disabled by width
+rgb8,decode,65536,15,983040,2949120,1881682,0,0,0,0,49.1813,caller raw output (3wh) + 49152B stack history; no heap

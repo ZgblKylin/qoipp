@@ -1,0 +1,15 @@
+{
+ "schema": "qoi-next-round9-alpha-new-validation-v1",
+ "items": 27,
+ "raw_files": 155,
+ "source_files_checked": 27,
+ "source_sha_overlap_round6_7_8_corpus": 0,
+ "raw_sha_overlap_round6_7_8": 0,
+ "all_alpha_varying": true,
+ "all_source_folders_new": true,
+ "upstream_rows": 54,
+ "upstream_roundtrip_exact": 54,
+ "upstream_sha256_matches": true,
+ "issues": [],
+ "passed": true
+}

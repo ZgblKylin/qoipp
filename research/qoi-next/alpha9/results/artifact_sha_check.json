@@ -1,0 +1,16 @@
+{
+ "schema": "qoi-next-alpha9-artifact-audit-v1",
+ "passed": true,
+ "counts": {
+  "rows": 45,
+  "sha_checked": 270,
+  "sha_match": 270,
+  "qna9_framing": 90,
+  "qoi_framing": 45,
+  "qoy_framing": 45,
+  "qna9_streams": 90,
+  "qoi_streams": 45,
+  "qoy_streams": 45
+ },
+ "issues": []
+}

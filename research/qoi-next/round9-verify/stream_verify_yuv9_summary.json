@@ -1,0 +1,32 @@
+{
+ "streams_found": {
+  "tailTagRow": 306
+ },
+ "configs": {
+  "tailTagRow": {
+   "n": 306,
+   "header_ok": 306,
+   "container_ok": 306,
+   "decode_ok": 306,
+   "raw_equal": 306,
+   "reencode_equal": 306,
+   "overhead_32": 306,
+   "actual_eq_expected": 306,
+   "mismatch_expected": [],
+   "wins": 306,
+   "losers": [],
+   "total_actual": 600720356,
+   "total_ref": 759204270,
+   "total_ratio": -0.20875002981740343,
+   "errors": [],
+   "matrix_compare": {
+    "matrix_rows": 306,
+    "encoded_bytes_mismatch": 0,
+    "payload_bits_mismatch": 0,
+    "expected_mismatch": 0,
+    "stats_mismatch": 0,
+    "details": []
+   }
+  }
+ }
+}

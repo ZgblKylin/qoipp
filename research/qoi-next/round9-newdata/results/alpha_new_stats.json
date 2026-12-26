@@ -1,0 +1,176 @@
+{
+ "schema": "qoi-next-round9-alpha-new-stats-v1",
+ "generated_utc": "2026-12-26T15:23:57Z",
+ "items": 27,
+ "groups": {
+  "new_art_alpha": 4,
+  "new_sprite_small": 8,
+  "new_logo_small": 1,
+  "new_sysres_alpha": 7,
+  "new_sysapps_alpha": 7
+ },
+ "total_pixels": 25316524,
+ "alpha_varying_items": 27,
+ "source_sha_intersection_with_old": 0,
+ "source_folders_used_before": 0,
+ "by_group": {
+  "new_art_alpha": {
+   "items": 4,
+   "pixels": 9437184,
+   "alpha_unique_range": [
+    255,
+    255
+   ],
+   "dims": [
+    [
+     1152,
+     2048
+    ],
+    [
+     1152,
+     2048
+    ],
+    [
+     1152,
+     2048
+    ],
+    [
+     1152,
+     2048
+    ]
+   ]
+  },
+  "new_sprite_small": {
+   "items": 8,
+   "pixels": 7200,
+   "alpha_unique_range": [
+    17,
+    17
+   ],
+   "dims": [
+    [
+     30,
+     30
+    ],
+    [
+     30,
+     30
+    ],
+    [
+     30,
+     30
+    ],
+    [
+     30,
+     30
+    ],
+    [
+     30,
+     30
+    ],
+    [
+     30,
+     30
+    ],
+    [
+     30,
+     30
+    ],
+    [
+     30,
+     30
+    ]
+   ]
+  },
+  "new_logo_small": {
+   "items": 1,
+   "pixels": 7220,
+   "alpha_unique_range": [
+    256,
+    256
+   ],
+   "dims": [
+    [
+     190,
+     38
+    ]
+   ]
+  },
+  "new_sysres_alpha": {
+   "items": 7,
+   "pixels": 174056,
+   "alpha_unique_range": [
+    4,
+    23
+   ],
+   "dims": [
+    [
+     256,
+     256
+    ],
+    [
+     128,
+     128
+    ],
+    [
+     176,
+     176
+    ],
+    [
+     176,
+     176
+    ],
+    [
+     50,
+     50
+    ],
+    [
+     150,
+     150
+    ],
+    [
+     72,
+     72
+    ]
+   ]
+  },
+  "new_sysapps_alpha": {
+   "items": 7,
+   "pixels": 15690864,
+   "alpha_unique_range": [
+    163,
+    256
+   ],
+   "dims": [
+    [
+     1536,
+     1536
+    ],
+    [
+     1536,
+     1536
+    ],
+    [
+     1536,
+     1536
+    ],
+    [
+     2480,
+     1200
+    ],
+    [
+     2480,
+     1200
+    ],
+    [
+     1208,
+     1224
+    ],
+    [
+     1224,
+     966
+    ]
+   ]
+  }
+ }
+}

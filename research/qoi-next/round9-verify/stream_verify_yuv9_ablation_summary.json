@@ -1,0 +1,159 @@
+{
+ "configs": {
+  "base": {
+   "n": 234,
+   "header_ok": 234,
+   "container_ok": 234,
+   "decode_ok": 234,
+   "raw_equal": 234,
+   "reencode_equal": 234,
+   "overhead_32": 234,
+   "actual_eq_expected": 234,
+   "mismatch_expected": [],
+   "wins": 228,
+   "losers": [
+    [
+     "win07",
+     146589,
+     146026
+    ],
+    [
+     "win08",
+     58890,
+     51024
+    ],
+    [
+     "win09",
+     79880,
+     77348
+    ],
+    [
+     "win10",
+     107219,
+     106113
+    ],
+    [
+     "win12",
+     111167,
+     109442
+    ],
+    [
+     "hphoto01",
+     82661,
+     74142
+    ]
+   ],
+   "total_actual": 596350110,
+   "total_ref": 745134638,
+   "total_ratio": -0.19967469020008166,
+   "matrix_encoded_mismatch": 0,
+   "matrix_payload_bits_mismatch": 0,
+   "matrix_stats_mismatch": 0,
+   "details": []
+  },
+  "tail": {
+   "n": 234,
+   "header_ok": 234,
+   "container_ok": 234,
+   "decode_ok": 234,
+   "raw_equal": 234,
+   "reencode_equal": 234,
+   "overhead_32": 234,
+   "actual_eq_expected": 234,
+   "mismatch_expected": [],
+   "wins": 233,
+   "losers": [
+    [
+     "hphoto01",
+     82661,
+     74142
+    ]
+   ],
+   "total_actual": 594994697,
+   "total_ref": 745134638,
+   "total_ratio": -0.20149370777204423,
+   "matrix_encoded_mismatch": 0,
+   "matrix_payload_bits_mismatch": 0,
+   "matrix_stats_mismatch": 0,
+   "details": []
+  },
+  "tailTag": {
+   "n": 234,
+   "header_ok": 234,
+   "container_ok": 234,
+   "decode_ok": 234,
+   "raw_equal": 234,
+   "reencode_equal": 234,
+   "overhead_32": 234,
+   "actual_eq_expected": 234,
+   "mismatch_expected": [],
+   "wins": 233,
+   "losers": [
+    [
+     "hphoto01",
+     76939,
+     74142
+    ]
+   ],
+   "total_actual": 590837005,
+   "total_ref": 745134638,
+   "total_ratio": -0.20707349401196407,
+   "matrix_encoded_mismatch": 0,
+   "matrix_payload_bits_mismatch": 0,
+   "matrix_stats_mismatch": 0,
+   "details": []
+  },
+  "rowOnly": {
+   "n": 234,
+   "header_ok": 234,
+   "container_ok": 234,
+   "decode_ok": 234,
+   "raw_equal": 234,
+   "reencode_equal": 234,
+   "overhead_32": 234,
+   "actual_eq_expected": 234,
+   "mismatch_expected": [],
+   "wins": 233,
+   "losers": [
+    [
+     "hphoto01",
+     79487,
+     74142
+    ]
+   ],
+   "total_actual": 596272254,
+   "total_ref": 745134638,
+   "total_ratio": -0.19977917601516737,
+   "matrix_encoded_mismatch": 0,
+   "matrix_payload_bits_mismatch": 0,
+   "matrix_stats_mismatch": 0,
+   "details": []
+  },
+  "tailRow": {
+   "n": 234,
+   "header_ok": 234,
+   "container_ok": 234,
+   "decode_ok": 234,
+   "raw_equal": 234,
+   "reencode_equal": 234,
+   "overhead_32": 234,
+   "actual_eq_expected": 234,
+   "mismatch_expected": [],
+   "wins": 233,
+   "losers": [
+    [
+     "hphoto01",
+     79487,
+     74142
+    ]
+   ],
+   "total_actual": 595005660,
+   "total_ref": 745134638,
+   "total_ratio": -0.20147899499472743,
+   "matrix_encoded_mismatch": 0,
+   "matrix_payload_bits_mismatch": 0,
+   "matrix_stats_mismatch": 0,
+   "details": []
+  }
+ }
+}

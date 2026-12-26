@@ -1,0 +1,28 @@
+{
+ "n": 306,
+ "rows_expected": 1004616,
+ "rows_seen": 1004616,
+ "rows_order_ok": 306,
+ "header_first": 306,
+ "tail_last": 306,
+ "tail_bits_ok": 306,
+ "stream_equal": 306,
+ "alloc_match": 306,
+ "prefix_checks": 9632,
+ "prefix_failures": 0,
+ "alloc_bytes_distinct": [
+  66416,
+  66836,
+  66886,
+  67072,
+  67136,
+  67584,
+  67684,
+  67686,
+  67766,
+  67772
+ ],
+ "max_alloc": 80818,
+ "max_w": 7641,
+ "out_bytes": 600720356
+}

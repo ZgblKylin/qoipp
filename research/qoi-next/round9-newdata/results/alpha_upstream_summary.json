@@ -1,0 +1,129 @@
+{
+ "schema": "qoi-next-round9-alpha-new-upstream-v1",
+ "generated_utc": "2026-12-26T15:25:28Z",
+ "tool": "baseline_alpha.cpp (third_party/qoi.h channels=4 via benchmark/qoi_ref.cpp; third_party/qoy.h channels=4 via benchmark/qoy_ref.c + qoypp_bench_image make_reference_blocks/blocks_to_layout)",
+ "streams": 54,
+ "items": 27,
+ "roundtrip_exact_streams": 54,
+ "mismatches": [],
+ "by_layout": {
+  "rgba32": {
+   "streams": 27,
+   "items": 27,
+   "pixels": 25316524,
+   "bytes": 25548046,
+   "bpp": 8.073161,
+   "roundtrip_exact": 27
+  },
+  "yuva420p": {
+   "streams": 27,
+   "items": 27,
+   "pixels": 25316524,
+   "bytes": 11618036,
+   "bpp": 3.671289,
+   "roundtrip_exact": 27
+  }
+ },
+ "by_group_layout": [
+  {
+   "group": "new_art_alpha",
+   "layout": "rgba32",
+   "streams": 4,
+   "items": 4,
+   "pixels": 9437184,
+   "bytes": 16225445,
+   "bpp": 13.75448,
+   "roundtrip_exact": 4
+  },
+  {
+   "group": "new_art_alpha",
+   "layout": "yuva420p",
+   "streams": 4,
+   "items": 4,
+   "pixels": 9437184,
+   "bytes": 7123704,
+   "bpp": 6.038839,
+   "roundtrip_exact": 4
+  },
+  {
+   "group": "new_sprite_small",
+   "layout": "rgba32",
+   "streams": 8,
+   "items": 8,
+   "pixels": 7200,
+   "bytes": 7068,
+   "bpp": 7.853333,
+   "roundtrip_exact": 8
+  },
+  {
+   "group": "new_sprite_small",
+   "layout": "yuva420p",
+   "streams": 8,
+   "items": 8,
+   "pixels": 7200,
+   "bytes": 6316,
+   "bpp": 7.017778,
+   "roundtrip_exact": 8
+  },
+  {
+   "group": "new_logo_small",
+   "layout": "rgba32",
+   "streams": 1,
+   "items": 1,
+   "pixels": 7220,
+   "bytes": 17496,
+   "bpp": 19.38615,
+   "roundtrip_exact": 1
+  },
+  {
+   "group": "new_logo_small",
+   "layout": "yuva420p",
+   "streams": 1,
+   "items": 1,
+   "pixels": 7220,
+   "bytes": 10433,
+   "bpp": 11.560111,
+   "roundtrip_exact": 1
+  },
+  {
+   "group": "new_sysres_alpha",
+   "layout": "rgba32",
+   "streams": 7,
+   "items": 7,
+   "pixels": 174056,
+   "bytes": 19774,
+   "bpp": 0.908857,
+   "roundtrip_exact": 7
+  },
+  {
+   "group": "new_sysres_alpha",
+   "layout": "yuva420p",
+   "streams": 7,
+   "items": 7,
+   "pixels": 174056,
+   "bytes": 26005,
+   "bpp": 1.195248,
+   "roundtrip_exact": 7
+  },
+  {
+   "group": "new_sysapps_alpha",
+   "layout": "rgba32",
+   "streams": 7,
+   "items": 7,
+   "pixels": 15690864,
+   "bytes": 9278263,
+   "bpp": 4.73053,
+   "roundtrip_exact": 7
+  },
+  {
+   "group": "new_sysapps_alpha",
+   "layout": "yuva420p",
+   "streams": 7,
+   "items": 7,
+   "pixels": 15690864,
+   "bytes": 4451578,
+   "bpp": 2.269641,
+   "roundtrip_exact": 7
+  }
+ ]
+}

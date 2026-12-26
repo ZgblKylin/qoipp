@@ -1,0 +1,5 @@
+cap_width,fixed_yuv_enc_row_plus_out_buffers,fixed_yuv_dec_row_buffers,ratio_vs_caller_w64,ratio_vs_caller_w1920
+4096,73728,8192,1.123,1.063
+8192,81920,16384,1.248,1.181
+16384,98304,32768,1.497,1.417
+65536,196608,131072,2.994,2.834

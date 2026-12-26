@@ -1,0 +1,125 @@
+{
+ "schema": "qoi-next-c99ref-verification-v1",
+ "build_dir": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref",
+ "failures": [],
+ "profile": "timebox",
+ "started_epoch": 1798300106,
+ "synthetic_rgb_rgba": {
+  "rgb": {
+   "cases": 227,
+   "enc_byte_equal": 227,
+   "c99_dec_cpp": 227,
+   "cpp_dec_c99": 227
+  },
+  "rgba": {
+   "cases": 227,
+   "enc_byte_equal": 227,
+   "c99_dec_cpp": 227,
+   "cpp_dec_c99": 227
+  }
+ },
+ "synthetic_yuva420p": {
+  "cases": 224,
+  "enc_byte_equal": 224,
+  "c99_dec_cpp": 224,
+  "cpp_dec_c99": 224
+ },
+ "synthetic_i420": {
+  "cases": 1856,
+  "enc_byte_equal": 1856,
+  "c99_dec_cpp": 1856,
+  "cpp_dec_c99": 1856,
+  "by_flag": {
+   "0": {
+    "cases": 232,
+    "enc_byte_equal": 232,
+    "c99_dec_cpp": 232,
+    "cpp_dec_c99": 232
+   },
+   "1": {
+    "cases": 232,
+    "enc_byte_equal": 232,
+    "c99_dec_cpp": 232,
+    "cpp_dec_c99": 232
+   },
+   "2": {
+    "cases": 232,
+    "enc_byte_equal": 232,
+    "c99_dec_cpp": 232,
+    "cpp_dec_c99": 232
+   },
+   "3": {
+    "cases": 232,
+    "enc_byte_equal": 232,
+    "c99_dec_cpp": 232,
+    "cpp_dec_c99": 232
+   },
+   "4": {
+    "cases": 232,
+    "enc_byte_equal": 232,
+    "c99_dec_cpp": 232,
+    "cpp_dec_c99": 232
+   },
+   "5": {
+    "cases": 232,
+    "enc_byte_equal": 232,
+    "c99_dec_cpp": 232,
+    "cpp_dec_c99": 232
+   },
+   "6": {
+    "cases": 232,
+    "enc_byte_equal": 232,
+    "c99_dec_cpp": 232,
+    "cpp_dec_c99": 232
+   },
+   "7": {
+    "cases": 232,
+    "enc_byte_equal": 232,
+    "c99_dec_cpp": 232,
+    "cpp_dec_c99": 232
+   }
+  }
+ },
+ "synthetic_elapsed_sec": 63.2,
+ "real_rgb": {
+  "holdout_rows": 59,
+  "holdout_decoded_cpp_stream": 59,
+  "holdout_encoded_byte_equal": 59,
+  "holdout_sha256": 59,
+  "main_rows": 5,
+  "main_encoded_byte_equal": 5,
+  "main_decoded_cpp_stream": 5,
+  "main_total_available": 105
+ },
+ "real_i420": {
+  "images": 12,
+  "flags7_encoded_byte_equal": 12,
+  "flags7_c99_dec_cpp": 12,
+  "flags7_cpp_dec_c99": 12,
+  "total_stream_bytes": 12159358,
+  "flags_0_7_real_images": 2,
+  "flags_0_7_cases": 16,
+  "flags_0_7_enc_equal": 16,
+  "flags_0_7_c99_dec_cpp": 16,
+  "images_total_available": 234
+ },
+ "real_alpha": {
+  "rgba_items_round3": 15,
+  "rgba_items_round9": 6,
+  "yuva_items_round3": 15,
+  "yuva_items_round9": 6,
+  "cases": 42,
+  "enc_byte_equal": 42,
+  "c99_dec_cpp": 42,
+  "cpp_dec_c99": 42,
+  "items_total_available": 42
+ },
+ "negative": {
+  "total": 637,
+  "rejected": 637,
+  "valid_controls": 12,
+  "valid_controls_ok": 12
+ },
+ "elapsed_sec": 151.3,
+ "passed": true
+}

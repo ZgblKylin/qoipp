@@ -1,0 +1,8 @@
+[fixture] rgbA-struct rgb8 legacy=88 groups=6 gw8=2 mask=0 run=2 copy=2 tailpx=9
+[fixture] rgbB-sparse rgb8 legacy=72 groups=4 gw8=0 mask=4 run=0 copy=0 tailpx=6
+[fixture] yuv8A-struct yuv8 legacy=177 bits=1159 up=8 left=6 zeroRun=4 tail=12
+[fixture] yuv8B-rand yuv8 legacy=162 bits=1040 up=0 left=4 zeroRun=0 tail=8
+[fixture] yuv9A-struct yuv9 flags7 legacy=123 bits=721 tag14=1 copiedRows=2 up=7 tail=9
+[fixture] yuv9B-sparse yuv9 flags7 legacy=108 bits=603 tag14=2 copiedRows=4 up=0 tail=7
+fuzz cases: rgb8=224 yuv8=168 yuv9=448
+SELFTEST checks=6909 failures=0

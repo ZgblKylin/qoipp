@@ -1,0 +1,4 @@
+sizeof(qnrgb8::Encoder)=53776
+sizeof(qnrgb8::Stats)=168 sizeof(yuv8::EncodeStats)=1040 sizeof(yuv8::DecodeStats)=64
+sizeof(qnc::StreamDecoder)=51752 (contains Rgb8PayloadParser::history[49152] + bitbuf[2048])
+sizeof(yuv9::EncodeStats)=1600

@@ -1,0 +1,3 @@
+wrote summary.json + summary.md; checks: all PASS
+overall RGBA: 30924155 vs 41229854 (-25.00%, ratio 0.7500) W/E/L=38/0/7
+overall YUVA: 14958975 vs 19733097 (-24.19%, ratio 0.7581) W/E/L=16/0/29

@@ -1,0 +1,44 @@
+qoi_next.h: 923 counted lines (non-blank, non-comment), 976 physical lines
+  section shared_core        135
+  section rgb_rgba           381
+  section yuv_qny9_yuva      382
+  section public_api          25
+  subtotal RGB/RGBA (shared_core + rgb_rgba): 516
+  total header: 923
+  qn_rd32                          3  (lines 56-57)
+  qn_rd64                          3  (lines 59-60)
+  qn_wr32                          3  (lines 62-63)
+  qn_wr64                          3  (lines 65-67)
+  qn_crc32                        15  (lines 69-83)
+  qn_bw_grow                      10  (lines 85-93)
+  qn_raw                           6  (lines 95-99)
+  qn_put                          13  (lines 101-112)
+  qn_put_zero                      4  (lines 114-116)
+  qn_bw_finish                    10  (lines 118-127)
+  qn_get                          16  (lines 129-145)
+  qn_width_val                     4  (lines 147-149)
+  qn_zz                            4  (lines 151-153)
+  qn_unzz                          3  (lines 155-156)
+  qn_pack                          3  (lines 158-159)
+  qn_qslot                         5  (lines 161-164)
+  qn_note                          3  (lines 166-169)
+  qn_run_put                       7  (lines 171-177)
+  qn_rgbx_encode                 169  (lines 179-347)
+  qn_qoi                          68  (lines 349-416)
+  qn_rgbx_decode                 138  (lines 418-560)
+  qn_plan                         32  (lines 562-593)
+  qn_gh_put                       22  (lines 595-616)
+  qn_gh_get                       55  (lines 618-672)
+  qn_yuv_run                       9  (lines 674-682)
+  qn_yuvx_encode                 130  (lines 684-813)
+  qn_yuvx_decode                 133  (lines 815-948)
+  qoi_next_encode                 13  (lines 950-962)
+  qoi_next_decode                 12  (lines 964-975)
+qnref.c: 129 counted lines (non-blank, non-comment), 143 physical lines
+  slurp                           16  (lines 16-31)
+  spit                             6  (lines 33-38)
+  fmt_of                           7  (lines 40-46)
+  fmt_name                         9  (lines 48-56)
+  raw_bytes                        8  (lines 58-65)
+  main                            77  (lines 67-142)
+in-header budget source (qoi_next.h): 923; other files (not counted): 129

@@ -1,0 +1,5 @@
+test,rc,message,pass
+old_yuv8_decoder_rejects_yuv9,2,fatal: bad_magic,1
+yuv9_decoder_accepts_new_tailTagRow,0,decode: flags=7 stream_bytes=53839 raw_bytes=1536000 payload_bits=430452,1
+old_yuv8_encoder_smoke,0,encode: raw_bytes=657600 stream_bytes=72867 payload_bits=582676,1
+yuv9_decoder_rejects_old_yuv8,2,fatal: bad_magic,1

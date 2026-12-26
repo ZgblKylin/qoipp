@@ -1,0 +1,309 @@
+{
+  "real": {
+    "rgb8": {
+      "rows": 59,
+      "qnc_bytes_sum": 373124116,
+      "legacy_bytes_sum": 373124116,
+      "raw_bytes_sum": 1161307146,
+      "payload_bits_sum": 2984977607,
+      "qnc_flags": {
+        "0": 59
+      },
+      "syntax": {
+        "0": 59
+      },
+      "status": {
+        "parse_OK": 59,
+        "migrate_OK": 59,
+        "header_ok": 59,
+        "stream_total_eq": 59,
+        "whole_status_OK": 59,
+        "whole_committed": 59,
+        "whole_exact": 59,
+        "qnc_eq_legacy_size": 59
+      },
+      "chunk_subset_rows": 7,
+      "chunk_subset_ids": [
+        "r8win00",
+        "r8win01",
+        "r8screen03",
+        "r8screen04",
+        "r8screen06",
+        "r8screen08",
+        "r8photo04"
+      ],
+      "chunk_tests": 101,
+      "chunk_pass": 101,
+      "one_byte_ms": {
+        "r8win00": 276.722,
+        "r8win01": 73.296,
+        "r8screen03": 24.037,
+        "r8screen04": 319.027,
+        "r8screen06": 218.566,
+        "r8screen08": 170.188,
+        "r8photo04": 244.256
+      },
+      "encode_ms_sum": 18995.874,
+      "migrate_ms_sum": 2017.913,
+      "decode_ms_sum": 86463.595,
+      "published_ref_rows_matched": 59,
+      "published_ref_rows": 59
+    },
+    "yuv8": {
+      "rows": 59,
+      "qnc_bytes_sum": 176862032,
+      "legacy_bytes_sum": 176862032,
+      "raw_bytes_sum": 580665204,
+      "payload_bits_sum": 1414880930,
+      "qnc_flags": {
+        "2": 59
+      },
+      "syntax": {
+        "1": 59
+      },
+      "status": {
+        "parse_OK": 59,
+        "migrate_OK": 59,
+        "header_ok": 59,
+        "stream_total_eq": 59,
+        "whole_status_OK": 59,
+        "whole_committed": 59,
+        "whole_exact": 59,
+        "qnc_eq_legacy_size": 59
+      },
+      "chunk_subset_rows": 7,
+      "chunk_subset_ids": [
+        "r8win00",
+        "r8win01",
+        "r8screen03",
+        "r8screen04",
+        "r8screen06",
+        "r8screen08",
+        "r8photo04"
+      ],
+      "chunk_tests": 101,
+      "chunk_pass": 101,
+      "one_byte_ms": {
+        "r8win00": 308.603,
+        "r8win01": 77.514,
+        "r8screen03": 40.282,
+        "r8screen04": 245.489,
+        "r8screen06": 149.077,
+        "r8screen08": 1094.9,
+        "r8photo04": 185.103
+      },
+      "encode_ms_sum": 20856.044,
+      "migrate_ms_sum": 965.352,
+      "decode_ms_sum": 71119.25,
+      "published_ref_rows_matched": 59,
+      "published_ref_rows": 59
+    },
+    "yuv9": {
+      "rows": 59,
+      "qnc_bytes_sum": 174472953,
+      "legacy_bytes_sum": 174472953,
+      "raw_bytes_sum": 580665204,
+      "payload_bits_sum": 1395768339,
+      "qnc_flags": {
+        "116": 59
+      },
+      "syntax": {
+        "2": 59
+      },
+      "status": {
+        "parse_OK": 59,
+        "migrate_OK": 59,
+        "header_ok": 59,
+        "stream_total_eq": 59,
+        "whole_status_OK": 59,
+        "whole_committed": 59,
+        "whole_exact": 59,
+        "qnc_eq_legacy_size": 59
+      },
+      "chunk_subset_rows": 7,
+      "chunk_subset_ids": [
+        "r8win00",
+        "r8win01",
+        "r8screen03",
+        "r8screen04",
+        "r8screen06",
+        "r8screen08",
+        "r8photo04"
+      ],
+      "chunk_tests": 101,
+      "chunk_pass": 101,
+      "one_byte_ms": {
+        "r8win00": 255.804,
+        "r8win01": 67.838,
+        "r8screen03": 35.668,
+        "r8screen04": 234.193,
+        "r8screen06": 140.427,
+        "r8screen08": 506.667,
+        "r8photo04": 235.22
+      },
+      "encode_ms_sum": 21412.92,
+      "migrate_ms_sum": 996.09,
+      "decode_ms_sum": 68796.143
+    }
+  },
+  "workspace": {
+    "by_codec_op": {
+      "yuv8_encode": {
+        "rows": 7,
+        "alloc_counts": [
+          3
+        ],
+        "alloc_bytes": {
+          "64": 65664,
+          "640": 66816,
+          "1920": 69376,
+          "4096": 73728,
+          "8192": 81920,
+          "16384": 98304,
+          "65536": 196608
+        },
+        "time_ms_min": 42.7319,
+        "time_ms_max": 69.6538,
+        "stream_bytes_sum": 7711292,
+        "raw_bytes_sum": 10510080,
+        "all_eq_note_ok": true
+      },
+      "yuv8_decode": {
+        "rows": 7,
+        "alloc_counts": [
+          2
+        ],
+        "alloc_bytes": {
+          "64": 128,
+          "640": 1280,
+          "1920": 3840,
+          "4096": 8192,
+          "8192": 16384,
+          "16384": 32768,
+          "65536": 131072
+        },
+        "time_ms_min": 24.019,
+        "time_ms_max": 63.348,
+        "stream_bytes_sum": 7711292,
+        "raw_bytes_sum": 10510080,
+        "all_eq_note_ok": true
+      },
+      "yuv9_encode": {
+        "rows": 7,
+        "alloc_counts": [
+          3
+        ],
+        "alloc_bytes": {
+          "64": 65664,
+          "640": 66816,
+          "1920": 69376,
+          "4096": 73728,
+          "8192": 81920,
+          "16384": 98304,
+          "65536": 196608
+        },
+        "time_ms_min": 38.6888,
+        "time_ms_max": 89.3438,
+        "stream_bytes_sum": 7717781,
+        "raw_bytes_sum": 10510080,
+        "all_eq_note_ok": true
+      },
+      "yuv9_decode": {
+        "rows": 7,
+        "alloc_counts": [
+          2
+        ],
+        "alloc_bytes": {
+          "64": 128,
+          "640": 1280,
+          "1920": 3840,
+          "4096": 8192,
+          "8192": 16384,
+          "16384": 32768,
+          "65536": 131072
+        },
+        "time_ms_min": 24.3426,
+        "time_ms_max": 67.9485,
+        "stream_bytes_sum": 7717781,
+        "raw_bytes_sum": 10510080,
+        "all_eq_note_ok": true
+      },
+      "rgb8_encode": {
+        "rows": 7,
+        "alloc_counts": [
+          0
+        ],
+        "alloc_bytes": {
+          "64": 0,
+          "640": 0,
+          "1920": 0,
+          "4096": 0,
+          "8192": 0,
+          "16384": 0,
+          "65536": 0
+        },
+        "time_ms_min": 34.0605,
+        "time_ms_max": 52.763,
+        "stream_bytes_sum": 15150012,
+        "raw_bytes_sum": 20938176,
+        "all_eq_note_ok": true
+      },
+      "rgb8_decode": {
+        "rows": 7,
+        "alloc_counts": [
+          0
+        ],
+        "alloc_bytes": {
+          "64": 0,
+          "640": 0,
+          "1920": 0,
+          "4096": 0,
+          "8192": 0,
+          "16384": 0,
+          "65536": 0
+        },
+        "time_ms_min": 34.6031,
+        "time_ms_max": 49.1813,
+        "stream_bytes_sum": 15150012,
+        "raw_bytes_sum": 20938176,
+        "all_eq_note_ok": true
+      }
+    },
+    "sizeof_encoder": 53776,
+    "sizeof_stream_decoder": 51752,
+    "formula_yuv8_encode_alloc_bytes": "65536 + 2*w (3 allocations: output 65536, prevRow w, curRow w)",
+    "formula_yuv8_decode_alloc_bytes": "2*w (2 allocations: prevRow w, curRow w)",
+    "formula_rgb8": "0 heap allocations; Encoder sizeof 53776 B fixed; decode caller raw 3*w*h",
+    "fixed_cap_options": [
+      {
+        "cap": 4096,
+        "fixed_enc_buffers": 73728,
+        "fixed_dec_buffers": 8192,
+        "factor_vs_w64": 1.123,
+        "factor_vs_w1920": 1.063
+      },
+      {
+        "cap": 8192,
+        "fixed_enc_buffers": 81920,
+        "fixed_dec_buffers": 16384,
+        "factor_vs_w64": 1.248,
+        "factor_vs_w1920": 1.181
+      },
+      {
+        "cap": 16384,
+        "fixed_enc_buffers": 98304,
+        "fixed_dec_buffers": 32768,
+        "factor_vs_w64": 1.497,
+        "factor_vs_w1920": 1.417
+      },
+      {
+        "cap": 65536,
+        "fixed_enc_buffers": 196608,
+        "fixed_dec_buffers": 131072,
+        "factor_vs_w64": 2.994,
+        "factor_vs_w1920": 2.834
+      }
+    ]
+  }
+}
+SELFTEST {"negative": {"truncation": {"cases": 730, "rejected": 730, "accepted": 0, "committed": 0}, "bitflip_header": {"cases": 960, "rejected": 960, "accepted": 0, "committed": 0}, "bitflip_payload": {"cases": 4304, "rejected": 4304, "accepted": 0, "committed": 0}, "bitflip_tail_bits": {"cases": 384, "rejected": 384, "accepted": 0, "committed": 0}, "bitflip_tail_crc": {"cases": 192, "rejected": 192, "accepted": 0, "committed": 0}}, "negative_rows": 30, "chunk_rows": 60, "chunk_ok": 60, "chunk_committed_before_finish": 0, "chunk_early_error": 0, "checks": 6909, "failures": 0, "fuzz": {"rgb8": 224, "yuv8": 168, "yuv9": 448}, "fixtures": ["[fixture] rgbA-struct rgb8 legacy=88 groups=6 gw8=2 mask=0 run=2 copy=2 tailpx=9", "[fixture] rgbB-sparse rgb8 legacy=72 groups=4 gw8=0 mask=4 run=0 copy=0 tailpx=6", "[fixture] yuv8A-struct yuv8 legacy=177 bits=1159 up=8 left=6 zeroRun=4 tail=12", "[fixture] yuv8B-rand yuv8 legacy=162 bits=1040 up=0 left=4 zeroRun=0 tail=8", "[fixture] yuv9A-struct yuv9 flags7 legacy=123 bits=721 tag14=1 copiedRows=2 up=7 tail=9", "[fixture] yuv9B-sparse yuv9 flags7 legacy=108 bits=603 tag14=2 copiedRows=4 up=0 tail=7"], "alpha9_checks": 27, "alpha9_failures": 0}
