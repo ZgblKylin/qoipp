@@ -1,0 +1,18 @@
+[kernel] b=2 bad=0
+[kernel] b=4 bad=0
+[kernel] b=5 bad=0
+[boundary] residuals=17 modes=3 checks=1124 fail=0
+[exhaustive-mixed] frames=576 checks=54116 fail=0
+[exhaustive-ramp] frames=320 checks=83556 fail=0
+[named-sizes] sizes=25 patterns=6 layouts=2 checks=111156 fail=0
+[locked] generated fixtures checked=111526 fail=0
+[real] win_img28/nv12 checked=111599 fail=0
+[real] win_img28/i420 checked=111672 fail=0
+[layout] pairs=9 modes=3 checks=112995 fail=0
+[reserved-tags] checks=113319 fail=0
+[old-streams] header-rejects=30 payload-cases=40 payload-accepted=0
+[errors] checks=114386 fail=0
+[truncation] streams=9 prefixes=19341 cases=38682 accepted=0 mismatch=0
+[capacity-writer] checks=114762 fail=0
+[page-guard] guarded runs=15 checks=114852 fail=0
+headerless_codec_test: 114852 checks, 0 failures

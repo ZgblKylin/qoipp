@@ -1,0 +1,14 @@
+{
+  "schema": "qoi-next-integrate-core-test-v1",
+  "build_flags": "-O2 -mavx2 -DQN_CORE_FORCE_GENERAL=1 -std=c++14 -DNDEBUG", "simd": 1, "force_general": 1, "nt": 0,
+  "start_utc": "2026-12-25T19:44:23Z", "end_utc": "2026-12-25T19:46:27Z",
+  "checks": 1254636, "failures": 0,
+  "coverage": {"main_streams": 1590, "main_decodes": 3180, "sweep_streams": 7040, "sweep_decodes": 14080, "trunc_cuts": 266927, "trunc_decodes": 533854, "corrupt_mut": 10812, "tag_swaps": 1584, "header_mutations": 101, "legacy_streams": 15, "alpha_headers": 15, "full_streams": 30, "full_diff3_tags": 6403536, "full_diff5_tags": 3201781, "full_diff6_tags": 9605328, "disabled_tag_mutations": 2052, "mask_swap_ok": 30309, "mask_swap_reject": 4211},
+  "phases": {
+    "header": {"checks": 250, "failures": 0},
+    "main": {"checks": 696066, "failures": 0},
+    "sweep": {"checks": 558320, "failures": 0}
+  },
+  "failures_sample": [
+  ]
+}

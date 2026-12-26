@@ -1,6 +1,10 @@
 # QOI Next 调研与评估证据索引
 
-本目录是 [qoi-next-plan.md](../../qoi-next-plan.md) 方向的调研与方案评估证据。第一轮综合结论见 [docs/qoi-next-evaluation.md](../../docs/qoi-next-evaluation.md)，第二轮验证与 CUDA 适配见 [docs/qoi-next-validation-2.md](../../docs/qoi-next-validation-2.md)，第三轮验证见 [docs/qoi-next-validation-3.md](../../docs/qoi-next-validation-3.md)，第四轮验证见 [docs/qoi-next-validation-4.md](../../docs/qoi-next-validation-4.md)，第五轮验证见 [docs/qoi-next-validation-5.md](../../docs/qoi-next-validation-5.md)。
+本目录是 [qoi-next-plan.md](../../qoi-next-plan.md) 方向的调研与方案评估证据。第一轮综合结论见 [docs/qoi-next-evaluation.md](../../docs/qoi-next-evaluation.md)，第二轮验证与 CUDA 适配见 [docs/qoi-next-validation-2.md](../../docs/qoi-next-validation-2.md)，第三轮验证见 [docs/qoi-next-validation-3.md](../../docs/qoi-next-validation-3.md)，第四轮验证见 [docs/qoi-next-validation-4.md](../../docs/qoi-next-validation-4.md)，第五轮验证见 [docs/qoi-next-validation-5.md](../../docs/qoi-next-validation-5.md)，第六轮验证见 [docs/qoi-next-validation-6.md](../../docs/qoi-next-validation-6.md)。
+
+**下一轮入口**　[第三至第五轮审阅意见](../../docs/qoi-next-validation-5.md#6-第三至第五轮审阅意见)汇总已验证的结果和待验证的假设。[第六轮验证计划](PLAN.md#第六轮验证)要求保留全分辨率 alpha，统一码流标志，集成编解码路径，并用原版 QOY 的四通道路径对照 YUVA420P。
+
+**硬性约束（2026-12-26）**　用户明确：候选完整码流尺寸必须严格小于上游 QOI/QOY；否则引入新块格式只为性能不成立，不如继续在上游方案上深挖（如 SIMD）。第六轮真实集 **0/196** 条流更小（**196/196 全部更大**），当前未通过；后续从[第七轮重点：码流尺寸硬约束](PLAN.md#第七轮重点码流尺寸硬约束)开始，先回到压缩率验证，暂停纯性能扩张。详见[第六轮报告 §0/§7](../../docs/qoi-next-validation-6.md#0-用户复核后的硬性约束2026-12-26)。
 
 **继续调研**请从[第三轮验证](PLAN.md#第三轮验证)开始。先在同一套 YUV 基准中对比 6 块共享标签、精简位宽和完整多档位。候选表区分了字节估算与编解码实测。
 
@@ -32,5 +36,11 @@
 | [alpha/REPORT.md](alpha/REPORT.md) | 第五轮：RGBA32/YUVA420P/NV12A alpha 支持、93,954 checks/0、透明语料 bpp/成本 |
 | [dict-tiers/REPORT.md](dict-tiers/REPORT.md) | 第五轮：严格单遍 FIFO/direct-fast 与 {2,4,5} 集成；按内容字典选择 |
 | [isa-opt/REPORT.md](isa-opt/REPORT.md) | 第五轮：constexpr LUT/pshufb/AVX2 专用解码；低负载真实4K 3/3≥2G；AArch64 QEMU 正确性 |
+| [integrate-core/REPORT.md](integrate-core/REPORT.md) | 第六轮：QNXC canonical flags、geometry+AVX2 集成；1,254,636 checks/0；奇数3.3–7×，偶数快路径回退 |
+| [integrate-alpha/REPORT.md](integrate-alpha/REPORT.md) | 第六轮：alpha+任意几何+canonical 集成；283,134 checks/0；420 旧头开销待重跑 |
+| [headerless/REPORT.md](headerless/REPORT.md) | 第六轮：headerless 共享标签；photo 6.4608bpp、UI/gradient 回 base；速度有内容差异 |
+| [encoder-bench/REPORT.md](encoder-bench/REPORT.md) | 第六轮：dt-none vs lean-hot vs LZ4 同轮；win_img0 三轮全过；语料/真实集统计 |
+| [qoy4-bench/REPORT.md](qoy4-bench/REPORT.md) | 第六轮：QOY4/qoypp/YUVA420P 同 Y/U/V/A 对照；候选 bpp 2.32×QOY4、速度更快 |
+| [realset/REPORT.md](realset/REPORT.md) | 第六轮：118项真实测试集（auto/window/game/photo）码率、解码、编码对照；数据在 ignored bin |
 
-过程草稿、独立复核记录与运行日志已清理；复核结论已并入综合报告与各验证计数。大型原始图像与构建产物位于被 `.gitignore` 的 `/bin/` 下，不纳入版本控制；`analysis/prepare_real.py` 可重建辅助真实图原始数据。
+过程草稿、独立复核记录与运行日志已清理；复核结论已并入综合报告与各验证计数。大型原始图像与构建产物位于被 `.gitignore` 的 `/bin/` 下，不纳入版本控制；`analysis/prepare_real.py` 可重建辅助真实图原始数据。第六轮真实测试集（auto/窗口/游戏/照片的 raw 与 CUA 截图）保留在 ignored 的 `bin/qoi-next-research/data/round6/` 供后续复用；来源路径映射只在 ignored manifest，报告仅用匿名 ID。

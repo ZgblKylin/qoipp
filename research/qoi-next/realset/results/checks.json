@@ -1,0 +1,63 @@
+{
+ "screen": {
+  "rows": 1960,
+  "item_layout_pairs": 196,
+  "items": 118,
+  "perf_available": true,
+  "loadavg_start": "4.49 4.48 3.31 7/777 34223",
+  "loadavg_end": "9.48 6.69 4.48 11/785 35246"
+ },
+ "rounds_loaded": [
+  1,
+  2,
+  3
+ ],
+ "round_meta": {
+  "1": {
+   "samples": 25,
+   "warmup": 3,
+   "cpu_pinned": 5,
+   "loadavg_start": "9.54 6.88 4.60 10/785 35328",
+   "loadavg_end": "8.26 7.78 5.78 9/768 36777",
+   "rows": 840,
+   "item_layout_pairs": 84,
+   "perf_available": true,
+   "perf_multiplexed_any": false,
+   "compiler": "g++ 16.2.1 20260810",
+   "build_flags": "-O2 -DNDEBUG -std=c++14 (GCC)"
+  },
+  "2": {
+   "samples": 25,
+   "warmup": 3,
+   "cpu_pinned": 5,
+   "loadavg_start": "8.26 7.78 5.78 7/764 36783",
+   "loadavg_end": "6.48 6.87 6.00 5/757 38162",
+   "rows": 840,
+   "item_layout_pairs": 84,
+   "perf_available": true,
+   "perf_multiplexed_any": false,
+   "compiler": "g++ 16.2.1 20260810",
+   "build_flags": "-O2 -DNDEBUG -std=c++14 (GCC)"
+  },
+  "3": {
+   "samples": 25,
+   "warmup": 3,
+   "cpu_pinned": 5,
+   "loadavg_start": "6.44 6.86 6.00 5/757 38168",
+   "loadavg_end": "4.26 5.35 5.60 3/734 39350",
+   "rows": 840,
+   "item_layout_pairs": 84,
+   "perf_available": true,
+   "perf_multiplexed_any": false,
+   "compiler": "g++ 16.2.1 20260810",
+   "build_flags": "-O2 -DNDEBUG -std=c++14 (GCC)"
+  }
+ },
+ "round_rows": {
+  "1": 840,
+  "2": 840,
+  "3": 840
+ },
+ "verified_calls_rep": 70560,
+ "verified_calls_screen": 1960
+}

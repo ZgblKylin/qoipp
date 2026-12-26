@@ -1,0 +1,16 @@
+{
+  "schema": "qoi-next-integrate-alpha-verification-v1",
+  "generated_utc": "2026-12-25T19:35:40Z",
+  "compiler": "16.2.1 20260810",
+  "simd_available": 1, "force_general": 1, "quick": false,
+  "checks": 283134, "failures": 0,
+  "streams": 1668, "enc_ok": 1668, "scalar_ok": 1668, "simd_ok": 1668, "guards_ok": 1668,
+  "sections": [{"name": "matrix_small", "checks": 33120, "failures": 0}, {"name": "matrix_medium", "checks": 16416, "failures": 0}, {"name": "matrix_large", "checks": 7008, "failures": 0}, {"name": "truncation_small", "checks": 67986, "failures": 0}, {"name": "truncation_medium", "checks": 120678, "failures": 0}, {"name": "truncation_large", "checks": 24928, "failures": 0}, {"name": "errors_mutations", "checks": 5602, "failures": 0}, {"name": "corpus", "checks": 7396, "failures": 0}],
+  "alpha_old_parity": {"cases": 1668, "payload_eq": 1668, "old_decode_ok": 2964},
+  "geometry_old_parity": {"cases": 834, "payload_eq": 834, "old_decode_ok": 1482},
+  "prototype_parity": {"cases": 90, "fields_eq": 90, "payload_eq": 90, "proto_decodes_our_payload": 90, "canonical_decodes_proto_payload": 90, "legacy_rejected": 90},
+  "truncation": {"prefixes": 71316, "decode_calls": 134548},
+  "mutation_cases": 2306, "legacy_flag_rejections": 156, "disabled_tag_cases": 30, "full_policy_streams": 24,
+  "corpus": {"items": 15, "pixels": 6839496, "stream_cases": 180},
+  "failures_sample": []
+}
