@@ -1,0 +1,25 @@
+{
+ "schema": "qoi-next-round10-newdata-v1",
+ "primary": 61,
+ "supplementary": 13,
+ "total": 74,
+ "issues": [],
+ "source_sha_unique": 74,
+ "cross_item_source_sha_dups": 0,
+ "source_sha_in_used": 0,
+ "source_path_in_used": 0,
+ "source_dir_in_used": 0,
+ "all_alpha_varying": true,
+ "old45_source_shas_present_in_new": 0,
+ "raw_files_checked": 444,
+ "raw_bad": [],
+ "cross_item_raw_duplicates": {
+  "rgba32": 0,
+  "i420": 0,
+  "nv12": 0,
+  "yuva420p": 0
+ },
+ "raw_sha_in_old_raw": 0,
+ "old45_existing_raw_sha_hits": 0,
+ "passed": true
+}

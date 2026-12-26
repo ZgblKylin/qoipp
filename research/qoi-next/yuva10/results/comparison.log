@@ -1,0 +1,11 @@
+[compare] 5/45 real_icon_tinytile v2=17422 qoy4=23336 WIN | v1=26588
+[compare] 10/45 syn_alpha_ramp v2=173395 qoy4=329364 WIN | v1=173419
+[compare] 15/45 syn_flat_semitransparent v2=150 qoy4=34 LOSE | v1=181
+[compare] 20/45 r9a01 v2=1603480 qoy4=1931666 WIN | v1=1644726
+[compare] 25/45 r9a06 v2=652 qoy4=655 WIN | v1=1443
+[compare] 30/45 r9a11 v2=587 qoy4=798 WIN | v1=1209
+[compare] 35/45 r9a16 v2=2726 qoy4=4023 WIN | v1=4665
+[compare] 40/45 r9a21 v2=684070 qoy4=1020501 WIN | v1=724925
+[compare] 45/45 r9a26 v2=245895 qoy4=436924 WIN | v1=268101
+[compare] wrote /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/yuva10/results/comparison.csv rows=45 failures=0
+[compare] totals: v2=14344293 qoy4=19733097 v1_old=14958975 qoy3=15578710 wins=34 ties=0 losses=11 le_v1=45 oracle_matches=45

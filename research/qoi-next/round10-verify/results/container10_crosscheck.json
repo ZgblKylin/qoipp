@@ -1,0 +1,35 @@
+{
+ "streams": 90,
+ "sha_ok": 90,
+ "framing_ok": 90,
+ "base_payload_bit_exact_vs_yuva10": 45,
+ "crc_flip_caught": 90,
+ "truncate_last_byte_crc_or_frame_fail": 90,
+ "bad_count": 0,
+ "bad_first": [],
+ "qnc2_base_total": 14343413,
+ "qnc2_rowrun_total": 14340714,
+ "qna9v2_total": 14344293,
+ "qoy4_total": 19733097,
+ "rowrun_vs_base": {
+  "lt": 38,
+  "eq": 4,
+  "gt": 3,
+  "delta": -2699
+ },
+ "pure_color_base_rowrun_bytes": {
+  "syn_flat_transparent": [
+   127,
+   26
+  ],
+  "syn_flat_semitransparent": [
+   131,
+   26
+  ]
+ },
+ "rowrun_vs_qoy4": {
+  "lt": 38,
+  "gt": 7
+ },
+ "deltas_match_comparison": true
+}

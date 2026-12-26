@@ -1,0 +1,9 @@
+file=research/qoi-next/container10/qnc2.hpp raw_lines=835
+container_core (status/flags/CRC/raw/ULEB/parseHeader/appendUleb): 121
+container_encoder_glue (header/tail of encodeYuva): 23
+rowgamma (BitWriter.putGamma + readGamma): 27
+row_envelope_and_encoder_loop (encodeYuva rows + decodeUnit): 101
+stream_framing_glue (StreamDecoder excl. decodeUnit + one-shot): 219
+payload_baseline (GH plans/write/read, row body, BitWriter/BitCursor, stats, helpers): 288
+sum_of_categories= 779
+total_nonblank_noncomment= 794

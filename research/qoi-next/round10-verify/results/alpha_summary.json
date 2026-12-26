@@ -1,0 +1,176 @@
+{
+ "qoy4": {
+  "sum": 19733097
+ },
+ "qoy3": {
+  "sum": 15578710
+ },
+ "yuva_old": {
+  "sum": 14958975,
+  "vs_qoy4": [
+   16,
+   0,
+   29
+  ]
+ },
+ "yuva_tail_row": {
+  "sum": 14854959,
+  "vs_qoy4": [
+   21,
+   0,
+   24
+  ]
+ },
+ "yuva_flags7": {
+  "sum": 14344293,
+  "vs_qoy4": [
+   34,
+   0,
+   11
+  ]
+ },
+ "a_old_bits": {
+  "sum": 23087425
+ },
+ "a_tail_row_bits": {
+  "sum": 22873868
+ },
+ "a_flags7_bits": {
+  "sum": 21172341
+ },
+ "qoi4": {
+  "sum": 41229854
+ },
+ "rgba_old": {
+  "sum": 30924155,
+  "vs_qoi4": [
+   38,
+   0,
+   7
+  ]
+ },
+ "rgba_a8": {
+  "sum": 30792862,
+  "vs_qoi4": [
+   44,
+   0,
+   1
+  ]
+ },
+ "rgba_a8_delta": {
+  "sum": 30685616,
+  "vs_qoi4": [
+   44,
+   0,
+   1
+  ]
+ },
+ "rgba_ref22": {
+  "sum": 30782988,
+  "vs_qoi4": [
+   45,
+   0,
+   0
+  ]
+ },
+ "rgba_hint22": {
+  "sum": 30796364,
+  "vs_qoi4": [
+   44,
+   0,
+   1
+  ]
+ },
+ "rgba_hint17": {
+  "sum": 30727781,
+  "vs_qoi4": [
+   45,
+   0,
+   0
+  ]
+ },
+ "rgba_ref17": {
+  "sum": 30707240,
+  "vs_qoi4": [
+   45,
+   0,
+   0
+  ]
+ },
+ "comparison_crosscheck": {
+  "qoy4": 45,
+  "qoy3": 45,
+  "qoi4": 45,
+  "yuva_old": 45,
+  "a_old_bits": 45
+ },
+ "rows": 45,
+ "mismatch_columns_vs_alpha_csv": 0,
+ "mismatch_cells_vs_alpha_csv": 0,
+ "rgba_hint17_min_margin": [
+  -103,
+  "r9a18"
+ ],
+ "rgba_ref17_min_margin": [
+  [
+   -1595910,
+   "r9a22"
+  ],
+  [
+   -1089206,
+   "r9a02"
+  ],
+  [
+   -1044102,
+   "r8game09"
+  ]
+ ],
+ "yuva_flags7_least": [
+  [
+   [
+    -1138202,
+    "r8game09"
+   ],
+   [
+    -1036986,
+    "r8game11"
+   ],
+   [
+    -383892,
+    "r9a22"
+   ]
+  ],
+  [
+   [
+    5957,
+    "syn_icon_antialiased"
+   ],
+   [
+    6320,
+    "real_icon_family"
+   ]
+  ]
+ ],
+ "r9a25": {
+  "yuva_old": 206364,
+  "yuva_tail_row": 190127,
+  "yuva_flags7": 129168,
+  "qoy4": 201684,
+  "rgba_old": 116529,
+  "rgba_hint17": 114262,
+  "qoi4": 172793
+ },
+ "real_icon_family": {
+  "rgba_old": 10507,
+  "rgba_a8": 10271,
+  "rgba_hint17": 8708,
+  "qoi4": 8937,
+  "rgba_ref17": 8356
+ },
+ "r9a18": {
+  "rgba_old": 593,
+  "rgba_hint17": 588,
+  "qoi4": 691,
+  "rgba_ref17": 588
+ }
+}

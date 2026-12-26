@@ -62,7 +62,8 @@
 
 **GW8_4**
 - 随后 4 个 3-bit 宽度码，顺序 (R-G, G, B-G, A)。宽度码 c 解码为 w：`c=0→w=0`；`c=1..7→w=c+1`（即 2..8 bit）。
-- 每个通道按 k=0..7 写 8 个 ZigZag 值 `u`（w bit，LSB-first）：对域值 V，`d = int8(V - left)`，`u = d>=0 ? 2d : -2d-1`；`left` 每像素更新为该域值。通道顺序：先写完 R-G 的 8 个（wR bit each），再 G、B-G、A。
+- 按像素 k=0..7 交错写每像素的 4 个有符号域残差（每通道 w bit，LSB-first）：依次写 R-G(wR)、G(wG)、B-G(wB)、A(wA)，再处理下一个像素。对域值 V，`d = int8(V - left)`，`u = d>=0 ? 2d : -2d-1`；`left` 每像素更新为该域值。通道宽度码顺序仍为 (R-G,G,B-G,A)。
+- **文字勘误（第十轮 verify10 独立复核）**：此处原写“先写完 R-G 的 8 个，再 G、B-G、A”与旧实现和实际流不符；实际是逐像素交错（先4个宽度码，再每组8个像素逐像素写4个w-bit残差）。位长、字节数与所有估算/胜负数不变。
 - 解码：`d=unzigzag(u)`（`(u>>1) ^ -(u&1)`）；`tr=(left_r + d_r)&255`，`tg=(left_g+d_g)&255`，`tb=(left_b+d_b)&255`，`ta=(left_a+d_a)&255`；像素 `R=(tr+tg)&255, G=tg, B=(tb+tg)&255, A=ta`。域 left 更新为 (tr,tg,tb,ta)。
 - 域值范围 0..255；初始 left 全 0。
 

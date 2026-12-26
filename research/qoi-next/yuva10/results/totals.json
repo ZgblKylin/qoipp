@@ -1,0 +1,11 @@
+{
+  "items": 45,
+  "failures": 0,
+  "v2_bytes": 14344293,
+  "qoy4_bytes": 19733097,
+  "v1_old_bytes": 14958975,
+  "qoy3_bytes": 15578710,
+  "wins": 34, "ties": 0, "losses": 11,
+  "le_v1": 45,
+  "oracle_matches": 45
+}

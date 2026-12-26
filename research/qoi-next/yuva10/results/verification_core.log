@@ -1,0 +1,10 @@
+[gh-planner] checks=22 failures=0
+[tag14] checks=9 failures=0
+[matrix] enc_cases=354 roundtrips=354 mode_mismatch=0
+[audit] checks=12 failures=0
+[errors] checks=51 failures=0
+[version] checks=11 failures=0
+[truncation] checks=574 failures=0
+
+===== yuva10_test summary =====
+checks=7405 failures=0

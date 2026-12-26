@@ -1,0 +1,9 @@
+YUVA10 matrix shard 0/8: items=6 (all=45) all_ok=1 sum_raw=24949450 sum_ref=3088150 sum_expected=3088150 max_w=3840 max_stage_peak=877 actual_present=6 actual_matched=6
+YUVA10 matrix shard 1/8: items=6 (all=45) all_ok=1 sum_raw=23885844 sum_ref=2488057 sum_expected=2488057 max_w=3541 max_stage_peak=1145 actual_present=6 actual_matched=6
+YUVA10 matrix shard 2/8: items=6 (all=45) all_ok=1 sum_raw=15056330 sum_ref=1542068 sum_expected=1542068 max_w=2480 max_stage_peak=561 actual_present=6 actual_matched=6
+YUVA10 matrix shard 3/8: items=6 (all=45) all_ok=1 sum_raw=10422420 sum_ref=1795784 sum_expected=1795784 max_w=1208 max_stage_peak=761 actual_present=6 actual_matched=6
+YUVA10 matrix shard 4/8: items=6 (all=45) all_ok=1 sum_raw=9769700 sum_ref=2028471 sum_expected=2028471 max_w=1224 max_stage_peak=796 actual_present=6 actual_matched=6
+YUVA10 matrix shard 5/8: items=5 (all=45) all_ok=1 sum_raw=13517290 sum_ref=1216767 sum_expected=1216767 max_w=2480 max_stage_peak=522 actual_present=5 actual_matched=5
+YUVA10 matrix shard 6/8: items=5 (all=45) all_ok=1 sum_raw=8998380 sum_ref=937861 sum_expected=937861 max_w=1536 max_stage_peak=543 actual_present=5 actual_matched=5
+YUVA10 matrix shard 7/8: items=5 (all=45) all_ok=1 sum_raw=8644876 sum_ref=1247135 sum_expected=1247135 max_w=1536 max_stage_peak=761 actual_present=5 actual_matched=5
+merged 8 files 45 rows -> research/qoi-next/mem10/results/matrix_yuva10.csv

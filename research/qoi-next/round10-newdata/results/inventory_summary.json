@@ -1,0 +1,10 @@
+{
+  "note": "本地有限盘点摘要（路径/文件名只在 ignored 日志，不上库）；新留出判定用源 sha+父目录+路径三排除。",
+  "exclusion_union": {"source_paths": 235, "source_shas": 235, "source_parent_dirs": 69, "historical_raw_shas_from_manifests": 657, "old45_source_mapping": {"round9_holdout": 27, "legacy15": 15, "round8_alpha": 3}},
+  "downloads_scan": {"image_files_png_webp_gif_bmp": 35, "alpha_varying": 0, "notes": "Rill docs RGBA 项 alpha_min=255；newuilib.zip 77 张图像全部 RGB 无 alpha；不纳入"},
+  "sillytavern_default_assets": {"png_files_in_bounded_scan": 74, "alpha_varying": 61, "selected_primary": 61, "notes": "全部 alpha 变化的真实 PNG；历史目录/SHA 无重叠；4 个父子组"},
+  "windows_systemresources": {"png_files_scanned_with_systemapps": 3305, "alpha_varying": 392, "unused_dir_and_unused_sha": 0, "notes": "12 个目录全部历史已用；不把旧目录中的剩余变体当新来源"},
+  "windows_systemapps": {"alpha_varying": 2840, "unused_dir_and_unused_sha": 2609, "unused_dirs": 473, "fresh_package_rule_candidates": 55, "fresh_packages": 19, "selected_supplementary": 13, "notes": "预注册规则：包根/父目录/SHA 历史未用、非 Shared、≥150000 px、无 contrast、宽高比≤8、每新包取 bytes 最大、跨包 SHA 去重；另有旧包已用目录剩余文件未纳入"},
+  "not_included": ["旧45项（仅回归）", "已用目录中的剩余文件/变体", "旧图/旧合成重建", "Rill/newuilib 等无变化 alpha 图", "其他应用/仓库的图标与截图（重复或非透明语义）", "系统图标重复帧不算独立"],
+  "candidate_pool_total_found_for_new_holdout": 74
+}

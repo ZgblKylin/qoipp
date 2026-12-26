@@ -1,0 +1,8 @@
+[matrix] cases=200 roundtrips=200 refs=80665 ref_cases=37 gw8=54098 run=23470 mask=14453 copy_up=12955 qidx=2007 qdiff=5694 qluma=1321 qrgb=1843 qrgba=30627 hint_checks=200
+[ref-semantics] checks=93 failures=0
+[crafted] checks=212 failures=0
+[errors/version] checks=52 failures=0
+[truncation] checks=694 failures=0
+
+===== rgba10_test summary =====
+checks=4624 failures=0

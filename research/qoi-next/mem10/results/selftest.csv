@@ -1,0 +1,27 @@
+name,ok,detail
+stage_one_byte_short_whole,1,got row_stage_capacity
+stage_one_byte_short_row,1,got row_stage_capacity
+history_missing,1,got history_capacity
+history_too_small,1,got history_capacity
+out_stage_null,1,got bad_out_stage
+invalid_row_len,1,got invalid_row_length
+incomplete_finish,1,got incomplete_stream
+raw_len_mismatch,1,got raw_length_mismatch
+width_over_limit,1,got dimension_limit
+output_too_small,1,got output_too_small
+row_buffer_too_small,1,got row_buffer_too_small
+truncated_stream,1,got truncated_stream
+crc_flip_yuv9_whole,1,got crc_mismatch
+crc_flip_yuv9_row,1,got crc_mismatch
+crc_flip_yuva10_whole,1,got payload_crc_mismatch
+crc_flip_yuva10_row,1,got payload_crc_mismatch
+bad_magic,1,got bad_magic
+unsupported_flags,1,got unsupported_flags
+stage_exact_maxresid_yuv9_whole,1,stage_peak=67584 expected=67584
+stage_exact_maxresid_yuva10_row,1,stage_peak=67584 reads=196608 raw=196608
+out_stage_variants_whole,1,0:228 1:228 7:228 4096:228 65536:228
+out_stage_variants_row,1,0:228 1:228 7:228 4096:228 65536:228
+read_once_whole_strict,1,reads=187 raw=187
+read_once_row_strict,1,reads=187 raw=187
+twopass_row_reads_more,1,reads=299 raw=187
+owned_source_read_once,1,source_bytes_read=187 raw=187

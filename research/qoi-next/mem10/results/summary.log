@@ -1,0 +1,15 @@
+PASS yuv9 320 all_ok
+PASS yuv9 sum matches expected
+PASS yuv9 main expected 600720356
+PASS yuva10 45 all_ok
+PASS yuva10 sum matches expected 14344293
+PASS yuva10 actual all matched
+PASS boundary all passed
+PASS boundary max stage 67584
+PASS workspace core zero
+PASS normalized read audit strict all
+PASS selftest all passed
+PASS yuv9 dump bytes == sum_ref
+PASS yuva10 dump bytes == sum_ref
+PASS yuva10 actual bytes == sum_ref
+summary written: /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/mem10/results/summary.json

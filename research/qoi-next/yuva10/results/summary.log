@@ -1,0 +1,12 @@
+[summary] rows=45 failures=11 total_v2=14344293 wins=34 losses=11
+  real_icon_answer         gap= 177 cls=A-dominant                       YUV-Q3= -111.875 A-qmarg=  256.375 frame=32.500
+  real_icon_ignore         gap= 736 cls=A-dominant                       YUV-Q3=  288.875 A-qmarg=  415.125 frame=32.000
+  real_icon_ribbon         gap=3564 cls=A-dominant                       YUV-Q3= 1637.125 A-qmarg= 1894.500 frame=32.375
+  real_icon_family         gap=6320 cls=YUV-dominant                     YUV-Q3= 4150.250 A-qmarg= 2137.125 frame=32.625
+  syn_icon_antialiased     gap=5957 cls=YUV-dominant                     YUV-Q3= 9433.500 A-qmarg=-3509.000 frame=32.500
+  syn_flat_transparent     gap= 112 cls=constant-plane/row-flag overhead YUV-Q3=   48.125 A-qmarg=   31.500 frame=32.375
+  syn_flat_semitransparent gap= 116 cls=constant-plane/row-flag overhead YUV-Q3=   48.125 A-qmarg=   35.375 frame=32.500
+  r9a05                    gap=  54 cls=YUV-dominant                     YUV-Q3=   60.750 A-qmarg=  -39.375 frame=32.625
+  r9a09                    gap=  26 cls=YUV-dominant                     YUV-Q3=   37.750 A-qmarg=  -44.250 frame=32.500
+  r9a10                    gap=  20 cls=YUV-dominant                     YUV-Q3=   21.750 A-qmarg=  -34.375 frame=32.625
+  r9a13                    gap= 536 cls=A-dominant                       YUV-Q3=-1211.000 A-qmarg= 1714.125 frame=32.875

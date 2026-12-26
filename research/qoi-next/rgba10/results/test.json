@@ -1,0 +1,8 @@
+{
+  "schema": "qoi-next-rgba10-verification-v1",
+  "checks": 4624, "failures": 0,
+  "matrix_cases": 200, "matrix_roundtrips": 200, "matrix_ref17": 80665, "matrix_ref_cases": 37,
+  "matrix_gw8_groups": 54098, "matrix_run_groups": 23470, "matrix_mask_groups": 14453, "matrix_copy_up_groups": 12955, "matrix_hint_oracle_checks": 200,
+  "matrix_qoi_index": 2007, "matrix_qoi_diff": 5694, "matrix_qoi_luma": 1321, "matrix_qoi_rgb": 1843, "matrix_qoi_rgba": 30627,
+  "messages": []
+}

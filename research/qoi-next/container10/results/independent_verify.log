@@ -1,0 +1,3 @@
+independent_verify: PASS checks=2342 items=45 streams=90
+totals {'qoy4_bytes': 19733097, 'qna9v2_bytes': 14344293, 'qnc2_base_bytes': 14343413, 'qnc2_rowrun_bytes': 14340714, 'rowrun_minus_base_bytes': -2699}
+flat decoded plane values {'syn_flat_transparent': [47, 132, 126, 0], 'syn_flat_semitransparent': [81, 149, 111, 128]}

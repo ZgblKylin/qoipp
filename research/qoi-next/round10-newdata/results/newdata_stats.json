@@ -1,0 +1,157 @@
+{
+ "exclusion": {
+  "used_paths": 235,
+  "used_source_shas": 235,
+  "used_source_dirs": 69,
+  "per_manifest_sources": {
+   "round6": 118,
+   "round7": 57,
+   "round8": 59,
+   "round9_alpha": 27,
+   "round9_video": 0
+  },
+  "old45": {
+   "legacy15": 15,
+   "round8_alpha": 3,
+   "round9_holdout": 27
+  },
+  "old45_source_mapping": "27 r9a + 15 corpus names (8 real+7 synthetic) + 3 round8 ids all found in historical manifests/corpus"
+ },
+ "windows": {
+  "png_files_scanned": 3305,
+  "alpha_varying_total": 3232,
+  "systemresources": {
+   "alpha_varying": 392,
+   "unused_dir_new_sha": 0
+  },
+  "systemapps": {
+   "alpha_varying": 2840,
+   "unused_dir_new_sha": 2609,
+   "unused_dirs": 473,
+   "fresh_pkg_rule_candidates": 55,
+   "fresh_pkgs": 19,
+   "picked": 13
+  },
+  "rule": "SystemApps: dir unused & sha unused & package root unused & not Shared & pixels>=150000 & no contrast & aspect<=8; largest bytes per package; dedupe across packages by sha; 13 picks"
+ },
+ "groups": {
+  "new_char_card": {
+   "items": 1,
+   "pixels": 240000,
+   "sets": [
+    "primary_st_default"
+   ],
+   "widths": [
+    400
+   ],
+   "heights": [
+    600
+   ],
+   "alpha_unique_min": 2,
+   "alpha_unique_max": 2,
+   "zero_pct_min": 0.0,
+   "zero_pct_max": 0.0,
+   "full_pct_min": 99.8671,
+   "full_pct_max": 99.8671,
+   "partial_pct_min": 0.1329,
+   "partial_pct_max": 0.1329
+  },
+  "new_char_expressions": {
+   "items": 28,
+   "pixels": 15662080,
+   "sets": [
+    "primary_st_default"
+   ],
+   "widths": [
+    608
+   ],
+   "heights": [
+    920
+   ],
+   "alpha_unique_min": 68,
+   "alpha_unique_max": 77,
+   "zero_pct_min": 47.047,
+   "zero_pct_max": 47.0609,
+   "full_pct_min": 48.578,
+   "full_pct_max": 49.53,
+   "partial_pct_min": 3.4094,
+   "partial_pct_max": 4.3611
+  },
+  "new_reaction_small": {
+   "items": 30,
+   "pixels": 432000,
+   "sets": [
+    "primary_st_default"
+   ],
+   "widths": [
+    120
+   ],
+   "heights": [
+    120
+   ],
+   "alpha_unique_min": 166,
+   "alpha_unique_max": 248,
+   "zero_pct_min": 21.3125,
+   "zero_pct_max": 62.9167,
+   "full_pct_min": 32.3056,
+   "full_pct_max": 70.1111,
+   "partial_pct_min": 4.7778,
+   "partial_pct_max": 10.5625
+  },
+  "new_sysui_fresh": {
+   "items": 13,
+   "pixels": 12607440,
+   "sets": [
+    "supplementary_sysui_fresh"
+   ],
+   "widths": [
+    620,
+    1080,
+    1116,
+    1240,
+    2480
+   ],
+   "heights": [
+    300,
+    540,
+    600,
+    1080,
+    1200
+   ],
+   "alpha_unique_min": 2,
+   "alpha_unique_max": 240,
+   "zero_pct_min": 0.0,
+   "zero_pct_max": 97.1411,
+   "full_pct_min": 0.0,
+   "full_pct_max": 99.8149,
+   "partial_pct_min": 0.0,
+   "partial_pct_max": 7.3957
+  },
+  "new_ui_logo": {
+   "items": 2,
+   "pixels": 123300,
+   "sets": [
+    "primary_st_default"
+   ],
+   "widths": [
+    160,
+    330
+   ],
+   "heights": [
+    90,
+    330
+   ],
+   "alpha_unique_min": 117,
+   "alpha_unique_max": 201,
+   "zero_pct_min": 66.8926,
+   "zero_pct_max": 80.0139,
+   "full_pct_min": 5.6528,
+   "full_pct_max": 27.9348,
+   "partial_pct_min": 5.1726,
+   "partial_pct_max": 14.3333
+  }
+ },
+ "total_pixels": 29064820,
+ "total_rgba32_bytes": 116259280,
+ "total_yuva420p_bytes": 72662050
+}

@@ -1,0 +1,6 @@
+compiler:
+g++ (GCC) 16.2.1 20260810
+python:
+Python 3.14.10
+base_commit: ac9996f
+date: 2026-12-27

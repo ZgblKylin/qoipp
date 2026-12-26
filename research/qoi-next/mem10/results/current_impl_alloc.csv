@@ -1,0 +1,9 @@
+impl,operation,width,height,new_calls,new_bytes,formula,note
+yuv9_current,encode,64,2,3,65664,65536 + 2*w,"two w rows (prev,cur) + 64KiB PayloadWriter"
+yuv9_current,decode,64,2,2,128,2*w,"two w rows (prev,cur)"
+yuva10_current,encode,64,2,3,65664,65536 + 2*w,"two w rows (prev,cur) + 64KiB PayloadWriter, reused across Y/U/V/A"
+yuva10_current,decode,64,2,2,128,2*w,"two w rows (prev,cur), reused across four planes"
+yuv9_current,encode,65536,2,3,196608,65536 + 2*w,"two w rows (prev,cur) + 64KiB PayloadWriter"
+yuv9_current,decode,65536,2,2,131072,2*w,"two w rows (prev,cur)"
+yuva10_current,encode,65536,2,3,196608,65536 + 2*w,"two w rows (prev,cur) + 64KiB PayloadWriter, reused across Y/U/V/A"
+yuva10_current,decode,65536,2,2,131072,2*w,"two w rows (prev,cur), reused across four planes"

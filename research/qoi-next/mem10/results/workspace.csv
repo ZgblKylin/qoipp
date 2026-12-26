@@ -1,0 +1,33 @@
+fmt,profile,width,height,history_bytes,history_touched_bytes,row_work_bytes,row_stage_capacity_bytes,row_stage_peak_bytes,out_stage_capacity_bytes,object_bytes,core_new_calls,core_new_bytes,required_buffers_total_bytes,notes
+YUV9,whole_encode_strict,64,2,0,0,0,67584,66,65536,0,0,0,133120,zero history; previous input row = cur-pw; input raw/output stream caller-owned; stage+outbuf are output staging
+YUV9,whole_encode_twopass,64,2,0,0,0,0,0,65536,0,0,0,65536,zero history; no row stage; memcmp then encode re-reads non-copy input rows (not strict once-read)
+YUV9,row_encode_borrowed_strict,64,2,65536,64,0,67584,66,65536,352,0,0,198656,"strict once-read; one fixed 64KiB history row updated in place; row stage is output staging, not history"
+YUV9,row_encode_borrowed_twopass,64,2,65536,64,0,0,0,65536,352,0,0,131072,one fixed 64KiB history row; no row stage; memcmp+encode reads non-copy borrowed rows twice
+YUV9,row_encode_owned,64,2,0,0,128,0,0,65536,280,0,0,65664,"encoder-owned prev+cur rows via caller buffers (2w, not fixed); external RowSource samples delivered once; internal cur copy re-traversed"
+YUV9,row_decode_inplace,64,2,0,0,65536,0,0,0,184,0,0,65536,decoder-owned history=0; caller fixed 64KiB row_work is output row and single history row (in-place); not a decoder buffer
+YUV9,row_decode_owned_history,64,2,65536,64,0,0,0,0,184,0,0,65536,decoder-owned fixed 64KiB history window reused across planes; row copied to caller sink/output (excluded)
+YUV9,whole_decode,64,2,0,0,0,0,0,0,0,0,0,0,zero history; previous reconstructed row = caller output cur-pw; caller raw output excluded
+YUV9,whole_encode_strict,65536,2,0,0,0,67584,67584,65536,0,0,0,133120,zero history; previous input row = cur-pw; input raw/output stream caller-owned; stage+outbuf are output staging
+YUV9,whole_encode_twopass,65536,2,0,0,0,0,0,65536,0,0,0,65536,zero history; no row stage; memcmp then encode re-reads non-copy input rows (not strict once-read)
+YUV9,row_encode_borrowed_strict,65536,2,65536,65536,0,67584,67584,65536,352,0,0,198656,"strict once-read; one fixed 64KiB history row updated in place; row stage is output staging, not history"
+YUV9,row_encode_borrowed_twopass,65536,2,65536,65536,0,0,0,65536,352,0,0,131072,one fixed 64KiB history row; no row stage; memcmp+encode reads non-copy borrowed rows twice
+YUV9,row_encode_owned,65536,2,0,0,131072,0,0,65536,280,0,0,196608,"encoder-owned prev+cur rows via caller buffers (2w, not fixed); external RowSource samples delivered once; internal cur copy re-traversed"
+YUV9,row_decode_inplace,65536,2,0,0,65536,0,0,0,184,0,0,65536,decoder-owned history=0; caller fixed 64KiB row_work is output row and single history row (in-place); not a decoder buffer
+YUV9,row_decode_owned_history,65536,2,65536,65536,0,0,0,0,184,0,0,65536,decoder-owned fixed 64KiB history window reused across planes; row copied to caller sink/output (excluded)
+YUV9,whole_decode,65536,2,0,0,0,0,0,0,0,0,0,0,zero history; previous reconstructed row = caller output cur-pw; caller raw output excluded
+YUVA10,whole_encode_strict,64,2,0,0,0,67584,66,65536,0,0,0,133120,zero history; previous input row = cur-pw; input raw/output stream caller-owned; stage+outbuf are output staging
+YUVA10,whole_encode_twopass,64,2,0,0,0,0,0,65536,0,0,0,65536,zero history; no row stage; memcmp then encode re-reads non-copy input rows (not strict once-read)
+YUVA10,row_encode_borrowed_strict,64,2,65536,64,0,67584,66,65536,352,0,0,198656,"strict once-read; one fixed 64KiB history row updated in place; row stage is output staging, not history"
+YUVA10,row_encode_borrowed_twopass,64,2,65536,64,0,0,0,65536,352,0,0,131072,one fixed 64KiB history row; no row stage; memcmp+encode reads non-copy borrowed rows twice
+YUVA10,row_encode_owned,64,2,0,0,128,0,0,65536,280,0,0,65664,"encoder-owned prev+cur rows via caller buffers (2w, not fixed); external RowSource samples delivered once; internal cur copy re-traversed"
+YUVA10,row_decode_inplace,64,2,0,0,65536,0,0,0,184,0,0,65536,decoder-owned history=0; caller fixed 64KiB row_work is output row and single history row (in-place); not a decoder buffer
+YUVA10,row_decode_owned_history,64,2,65536,64,0,0,0,0,184,0,0,65536,decoder-owned fixed 64KiB history window reused across planes; row copied to caller sink/output (excluded)
+YUVA10,whole_decode,64,2,0,0,0,0,0,0,0,0,0,0,zero history; previous reconstructed row = caller output cur-pw; caller raw output excluded
+YUVA10,whole_encode_strict,65536,2,0,0,0,67584,67584,65536,0,0,0,133120,zero history; previous input row = cur-pw; input raw/output stream caller-owned; stage+outbuf are output staging
+YUVA10,whole_encode_twopass,65536,2,0,0,0,0,0,65536,0,0,0,65536,zero history; no row stage; memcmp then encode re-reads non-copy input rows (not strict once-read)
+YUVA10,row_encode_borrowed_strict,65536,2,65536,65536,0,67584,67584,65536,352,0,0,198656,"strict once-read; one fixed 64KiB history row updated in place; row stage is output staging, not history"
+YUVA10,row_encode_borrowed_twopass,65536,2,65536,65536,0,0,0,65536,352,0,0,131072,one fixed 64KiB history row; no row stage; memcmp+encode reads non-copy borrowed rows twice
+YUVA10,row_encode_owned,65536,2,0,0,131072,0,0,65536,280,0,0,196608,"encoder-owned prev+cur rows via caller buffers (2w, not fixed); external RowSource samples delivered once; internal cur copy re-traversed"
+YUVA10,row_decode_inplace,65536,2,0,0,65536,0,0,0,184,0,0,65536,decoder-owned history=0; caller fixed 64KiB row_work is output row and single history row (in-place); not a decoder buffer
+YUVA10,row_decode_owned_history,65536,2,65536,65536,0,0,0,0,184,0,0,65536,decoder-owned fixed 64KiB history window reused across planes; row copied to caller sink/output (excluded)
+YUVA10,whole_decode,65536,2,0,0,0,0,0,0,0,0,0,0,zero history; previous reconstructed row = caller output cur-pw; caller raw output excluded

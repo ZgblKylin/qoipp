@@ -1,0 +1,10 @@
+header checks done
+pure Y=0 U=0 V=0 A=0: rowrun=26 B baseline=115 B baseline_bits=816
+pure Y=76 U=84 V=255 A=128: rowrun=26 B baseline=130 B baseline_bits=930
+pure Y=255 U=255 V=255 A=255: rowrun=26 B baseline=126 B baseline_bits=900
+pure Y=1 U=2 V=3 A=4: rowrun=26 B baseline=128 B baseline_bits=916
+pure Y=0 U=128 V=128 A=0: rowrun=26 B baseline=123 B baseline_bits=878
+W=1 H=65536 constant: 34 B payload_bits=168
+W=65536 H=1 constant: 19 B payload_bits=44
+stream chunk=64 maxBuffered=64 B for 256x256 noise stream=108188 B
+qnc2_test: checks=5931 failures=0

@@ -1,0 +1,9 @@
+YUV9 matrix shard 0/8: items=40 (all=320 main=306 video=14) all_ok=1 sum_raw=283984622 sum_ref=90298116 sum_expected=90298116 max_w=5152 max_stage_peak=3091
+YUV9 matrix shard 1/8: items=40 (all=320 main=306 video=14) all_ok=1 sum_raw=269627854 sum_ref=79056286 sum_expected=79056286 max_w=4160 max_stage_peak=3025
+YUV9 matrix shard 2/8: items=40 (all=320 main=306 video=14) all_ok=1 sum_raw=262403620 sum_ref=78683752 sum_expected=78683752 max_w=4000 max_stage_peak=3013
+YUV9 matrix shard 3/8: items=40 (all=320 main=306 video=14) all_ok=1 sum_raw=257921413 sum_ref=73801909 sum_expected=73801909 max_w=7641 max_stage_peak=4157
+YUV9 matrix shard 4/8: items=40 (all=320 main=306 video=14) all_ok=1 sum_raw=270115441 sum_ref=78202325 sum_expected=78202325 max_w=3840 max_stage_peak=3041
+YUV9 matrix shard 5/8: items=40 (all=320 main=306 video=14) all_ok=1 sum_raw=254177011 sum_ref=76977586 sum_expected=76977586 max_w=3888 max_stage_peak=3016
+YUV9 matrix shard 6/8: items=40 (all=320 main=306 video=14) all_ok=1 sum_raw=233686290 sum_ref=67474737 sum_expected=67474737 max_w=3840 max_stage_peak=3027
+YUV9 matrix shard 7/8: items=40 (all=320 main=306 video=14) all_ok=1 sum_raw=246763529 sum_ref=74433476 sum_expected=74433476 max_w=4160 max_stage_peak=3041
+merged 8 files 320 rows -> research/qoi-next/mem10/results/matrix_yuv9.csv

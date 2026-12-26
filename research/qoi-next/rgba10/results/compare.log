@@ -1,0 +1,11 @@
+[compare] 5/45 real_icon_tinytile cand=21815 qoi=39387 WIN refs=560
+[compare] 10/45 syn_alpha_ramp cand=487463 qoi=891522 WIN refs=31303
+[compare] 15/45 syn_flat_semitransparent cand=359 qoi=1085 WIN refs=0
+[compare] 20/45 r9a01 cand=3545394 qoi=4448813 WIN refs=1770
+[compare] 25/45 r9a06 cand=600 qoi=735 WIN refs=61
+[compare] 30/45 r9a11 cand=575 qoi=805 WIN refs=58
+[compare] 35/45 r9a16 cand=2064 qoi=2663 WIN refs=194
+[compare] 40/45 r9a21 cand=1460271 qoi=1938922 WIN refs=5067
+[compare] 45/45 r9a26 cand=343000 qoi=424741 WIN refs=1561
+[compare] wrote research/qoi-next/rgba10/results/comparison.csv rows=45 failures=0
+[compare] totals candidate=30727781 qoi=41229854 delta=-10502073 wins=45 ties=0 losses=0

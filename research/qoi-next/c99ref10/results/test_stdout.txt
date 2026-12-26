@@ -1,0 +1,30 @@
+== section synthetic
+synthetic rgb {'cases': 118, 'roundtrip_ok': 118, 'ref_payload_equal': 118}
+synthetic rgba {'cases': 118, 'roundtrip_ok': 118, 'ref_payload_equal': 118}
+synthetic i420 {'cases': 118, 'roundtrip_ok': 118, 'ref_payload_equal': 118}
+synthetic yuva {'cases': 116, 'roundtrip_ok': 116, 'ref_payload_equal': 116}
+== done synthetic 14.9s
+== section rowrun
+== done rowrun 11.5s
+== section real_rgb
+== done real_rgb 2.0s
+== section real_alpha
+alpha rgba 15
+alpha rgba 30
+alpha rgba 45
+alpha yuva 15
+alpha yuva 30
+alpha yuva 45
+== done real_alpha 18.9s
+== section real_qnc2
+== done real_qnc2 23.8s
+== section real_i420
+i420 25 / 31 bits 506036688
+== done real_i420 37.9s
+== section real_video
+== done real_video 12.6s
+== section negative
+== done negative 2.3s
+{"task": "task-53", "tree": "tree-c5b3dc507eab6ee3", "baseline": "ac9996f", "started": "2026-12-27T03:14:21+0800", "synthetic": {"cases": 470, "roundtrip_ok": 470, "ref_payload_equal": 470, "ref_cases": 470, "bytes_total": 560507, "by_format": {"rgb": {"cases": 118, "roundtrip_ok": 118, "ref_payload_equal": 118}, "rgba": {"cases": 118, "roundtrip_ok": 118, "ref_payload_equal": 118}, "i420": {"cases": 118, "roundtrip_ok": 118, "ref_payload_equal": 118}, "yuva": {"cases": 116, "roundtrip_ok": 116, "ref_payload_equal": 116}}}, "synthetic_rowrun": {"cases": 108, "roundtrip_ok": 108, "rowrun_stream_equal_ref": 108, "base_stream_equal_ref": 108, "cpp_decode_rowrun_ok": 108, "cpp_decode_base_ok": 108}, "real_rgb": {"streams_expected": 5, "streams_total_available": 59, "tested": 5, "decode_ok": 5, "encode_equal": 5, "ref_meta_ok": 5, "c99_cpp_decode_ok": 5, "old_bytes": 4480297, "qnc2_bytes": 4480202, "payload_bits": 35841079}, "real_alpha": {"items_expected": 45, "rgba": {"streams_found": 45, "ids_missing_raw": 0, "tested": 45, "decode_ok": 45, "encode_equal": 45, "ref_meta_ok": 45, "old_bytes": 30727781, "qnc2_bytes": 30726901, "payload_bits": 245810591, "header_bytes_sum": 380}, "yuva": {"streams_found": 45, "ids_missing_raw": 0, "tested": 45, "decode_ok": 45, "encode_equal": 45, "ref_meta_ok": 45, "old_bytes": 14344293, "qnc2_bytes": 14343413, "payload_bits": 114742626, "header_bytes_sum": 380}, "old_total_bytes": {"rgba": 30727781, "yuva": 14344293}, "qnc2_total_bytes": {"rgba": 30726901, "yuva": 14343413}}, "real_qnc2": {"items_expected": 45, "base": {"streams_found": 45, "tested": 45, "encode_equal": 45, "decode_ok": 45, "cpp_decode_ours_ok": 45, "csv_meta_ok": 45, "total_bytes": 14343413, "csv_total_bytes": 14343413}, "rowrun": {"streams_found": 45, "tested": 45, "encode_equal": 45, "decode_ok": 45, "cpp_decode_ours_ok": 45, "csv_meta_ok": 45, "total_bytes": 14340714, "csv_total_bytes": 14340714}, "old_qna9v2_yuva_total": 14344293}, "real_i420": {"rows_total_availab
+FAILURES 0
+EXIT=0

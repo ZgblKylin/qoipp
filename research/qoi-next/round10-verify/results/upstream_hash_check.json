@@ -1,0 +1,27 @@
+{
+ "qoi": {
+  "ok": 45,
+  "bad": 0,
+  "bad_first": []
+ },
+ "qoy4": {
+  "ok": 45,
+  "bad": 0,
+  "bad_first": []
+ },
+ "qoy3": {
+  "ok": 45,
+  "bad": 0,
+  "bad_first": []
+ },
+ "qna9-rgba": {
+  "ok": 45,
+  "bad": 0,
+  "bad_first": []
+ },
+ "qna9-yuva": {
+  "ok": 45,
+  "bad": 0,
+  "bad_first": []
+ }
+}

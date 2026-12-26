@@ -1,0 +1,99 @@
+{
+  "schema": "qoi-next-rgba10-actual-summary-v1",
+  "candidate": "RGBA10 / QNA9 v2 layout 0 (RGBA32, 17-bit single-probe hint reference)",
+  "branch_baseline": "feat-qoi-next ac9996f",
+  "corpus": {
+    "items": 45,
+    "note": "45 items already read in review-rate9: regression set, not a new holdout",
+    "sets": [
+      "legacy15",
+      "round8_alpha",
+      "round9_holdout"
+    ],
+    "by_set": {
+      "legacy15": {
+        "items": 15,
+        "qoi_rgba_bytes": 2792912,
+        "rgba10_bytes": 1533549
+      },
+      "round8_alpha": {
+        "items": 3,
+        "qoi_rgba_bytes": 12888896,
+        "rgba10_bytes": 10708211
+      },
+      "round9_holdout": {
+        "items": 27,
+        "qoi_rgba_bytes": 25548046,
+        "rgba10_bytes": 18486021
+      }
+    }
+  },
+  "actual": {
+    "rgba10_total_bytes": 30727781,
+    "qoi_rgba_total_bytes": 41229854,
+    "delta_rgba10_minus_qoi_bytes": -10502073,
+    "savings_bytes": 10502073,
+    "savings_pct_of_qoi": 25.472011,
+    "qoi_over_rgba10_ratio": 1.341778,
+    "wins_strict_smaller": 45,
+    "ties": 0,
+    "losses": 0,
+    "minimum_margin": {
+      "id": "r9a18",
+      "margin_bytes": 103,
+      "qoi_rgba_bytes": 691,
+      "rgba10_bytes": 588
+    },
+    "three_smallest_margins": [
+      {
+        "id": "r9a18",
+        "margin_bytes": 103,
+        "qoi_rgba_bytes": 691,
+        "rgba10_bytes": 588
+      },
+      {
+        "id": "r9a06",
+        "margin_bytes": 135,
+        "qoi_rgba_bytes": 735,
+        "rgba10_bytes": 600
+      },
+      {
+        "id": "r9a08",
+        "margin_bytes": 152,
+        "qoi_rgba_bytes": 987,
+        "rgba10_bytes": 835
+      }
+    ]
+  },
+  "estimate_cross_check": {
+    "source": "review-rate9/alpha.csv column rgba_hint17 (estimate, not measured)",
+    "estimated_total_bytes": 30727781,
+    "actual_minus_estimate_total_bytes": 0,
+    "items_actual_equal_estimate": 45,
+    "items_mismatch": 0,
+    "max_abs_per_item_deviation_bytes": 0
+  },
+  "checks": {
+    "qoi_roundtrip_exact": 45,
+    "rgba10_roundtrip_exact": 45,
+    "qoi_legacy_size_match": 45,
+    "comparison_error_free_rows": 45,
+    "stream_sha256_verified": {
+      "rgba10_streams": 45,
+      "qoi_streams": 45,
+      "raw_files": 45
+    },
+    "cli_decode_ok": 45,
+    "cli_verify_ok": 45,
+    "self_test_checks": 4624,
+    "self_test_failures": 0,
+    "self_test_matrix_cases": 200,
+    "self_test_hint_oracle_checks": 200
+  },
+  "diagnostics": {
+    "total_qoi_ref17_codes": 136468,
+    "total_qoi_rgba_literals": 106807
+  },
+  "problems": [],
+  "result": "PASS"
+}

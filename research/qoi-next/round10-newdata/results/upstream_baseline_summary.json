@@ -1,0 +1,110 @@
+{
+ "n_items": 74,
+ "n_streams": 148,
+ "pixels": 29064820,
+ "by_layout": {
+  "rgba32": {
+   "items": 74,
+   "pixels": 29064820,
+   "bytes": 10185453,
+   "bpp": 2.803514
+  },
+  "yuva420p": {
+   "items": 74,
+   "pixels": 29064820,
+   "bytes": 7829807,
+   "bpp": 2.15513
+  }
+ },
+ "by_set_layout": {
+  "primary_st_default/rgba32": {
+   "items": 61,
+   "pixels": 16457380,
+   "bytes": 9683346,
+   "bpp": 4.707114
+  },
+  "primary_st_default/yuva420p": {
+   "items": 61,
+   "pixels": 16457380,
+   "bytes": 7559906,
+   "bpp": 3.674901
+  },
+  "supplementary_sysui_fresh/rgba32": {
+   "items": 13,
+   "pixels": 12607440,
+   "bytes": 502107,
+   "bpp": 0.31861
+  },
+  "supplementary_sysui_fresh/yuva420p": {
+   "items": 13,
+   "pixels": 12607440,
+   "bytes": 269901,
+   "bpp": 0.171265
+  }
+ },
+ "by_group_layout": {
+  "new_char_expressions/rgba32": {
+   "items": 28,
+   "pixels": 15662080,
+   "bytes": 8492813,
+   "bpp": 4.338026
+  },
+  "new_char_expressions/yuva420p": {
+   "items": 28,
+   "pixels": 15662080,
+   "bytes": 6962172,
+   "bpp": 3.556193
+  },
+  "new_char_card/rgba32": {
+   "items": 1,
+   "pixels": 240000,
+   "bytes": 520119,
+   "bpp": 17.3373
+  },
+  "new_char_card/yuva420p": {
+   "items": 1,
+   "pixels": 240000,
+   "bytes": 230532,
+   "bpp": 7.6844
+  },
+  "new_reaction_small/rgba32": {
+   "items": 30,
+   "pixels": 432000,
+   "bytes": 652452,
+   "bpp": 12.082444
+  },
+  "new_reaction_small/yuva420p": {
+   "items": 30,
+   "pixels": 432000,
+   "bytes": 327757,
+   "bpp": 6.069574
+  },
+  "new_ui_logo/rgba32": {
+   "items": 2,
+   "pixels": 123300,
+   "bytes": 17962,
+   "bpp": 1.165418
+  },
+  "new_ui_logo/yuva420p": {
+   "items": 2,
+   "pixels": 123300,
+   "bytes": 39445,
+   "bpp": 2.559286
+  },
+  "new_sysui_fresh/rgba32": {
+   "items": 13,
+   "pixels": 12607440,
+   "bytes": 502107,
+   "bpp": 0.31861
+  },
+  "new_sysui_fresh/yuva420p": {
+   "items": 13,
+   "pixels": 12607440,
+   "bytes": 269901,
+   "bpp": 0.171265
+  }
+ },
+ "roundtrip_exact": 148,
+ "layout_roundtrip_exact": 74,
+ "bad": []
+}

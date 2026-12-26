@@ -1,0 +1,26 @@
+items=45
+roundtrip_base_ok=45/45 roundtrip_rowrun_ok=45/45
+base_payload_bit_exact_vs_yuva10=45/45
+totals: qoy4=19733097 qna9v2=14344293 qnc2_base=14343413 qnc2_rowrun=14340714
+rowrun-vs-base bytes: lt=38 eq=4 gt=3 total_delta=-2699
+rowrun-vs-qoy4: lt=38 eq=0 gt=7 total_delta=-5392383
+base-vs-qoy4: lt=35 eq=0 gt=10 total_delta=-5389684
+rowrun-vs-v2: total_delta=-3579
+largest rowrun-base increases:
+  r9a02 -2
+  r9a03 0
+  real_icon_answer 0
+  real_icon_ribbon 0
+  syn_alpha_ramp 0
+  r8game09 2
+  r8game11 2
+  real_icon_ignore 2
+largest rowrun-base decreases:
+  r9a23 -321
+  r9a24 -313
+  real_icon_splash -294
+  r9a25 -186
+  r9a26 -156
+  r9a21 -153
+  r9a20 -126
+  real_icon_icecream -110

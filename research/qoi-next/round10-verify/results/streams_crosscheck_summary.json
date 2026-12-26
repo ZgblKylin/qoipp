@@ -1,0 +1,82 @@
+{
+ "rgba10": {
+  "rows": 45,
+  "all_raw_equal": 45,
+  "all_reencoded_equal": 45,
+  "all_stats_equal": 45,
+  "all_parse_decode_ok": 45,
+  "total_bytes": 30727781,
+  "qoi_total": 41229854,
+  "wins": 45,
+  "ties": 0,
+  "losses": 0,
+  "sha_match_comparison": 45,
+  "sha_checked": 45,
+  "mismatch_count": 0,
+  "mismatch_first": [],
+  "min_abs_margin": [
+   [
+    -103,
+    "r9a18"
+   ],
+   [
+    -135,
+    "r9a06"
+   ],
+   [
+    -152,
+    "r9a08"
+   ]
+  ],
+  "max_margin": [
+   [
+    -1591131,
+    "r9a22"
+   ],
+   [
+    -1089160,
+    "r9a02"
+   ]
+  ]
+ },
+ "yuva10": {
+  "rows": 45,
+  "all_raw_equal": 45,
+  "all_reencoded_equal": 45,
+  "all_stats_equal": 45,
+  "all_parse_decode_ok": 45,
+  "total_bytes": 14344293,
+  "qoy4_total": 19733097,
+  "wins": 34,
+  "ties": 0,
+  "losses": 11,
+  "sha_match_comparison_and_manifest": 45,
+  "raw_sha_match": 45,
+  "mismatch_count": 0,
+  "mismatch_first": [],
+  "min_abs_margin": [
+   [
+    -3,
+    "r9a06"
+   ],
+   [
+    -13,
+    "r9a08"
+   ],
+   [
+    20,
+    "r9a10"
+   ]
+  ],
+  "worst_loss": [
+   [
+    5957,
+    "syn_icon_antialiased"
+   ],
+   [
+    6320,
+    "real_icon_family"
+   ]
+  ]
+ }
+}

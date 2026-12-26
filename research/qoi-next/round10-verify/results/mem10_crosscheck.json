@@ -1,0 +1,53 @@
+{
+ "matrix_yuv9": {
+  "rows": 320,
+  "all_ok": 320,
+  "expected_match": 320,
+  "bytes_equal": 320,
+  "dec_row_ip_eq": 320,
+  "actual_bytes_sum": 0,
+  "ref_bytes_sum": 618928187,
+  "max_stage_peak_row": 4157
+ },
+ "matrix_yuva10": {
+  "rows": 45,
+  "all_ok": 45,
+  "actual_match": 45,
+  "dec_row_ip_eq": 45,
+  "actual_bytes_sum": 14344293,
+  "max_stage_peak_row": 1145
+ },
+ "boundary": {
+  "rows": 1330,
+  "cols": [
+   "case_id",
+   "fmt",
+   "w",
+   "h",
+   "pattern",
+   "raw_bytes",
+   "ref_bytes",
+   "bytes_equal",
+   "stats_equal",
+   "read_audit_eq",
+   "dec_whole_eq",
+   "dec_row_ip_eq",
+   "dec_owned_eq",
+   "ref_decode_eq",
+   "rows",
+   "copied_rows",
+   "stage_peak_whole",
+   "stage_peak_row",
+   "row_stage_cap_used",
+   "row_stage_bound_w"
+  ],
+  "passed_1": 0
+ },
+ "sha_sets": {
+  "yuv9_prototype_flags7": 320,
+  "yuva10_prototype_flags7": 45,
+  "yuva10_actual": 45
+ },
+ "yuv9_stream_sha_match": 320,
+ "yuv9_sha_bad": 0
+}

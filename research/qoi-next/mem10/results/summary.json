@@ -1,0 +1,307 @@
+{
+  "yuv9_matrix": {
+    "items": 320,
+    "main_items": 306,
+    "video_items": 14,
+    "all_ok": 320,
+    "expected_match": 320,
+    "bytes_equal_5_modes": 320,
+    "stats_equal": 320,
+    "read_audit_eq": 320,
+    "dec_whole_eq": 320,
+    "dec_row_ip_eq": 320,
+    "dec_owned_eq": 320,
+    "ref_decode_eq": 320,
+    "sum_raw": 2078679780,
+    "sum_ref": 618928187,
+    "sum_expected": 618928187,
+    "sum_expected_main": 600720356,
+    "sum_expected_video": 18207831,
+    "max_w": 7641,
+    "max_h": 9598,
+    "sum_rows": 1047336,
+    "sum_copied_rows": 29602,
+    "max_stage_peak_whole": 4157,
+    "max_stage_peak_row": 4157,
+    "sum_mode_bytes": [
+      618928187,
+      618928187,
+      618928187,
+      618928187,
+      618928187
+    ]
+  },
+  "yuva10_matrix": {
+    "items": 45,
+    "all_ok": 45,
+    "expected_match": 45,
+    "bytes_equal_5_modes": 45,
+    "stats_equal": 45,
+    "read_audit_eq": 45,
+    "dec_whole_eq": 45,
+    "dec_row_ip_eq": 45,
+    "dec_owned_eq": 45,
+    "ref_decode_eq": 45,
+    "actual_present": 45,
+    "actual_match": 45,
+    "sum_raw": 115244290,
+    "sum_ref": 14344293,
+    "sum_expected": 14344293,
+    "max_w": 3840,
+    "max_h": 2048,
+    "sum_rows": 88942,
+    "sum_copied_rows": 20421,
+    "max_stage_peak_whole": 1145,
+    "max_stage_peak_row": 1145,
+    "sum_mode_bytes": [
+      14344293,
+      14344293,
+      14344293,
+      14344293,
+      14344293
+    ]
+  },
+  "boundary": {
+    "cases": 1330,
+    "passed": 1330,
+    "formats": [
+      "YUV9",
+      "YUVA10"
+    ],
+    "widths": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      8,
+      15,
+      16,
+      17,
+      31,
+      32,
+      33,
+      63,
+      64,
+      65,
+      127,
+      128,
+      129,
+      255,
+      256,
+      257,
+      511,
+      512,
+      513,
+      1024,
+      2047,
+      4095,
+      4096,
+      4097,
+      8191,
+      8192,
+      16383,
+      32767,
+      32768,
+      65535,
+      65536
+    ],
+    "max_stage_peak": 67584,
+    "max_stage_peak_whole": 67584,
+    "max_stage_peak_row": 67584,
+    "w65536_maxresid_rows": 6,
+    "w65536_maxresid_stage_peak_row": [
+      67584
+    ]
+  },
+  "workspace": {
+    "rows": 32,
+    "core_all_zero": true,
+    "profiles": [
+      "row_decode_inplace",
+      "row_decode_owned_history",
+      "row_encode_borrowed_strict",
+      "row_encode_borrowed_twopass",
+      "row_encode_owned",
+      "whole_decode",
+      "whole_encode_strict",
+      "whole_encode_twopass"
+    ],
+    "size_rows": [
+      48,
+      72,
+      4,
+      112,
+      352,
+      280,
+      184,
+      56,
+      56,
+      88,
+      88,
+      48,
+      56
+    ]
+  },
+  "current_impl_alloc": {
+    "rows": 8,
+    "w65536": {
+      "yuv9_current_encode": {
+        "calls": 3,
+        "bytes": 196608,
+        "formula": "65536 + 2*w"
+      },
+      "yuv9_current_decode": {
+        "calls": 2,
+        "bytes": 131072,
+        "formula": "2*w"
+      },
+      "yuva10_current_encode": {
+        "calls": 3,
+        "bytes": 196608,
+        "formula": "65536 + 2*w"
+      },
+      "yuva10_current_decode": {
+        "calls": 2,
+        "bytes": 131072,
+        "formula": "2*w"
+      }
+    },
+    "w64": {
+      "yuv9_current_encode": {
+        "calls": 3,
+        "bytes": 65664,
+        "formula": "65536 + 2*w"
+      },
+      "yuv9_current_decode": {
+        "calls": 2,
+        "bytes": 128,
+        "formula": "2*w"
+      },
+      "yuva10_current_encode": {
+        "calls": 3,
+        "bytes": 65664,
+        "formula": "65536 + 2*w"
+      },
+      "yuva10_current_decode": {
+        "calls": 2,
+        "bytes": 128,
+        "formula": "2*w"
+      }
+    }
+  },
+  "read_audit": {
+    "cases": 36,
+    "strict_ok": 36,
+    "twopass_ge_once": 36,
+    "w65536_mixed": [
+      {
+        "fmt": "YUV9",
+        "width": "65536",
+        "height": "2",
+        "pattern": "mixed",
+        "raw_bytes": "196608",
+        "whole_strict_reads": "196608",
+        "row_strict_reads": "196608",
+        "row_twopass_reads": "262144",
+        "owned_source_bytes": "196608",
+        "expected_once_bytes": "196608",
+        "strict_ok": "1",
+        "twopass_ge_once": "1",
+        "notes": "strict modes count current-row sample accesses; twopass row counts memcmp + encode reads; owned counts external RowSource bytes"
+      },
+      {
+        "fmt": "YUVA10",
+        "width": "65536",
+        "height": "2",
+        "pattern": "mixed",
+        "raw_bytes": "327680",
+        "whole_strict_reads": "327680",
+        "row_strict_reads": "327680",
+        "row_twopass_reads": "458752",
+        "owned_source_bytes": "327680",
+        "expected_once_bytes": "327680",
+        "strict_ok": "1",
+        "twopass_ge_once": "1",
+        "notes": "strict modes count current-row sample accesses; twopass row counts memcmp + encode reads; owned counts external RowSource bytes"
+      }
+    ]
+  },
+  "selftest": {
+    "tests": 26,
+    "passed": 26
+  },
+  "streams": {
+    "yuv9_dump": {
+      "files": 320,
+      "bytes": 618928187
+    },
+    "yuva10_dump": {
+      "files": 45,
+      "bytes": 14344293
+    },
+    "yuva10_actual": {
+      "files": 45,
+      "bytes": 14344293
+    }
+  },
+  "checks": [
+    {
+      "name": "yuv9 320 all_ok",
+      "ok": true
+    },
+    {
+      "name": "yuv9 sum matches expected",
+      "ok": true
+    },
+    {
+      "name": "yuv9 main expected 600720356",
+      "ok": true
+    },
+    {
+      "name": "yuva10 45 all_ok",
+      "ok": true
+    },
+    {
+      "name": "yuva10 sum matches expected 14344293",
+      "ok": true
+    },
+    {
+      "name": "yuva10 actual all matched",
+      "ok": true
+    },
+    {
+      "name": "boundary all passed",
+      "ok": true
+    },
+    {
+      "name": "boundary max stage 67584",
+      "ok": true
+    },
+    {
+      "name": "workspace core zero",
+      "ok": true
+    },
+    {
+      "name": "normalized read audit strict all",
+      "ok": true
+    },
+    {
+      "name": "selftest all passed",
+      "ok": true
+    },
+    {
+      "name": "yuv9 dump bytes == sum_ref",
+      "ok": true
+    },
+    {
+      "name": "yuva10 dump bytes == sum_ref",
+      "ok": true
+    },
+    {
+      "name": "yuva10 actual bytes == sum_ref",
+      "ok": true
+    }
+  ],
+  "all_checks_ok": true
+}

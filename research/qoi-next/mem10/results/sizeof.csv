@@ -1,0 +1,14 @@
+type,bytes
+RowStage,48
+BitWriter,72
+Crc32,4
+StreamEncoderCore,112
+RowEncoder,352
+OwnedRowEncoder,280
+RowDecoder,184
+BitReader,56
+ParsedStream,56
+DecodedInfo,88
+EncodeStats,88
+DecodeStats,48
+EncodeWorkspace,56

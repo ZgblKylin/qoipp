@@ -1,0 +1,13 @@
+{
+  "schema": "qoi-next-yuva10-artifact-audit-v1",
+  "quick": false,
+  "items": 45,
+  "streams": 45,
+  "upstream_qoy4": 45,
+  "upstream_qoy3": 45,
+  "checks": 4734,
+  "failures": 0,
+  "total_v2_bytes": 14344293,
+  "total_payload_bits": 114742626,
+  "messages": []
+}
