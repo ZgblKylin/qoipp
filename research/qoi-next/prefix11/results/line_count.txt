@@ -1,0 +1,8 @@
+method: nonblank noncomment (lines whose strip() is empty or starts with // excluded); C++ prototype, NOT C99 equivalent
+prefix11_codec.hpp physical 708 nonblank_noncomment 633
+tool physical 539
+deferred-only both modes/two variants: Access structs (264-337) + DeferredRowEncoder (338-706) = 407
+ROW RUN only two variants estimate = lifecycle(338-391)+helpers(392-448)+RowRunHistAccess(295-317)+StageAccess(318-337)+RowRunHist(550-578)+RowRunStage(579-693)+members(694-706) = 290
+ROW RUN only staged variant estimate = lifecycle+helpers+StageAccess+RowRunStage+members = 244
+ROW RUN only history variant estimate = lifecycle+helpers+RowRunHistAccess+RowRunHist+members = 164
+note: ranges are line anchors from this prototype; includes counters/Stats; excludes reused container/BitWriter/GH/gap8 helpers; C99 must be recounted by c99ref11.

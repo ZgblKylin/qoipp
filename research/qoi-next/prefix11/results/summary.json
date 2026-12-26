@@ -1,0 +1,292 @@
+{
+  "task": "prefix11 task-58",
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "selftest_rows",
+      "ok": true,
+      "detail": "2075"
+    },
+    {
+      "name": "selftest_all_ok",
+      "ok": true,
+      "detail": "2075/2075"
+    },
+    {
+      "name": "selftest_external_reads_eq_raw",
+      "ok": true,
+      "detail": "2068 rows; bad=[]"
+    },
+    {
+      "name": "selftest_stage_bytes_le_4608",
+      "ok": true,
+      "detail": "4607"
+    },
+    {
+      "name": "selftest_stage_bits_le_36864",
+      "ok": true,
+      "detail": "36855"
+    },
+    {
+      "name": "selftest_group_le_16",
+      "ok": true,
+      "detail": "16"
+    },
+    {
+      "name": "selftest_stage_data_le_4623",
+      "ok": true,
+      "detail": "4623"
+    },
+    {
+      "name": "selftest_hist_variant_no_stage",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "selftest_negative_count",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "selftest_negative_all_ok",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "selftest_w65536_stage_bytes_max_4607",
+      "ok": true,
+      "detail": "4607"
+    },
+    {
+      "name": "selftest_w65536_stage_bits_max_36855",
+      "ok": true,
+      "detail": "36855"
+    },
+    {
+      "name": "selftest_w65536_stage_data_max_4623",
+      "ok": true,
+      "detail": "4623"
+    },
+    {
+      "name": "boundary_rows",
+      "ok": true,
+      "detail": "8778"
+    },
+    {
+      "name": "boundary_all_ok",
+      "ok": true,
+      "detail": "8778/8778"
+    },
+    {
+      "name": "boundary_external_reads_eq_raw",
+      "ok": true,
+      "detail": "8778 rows; bad=[]"
+    },
+    {
+      "name": "boundary_stage_bytes_le_4608",
+      "ok": true,
+      "detail": "4607"
+    },
+    {
+      "name": "boundary_stage_bits_le_36864",
+      "ok": true,
+      "detail": "36855"
+    },
+    {
+      "name": "boundary_group_le_16",
+      "ok": true,
+      "detail": "16"
+    },
+    {
+      "name": "boundary_stage_data_le_4623",
+      "ok": true,
+      "detail": "4623"
+    },
+    {
+      "name": "boundary_hist_variant_no_stage",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "boundary_profiles_three",
+      "ok": true,
+      "detail": "['QNC2_0x0D', 'QNC2_0x15', 'YUVA10_FLAGS7']"
+    },
+    {
+      "name": "boundary_found_4607",
+      "ok": true,
+      "detail": "42"
+    },
+    {
+      "name": "matrix_yuv9_rows",
+      "ok": true,
+      "detail": "640"
+    },
+    {
+      "name": "matrix_yuv9_all_ok",
+      "ok": true,
+      "detail": "640/640"
+    },
+    {
+      "name": "matrix_yuv9_external_reads_eq_raw",
+      "ok": true,
+      "detail": "640 rows; bad=[]"
+    },
+    {
+      "name": "matrix_yuv9_stage_bytes_le_4608",
+      "ok": true,
+      "detail": "229"
+    },
+    {
+      "name": "matrix_yuv9_stage_bits_le_36864",
+      "ok": true,
+      "detail": "1826"
+    },
+    {
+      "name": "matrix_yuv9_group_le_16",
+      "ok": true,
+      "detail": "16"
+    },
+    {
+      "name": "matrix_yuv9_stage_data_le_4623",
+      "ok": true,
+      "detail": "245"
+    },
+    {
+      "name": "matrix_yuv9_hist_variant_no_stage",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "yuv9_items_320",
+      "ok": true,
+      "detail": "320"
+    },
+    {
+      "name": "yuv9_main306_count",
+      "ok": true,
+      "detail": "306"
+    },
+    {
+      "name": "yuv9_video14_count",
+      "ok": true,
+      "detail": "14"
+    },
+    {
+      "name": "yuv9_main_ref_sum_600720356",
+      "ok": true,
+      "detail": "600720356"
+    },
+    {
+      "name": "yuv9_video_ref_sum_18207831",
+      "ok": true,
+      "detail": "18207831"
+    },
+    {
+      "name": "yuv9_ref_sum_618928187",
+      "ok": true,
+      "detail": "618928187"
+    },
+    {
+      "name": "yuv9_raw_sum_2078679780",
+      "ok": true,
+      "detail": "2078679780"
+    },
+    {
+      "name": "yuv9_both_variants_present",
+      "ok": true,
+      "detail": "640"
+    },
+    {
+      "name": "matrix_yuva10_rows",
+      "ok": true,
+      "detail": "952"
+    },
+    {
+      "name": "matrix_yuva10_all_ok",
+      "ok": true,
+      "detail": "952/952"
+    },
+    {
+      "name": "matrix_yuva10_external_reads_eq_raw",
+      "ok": true,
+      "detail": "952 rows; bad=[]"
+    },
+    {
+      "name": "matrix_yuva10_stage_bytes_le_4608",
+      "ok": true,
+      "detail": "48"
+    },
+    {
+      "name": "matrix_yuva10_stage_bits_le_36864",
+      "ok": true,
+      "detail": "383"
+    },
+    {
+      "name": "matrix_yuva10_group_le_16",
+      "ok": true,
+      "detail": "16"
+    },
+    {
+      "name": "matrix_yuva10_stage_data_le_4623",
+      "ok": true,
+      "detail": "64"
+    },
+    {
+      "name": "matrix_yuva10_hist_variant_no_stage",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "yuva_items_119",
+      "ok": true,
+      "detail": "119"
+    },
+    {
+      "name": "yuva_old45_count",
+      "ok": true,
+      "detail": "45"
+    },
+    {
+      "name": "yuva_new74_count",
+      "ok": true,
+      "detail": "74"
+    },
+    {
+      "name": "yuva_flags7_old45_sum_14344293",
+      "ok": true,
+      "detail": "14344293"
+    },
+    {
+      "name": "yuva_qnc2base_old45_sum_14343413",
+      "ok": true,
+      "detail": "14343413"
+    },
+    {
+      "name": "yuva_qnc2rowrun_old45_sum_14340714",
+      "ok": true,
+      "detail": "14340714"
+    },
+    {
+      "name": "yuva_qnc2gap8_all119_sum_21851087",
+      "ok": true,
+      "detail": "21851087"
+    },
+    {
+      "name": "yuva_expected_rows_952",
+      "ok": true,
+      "detail": "952"
+    },
+    {
+      "name": "gap8_actual_sha_119",
+      "ok": true,
+      "detail": "119 rows; match=119"
+    },
+    {
+      "name": "streams_dumped_present",
+      "ok": true,
+      "detail": "796"
+    }
+  ],
+  "note": "Design-set regression only: YUV9 320 (306+14) and YUVA10 119 (old45+new74) are not new holdout."
+}

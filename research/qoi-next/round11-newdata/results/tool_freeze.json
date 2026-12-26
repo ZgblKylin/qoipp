@@ -1,0 +1,20 @@
+{
+ "schema": "qoi-next-round11-newdata-tool-freeze-v1",
+ "binaries": {
+  "rgba11_tool_frozen": {
+   "sha256": "04a46a5e529f2e21e906c544c4702fdd24a9cc4421dd1eb786a04e6c81fbb586",
+   "bytes": 72400
+  },
+  "yuva11_tool_frozen": {
+   "sha256": "f47b8fb8c32e0245ebaaf424802d952abef60a8613e13daa0c8579e15c28983f",
+   "bytes": 67664
+  }
+ },
+ "format_and_source_sha256": {
+  "rgba11_FORMAT": "4981cce479f18652d62b0cd40a15a5e307ba78513be50c7a94afa167bfff36b8",
+  "rgba11_source_header": "fa27d5e604ef0258a55ed68490c37c5f639d3d93a4f1ba6405f32cbc7ade31f9",
+  "yuva11_FORMAT": "0a789ba679181135983e19b06934d375b129444d921bcfebb3bd4dba916ada72",
+  "yuva11_source_header": "99fcf5bbcd87ba5c9d1382c38ecbaf1b71b94fa1cbe84dc5c9cafb064dd8219d"
+ },
+ "note": "Frozen copies in ignored build-round11-newdata/bin; read-only copies of implementer tools, invoked without modifying other agent dirs."
+}

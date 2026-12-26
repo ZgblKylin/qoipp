@@ -1,0 +1,4 @@
+boundary profile=YUVA10_FLAGS7 cumulative rows=2394 passed=2394
+boundary profile=QNC2_0x0D cumulative rows=5586 passed=5586
+boundary profile=QNC2_0x15 cumulative rows=8778 passed=8778
+Boundary rows=8778 all_ok=8778 max_stage_bytes=4607 max_stage_bits=36855 max_group=16 max_stage_data=4623

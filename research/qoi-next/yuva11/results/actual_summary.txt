@@ -1,0 +1,10 @@
+items=119
+actual_roundtrip_ok=119/119
+actual_equals_rate_all_gap8=119/119 max_abs_delta=0
+actual_total_bytes=21851087 qoy4_total=27562904 delta_vs_qoy4=-5711817
+all: wins=106 losses=13 ties=0 rate_total=21851087 delta_vs_rate=0
+old45: n=45 wins=41 losses=4 ties=0 bytes=14249964 qoy4=19733097 delta_vs_qoy4=-5483133 rate_total=14249964 delta_vs_rate=0 round10_rowrun_total=14340714 vs_rowrun_better=42 equal=3 worse=0
+main61: n=61 wins=53 losses=8 ties=0 bytes=7409028 qoy4=7559906 delta_vs_qoy4=-150878 rate_total=7409028 delta_vs_rate=0 round10_rowrun_total=7783116 vs_rowrun_better=61 equal=0 worse=0
+supplement13: n=13 wins=12 losses=1 ties=0 bytes=192095 qoy4=269901 delta_vs_qoy4=-77806 rate_total=192095 delta_vs_rate=0 round10_rowrun_total=201169 vs_rowrun_better=13 equal=0 worse=0
+all: n=119 wins=106 losses=13 ties=0 bytes=21851087 qoy4=27562904 delta_vs_qoy4=-5711817 rate_total=21851087 delta_vs_rate=0 round10_rowrun_total=22324999 vs_rowrun_better=116 equal=3 worse=0
+losses_increasing: r10a31=+13 real_icon_ignore=+103 r10a42=+167 r10a54=+267 r10a44=+271 r10u07=+293 r10a37=+362 r10a33=+410 r10a41=+631 r10a52=+998 real_icon_ribbon=+1982 real_icon_family=+3849 syn_icon_antialiased=+4770

@@ -1,0 +1,325 @@
+{
+  "task": "yuva11 / task-57",
+  "tree": "tree-63731d7c648bbd7a",
+  "branch": "feat-qoi-next",
+  "base_commit": "17a3a38",
+  "generated_at_utc": "2026-12-26T20:24:20Z",
+  "dataset_note": "old45 + round10 new74 are design sets reused for selection; not a new holdout.",
+  "actual": {
+    "items": 119,
+    "encoded_with_cpp": 119,
+    "cpp_roundtrip_ok": 119,
+    "actual_equals_rate_all_gap8": 119,
+    "max_abs_delta_vs_rate_all_gap8": 0,
+    "total_bytes": 21851087,
+    "rate_all_gap8_total": 21851087,
+    "qoy4_total_bytes": 27562904,
+    "delta_vs_qoy4": -5711817,
+    "wins": 106,
+    "losses": 13,
+    "ties": 0,
+    "subsets": {
+      "old45": {
+        "n": 45,
+        "wins": 41,
+        "losses": 4,
+        "ties": 0,
+        "total_bytes": 14249964,
+        "qoy4_total": 19733097,
+        "rate_total": 14249964,
+        "delta_vs_qoy4": -5483133,
+        "delta_vs_rate_all_gap8": 0
+      },
+      "main61": {
+        "n": 61,
+        "wins": 53,
+        "losses": 8,
+        "ties": 0,
+        "total_bytes": 7409028,
+        "qoy4_total": 7559906,
+        "rate_total": 7409028,
+        "delta_vs_qoy4": -150878,
+        "delta_vs_rate_all_gap8": 0
+      },
+      "supplement13": {
+        "n": 13,
+        "wins": 12,
+        "losses": 1,
+        "ties": 0,
+        "total_bytes": 192095,
+        "qoy4_total": 269901,
+        "rate_total": 192095,
+        "delta_vs_qoy4": -77806,
+        "delta_vs_rate_all_gap8": 0
+      }
+    },
+    "round10_rowrun_actual": {
+      "total_bytes": 22324999,
+      "saving_bytes": 473912,
+      "better": 116,
+      "equal": 3,
+      "worse": 0
+    },
+    "failures": [
+      {
+        "item": "r10a31",
+        "subset": "main61",
+        "actual_bytes": 12096,
+        "qoy4_bytes": 12083,
+        "delta": 13
+      },
+      {
+        "item": "real_icon_ignore",
+        "subset": "old45",
+        "actual_bytes": 4810,
+        "qoy4_bytes": 4707,
+        "delta": 103
+      },
+      {
+        "item": "r10a42",
+        "subset": "main61",
+        "actual_bytes": 13411,
+        "qoy4_bytes": 13244,
+        "delta": 167
+      },
+      {
+        "item": "r10a54",
+        "subset": "main61",
+        "actual_bytes": 6612,
+        "qoy4_bytes": 6345,
+        "delta": 267
+      },
+      {
+        "item": "r10a44",
+        "subset": "main61",
+        "actual_bytes": 12467,
+        "qoy4_bytes": 12196,
+        "delta": 271
+      },
+      {
+        "item": "r10u07",
+        "subset": "supplement13",
+        "actual_bytes": 6285,
+        "qoy4_bytes": 5992,
+        "delta": 293
+      },
+      {
+        "item": "r10a37",
+        "subset": "main61",
+        "actual_bytes": 11238,
+        "qoy4_bytes": 10876,
+        "delta": 362
+      },
+      {
+        "item": "r10a33",
+        "subset": "main61",
+        "actual_bytes": 8802,
+        "qoy4_bytes": 8392,
+        "delta": 410
+      },
+      {
+        "item": "r10a41",
+        "subset": "main61",
+        "actual_bytes": 8895,
+        "qoy4_bytes": 8264,
+        "delta": 631
+      },
+      {
+        "item": "r10a52",
+        "subset": "main61",
+        "actual_bytes": 9627,
+        "qoy4_bytes": 8629,
+        "delta": 998
+      },
+      {
+        "item": "real_icon_ribbon",
+        "subset": "old45",
+        "actual_bytes": 16232,
+        "qoy4_bytes": 14250,
+        "delta": 1982
+      },
+      {
+        "item": "real_icon_family",
+        "subset": "old45",
+        "actual_bytes": 19762,
+        "qoy4_bytes": 15913,
+        "delta": 3849
+      },
+      {
+        "item": "syn_icon_antialiased",
+        "subset": "old45",
+        "actual_bytes": 34409,
+        "qoy4_bytes": 29639,
+        "delta": 4770
+      }
+    ]
+  },
+  "estimate_only_ablations_from_rate_csv": {
+    "all_gap8": {
+      "estimated_total_bytes": 21851087,
+      "wins": 106,
+      "losses": 13,
+      "old45_wins": 41,
+      "main61_wins": 53,
+      "supplement13_wins": 12,
+      "note": "estimate; actual streams match it exactly"
+    },
+    "all_packed": {
+      "estimated_total_bytes": 21595798,
+      "wins": 105,
+      "losses": 14,
+      "old45_wins": 41,
+      "main61_wins": 54,
+      "supplement13_wins": 10,
+      "note": "estimate from rate.csv; packed/hybrid not implemented as streams"
+    },
+    "all_hybrid": {
+      "estimated_total_bytes": 21701314,
+      "wins": 106,
+      "losses": 13,
+      "old45_wins": 41,
+      "main61_wins": 55,
+      "supplement13_wins": 10,
+      "note": "estimate from rate.csv; packed/hybrid not implemented as streams"
+    },
+    "A_gap8": {
+      "estimated_total_bytes": 22162194,
+      "wins": 70,
+      "losses": 49,
+      "old45_wins": 41,
+      "main61_wins": 18,
+      "supplement13_wins": 11,
+      "note": "estimate from rate.csv; packed/hybrid not implemented as streams"
+    }
+  },
+  "verification": {
+    "independent_python_decoder": {
+      "items": 119,
+      "decoded_ok": 119,
+      "raw_equal": 119,
+      "payload_bits_equal_to_cpp": 119,
+      "gap8_blocks_total": 454439,
+      "gap8_full_blocks_total": 452065,
+      "gap8_tail_blocks_total": 2374,
+      "gap8_left_blocks_total": 181267,
+      "gap8_up_blocks_total": 273172,
+      "gap8_nonzero_samples_total": 1822857,
+      "streams_with_gap8_blocks": 117
+    },
+    "cpp_unit_and_boundary_tests": {
+      "pass": true,
+      "total_checks": 203,
+      "passed_checks": 203,
+      "failed_checks": 0,
+      "categories": [
+        {
+          "category": "api",
+          "checks": 9,
+          "passed": 9,
+          "failed": 0
+        },
+        {
+          "category": "container",
+          "checks": 44,
+          "passed": 44,
+          "failed": 0
+        },
+        {
+          "category": "errors_gap8",
+          "checks": 13,
+          "passed": 13,
+          "failed": 0
+        },
+        {
+          "category": "gap8_bits",
+          "checks": 29,
+          "passed": 29,
+          "failed": 0
+        },
+        {
+          "category": "gap8_cost",
+          "checks": 17,
+          "passed": 17,
+          "failed": 0
+        },
+        {
+          "category": "gap8_nonminimal",
+          "checks": 6,
+          "passed": 6,
+          "failed": 0
+        },
+        {
+          "category": "gap8_selection",
+          "checks": 25,
+          "passed": 25,
+          "failed": 0
+        },
+        {
+          "category": "geometry",
+          "checks": 17,
+          "passed": 17,
+          "failed": 0
+        },
+        {
+          "category": "streaming",
+          "checks": 43,
+          "passed": 43,
+          "failed": 0
+        }
+      ]
+    },
+    "legacy_profiles_0x05_0x0D": {
+      "items": 119,
+      "pass": true,
+      "legacy_source": "research/qoi-next/container10 (read-only) compiled into ignored build-yuva11/legacy/qnc2_tool_old",
+      "rowrun_0x0D": {
+        "old_actual_streams": 119,
+        "new_encoder_bit_exact": 119,
+        "new_decoder_roundtrip_ok": 119,
+        "matches_round10_actual_csv_bytes_bits": 119,
+        "flag_0x0D_ok": 119
+      },
+      "base_0x05": {
+        "old_actual_streams": 119,
+        "new_encoder_bit_exact": 119,
+        "new_decoder_roundtrip_ok": 119,
+        "matches_round10_actual_csv_bytes_bits": 119,
+        "flag_0x05_ok": 119
+      },
+      "old_decoder_on_0x15": {
+        "tested": 119,
+        "rejected_with_ERR_FLAGS": 119,
+        "distinct_messages": {
+          "parseHeader: ERR_FLAGS": 119
+        }
+      },
+      "relabel_0x15_flags_to_0x0D": {
+        "gap8_streams": 117,
+        "old_rejected": 117,
+        "old_error_messages": {
+          "decode: ERR_PREFIX": 30,
+          "decode: ERR_GRAMMAR": 87
+        },
+        "new_0x0D_rejected": 117,
+        "new_error_messages": {
+          "decode: ERR_PREFIX": 30,
+          "decode: ERR_GRAMMAR": 87
+        },
+        "no_gap8_streams": 2,
+        "no_gap8_ids": [
+          "syn_flat_transparent",
+          "syn_flat_semitransparent"
+        ],
+        "no_gap8_old_decoded_ok": 2,
+        "no_gap8_both_decoded_equal_raw": 2,
+        "no_gap8_relabel_byte_equal_to_old_0x0D_actual": 2
+      }
+    },
+    "c99ref11_crosscheck": null
+  },
+  "checks": {
+    "errors": [],
+    "passed": true
+  },
+  "elapsed_seconds": 38.12
+}

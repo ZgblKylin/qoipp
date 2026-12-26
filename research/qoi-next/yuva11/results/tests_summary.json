@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "total_checks": 203,
+  "passed_checks": 203,
+  "failed_checks": 0,
+  "categories": [
+    {"category": "api", "checks": 9, "passed": 9, "failed": 0},
+    {"category": "container", "checks": 44, "passed": 44, "failed": 0},
+    {"category": "errors_gap8", "checks": 13, "passed": 13, "failed": 0},
+    {"category": "gap8_bits", "checks": 29, "passed": 29, "failed": 0},
+    {"category": "gap8_cost", "checks": 17, "passed": 17, "failed": 0},
+    {"category": "gap8_nonminimal", "checks": 6, "passed": 6, "failed": 0},
+    {"category": "gap8_selection", "checks": 25, "passed": 25, "failed": 0},
+    {"category": "geometry", "checks": 17, "passed": 17, "failed": 0},
+    {"category": "streaming", "checks": 43, "passed": 43, "failed": 0}
+  ]
+}

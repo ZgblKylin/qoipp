@@ -1,0 +1,14 @@
+// Compile upstream third_party/qoy.h encoder to measure actual QOY4/QOY3 lengths.
+#define QOY_IMPLEMENTATION
+#define QOY_NO_STDIO
+#include "third_party/qoy.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static unsigned char* rd(const char* p, size_t* n) { FILE* f=fopen(p,"rb"); if(!f){perror(p);exit(2);} fseek(f,0,SEEK_END); long z=ftell(f); fseek(f,0,SEEK_SET); unsigned char* b=malloc(z); if(fread(b,1,z,f)!=(size_t)z){exit(2);} fclose(f); *n=z; return b; }
+int main(int argc,char**argv){ if(argc<3||argc>4){fprintf(stderr,"usage: qoy_actual items.tsv out.csv [stream_outdir]\n");return 2;} FILE* in=fopen(argv[1],"rb"); FILE* out=fopen(argv[2],"wb"); if(!in||!out)return 2; char line[8192]; fgets(line,sizeof line,in); fprintf(out,"id,qoy4_actual,qoy3_actual,sha256_note\n");
+ while(fgets(line,sizeof line,in)){ char* c[6]; char* s=line; for(int i=0;i<6;i++){c[i]=s; char* t=strchr(s,'\t'); if(i<5){*t=0; s=t+1;}} char* nl=strpbrk(c[5],"\r\n"); if(nl)*nl=0; int w=atoi(c[2]),h=atoi(c[3]); int cw=(w+1)/2,ch=(h+1)/2; size_t n=0; unsigned char* p=rd(c[5],&n); size_t wh=(size_t)w*h, cc=(size_t)cw*ch; if(n!=2*wh+2*cc){fprintf(stderr,"size %s\n",c[0]);return 2;}
+  unsigned char* b4=malloc(cc*10); unsigned char* b3=malloc(cc*6+4); memset(b3,0,cc*6+4);
+  for(int by=0;by<ch;by++)for(int bx=0;bx<cw;bx++){ int x0=2*bx,x1=(x0+1<w?x0+1:w-1),yt=2*by,yb=(yt+1<h?yt+1:h-1); size_t i0=(size_t)yt*w+x0,i1=(size_t)yb*w+x0,i2=(size_t)yt*w+x1,i3=(size_t)yb*w+x1; size_t ci=(size_t)by*cw+bx; unsigned char* q4=b4+ci*10; unsigned char* q3=b3+ci*6; q4[0]=p[i0];q4[1]=p[i1];q4[2]=p[i2];q4[3]=p[i3]; q3[0]=q4[0];q3[1]=q4[1];q3[2]=q4[2];q3[3]=q4[3]; q4[4]=q3[4]=p[wh+ci]; q4[5]=q3[5]=p[wh+cc+ci]; q4[6]=p[wh+2*cc+i0];q4[7]=p[wh+2*cc+i1];q4[8]=p[wh+2*cc+i2];q4[9]=p[wh+2*cc+i3]; }
+  qoy_desc d; memset(&d,0,sizeof d); d.width=(unsigned)w; d.height=(unsigned)h; d.colorspace=0; int l4=0,l3=0; d.channels=4; void* s4=qoy_encode(b4,&d,&l4,4,QOY_FORMAT_YCBCR420A); d.channels=3; void* s3=qoy_encode(b3,&d,&l3,3,QOY_FORMAT_YCBCR420A); if(!s4||!s3){fprintf(stderr,"encode fail %s\n",c[0]);return 2;} fprintf(out,"%s,%d,%d,upstream_qoy_h\n",c[0],l4,l3); if(argc==4){ char path[4096]; snprintf(path,sizeof path,"%s/qoy4/%s.qoy",argv[3],c[0]); FILE* qf=fopen(path,"wb"); if(!qf||fwrite(s4,1,(size_t)l4,qf)!=(size_t)l4){fprintf(stderr,"write fail %s\n",path);return 2;} fclose(qf); snprintf(path,sizeof path,"%s/qoy3/%s.qoy",argv[3],c[0]); qf=fopen(path,"wb"); if(!qf||fwrite(s3,1,(size_t)l3,qf)!=(size_t)l3){fprintf(stderr,"write fail %s\n",path);return 2;} fclose(qf); } QOY_FREE(s4); QOY_FREE(s3); free(b4);free(b3);free(p);
+ } fclose(in); fclose(out); return 0;}

@@ -1,0 +1,869 @@
+{
+  "schema": "qoi-next-rgba11-actual-summary-v1",
+  "task": "task-56 / rgba11 / tree-63731d7c648bbd7a",
+  "candidate": "QNC2 RGBA second direct-mapped colour tables: 0x1C(b=6), 0x24(b=8), 0x2C(b=10)",
+  "design_set_note": "old45 and round10 new74 are both design sets already used for candidate selection; not a new holdout.",
+  "rate_source": {
+    "path": "bin/qoi-next-research/review-rate10/rate.csv",
+    "sha256": "6ee9cba445808a287355dc7be9b58d7c39037b71a3d270a5b2f5746a64f91e16",
+    "rows": 119,
+    "columns": [
+      "item",
+      "group",
+      "w",
+      "h",
+      "qoy4",
+      "qoy3",
+      "qoyAbytes",
+      "Ybits",
+      "Ubits",
+      "Vbits",
+      "Abits",
+      "yuva",
+      "qoi4",
+      "rgba",
+      "cache256",
+      "cache1024",
+      "rehash64",
+      "colorsCapped",
+      "A_gap8",
+      "A_packed",
+      "A_hybrid",
+      "all_gap8",
+      "all_packed",
+      "all_hybrid",
+      "cache64",
+      "cache256linear",
+      "cache256_no17"
+    ],
+    "note": "rate.csv cache64/cache256/cache1024 are formula estimates, not generated streams until now."
+  },
+  "actual_artifact": {
+    "streams_root": "bin/qoi-next-research/build-rgba11/streams",
+    "formal_dirs": [
+      "b6",
+      "b8",
+      "b10"
+    ],
+    "baseline_dir": "base",
+    "ablation_dir": "ablation_no17_b8",
+    "stream_count": 595
+  },
+  "batch_checks": {
+    "total_records": 595,
+    "formal_main_streams": 357,
+    "baseline_streams": 119,
+    "ablation_streams": 119,
+    "roundtrip_exact": 595,
+    "roundtrip_auto_exact": 595,
+    "modes_equal": 595,
+    "layout_equal": 595
+  },
+  "selftest": {
+    "present": true,
+    "checks": 42999,
+    "failures": 0,
+    "pass": true
+  },
+  "formal": {
+    "b6": {
+      "items": 119,
+      "rate_column": "cache64",
+      "flags": 28,
+      "b": 6,
+      "actual_bytes": 39550717,
+      "estimate_bytes": 39550717,
+      "delta_bytes": 0,
+      "estimate_matches": 119,
+      "estimate_mismatches": [],
+      "qoi4_total_bytes": 51415307,
+      "wins": 119,
+      "ties": 0,
+      "losses": 0,
+      "min_margin": {
+        "bytes": 122,
+        "item": "r9a18",
+        "actual_bytes": 569,
+        "qoi4_bytes": 691
+      },
+      "smallest_margins": [
+        {
+          "bytes": 122,
+          "item": "r9a18",
+          "actual_bytes": 569,
+          "qoi4_bytes": 691
+        },
+        {
+          "bytes": 213,
+          "item": "r10u12",
+          "actual_bytes": 6339,
+          "qoi4_bytes": 6552
+        },
+        {
+          "bytes": 218,
+          "item": "r9a06",
+          "actual_bytes": 517,
+          "qoi4_bytes": 735
+        },
+        {
+          "bytes": 234,
+          "item": "r9a05",
+          "actual_bytes": 487,
+          "qoi4_bytes": 721
+        },
+        {
+          "bytes": 285,
+          "item": "r9a08",
+          "actual_bytes": 702,
+          "qoi4_bytes": 987
+        }
+      ],
+      "groups": {
+        "old45": {
+          "items": 45,
+          "actual_bytes": 30670780,
+          "estimate_bytes": 30670780,
+          "qoi4_bytes": 41229854,
+          "wins": 45,
+          "ties": 0,
+          "losses": 0
+        },
+        "primary61": {
+          "items": 61,
+          "actual_bytes": 8671162,
+          "estimate_bytes": 8671162,
+          "qoi4_bytes": 9683346,
+          "wins": 61,
+          "ties": 0,
+          "losses": 0
+        },
+        "supplement13": {
+          "items": 13,
+          "actual_bytes": 208775,
+          "estimate_bytes": 208775,
+          "qoi4_bytes": 502107,
+          "wins": 13,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "raw_groups": {
+        "new_char_card": {
+          "items": 1,
+          "actual_bytes": 467107,
+          "estimate_bytes": 467107,
+          "wins": 1,
+          "ties": 0,
+          "losses": 0
+        },
+        "new_char_expressions": {
+          "items": 28,
+          "actual_bytes": 7595860,
+          "estimate_bytes": 7595860,
+          "wins": 28,
+          "ties": 0,
+          "losses": 0
+        },
+        "new_reaction_small": {
+          "items": 30,
+          "actual_bytes": 592203,
+          "estimate_bytes": 592203,
+          "wins": 30,
+          "ties": 0,
+          "losses": 0
+        },
+        "new_sysui_fresh": {
+          "items": 13,
+          "actual_bytes": 208775,
+          "estimate_bytes": 208775,
+          "wins": 13,
+          "ties": 0,
+          "losses": 0
+        },
+        "new_ui_logo": {
+          "items": 2,
+          "actual_bytes": 15992,
+          "estimate_bytes": 15992,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0
+        },
+        "old45": {
+          "items": 45,
+          "actual_bytes": 30670780,
+          "estimate_bytes": 30670780,
+          "wins": 45,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "total_qoi_index": 4682159,
+      "total_qoi_index2": 506776,
+      "total_qoi_ref17": 133882,
+      "total_qoi_rgba": 414062,
+      "total_changed_pixels": 23979564,
+      "actual_minus_baseline_0x04_actual_bytes": -980081,
+      "actual_minus_baseline_0x04_estimate_bytes": -980081
+    },
+    "b8": {
+      "items": 119,
+      "rate_column": "cache256",
+      "flags": 36,
+      "b": 8,
+      "actual_bytes": 38428022,
+      "estimate_bytes": 38428022,
+      "delta_bytes": 0,
+      "estimate_matches": 119,
+      "estimate_mismatches": [],
+      "qoi4_total_bytes": 51415307,
+      "wins": 119,
+      "ties": 0,
+      "losses": 0,
+      "min_margin": {
+        "bytes": 122,
+        "item": "r9a18",
+        "actual_bytes": 569,
+        "qoi4_bytes": 691
+      },
+      "smallest_margins": [
+        {
+          "bytes": 122,
+          "item": "r9a18",
+          "actual_bytes": 569,
+          "qoi4_bytes": 691
+        },
+        {
+          "bytes": 213,
+          "item": "r10u12",
+          "actual_bytes": 6339,
+          "qoi4_bytes": 6552
+        },
+        {
+          "bytes": 222,
+          "item": "r9a06",
+          "actual_bytes": 513,
+          "qoi4_bytes": 735
+        },
+        {
+          "bytes": 243,
+          "item": "r9a05",
+          "actual_bytes": 478,
+          "qoi4_bytes": 721
+        },
+        {
+          "bytes": 284,
+          "item": "r9a08",
+          "actual_bytes": 703,
+          "qoi4_bytes": 987
+        }
+      ],
+      "groups": {
+        "old45": {
+          "items": 45,
+          "actual_bytes": 30582983,
+          "estimate_bytes": 30582983,
+          "qoi4_bytes": 41229854,
+          "wins": 45,
+          "ties": 0,
+          "losses": 0
+        },
+        "primary61": {
+          "items": 61,
+          "actual_bytes": 7640489,
+          "estimate_bytes": 7640489,
+          "qoi4_bytes": 9683346,
+          "wins": 61,
+          "ties": 0,
+          "losses": 0
+        },
+        "supplement13": {
+          "items": 13,
+          "actual_bytes": 204550,
+          "estimate_bytes": 204550,
+          "qoi4_bytes": 502107,
+          "wins": 13,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "raw_groups": {
+        "new_char_card": {
+          "items": 1,
+          "actual_bytes": 466799,
+          "estimate_bytes": 466799,
+          "wins": 1,
+          "ties": 0,
+          "losses": 0
+        },
+        "new_char_expressions": {
+          "items": 28,
+          "actual_bytes": 6571232,
+          "estimate_bytes": 6571232,
+          "wins": 28,
+          "ties": 0,
+          "losses": 0
+        },
+        "new_reaction_small": {
+          "items": 30,
+          "actual_bytes": 586634,
+          "estimate_bytes": 586634,
+          "wins": 30,
+          "ties": 0,
+          "losses": 0
+        },
+        "new_sysui_fresh": {
+          "items": 13,
+          "actual_bytes": 204550,
+          "estimate_bytes": 204550,
+          "wins": 13,
+          "ties": 0,
+          "losses": 0
+        },
+        "new_ui_logo": {
+          "items": 2,
+          "actual_bytes": 15824,
+          "estimate_bytes": 15824,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0
+        },
+        "old45": {
+          "items": 45,
+          "actual_bytes": 30582983,
+          "estimate_bytes": 30582983,
+          "wins": 45,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "total_qoi_index": 4727484,
+      "total_qoi_index2": 1158197,
+      "total_qoi_ref17": 118547,
+      "total_qoi_rgba": 253409,
+      "total_changed_pixels": 23979564,
+      "actual_minus_baseline_0x04_actual_bytes": -2102776,
+      "actual_minus_baseline_0x04_estimate_bytes": -2102776
+    },
+    "b10": {
+      "items": 119,
+      "rate_column": "cache1024",
+      "flags": 44,
+      "b": 10,
+      "actual_bytes": 37933204,
+      "estimate_bytes": 37933204,
+      "delta_bytes": 0,
+      "estimate_matches": 119,
+      "estimate_mismatches": [],
+      "qoi4_total_bytes": 51415307,
+      "wins": 119,
+      "ties": 0,
+      "losses": 0,
+      "min_margin": {
+        "bytes": 122,
+        "item": "r9a18",
+        "actual_bytes": 569,
+        "qoi4_bytes": 691
+      },
+      "smallest_margins": [
+        {
+          "bytes": 122,
+          "item": "r9a18",
+          "actual_bytes": 569,
+          "qoi4_bytes": 691
+        },
+        {
+          "bytes": 206,
+          "item": "r9a06",
+          "actual_bytes": 529,
+          "qoi4_bytes": 735
+        },
+        {
+          "bytes": 213,
+          "item": "r10u12",
+          "actual_bytes": 6339,
+          "qoi4_bytes": 6552
+        },
+        {
+          "bytes": 227,
+          "item": "r9a05",
+          "actual_bytes": 494,
+          "qoi4_bytes": 721
+        },
+        {
+          "bytes": 263,
+          "item": "r9a08",
+          "actual_bytes": 724,
+          "qoi4_bytes": 987
+        }
+      ],
+      "groups": {
+        "old45": {
+          "items": 45,
+          "actual_bytes": 30401304,
+          "estimate_bytes": 30401304,
+          "qoi4_bytes": 41229854,
+          "wins": 45,
+          "ties": 0,
+          "losses": 0
+        },
+        "primary61": {
+          "items": 61,
+          "actual_bytes": 7327583,
+          "estimate_bytes": 7327583,
+          "qoi4_bytes": 9683346,
+          "wins": 61,
+          "ties": 0,
+          "losses": 0
+        },
+        "supplement13": {
+          "items": 13,
+          "actual_bytes": 204317,
+          "estimate_bytes": 204317,
+          "qoi4_bytes": 502107,
+          "wins": 13,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "raw_groups": {
+        "new_char_card": {
+          "items": 1,
+          "actual_bytes": 466167,
+          "estimate_bytes": 466167,
+          "wins": 1,
+          "ties": 0,
+          "losses": 0
+        },
+        "new_char_expressions": {
+          "items": 28,
+          "actual_bytes": 6260838,
+          "estimate_bytes": 6260838,
+          "wins": 28,
+          "ties": 0,
+          "losses": 0
+        },
+        "new_reaction_small": {
+          "items": 30,
+          "actual_bytes": 584753,
+          "estimate_bytes": 584753,
+          "wins": 30,
+          "ties": 0,
+          "losses": 0
+        },
+        "new_sysui_fresh": {
+          "items": 13,
+          "actual_bytes": 204317,
+          "estimate_bytes": 204317,
+          "wins": 13,
+          "ties": 0,
+          "losses": 0
+        },
+        "new_ui_logo": {
+          "items": 2,
+          "actual_bytes": 15825,
+          "estimate_bytes": 15825,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0
+        },
+        "old45": {
+          "items": 45,
+          "actual_bytes": 30401304,
+          "estimate_bytes": 30401304,
+          "wins": 45,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "total_qoi_index": 4756371,
+      "total_qoi_index2": 1682351,
+      "total_qoi_ref17": 76961,
+      "total_qoi_rgba": 143743,
+      "total_changed_pixels": 23979564,
+      "actual_minus_baseline_0x04_actual_bytes": -2597594,
+      "actual_minus_baseline_0x04_estimate_bytes": -2597594
+    }
+  },
+  "baseline_0x04": {
+    "items": 119,
+    "rate_column": "rgba",
+    "flags": 4,
+    "b": 0,
+    "actual_bytes": 40530798,
+    "estimate_bytes": 40530798,
+    "delta_bytes": 0,
+    "estimate_matches": 119,
+    "estimate_mismatches": [],
+    "qoi4_total_bytes": 51415307,
+    "wins": 94,
+    "ties": 0,
+    "losses": 25,
+    "min_margin": {
+      "bytes": -1804,
+      "item": "r10a10",
+      "actual_bytes": 295103,
+      "qoi4_bytes": 293299
+    },
+    "smallest_margins": [
+      {
+        "bytes": -1804,
+        "item": "r10a10",
+        "actual_bytes": 295103,
+        "qoi4_bytes": 293299
+      },
+      {
+        "bytes": -1554,
+        "item": "r10a08",
+        "actual_bytes": 301250,
+        "qoi4_bytes": 299696
+      },
+      {
+        "bytes": -1235,
+        "item": "r10a13",
+        "actual_bytes": 303195,
+        "qoi4_bytes": 301960
+      },
+      {
+        "bytes": -1130,
+        "item": "r10a24",
+        "actual_bytes": 301978,
+        "qoi4_bytes": 300848
+      },
+      {
+        "bytes": -1048,
+        "item": "r10a27",
+        "actual_bytes": 303091,
+        "qoi4_bytes": 302043
+      }
+    ],
+    "groups": {
+      "old45": {
+        "items": 45,
+        "actual_bytes": 30726901,
+        "estimate_bytes": 30726901,
+        "qoi4_bytes": 41229854,
+        "wins": 45,
+        "ties": 0,
+        "losses": 0
+      },
+      "primary61": {
+        "items": 61,
+        "actual_bytes": 9590861,
+        "estimate_bytes": 9590861,
+        "qoi4_bytes": 9683346,
+        "wins": 36,
+        "ties": 0,
+        "losses": 25
+      },
+      "supplement13": {
+        "items": 13,
+        "actual_bytes": 213036,
+        "estimate_bytes": 213036,
+        "qoi4_bytes": 502107,
+        "wins": 13,
+        "ties": 0,
+        "losses": 0
+      }
+    },
+    "raw_groups": {
+      "new_char_card": {
+        "items": 1,
+        "actual_bytes": 467138,
+        "estimate_bytes": 467138,
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      "new_char_expressions": {
+        "items": 28,
+        "actual_bytes": 8510231,
+        "estimate_bytes": 8510231,
+        "wins": 4,
+        "ties": 0,
+        "losses": 24
+      },
+      "new_reaction_small": {
+        "items": 30,
+        "actual_bytes": 596437,
+        "estimate_bytes": 596437,
+        "wins": 30,
+        "ties": 0,
+        "losses": 0
+      },
+      "new_sysui_fresh": {
+        "items": 13,
+        "actual_bytes": 213036,
+        "estimate_bytes": 213036,
+        "wins": 13,
+        "ties": 0,
+        "losses": 0
+      },
+      "new_ui_logo": {
+        "items": 2,
+        "actual_bytes": 17055,
+        "estimate_bytes": 17055,
+        "wins": 1,
+        "ties": 0,
+        "losses": 1
+      },
+      "old45": {
+        "items": 45,
+        "actual_bytes": 30726901,
+        "estimate_bytes": 30726901,
+        "wins": 45,
+        "ties": 0,
+        "losses": 0
+      }
+    },
+    "total_qoi_index": 4630991,
+    "total_qoi_index2": 0,
+    "total_qoi_ref17": 144418,
+    "total_qoi_rgba": 497134,
+    "total_changed_pixels": 23979564
+  },
+  "ablation_no17_256": {
+    "items": 119,
+    "rate_column": "cache256_no17",
+    "flags": 36,
+    "b": 8,
+    "actual_bytes": 38596730,
+    "estimate_bytes": 38596730,
+    "delta_bytes": 0,
+    "estimate_matches": 119,
+    "estimate_mismatches": [],
+    "qoi4_total_bytes": 51415307,
+    "wins": 118,
+    "ties": 0,
+    "losses": 1,
+    "min_margin": {
+      "bytes": -87,
+      "item": "real_icon_family",
+      "actual_bytes": 9024,
+      "qoi4_bytes": 8937
+    },
+    "smallest_margins": [
+      {
+        "bytes": -87,
+        "item": "real_icon_family",
+        "actual_bytes": 9024,
+        "qoi4_bytes": 8937
+      },
+      {
+        "bytes": 117,
+        "item": "r9a18",
+        "actual_bytes": 574,
+        "qoi4_bytes": 691
+      },
+      {
+        "bytes": 200,
+        "item": "r9a06",
+        "actual_bytes": 535,
+        "qoi4_bytes": 735
+      },
+      {
+        "bytes": 201,
+        "item": "r9a05",
+        "actual_bytes": 520,
+        "qoi4_bytes": 721
+      },
+      {
+        "bytes": 213,
+        "item": "r10u12",
+        "actual_bytes": 6339,
+        "qoi4_bytes": 6552
+      }
+    ],
+    "groups": {
+      "old45": {
+        "items": 45,
+        "actual_bytes": 30744713,
+        "estimate_bytes": 30744713,
+        "qoi4_bytes": 41229854,
+        "wins": 44,
+        "ties": 0,
+        "losses": 1
+      },
+      "primary61": {
+        "items": 61,
+        "actual_bytes": 7643329,
+        "estimate_bytes": 7643329,
+        "qoi4_bytes": 9683346,
+        "wins": 61,
+        "ties": 0,
+        "losses": 0
+      },
+      "supplement13": {
+        "items": 13,
+        "actual_bytes": 208688,
+        "estimate_bytes": 208688,
+        "qoi4_bytes": 502107,
+        "wins": 13,
+        "ties": 0,
+        "losses": 0
+      }
+    },
+    "raw_groups": {
+      "new_char_card": {
+        "items": 1,
+        "actual_bytes": 466801,
+        "estimate_bytes": 466801,
+        "wins": 1,
+        "ties": 0,
+        "losses": 0
+      },
+      "new_char_expressions": {
+        "items": 28,
+        "actual_bytes": 6571270,
+        "estimate_bytes": 6571270,
+        "wins": 28,
+        "ties": 0,
+        "losses": 0
+      },
+      "new_reaction_small": {
+        "items": 30,
+        "actual_bytes": 588826,
+        "estimate_bytes": 588826,
+        "wins": 30,
+        "ties": 0,
+        "losses": 0
+      },
+      "new_sysui_fresh": {
+        "items": 13,
+        "actual_bytes": 208688,
+        "estimate_bytes": 208688,
+        "wins": 13,
+        "ties": 0,
+        "losses": 0
+      },
+      "new_ui_logo": {
+        "items": 2,
+        "actual_bytes": 16432,
+        "estimate_bytes": 16432,
+        "wins": 2,
+        "ties": 0,
+        "losses": 0
+      },
+      "old45": {
+        "items": 45,
+        "actual_bytes": 30744713,
+        "estimate_bytes": 30744713,
+        "wins": 44,
+        "ties": 0,
+        "losses": 1
+      }
+    },
+    "total_qoi_index": 4667206,
+    "total_qoi_index2": 1141508,
+    "total_qoi_ref17": 0,
+    "total_qoi_rgba": 270321,
+    "total_changed_pixels": 23979564,
+    "loss_items": [
+      {
+        "item": "real_icon_family",
+        "actual_bytes": 9024,
+        "qoi4_bytes": 8937,
+        "margin_bytes": -87
+      }
+    ],
+    "item_deltas_vs_cache256": {
+      "real_icon_answer": 174,
+      "real_icon_ignore": 17,
+      "real_icon_ribbon": 224,
+      "real_icon_family": 1053,
+      "real_icon_tinytile": 462,
+      "real_icon_splash": 1146,
+      "real_icon_icecream": 1723,
+      "syn_text_strip_aa": 7114,
+      "syn_alpha_ramp": 37499,
+      "syn_alpha_radial": 7771,
+      "syn_sprite_flat": 12,
+      "syn_icon_antialiased": 633,
+      "r8win00": 103,
+      "r8game09": 30334,
+      "r8game11": 19851,
+      "r9a00": 3089,
+      "r9a01": 2394,
+      "r9a02": 4282,
+      "r9a03": 2265,
+      "r9a04": 40,
+      "r9a05": 42,
+      "r9a06": 22,
+      "r9a07": 36,
+      "r9a08": 48,
+      "r9a09": 39,
+      "r9a10": 29,
+      "r9a11": 43,
+      "r9a12": 835,
+      "r9a13": 158,
+      "r9a14": 60,
+      "r9a15": 6,
+      "r9a16": 83,
+      "r9a17": 13,
+      "r9a18": 5,
+      "r9a19": 40,
+      "r9a20": 12905,
+      "r9a21": 7258,
+      "r9a22": 15050,
+      "r9a23": 1768,
+      "r9a24": 1152,
+      "r9a25": 1041,
+      "r9a26": 911,
+      "r10a01": 3,
+      "r10a06": 6,
+      "r10a08": 3,
+      "r10a11": 26,
+      "r10a28": 2,
+      "r10a29": 49,
+      "r10a30": 50,
+      "r10a31": 31,
+      "r10a32": 53,
+      "r10a33": 264,
+      "r10a34": 85,
+      "r10a35": 49,
+      "r10a36": 59,
+      "r10a37": 51,
+      "r10a38": 55,
+      "r10a39": 54,
+      "r10a40": 50,
+      "r10a41": 306,
+      "r10a42": 72,
+      "r10a43": 99,
+      "r10a44": 64,
+      "r10a45": 46,
+      "r10a46": 51,
+      "r10a47": 65,
+      "r10a48": 49,
+      "r10a49": 30,
+      "r10a50": 47,
+      "r10a51": 47,
+      "r10a52": 94,
+      "r10a53": 43,
+      "r10a54": 117,
+      "r10a55": 70,
+      "r10a56": 52,
+      "r10a57": 38,
+      "r10a58": 52,
+      "r10a59": 337,
+      "r10a60": 271,
+      "r10u00": 557,
+      "r10u01": 87,
+      "r10u02": 1,
+      "r10u04": 4,
+      "r10u05": 1684,
+      "r10u06": 640,
+      "r10u07": 54,
+      "r10u08": 5,
+      "r10u09": 523,
+      "r10u10": 522,
+      "r10u11": 61
+    },
+    "note": "Encoder-only no17 policy using 0x24 syntax: old REF17 candidate is replaced by RGBA literal before the second-table candidate; not a formal profile and excluded from the 357 main streams."
+  },
+  "notes": [
+    "All actual_bytes are actual full QNC2 stream byte counts from generated files; estimates are copied verbatim from rate.csv.",
+    "delta_bytes = actual - estimate (0 means the formula estimate matched the actual stream byte count).",
+    "qoi4_bytes is the upstream QOI RGBA actual byte count carried in rate.csv.",
+    "All three formal profiles are fixed per image; no per-image profile selection.",
+    "Old and new raw inputs are existing design sets; no performance/SIMD/CUDA claims."
+  ]
+}

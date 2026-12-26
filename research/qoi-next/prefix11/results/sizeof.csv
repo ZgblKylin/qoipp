@@ -1,0 +1,14 @@
+type,bytes
+prefix11::Stats,160
+prefix11::Workspace,48
+prefix11::CopyHistAccess,32
+prefix11::RowRunHistAccess,48
+prefix11::StageAccess,64
+prefix11::NormalAccess,32
+prefix11::Qnc2Core,96
+prefix11::ContainerCore,216
+prefix11::DeferredRowEncoder,536
+mem10::RowStage,48
+mem10::BitWriter,72
+mem10::StreamEncoderCore,112
+mem10::RowEncoder,352

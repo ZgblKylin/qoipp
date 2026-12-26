@@ -1,0 +1,21 @@
+== section synthetic
+synthetic rgb {'cases': 118, 'roundtrip_ok': 118, 'ref_payload_equal': 118, 'ref_cases': 118}
+synthetic rgba {'cases': 118, 'roundtrip_ok': 118, 'ref_payload_equal': 118, 'ref_cases': 118}
+synthetic i420 {'cases': 118, 'roundtrip_ok': 118, 'ref_payload_equal': 118, 'ref_cases': 118}
+synthetic yuva {'cases': 116, 'roundtrip_ok': 116, 'ref_payload_equal': 116, 'ref_cases': 116}
+== done synthetic 19.6s
+== section rgba_palette
+== done rgba_palette 0.3s
+== section gap8_extras
+== done gap8_extras 0.6s
+== section real_rgb
+== done real_rgb 2.2s
+== section real_i420
+i420 25 / 31 bits 506036688
+== done real_i420 48.7s
+== section real_video
+== done real_video 16.6s
+== section negative
+== done negative 7.6s
+{"task": "task-60", "tree": "tree-63731d7c648bbd7a", "baseline": "17a3a38", "started": "2026-12-27T04:36:47+0800", "synthetic": {"cases": 470, "roundtrip_ok": 470, "ref_payload_equal": 470, "ref_cases": 470, "bytes_total": 551514, "by_format": {"rgb": {"cases": 118, "roundtrip_ok": 118, "ref_payload_equal": 118, "ref_cases": 118}, "rgba": {"cases": 118, "roundtrip_ok": 118, "ref_payload_equal": 118, "ref_cases": 118}, "i420": {"cases": 118, "roundtrip_ok": 118, "ref_payload_equal": 118, "ref_cases": 118}, "yuva": {"cases": 116, "roundtrip_ok": 116, "ref_payload_equal": 116, "ref_cases": 116}}, "rgba11_ref_stats": {"qoi_index2": 29271, "qoi_ref17": 111, "qoi_index": 574, "qoi_diff": 121, "qoi_luma": 53, "qoi_rgb": 2, "qoi_rgba": 1309, "gw8_groups": 2772, "mask_groups": 3741, "copy_up_groups": 1702, "run_groups": 6539}, "yuva11_ref_stats": {"gap8_blocks": 0, "gap8_full_blocks": 0, "gap8_tail_blocks": 0, "gap8_left_blocks": 0, "gap8_up_blocks": 0, "gap8_nonzero_samples": 0}}, "rgba_palette": {"cases": 6, "encode_equal": 6, "roundtrip_ok": 6, "index2_total": 2015, "index_total": 1495, "mask_groups": 709, "gw8_groups": 178}, "gap8_extras": {"cases": 10, "encode_equal": 10, "roundtrip_ok": 10, "ref_stats": {"gap8_blocks": 840, "gap8_full_blocks": 832, "gap8_tail_blocks": 8, "gap8_left_blocks": 438, "gap8_up_blocks": 402, "gap8_nonzero_samples": 1454}}, "real_rgb": {"streams_expected": 5, "streams_total_available": 59, "tested": 5, "decode_ok": 5, "encode_equal": 5, "ref_meta_ok": 5, "c99_cpp_decode_ok": 5, "old_bytes": 4480297, "qnc2_bytes": 4480202, "payload_bits": 35841079}, "real_i420": {"rows_total_available": 306, "sampled_rows": 31, "raw_available": 31, "tested": 31, "c99_encode_stream_equal_ref": 31, "c99_decode_ref_ok": 31, "cpp_decode_c99_payload_ok": 31, "csv_expected_bytes_match": 31, "old_bytes": 63773451, "qnc2_bytes": 63772862, "payload_bits": 510179549, "csv_expected_bytes": 63773451}, "real_video": {"rows_total_available": 14, "sampled_rows": 14, "raw_avai
+FAILURES 0

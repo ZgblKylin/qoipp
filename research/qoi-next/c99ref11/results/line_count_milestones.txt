@@ -1,0 +1,32 @@
+c99ref11 line-count milestones (count_lines.py: strip // and /* */ comments, count lines with any non-whitespace)
+
+Baseline c99ref10 qoi_next.h:
+  counted 795, physical 837
+  api_declarations 29, bit_crc_buffers 85, color_rgb_rgba 303, planar_flags7_rowrun 246, qnc2_container_api 132
+
+Corrected subtraction-only snapshot (measured from ignored bin/qoi-next-research/build-c99ref11/qoi_sub/qoi_next.h;
+c99ref10 header with only: YUVA mapped to 0x0D, 0x05 table entry removed, encode requires YUVA flags=ROW_RUN,
+one lf override line deleted; I420 baseline branch retained):
+  counted 794, physical 836
+  api_declarations 29, bit_crc_buffers 85, color_rgb_rgba 303, planar_flags7_rowrun 246, qnc2_container_api 131
+  delta vs baseline: -1 counted (-1 physical)
+
+Final c99ref11 qoi_next.h:
+  counted 873, physical 923; budget 800; over by 73 (margin -73)
+  api_declarations 29, bit_crc_buffers 85, color_rgb_rgba 320, planar_flags7_rowrun 308, qnc2_container_api 131
+  delta vs subtraction: +79 = RGBA second-table/INDEX2 (including idx==bucket validation) +17 in color_rgb_rgba
+                         + gap8/0x15 gating +62 in planar_flags7_rowrun
+  counted reconciliation: 795 - 1 + 17 + 62 = 873. Physical measured: 837 (baseline) -> 836 (subtraction) -> 923 (final); blank/comment lines explain the physical difference.
+Attribution note: +17 and +62 are exact module-count differences between the final header and the subtraction snapshot
+(color 303->320, planar 246->308). 811 (=794+17) is a derived module-attribution intermediate, not a separately shipped
+artifact. Actual separately measured milestones are 795, 794 and 873 only.
+
+Void intermediate attempts (kept only as correction history, NOT valid savings or final counts):
+  779: initial subtraction wrongly deleted the I420 flags7 baseline COPY_ROW branch (restored; required for 0x01).
+  848 and 857: early gap8 versions did not gate gap8 out of I420 (and briefly misused the legacy UP cost / skipped
+              filling predicted zero runs); corrected, I420 gating restored and all reference checks pass.
+
+No validation was removed, no source line packing was used. Optional CLI qnref.c is 117 counted / 120 physical
+and is NOT included in the core budget. Fixed-history/in-place API was NOT integrated and contributes 0 lines;
+the C++ prefix11 deferred prototype (633 non-blank/non-comment C++ lines; deferred logic 407 C++ lines) is not
+a C99 line count and is not part of this formal core.

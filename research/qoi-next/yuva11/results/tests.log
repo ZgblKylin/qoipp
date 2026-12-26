@@ -1,0 +1,11 @@
+  geometry gap8 counters: blocks=0 full=0 tail=0 left=0 up=0
+tests: total_checks=203 passed=203 failed=0
+  api                checks=9 passed=9 failed=0
+  container          checks=44 passed=44 failed=0
+  errors_gap8        checks=13 passed=13 failed=0
+  gap8_bits          checks=29 passed=29 failed=0
+  gap8_cost          checks=17 passed=17 failed=0
+  gap8_nonminimal    checks=6 passed=6 failed=0
+  gap8_selection     checks=25 passed=25 failed=0
+  geometry           checks=17 passed=17 failed=0
+  streaming          checks=43 passed=43 failed=0

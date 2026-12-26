@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "errors": [],
+  "error_count": 0,
+  "rows": 595,
+  "struct_ok": 595,
+  "totals": {
+    "b6": 39550717,
+    "b8": 38428022,
+    "b10": 37933204,
+    "base": 40530798,
+    "no17b8": 38596730
+  },
+  "wins": {
+    "b6": 119,
+    "b8": 119,
+    "b10": 119,
+    "base": 94,
+    "no17b8": 118
+  },
+  "losses": {
+    "b6": 0,
+    "b8": 0,
+    "b10": 0,
+    "base": 25,
+    "no17b8": 1
+  },
+  "note": "Independent Python stdlib check of actual stream files, CRC, padding, ULEB/header, SHA list and rate/summary agreement."
+}

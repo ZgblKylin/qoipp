@@ -1,0 +1,62 @@
+{
+ "schema": "qoi-next-round11-selection-v1",
+ "allocation_order": [
+  "continuous",
+  "thousands",
+  "c256",
+  "lt64"
+ ],
+ "cap_per_bucket": 8,
+ "inventory_unique_sources": 556,
+ "inventory_families": 89,
+ "families_per_bucket_before": {
+  "c256": 47,
+  "thousands": 42,
+  "continuous": 1,
+  "lt64": 22
+ },
+ "selected_total": 25,
+ "selected_per_bucket": {
+  "continuous": 1,
+  "thousands": 8,
+  "c256": 8,
+  "lt64": 8
+ },
+ "selected_per_source_type": {
+  "open_source_app_graphics": 8,
+  "open_source_traffic_sign_assets": 5,
+  "software_ui_graphics": 11,
+  "installed_runtime_sprite_atlas": 1
+ },
+ "selected_by_bucket_source_type": {
+  "continuous": {
+   "open_source_app_graphics": 1
+  },
+  "thousands": {
+   "open_source_app_graphics": 4,
+   "open_source_traffic_sign_assets": 2,
+   "software_ui_graphics": 2
+  },
+  "c256": {
+   "installed_runtime_sprite_atlas": 1,
+   "open_source_app_graphics": 3,
+   "open_source_traffic_sign_assets": 2,
+   "software_ui_graphics": 2
+  },
+  "lt64": {
+   "open_source_traffic_sign_assets": 1,
+   "software_ui_graphics": 7
+  }
+ },
+ "selected_pixels": 3189375,
+ "pixel_duplicate_families_skipped": {
+  "lt64": 1
+ },
+ "pixel_duplicate_skip_count": 1,
+ "historical_raw_collision_families_skipped": {
+  "lt64": 1
+ },
+ "historical_raw_collision_skip_count": 1,
+ "issues": [],
+ "note": "Purposive stratified sample of local software-bundled/open-source graphics; not random, not natural-photo sample, not a new independent blind holdout for population inference. Frozen before running any codec."
+}

@@ -1,0 +1,11 @@
+{
+ "schema": "qoi-next-round11-newdata-environment-v1",
+ "os": "Windows 11 host; WSL2 Linux for C/C++ builds and candidate runs",
+ "python": "3.10.11 (MSC v.1929 64 bit, AMD64)",
+ "Pillow": "11.0.0",
+ "numpy": "1.26.3",
+ "wsl_compiler": "g++ (GCC) 16.2.1 20260810",
+ "upstream_build_flags": "g++ -O2 -std=c++14 -DNDEBUG; gcc -O2 -std=c99 -DNDEBUG",
+ "candidate_binaries": "frozen copies of implementer tools (see tool_freeze.json)",
+ "scope_note": "Correctness/actual-size only; no performance, SIMD or CUDA claims."
+}

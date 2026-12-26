@@ -1,0 +1,16 @@
+{
+ "rate_qoy4_vs_upstream_mismatches": 0,
+ "rate_qoy3_vs_upstream_old45_mismatches": 0,
+ "rate_qoy3_vs_upstream_new74_mismatches": 0,
+ "new74_qoy3_estimate_minus_actual": {
+  "min": 0,
+  "max": 0,
+  "pos": 0,
+  "neg": 0,
+  "zero": 74
+ },
+ "actual_qoy4_total": 27562904,
+ "actual_qoy3_total": 22135623,
+ "rate_qoy4_total": 27562904,
+ "rate_qoy3_total": 22135623
+}

@@ -1,0 +1,47 @@
+{
+  "items": 119,
+  "pass": true,
+  "legacy_source": "research/qoi-next/container10 (read-only) compiled into ignored build-yuva11/legacy/qnc2_tool_old",
+  "rowrun_0x0D": {
+    "old_actual_streams": 119,
+    "new_encoder_bit_exact": 119,
+    "new_decoder_roundtrip_ok": 119,
+    "matches_round10_actual_csv_bytes_bits": 119,
+    "flag_0x0D_ok": 119
+  },
+  "base_0x05": {
+    "old_actual_streams": 119,
+    "new_encoder_bit_exact": 119,
+    "new_decoder_roundtrip_ok": 119,
+    "matches_round10_actual_csv_bytes_bits": 119,
+    "flag_0x05_ok": 119
+  },
+  "old_decoder_on_0x15": {
+    "tested": 119,
+    "rejected_with_ERR_FLAGS": 119,
+    "distinct_messages": {
+      "parseHeader: ERR_FLAGS": 119
+    }
+  },
+  "relabel_0x15_flags_to_0x0D": {
+    "gap8_streams": 117,
+    "old_rejected": 117,
+    "old_error_messages": {
+      "decode: ERR_PREFIX": 30,
+      "decode: ERR_GRAMMAR": 87
+    },
+    "new_0x0D_rejected": 117,
+    "new_error_messages": {
+      "decode: ERR_PREFIX": 30,
+      "decode: ERR_GRAMMAR": 87
+    },
+    "no_gap8_streams": 2,
+    "no_gap8_ids": [
+      "syn_flat_transparent",
+      "syn_flat_semitransparent"
+    ],
+    "no_gap8_old_decoded_ok": 2,
+    "no_gap8_both_decoded_equal_raw": 2,
+    "no_gap8_relabel_byte_equal_to_old_0x0D_actual": 2
+  }
+}

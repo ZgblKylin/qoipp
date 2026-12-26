@@ -1,0 +1,7 @@
+{
+  "checks": 42999,
+  "failures": 0,
+  "pass_": true,
+  "source": "build-rgba11/logs/test.log",
+  "note": "C++ self-test; see test.log and REPORT.md for covered cases."
+}

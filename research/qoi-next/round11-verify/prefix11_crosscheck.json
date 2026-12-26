@@ -1,0 +1,201 @@
+{
+ "scope_note": "These are CROSS-CHECKS of prefix11 CSV/JSON declarations and independent comparison only of gap8 actual stream SHA/bytes against verify11 actual streams. prefix11 encoder/read counters/stage memory were NOT independently rerun by verify11.",
+ "checks": [
+  {
+   "check": "valid_rows_total",
+   "declared": 12438,
+   "recomputed_from_prefix11_csv": 12438,
+   "match": true,
+   "scope": "prefix11 CSV recompute",
+   "note": "2068 selftest valid (2075 incl 7 negative) + 8778 boundary + 640 yuv9 + 952 yuva10"
+  },
+  {
+   "check": "all_valid_rows_bytes_equal_decode_eq",
+   "declared": "all 1",
+   "recomputed_from_prefix11_csv": "all 1",
+   "match": true,
+   "scope": "prefix11 CSV recompute",
+   "note": ""
+  },
+  {
+   "check": "external_reads_eq_raw_bytes",
+   "declared": "12438 rows",
+   "recomputed_from_prefix11_csv": "12438 rows",
+   "match": true,
+   "scope": "prefix11 CSV recompute",
+   "note": "counters are implementation-reported, not independently observed"
+  },
+  {
+   "check": "stage_bytes_peak<=4608",
+   "declared": "4607",
+   "recomputed_from_prefix11_csv": 4607,
+   "match": true,
+   "scope": "prefix11 CSV recompute",
+   "note": "max over valid rows in 4 CSVs; boundary-only max also 4607"
+  },
+  {
+   "check": "stage_bits_peak<=36864",
+   "declared": "36855",
+   "recomputed_from_prefix11_csv": 36855,
+   "match": true,
+   "scope": "prefix11 CSV recompute",
+   "note": ""
+  },
+  {
+   "check": "group_bytes_peak<=16",
+   "declared": "16",
+   "recomputed_from_prefix11_csv": 16,
+   "match": true,
+   "scope": "prefix11 CSV recompute",
+   "note": ""
+  },
+  {
+   "check": "stage_data_peak<=4623",
+   "declared": "4623",
+   "recomputed_from_prefix11_csv": 4623,
+   "match": true,
+   "scope": "prefix11 CSV recompute",
+   "note": ""
+  },
+  {
+   "check": "boundary_found_4607",
+   "declared": "42",
+   "recomputed_from_prefix11_csv": 42,
+   "match": true,
+   "scope": "prefix11 boundary CSV recompute",
+   "note": ""
+  },
+  {
+   "check": "summary_all_pass",
+   "declared": true,
+   "recomputed_from_prefix11_csv": true,
+   "match": true,
+   "scope": "prefix11 summary.json",
+   "note": ""
+  },
+  {
+   "check": "summary.json:boundary_stage_bytes_le_4608",
+   "declared": "4607",
+   "recomputed_from_prefix11_csv": 4607,
+   "match": true,
+   "scope": "prefix11 summary vs CSV recompute",
+   "note": ""
+  },
+  {
+   "check": "summary.json:boundary_stage_bits_le_36864",
+   "declared": "36855",
+   "recomputed_from_prefix11_csv": 36855,
+   "match": true,
+   "scope": "prefix11 summary vs CSV recompute",
+   "note": ""
+  },
+  {
+   "check": "summary.json:boundary_group_le_16",
+   "declared": "16",
+   "recomputed_from_prefix11_csv": 16,
+   "match": true,
+   "scope": "prefix11 summary vs CSV recompute",
+   "note": ""
+  },
+  {
+   "check": "summary.json:boundary_stage_data_le_4623",
+   "declared": "4623",
+   "recomputed_from_prefix11_csv": 4623,
+   "match": true,
+   "scope": "prefix11 summary vs CSV recompute",
+   "note": ""
+  },
+  {
+   "check": "summary.json:boundary_external_reads_eq_raw",
+   "declared": "8778 rows; bad=[]",
+   "recomputed_from_prefix11_csv": "8778 rows; bad=[]",
+   "match": true,
+   "scope": "prefix11 summary vs CSV recompute",
+   "note": ""
+  },
+  {
+   "check": "gap8_actual_sha_119",
+   "declared": "119/119",
+   "recomputed_from_prefix11_csv": "119/119",
+   "match": true,
+   "scope": "independent: actual yuva11 stream SHA recomputed by verify11",
+   "note": ""
+  },
+  {
+   "check": "gap8_actual_bytes_119",
+   "declared": "119/119",
+   "recomputed_from_prefix11_csv": "119/119",
+   "match": true,
+   "scope": "independent: actual yuva11 stream bytes recomputed by verify11",
+   "note": ""
+  },
+  {
+   "check": "aggregate_QNC2_0x15",
+   "declared": 21851087,
+   "recomputed_from_prefix11_csv": 21851087,
+   "match": true,
+   "scope": "prefix11 aggregate vs matrix sum + verify11/rate independent total",
+   "note": "stage variant"
+  },
+  {
+   "check": "aggregate_QNC2_0x0D",
+   "declared": 22324999,
+   "recomputed_from_prefix11_csv": 22324999,
+   "match": true,
+   "scope": "prefix11 aggregate vs matrix sum + verify11/rate independent total",
+   "note": "stage variant"
+  },
+  {
+   "check": "aggregate_QNC2_0x05",
+   "declared": 22331220,
+   "recomputed_from_prefix11_csv": 22331220,
+   "match": true,
+   "scope": "prefix11 aggregate vs matrix sum",
+   "note": "stage variant"
+  },
+  {
+   "check": "aggregate_YUVA10_FLAGS7",
+   "declared": 22333567,
+   "recomputed_from_prefix11_csv": 22333567,
+   "match": true,
+   "scope": "prefix11 aggregate vs matrix sum",
+   "note": "stage variant"
+  },
+  {
+   "check": "aggregate_YUV9_FLAGS7",
+   "declared": 618928187,
+   "recomputed_from_prefix11_csv": 618928187,
+   "match": true,
+   "scope": "prefix11 aggregate vs matrix sum",
+   "note": "not independently rerun"
+  }
+ ],
+ "byfile": {
+  "selftest.csv": {
+   "rows": 2075,
+   "valid_rows": 2068,
+   "external_reads_eq_raw": 2068,
+   "bad_rows": 0
+  },
+  "boundary.csv": {
+   "rows": 8778,
+   "valid_rows": 8778,
+   "external_reads_eq_raw": 8778,
+   "bad_rows": 0
+  },
+  "matrix_yuv9.csv": {
+   "rows": 640,
+   "valid_rows": 640,
+   "external_reads_eq_raw": 640,
+   "bad_rows": 0
+  },
+  "matrix_yuva10.csv": {
+   "rows": 952,
+   "valid_rows": 952,
+   "external_reads_eq_raw": 952,
+   "bad_rows": 0
+  }
+ },
+ "summary_all_pass": true,
+ "summary_check_count": 57
+}

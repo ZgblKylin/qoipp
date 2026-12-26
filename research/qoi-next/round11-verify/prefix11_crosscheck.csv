@@ -1,0 +1,22 @@
+check,declared,recomputed_from_prefix11_csv,match,scope,note
+valid_rows_total,12438,12438,True,prefix11 CSV recompute,2068 selftest valid (2075 incl 7 negative) + 8778 boundary + 640 yuv9 + 952 yuva10
+all_valid_rows_bytes_equal_decode_eq,all 1,all 1,True,prefix11 CSV recompute,
+external_reads_eq_raw_bytes,12438 rows,12438 rows,True,prefix11 CSV recompute,"counters are implementation-reported, not independently observed"
+stage_bytes_peak<=4608,4607,4607,True,prefix11 CSV recompute,max over valid rows in 4 CSVs; boundary-only max also 4607
+stage_bits_peak<=36864,36855,36855,True,prefix11 CSV recompute,
+group_bytes_peak<=16,16,16,True,prefix11 CSV recompute,
+stage_data_peak<=4623,4623,4623,True,prefix11 CSV recompute,
+boundary_found_4607,42,42,True,prefix11 boundary CSV recompute,
+summary_all_pass,True,True,True,prefix11 summary.json,
+summary.json:boundary_stage_bytes_le_4608,4607,4607,True,prefix11 summary vs CSV recompute,
+summary.json:boundary_stage_bits_le_36864,36855,36855,True,prefix11 summary vs CSV recompute,
+summary.json:boundary_group_le_16,16,16,True,prefix11 summary vs CSV recompute,
+summary.json:boundary_stage_data_le_4623,4623,4623,True,prefix11 summary vs CSV recompute,
+summary.json:boundary_external_reads_eq_raw,8778 rows; bad=[],8778 rows; bad=[],True,prefix11 summary vs CSV recompute,
+gap8_actual_sha_119,119/119,119/119,True,independent: actual yuva11 stream SHA recomputed by verify11,
+gap8_actual_bytes_119,119/119,119/119,True,independent: actual yuva11 stream bytes recomputed by verify11,
+aggregate_QNC2_0x15,21851087,21851087,True,prefix11 aggregate vs matrix sum + verify11/rate independent total,stage variant
+aggregate_QNC2_0x0D,22324999,22324999,True,prefix11 aggregate vs matrix sum + verify11/rate independent total,stage variant
+aggregate_QNC2_0x05,22331220,22331220,True,prefix11 aggregate vs matrix sum,stage variant
+aggregate_YUVA10_FLAGS7,22333567,22333567,True,prefix11 aggregate vs matrix sum,stage variant
+aggregate_YUV9_FLAGS7,618928187,618928187,True,prefix11 aggregate vs matrix sum,not independently rerun

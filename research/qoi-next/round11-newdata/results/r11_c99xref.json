@@ -1,0 +1,15 @@
+{
+ "schema": "qoi-next-round11-newdata-c99xref-v1",
+ "note": "Supplementary encode-only stream equality check. qnref snapshot was copied read-only from c99ref11 build while task-60 was still in progress; not a final audit. Primary candidate streams were produced by frozen implementer tools, not by this snapshot.",
+ "snapshot": {
+  "name": "qnref11_snapshot",
+  "sha256": "8cd7b8ed7b544efb5dc05c92d57f8a1912612583ce53b1d13184a94a047e5600",
+  "copied_from": "read-only c99ref11 build qnref"
+ },
+ "checked_items": 25,
+ "rgba_0x24_vs_candidate_b8_streams_byte_equal": 25,
+ "yuva_0x15_vs_candidate_gap8_streams_byte_equal": 25,
+ "both_equal_items": 25,
+ "all_equal": true,
+ "command": "research/qoi-next/round11-newdata/run_c99xref.sh"
+}

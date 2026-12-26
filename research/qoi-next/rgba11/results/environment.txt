@@ -1,0 +1,6 @@
+branch=feat-qoi-next
+head=17a3a38a5dd7a4cab95a2fc88d9bfce969b453d5
+uname=Linux Desktop-ZgblKylin 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+g++ (GCC) 16.2.1 20260810
+Python 3.14.10
+build_dir=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-rgba11

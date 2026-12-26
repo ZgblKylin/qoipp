@@ -1,0 +1,267 @@
+{
+ "crafted_cases": 146,
+ "passed_ind": 146,
+ "passed_impl": 146,
+ "passed_old": 146,
+ "failed_cases": [],
+ "sweep": {
+  "rgba_all_configs_trunc1": {
+   "kind": "trunc1",
+   "n": 476,
+   "expected": "ERR_TRUNCATED",
+   "bad_count": 0,
+   "bad": []
+  },
+  "rgba_all_configs_crcflip": {
+   "kind": "crcflip",
+   "n": 476,
+   "expected": "ERR_CRC",
+   "bad_count": 0,
+   "bad": []
+  },
+  "rgba_all_configs_trail": {
+   "kind": "trail",
+   "n": 476,
+   "expected": "ERR_TRAILING",
+   "bad_count": 0,
+   "bad": []
+  },
+  "yuva_0x15_trunc1": {
+   "kind": "trunc1",
+   "n": 119,
+   "expected": "ERR_TRUNCATED",
+   "bad_count": 0,
+   "bad": []
+  },
+  "yuva_0x15_crcflip": {
+   "kind": "crcflip",
+   "n": 119,
+   "expected": "ERR_CRC",
+   "bad_count": 0,
+   "bad": []
+  },
+  "yuva_0x15_trail": {
+   "kind": "trail",
+   "n": 119,
+   "expected": "ERR_TRAILING",
+   "bad_count": 0,
+   "bad": []
+  }
+ },
+ "padding": {
+  "rgba": [
+   {
+    "profile": "rgba_base",
+    "item": "syn_flat_transparent",
+    "payload_bits": 2573,
+    "pad_bit": 5,
+    "without_crc_recalc_ind": "ERR_PADDING",
+    "without_crc_recalc_impl": "ERR_PADDING",
+    "with_crc_recalc_ind": "ERR_PADDING",
+    "with_crc_recalc_impl": "ERR_PADDING"
+   },
+   {
+    "profile": "rgba_base",
+    "item": "r8game11",
+    "payload_bits": 42507157,
+    "pad_bit": 5,
+    "without_crc_recalc_ind": "ERR_PADDING",
+    "without_crc_recalc_impl": "ERR_PADDING",
+    "with_crc_recalc_ind": "ERR_PADDING",
+    "with_crc_recalc_impl": "ERR_PADDING"
+   },
+   {
+    "profile": "rgba_b6",
+    "item": "syn_flat_transparent",
+    "payload_bits": 2573,
+    "pad_bit": 5,
+    "without_crc_recalc_ind": "ERR_PADDING",
+    "without_crc_recalc_impl": "ERR_PADDING",
+    "with_crc_recalc_ind": "ERR_PADDING",
+    "with_crc_recalc_impl": "ERR_PADDING"
+   },
+   {
+    "profile": "rgba_b6",
+    "item": "r8game11",
+    "payload_bits": 42477470,
+    "pad_bit": 6,
+    "without_crc_recalc_ind": "ERR_PADDING",
+    "without_crc_recalc_impl": "ERR_PADDING",
+    "with_crc_recalc_ind": "ERR_PADDING",
+    "with_crc_recalc_impl": "ERR_PADDING"
+   },
+   {
+    "profile": "rgba_b8",
+    "item": "syn_flat_transparent",
+    "payload_bits": 2573,
+    "pad_bit": 5,
+    "without_crc_recalc_ind": "ERR_PADDING",
+    "without_crc_recalc_impl": "ERR_PADDING",
+    "with_crc_recalc_ind": "ERR_PADDING",
+    "with_crc_recalc_impl": "ERR_PADDING"
+   },
+   {
+    "profile": "rgba_b8",
+    "item": "r8game11",
+    "payload_bits": 42425886,
+    "pad_bit": 6,
+    "without_crc_recalc_ind": "ERR_PADDING",
+    "without_crc_recalc_impl": "ERR_PADDING",
+    "with_crc_recalc_ind": "ERR_PADDING",
+    "with_crc_recalc_impl": "ERR_PADDING"
+   },
+   {
+    "profile": "rgba_b10",
+    "item": "syn_flat_transparent",
+    "payload_bits": 2573,
+    "pad_bit": 5,
+    "without_crc_recalc_ind": "ERR_PADDING",
+    "without_crc_recalc_impl": "ERR_PADDING",
+    "with_crc_recalc_ind": "ERR_PADDING",
+    "with_crc_recalc_impl": "ERR_PADDING"
+   },
+   {
+    "profile": "rgba_b10",
+    "item": "r8game11",
+    "payload_bits": 42284434,
+    "pad_bit": 2,
+    "without_crc_recalc_ind": "ERR_PADDING",
+    "without_crc_recalc_impl": "ERR_PADDING",
+    "with_crc_recalc_ind": "ERR_PADDING",
+    "with_crc_recalc_impl": "ERR_PADDING"
+   }
+  ],
+  "yuva": [
+   {
+    "profile": "yuva_0x15",
+    "item": "r9a18",
+    "payload_bits": 2332,
+    "pad_bit": 4,
+    "without_crc_recalc_ind": "ERR_PADDING",
+    "without_crc_recalc_impl": "ERR_PADDING",
+    "with_crc_recalc_ind": "ERR_PADDING",
+    "with_crc_recalc_impl": "ERR_PADDING"
+   },
+   {
+    "profile": "yuva_0x15",
+    "item": "r10u03",
+    "payload_bits": 2806,
+    "pad_bit": 6,
+    "without_crc_recalc_ind": "ERR_PADDING",
+    "without_crc_recalc_impl": "ERR_PADDING",
+    "with_crc_recalc_ind": "ERR_PADDING",
+    "with_crc_recalc_impl": "ERR_PADDING"
+   },
+   {
+    "profile": "yuva_0x15",
+    "item": "r8game09",
+    "payload_bits": 14562268,
+    "pad_bit": 4,
+    "without_crc_recalc_ind": "ERR_PADDING",
+    "without_crc_recalc_impl": "ERR_PADDING",
+    "with_crc_recalc_ind": "ERR_PADDING",
+    "with_crc_recalc_impl": "ERR_PADDING"
+   },
+   {
+    "profile": "yuva_0x15",
+    "item": "r8game11",
+    "payload_bits": 17810357,
+    "pad_bit": 5,
+    "without_crc_recalc_ind": "ERR_PADDING",
+    "without_crc_recalc_impl": "ERR_PADDING",
+    "with_crc_recalc_ind": "ERR_PADDING",
+    "with_crc_recalc_impl": "ERR_PADDING"
+   }
+  ]
+ },
+ "synthetic_positive": [
+  {
+   "case": "transparent_hidden_rgb_w2",
+   "profile": "b6",
+   "stream_bytes": 17,
+   "encoders_byte_equal": 1,
+   "decode_raw_equal_ind": 1,
+   "decode_raw_equal_impl": 1
+  },
+  {
+   "case": "transparent_hidden_rgb_w2",
+   "profile": "b8",
+   "stream_bytes": 17,
+   "encoders_byte_equal": 1,
+   "decode_raw_equal_ind": 1,
+   "decode_raw_equal_impl": 1
+  },
+  {
+   "case": "transparent_hidden_rgb_w2",
+   "profile": "b10",
+   "stream_bytes": 17,
+   "encoders_byte_equal": 1,
+   "decode_raw_equal_ind": 1,
+   "decode_raw_equal_impl": 1
+  },
+  {
+   "case": "transparent_hidden_rgb_w1",
+   "profile": "b6",
+   "stream_bytes": 17,
+   "encoders_byte_equal": 1,
+   "decode_raw_equal_ind": 1,
+   "decode_raw_equal_impl": 1
+  },
+  {
+   "case": "transparent_hidden_rgb_w1",
+   "profile": "b8",
+   "stream_bytes": 17,
+   "encoders_byte_equal": 1,
+   "decode_raw_equal_ind": 1,
+   "decode_raw_equal_impl": 1
+  },
+  {
+   "case": "transparent_hidden_rgb_w1",
+   "profile": "b10",
+   "stream_bytes": 17,
+   "encoders_byte_equal": 1,
+   "decode_raw_equal_ind": 1,
+   "decode_raw_equal_impl": 1
+  },
+  {
+   "case": "rgbanonflat_w10",
+   "profile": "b6",
+   "stream_bytes": 42,
+   "encoders_byte_equal": 1,
+   "decode_raw_equal_ind": 1,
+   "decode_raw_equal_impl": 1
+  },
+  {
+   "case": "rgbanonflat_w10",
+   "profile": "b8",
+   "stream_bytes": 42,
+   "encoders_byte_equal": 1,
+   "decode_raw_equal_ind": 1,
+   "decode_raw_equal_impl": 1
+  },
+  {
+   "case": "rgbanonflat_w10",
+   "profile": "b10",
+   "stream_bytes": 42,
+   "encoders_byte_equal": 1,
+   "decode_raw_equal_ind": 1,
+   "decode_raw_equal_impl": 1
+  },
+  {
+   "case": "yuva_gap8_min_example",
+   "profile": "yuva_0x15",
+   "stream_bytes": 20,
+   "encoders_byte_equal": 1,
+   "decode_raw_equal_ind": 1,
+   "decode_raw_equal_impl": 1
+  },
+  {
+   "case": "yuva_gap8_mixed_w17_h2",
+   "profile": "yuva_0x15",
+   "stream_bytes": 49,
+   "encoders_byte_equal": 1,
+   "decode_raw_equal_ind": 1,
+   "decode_raw_equal_impl": 1
+  }
+ ]
+}

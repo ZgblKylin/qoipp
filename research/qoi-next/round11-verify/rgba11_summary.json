@@ -1,0 +1,265 @@
+{
+ "rows": 476,
+ "configs": {
+  "base": {
+   "n": 119,
+   "flags": "0x04",
+   "b": 0,
+   "rate_column": "rgba",
+   "total_bytes": 40530798,
+   "rate_total": 40530798,
+   "delta_total": 0,
+   "rate_match": 119,
+   "decode_raw_equal": 119,
+   "reencode_equal": 119,
+   "dec_ok": 119,
+   "raw_sha_match_impl": 119,
+   "stream_sha_match_impl": 119,
+   "impl_actual_bytes_match": 119,
+   "impl_payload_bits_match": 119,
+   "vs_qoi4": {
+    "win": 94,
+    "tie": 0,
+    "loss": 25
+   },
+   "vs_qoy4": {
+    "win": 36,
+    "tie": 0,
+    "loss": 83
+   },
+   "subsets": {
+    "old45": {
+     "n": 45,
+     "bytes": 30726901,
+     "vs_qoi4": {
+      "win": 45
+     },
+     "vs_qoy4": {
+      "win": 24,
+      "loss": 21
+     }
+    },
+    "main61": {
+     "n": 61,
+     "bytes": 9590861,
+     "vs_qoi4": {
+      "win": 36,
+      "loss": 25
+     },
+     "vs_qoy4": {
+      "loss": 59,
+      "win": 2
+     }
+    },
+    "supplement13": {
+     "n": 13,
+     "bytes": 213036,
+     "vs_qoi4": {
+      "win": 13
+     },
+     "vs_qoy4": {
+      "win": 10,
+      "loss": 3
+     }
+    }
+   }
+  },
+  "b6": {
+   "n": 119,
+   "flags": "0x1C",
+   "b": 6,
+   "rate_column": "cache64",
+   "total_bytes": 39550717,
+   "rate_total": 39550717,
+   "delta_total": 0,
+   "rate_match": 119,
+   "decode_raw_equal": 119,
+   "reencode_equal": 119,
+   "dec_ok": 119,
+   "raw_sha_match_impl": 119,
+   "stream_sha_match_impl": 119,
+   "impl_actual_bytes_match": 119,
+   "impl_payload_bits_match": 119,
+   "vs_qoi4": {
+    "win": 119,
+    "tie": 0,
+    "loss": 0
+   },
+   "vs_qoy4": {
+    "win": 36,
+    "tie": 0,
+    "loss": 83
+   },
+   "subsets": {
+    "old45": {
+     "n": 45,
+     "bytes": 30670780,
+     "vs_qoi4": {
+      "win": 45
+     },
+     "vs_qoy4": {
+      "win": 24,
+      "loss": 21
+     }
+    },
+    "main61": {
+     "n": 61,
+     "bytes": 8671162,
+     "vs_qoi4": {
+      "win": 61
+     },
+     "vs_qoy4": {
+      "loss": 59,
+      "win": 2
+     }
+    },
+    "supplement13": {
+     "n": 13,
+     "bytes": 208775,
+     "vs_qoi4": {
+      "win": 13
+     },
+     "vs_qoy4": {
+      "win": 10,
+      "loss": 3
+     }
+    }
+   }
+  },
+  "b8": {
+   "n": 119,
+   "flags": "0x24",
+   "b": 8,
+   "rate_column": "cache256",
+   "total_bytes": 38428022,
+   "rate_total": 38428022,
+   "delta_total": 0,
+   "rate_match": 119,
+   "decode_raw_equal": 119,
+   "reencode_equal": 119,
+   "dec_ok": 119,
+   "raw_sha_match_impl": 119,
+   "stream_sha_match_impl": 119,
+   "impl_actual_bytes_match": 119,
+   "impl_payload_bits_match": 119,
+   "vs_qoi4": {
+    "win": 119,
+    "tie": 0,
+    "loss": 0
+   },
+   "vs_qoy4": {
+    "win": 64,
+    "tie": 0,
+    "loss": 55
+   },
+   "subsets": {
+    "old45": {
+     "n": 45,
+     "bytes": 30582983,
+     "vs_qoi4": {
+      "win": 45
+     },
+     "vs_qoy4": {
+      "win": 24,
+      "loss": 21
+     }
+    },
+    "main61": {
+     "n": 61,
+     "bytes": 7640489,
+     "vs_qoi4": {
+      "win": 61
+     },
+     "vs_qoy4": {
+      "win": 30,
+      "loss": 31
+     }
+    },
+    "supplement13": {
+     "n": 13,
+     "bytes": 204550,
+     "vs_qoi4": {
+      "win": 13
+     },
+     "vs_qoy4": {
+      "win": 10,
+      "loss": 3
+     }
+    }
+   }
+  },
+  "b10": {
+   "n": 119,
+   "flags": "0x2C",
+   "b": 10,
+   "rate_column": "cache1024",
+   "total_bytes": 37933204,
+   "rate_total": 37933204,
+   "delta_total": 0,
+   "rate_match": 119,
+   "decode_raw_equal": 119,
+   "reencode_equal": 119,
+   "dec_ok": 119,
+   "raw_sha_match_impl": 119,
+   "stream_sha_match_impl": 119,
+   "impl_actual_bytes_match": 119,
+   "impl_payload_bits_match": 119,
+   "vs_qoi4": {
+    "win": 119,
+    "tie": 0,
+    "loss": 0
+   },
+   "vs_qoy4": {
+    "win": 64,
+    "tie": 0,
+    "loss": 55
+   },
+   "subsets": {
+    "old45": {
+     "n": 45,
+     "bytes": 30401304,
+     "vs_qoi4": {
+      "win": 45
+     },
+     "vs_qoy4": {
+      "win": 24,
+      "loss": 21
+     }
+    },
+    "main61": {
+     "n": 61,
+     "bytes": 7327583,
+     "vs_qoi4": {
+      "win": 61
+     },
+     "vs_qoy4": {
+      "win": 30,
+      "loss": 31
+     }
+    },
+    "supplement13": {
+     "n": 13,
+     "bytes": 204317,
+     "vs_qoi4": {
+      "win": 13
+     },
+     "vs_qoy4": {
+      "win": 10,
+      "loss": 3
+     }
+    }
+   }
+  }
+ },
+ "ablation_no17_impl_csv_crosscheck": {
+  "n": 119,
+  "sum_bytes": 38596730,
+  "rate_target_sum": 38596730,
+  "match_rate": 119,
+  "note": "ablation_no17_256 is encoder-policy ablation; decoded-stream independence not included in 476 formal checks"
+ },
+ "implementer_sha_coverage": {
+  "impl_streams_rows": 595,
+  "stream_sha_full_plus_ablation": 595
+ }
+}

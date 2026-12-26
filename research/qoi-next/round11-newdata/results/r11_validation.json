@@ -1,0 +1,36 @@
+{
+ "schema": "qoi-next-round11-newdata-validation-v1",
+ "total": 25,
+ "source_sha_unique": 25,
+ "cross_item_source_sha_dups": 0,
+ "source_path_in_historical": 0,
+ "source_parent_dir_in_historical_or_round10root": 0,
+ "source_sha_in_historical_or_round10": 0,
+ "old119_source_sha_hits": 0,
+ "round10_source_sha_hits": 0,
+ "all_alpha_varying": true,
+ "explicit_round10_root_hits": 0,
+ "selected_parent_dirs_unique": 25,
+ "selected_dir_dups": 0,
+ "raw_files_checked": 100,
+ "raw_bad": [],
+ "cross_item_raw_duplicates": {
+  "rgba32": 0,
+  "i420": 0,
+  "alpha": 0,
+  "yuva420p": 0
+ },
+ "rgba32_raw_sha_in_historical": 0,
+ "i420_raw_sha_in_historical": 0,
+ "alpha_raw_sha_in_historical": 0,
+ "yuva420p_raw_sha_in_historical": 0,
+ "raw_sha_in_historical_or_old119": 0,
+ "source_sha_bucket_counts": {
+  "continuous": 1,
+  "thousands": 8,
+  "c256": 8,
+  "lt64": 8
+ },
+ "passed": true,
+ "issues": []
+}

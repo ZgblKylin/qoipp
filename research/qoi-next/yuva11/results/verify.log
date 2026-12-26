@@ -1,0 +1,4 @@
+python_decode_ok=119/119 raw_equal=119 payload_bits_equal=119
+actual_total_bytes=21851087 rate_total=21851087 wins=106 losses=13 ties=0 delta_vs_qoy4=-5711817
+gap8_blocks_total=454439 full=452065 tail=2374 left=181267 up=273172 nonzero_samples=1822857 streams_with_gap8=117
+elapsed=38.13s errors=0

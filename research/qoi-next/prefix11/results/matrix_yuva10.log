@@ -1,0 +1,4 @@
+YUVA matrix shard 0/4 items_assigned=30 streams_expected=240 all_ok_rows=240 sum_raw=50036950 dumped=120
+YUVA matrix shard 1/4 items_assigned=30 streams_expected=240 all_ok_rows=240 sum_raw=58081184 dumped=120
+YUVA matrix shard 2/4 items_assigned=30 streams_expected=240 all_ok_rows=240 sum_raw=39837510 dumped=120
+YUVA matrix shard 3/4 items_assigned=29 streams_expected=232 all_ok_rows=232 sum_raw=39950696 dumped=116

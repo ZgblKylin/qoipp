@@ -1,0 +1,5 @@
+old actual streams regenerated and matched to round10 CSV: 238
+legacy items=119 rowrun: exact=119 decode=119 csv=119 flag=119; base: exact=119 decode=119 csv=119 flag=119; pass=1
+old decoder on actual 0x15: rejected_with_ERR_FLAGS=119/119
+relabel 0x15->0x0D: gap8 items old_rejected=117/117 new_rejected=117/117; no_gap8=2 byte_equal_old=2 both_decode_raw=2
+legacy_summary pass=True
