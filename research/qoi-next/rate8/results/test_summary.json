@@ -1,0 +1,38 @@
+{
+  "total": 29,
+  "pass": 29,
+  "fail": 0,
+  "checks": [
+    {"name": "crc32_known_vectors", "ok": true},
+    {"name": "zigzag_bijection", "ok": true},
+    {"name": "tag_and_width_maps", "ok": true},
+    {"name": "worked_example_1_exact", "ok": true},
+    {"name": "worked_example_1_decode_and_header", "ok": true},
+    {"name": "worked_example_2_exact", "ok": true},
+    {"name": "worked_example_2_decode", "ok": true},
+    {"name": "tag_width_boundaries", "ok": true},
+    {"name": "small_exhaustive_roundtrip_and_refcount", "ok": true},
+    {"name": "bitstream_continuity_all_zero", "ok": true},
+    {"name": "transform_invertibility_rgb24", "ok": true},
+    {"name": "truncated_every_prefix", "ok": true},
+    {"name": "trailing_bytes_rejected", "ok": true},
+    {"name": "bad_magic_rejected", "ok": true},
+    {"name": "header_bitflip_all_28_detected", "ok": true},
+    {"name": "bad_header_fields_rejected", "ok": true},
+    {"name": "bad_dimensions_rejected", "ok": true},
+    {"name": "payload_bitflip_all_crc_detected", "ok": true},
+    {"name": "nonzero_padding_rejected", "ok": true},
+    {"name": "declared_extra_bits_rejected", "ok": true},
+    {"name": "declared_fewer_bits_rejected", "ok": true},
+    {"name": "wrong_tag_bits_and_crc_detected", "ok": true},
+    {"name": "decode_capacity_and_bounds", "ok": true},
+    {"name": "encode_capacity_and_bounds", "ok": true},
+    {"name": "argument_and_size_errors", "ok": true},
+    {"name": "encode_deterministic", "ok": true},
+    {"name": "header_fields_and_crcs", "ok": true},
+    {"name": "medium_odd_geometry_roundtrip", "ok": true},
+    {"name": "expected_raw_size_formulas", "ok": true}
+  ],
+  "failures": [
+  ]
+}

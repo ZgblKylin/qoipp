@@ -1,0 +1,21 @@
+{
+ "schema": "qoi-next-holdout-validation-v1",
+ "ok": true,
+ "problems": [],
+ "items": 57,
+ "streams": 130,
+ "by_category": {
+  "window": 1,
+  "screen": 16,
+  "game": 16,
+  "photo": 24
+ },
+ "raw_files_hash_checked": 130,
+ "source_files_hash_checked": 57,
+ "duplicate_raw_hashes": [],
+ "round6_source_sha_overlap": 0,
+ "upstream_baseline_rows": 130,
+ "estimate_rows": 130,
+ "parity_baseline_round6": "196/196",
+ "parity_estimator_round6": "196/196"
+}

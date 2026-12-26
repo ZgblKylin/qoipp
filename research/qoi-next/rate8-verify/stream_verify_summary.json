@@ -1,0 +1,91 @@
+{
+  "tool_exit_code": 0,
+  "streams_expected_files": 392,
+  "streams_actual_files": 392,
+  "missing_files": [],
+  "extra_files": [],
+  "counts": {
+    "streams": 392,
+    "byte_exact": 0,
+    "decode_ok": 392,
+    "header_fields_ok": 392,
+    "header_crc_ok": 392,
+    "payload_crc_ok": 392,
+    "padding_ok": 392,
+    "stats_match": 392,
+    "raw_bytes_compared": 392,
+    "size_eq_sizes_csv": 392,
+    "bits_eq_own_estimate": 392,
+    "stats_eq_codec_csv": 392,
+    "bits_estimate_ok": 392,
+    "byte_exact_ok": 392
+  },
+  "total_actual_bytes": {
+    "W8": 701416601,
+    "GW8": 653792673
+  },
+  "total_ref_bytes": 712547186,
+  "flag_counts": {
+    "header_fields_ok": 392,
+    "header_crc_ok": 392,
+    "payload_crc_ok": 392,
+    "padding_ok": 392,
+    "bits_estimate_ok": 392,
+    "byte_exact_ok": 392,
+    "decode_ok": 392,
+    "stats_match": 392
+  },
+  "sha256_manifest_expected": 392,
+  "sha256_manifest_verified": 392,
+  "sha256_manifest_failures": [],
+  "wins": {
+    "W8": {
+      "lt": 133,
+      "eq": 0,
+      "gt": 63
+    },
+    "GW8": {
+      "lt": 157,
+      "eq": 0,
+      "gt": 39
+    }
+  },
+  "fail_count": 0,
+  "failures_sample": [],
+  "field_mismatch_counts": {},
+  "field_mismatch_sample": {},
+  "expected": {
+    "streams": 392,
+    "decode_ok": 392,
+    "raw_bytes_compared": 392,
+    "header_fields_ok": 392,
+    "header_crc_ok": 392,
+    "payload_crc_ok": 392,
+    "padding_ok": 392,
+    "bits_estimate_ok": 392,
+    "byte_exact_ok": 392,
+    "stats_match": 392
+  },
+  "expected_counts": {
+    "stats_eq_codec_csv": 392,
+    "size_eq_sizes_csv": 392
+  },
+  "expected_wins": {
+    "W8": {
+      "lt": 133,
+      "eq": 0,
+      "gt": 63
+    },
+    "GW8": {
+      "lt": 157,
+      "eq": 0,
+      "gt": 39
+    }
+  },
+  "expected_total": {
+    "W8": 701416601,
+    "GW8": 653792673,
+    "ref": 712547186
+  },
+  "pass": true
+}

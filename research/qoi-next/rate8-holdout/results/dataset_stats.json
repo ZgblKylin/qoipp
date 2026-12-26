@@ -1,0 +1,1106 @@
+{
+ "schema": "qoi-next-holdout-stats-v1",
+ "generated_utc": "2026-12-26T07:44:24Z",
+ "items": 57,
+ "by_category": {
+  "window": {
+   "items": 1,
+   "pixels": 1714314,
+   "raw_bytes": {
+    "rgb24": 5142942,
+    "i420": 2572500,
+    "nv12": 0
+   },
+   "layout_items": {
+    "rgb24": 1,
+    "i420": 1,
+    "nv12": 0
+   }
+  },
+  "screen": {
+   "items": 16,
+   "pixels": 89218900,
+   "raw_bytes": {
+    "rgb24": 267656700,
+    "i420": 133837184,
+    "nv12": 0
+   },
+   "layout_items": {
+    "rgb24": 16,
+    "i420": 16,
+    "nv12": 0
+   }
+  },
+  "game": {
+   "items": 16,
+   "pixels": 89062940,
+   "raw_bytes": {
+    "rgb24": 267188820,
+    "i420": 133595936,
+    "nv12": 133595936
+   },
+   "layout_items": {
+    "rgb24": 16,
+    "i420": 16,
+    "nv12": 16
+   }
+  },
+  "photo": {
+   "items": 24,
+   "pixels": 164621752,
+   "raw_bytes": {
+    "rgb24": 493865256,
+    "i420": 246932848,
+    "nv12": 0
+   },
+   "layout_items": {
+    "rgb24": 24,
+    "i420": 24,
+    "nv12": 0
+   }
+  }
+ },
+ "by_group": {
+  "window_cua_r7": {
+   "category": "window",
+   "items": 1,
+   "pixels": 1714314,
+   "layouts": {
+    "rgb24": 1,
+    "i420": 1
+   },
+   "alpha_varying": 0
+  },
+  "screen_snip": {
+   "category": "screen",
+   "items": 8,
+   "pixels": 15490900,
+   "layouts": {
+    "rgb24": 8,
+    "i420": 8
+   },
+   "alpha_varying": 0
+  },
+  "screen_desktop4k": {
+   "category": "screen",
+   "items": 8,
+   "pixels": 73728000,
+   "layouts": {
+    "rgb24": 8,
+    "i420": 8
+   },
+   "alpha_varying": 0
+  },
+  "game0": {
+   "category": "game",
+   "items": 4,
+   "pixels": 14685902,
+   "layouts": {
+    "rgb24": 4,
+    "i420": 4,
+    "nv12": 4
+   },
+   "alpha_varying": 0
+  },
+  "game1": {
+   "category": "game",
+   "items": 4,
+   "pixels": 21542400,
+   "layouts": {
+    "rgb24": 4,
+    "i420": 4,
+    "nv12": 4
+   },
+   "alpha_varying": 1
+  },
+  "game2": {
+   "category": "game",
+   "items": 4,
+   "pixels": 19657038,
+   "layouts": {
+    "rgb24": 4,
+    "i420": 4,
+    "nv12": 4
+   },
+   "alpha_varying": 2
+  },
+  "game3": {
+   "category": "game",
+   "items": 4,
+   "pixels": 33177600,
+   "layouts": {
+    "rgb24": 4,
+    "i420": 4,
+    "nv12": 4
+   },
+   "alpha_varying": 0
+  },
+  "photo_root": {
+   "category": "photo",
+   "items": 2,
+   "pixels": 3904000,
+   "layouts": {
+    "rgb24": 2,
+    "i420": 2
+   },
+   "alpha_varying": 0
+  },
+  "photo_g2010": {
+   "category": "photo",
+   "items": 2,
+   "pixels": 19961856,
+   "layouts": {
+    "rgb24": 2,
+    "i420": 2
+   },
+   "alpha_varying": 0
+  },
+  "photo_g2013": {
+   "category": "photo",
+   "items": 2,
+   "pixels": 19961856,
+   "layouts": {
+    "rgb24": 2,
+    "i420": 2
+   },
+   "alpha_varying": 0
+  },
+  "photo_g2014a": {
+   "category": "photo",
+   "items": 1,
+   "pixels": 786432,
+   "layouts": {
+    "rgb24": 1,
+    "i420": 1
+   },
+   "alpha_varying": 0
+  },
+  "photo_g2014b": {
+   "category": "photo",
+   "items": 1,
+   "pixels": 786432,
+   "layouts": {
+    "rgb24": 1,
+    "i420": 1
+   },
+   "alpha_varying": 0
+  },
+  "photo_g2016": {
+   "category": "photo",
+   "items": 2,
+   "pixels": 11808768,
+   "layouts": {
+    "rgb24": 2,
+    "i420": 2
+   },
+   "alpha_varying": 0
+  },
+  "photo_g2011": {
+   "category": "photo",
+   "items": 1,
+   "pixels": 9980928,
+   "layouts": {
+    "rgb24": 1,
+    "i420": 1
+   },
+   "alpha_varying": 0
+  },
+  "photo_gclass": {
+   "category": "photo",
+   "items": 1,
+   "pixels": 9980928,
+   "layouts": {
+    "rgb24": 1,
+    "i420": 1
+   },
+   "alpha_varying": 0
+  },
+  "photo_gtonghai": {
+   "category": "photo",
+   "items": 1,
+   "pixels": 1310720,
+   "layouts": {
+    "rgb24": 1,
+    "i420": 1
+   },
+   "alpha_varying": 0
+  },
+  "photo_gxilongtan": {
+   "category": "photo",
+   "items": 1,
+   "pixels": 1310720,
+   "layouts": {
+    "rgb24": 1,
+    "i420": 1
+   },
+   "alpha_varying": 0
+  },
+  "photo_gamp": {
+   "category": "photo",
+   "items": 1,
+   "pixels": 9980928,
+   "layouts": {
+    "rgb24": 1,
+    "i420": 1
+   },
+   "alpha_varying": 0
+  },
+  "photo_gcats": {
+   "category": "photo",
+   "items": 1,
+   "pixels": 3707000,
+   "layouts": {
+    "rgb24": 1,
+    "i420": 1
+   },
+   "alpha_varying": 0
+  },
+  "photo_newA": {
+   "category": "photo",
+   "items": 2,
+   "pixels": 21312000,
+   "layouts": {
+    "rgb24": 2,
+    "i420": 2
+   },
+   "alpha_varying": 0
+  },
+  "photo_newB": {
+   "category": "photo",
+   "items": 2,
+   "pixels": 11592000,
+   "layouts": {
+    "rgb24": 2,
+    "i420": 2
+   },
+   "alpha_varying": 0
+  },
+  "photo_newC": {
+   "category": "photo",
+   "items": 1,
+   "pixels": 8294400,
+   "layouts": {
+    "rgb24": 1,
+    "i420": 1
+   },
+   "alpha_varying": 0
+  },
+  "photo_newD": {
+   "category": "photo",
+   "items": 1,
+   "pixels": 9980928,
+   "layouts": {
+    "rgb24": 1,
+    "i420": 1
+   },
+   "alpha_varying": 0
+  },
+  "photo_newE": {
+   "category": "photo",
+   "items": 1,
+   "pixels": 9980928,
+   "layouts": {
+    "rgb24": 1,
+    "i420": 1
+   },
+   "alpha_varying": 0
+  },
+  "photo_newF": {
+   "category": "photo",
+   "items": 1,
+   "pixels": 9980928,
+   "layouts": {
+    "rgb24": 1,
+    "i420": 1
+   },
+   "alpha_varying": 0
+  }
+ },
+ "by_dimensions": {
+  "2058x833": {
+   "items": 1,
+   "categories": {
+    "window": 1
+   },
+   "pixels": 1714314
+  },
+  "2219x1397": {
+   "items": 1,
+   "categories": {
+    "screen": 1
+   },
+   "pixels": 3099943
+  },
+  "2404x885": {
+   "items": 1,
+   "categories": {
+    "screen": 1
+   },
+   "pixels": 2127540
+  },
+  "1657x498": {
+   "items": 1,
+   "categories": {
+    "screen": 1
+   },
+   "pixels": 825186
+  },
+  "1075x1231": {
+   "items": 1,
+   "categories": {
+    "screen": 1
+   },
+   "pixels": 1323325
+  },
+  "2385x713": {
+   "items": 1,
+   "categories": {
+    "screen": 1
+   },
+   "pixels": 1700505
+  },
+  "1731x1439": {
+   "items": 1,
+   "categories": {
+    "screen": 1
+   },
+   "pixels": 2490909
+  },
+  "1668x1439": {
+   "items": 1,
+   "categories": {
+    "screen": 1
+   },
+   "pixels": 2400252
+  },
+  "1685x904": {
+   "items": 1,
+   "categories": {
+    "screen": 1
+   },
+   "pixels": 1523240
+  },
+  "3840x2400": {
+   "items": 9,
+   "categories": {
+    "screen": 8,
+    "game": 1
+   },
+   "pixels": 82944000
+  },
+  "3440x1440": {
+   "items": 3,
+   "categories": {
+    "game": 3
+   },
+   "pixels": 14860800
+  },
+  "2560x1440": {
+   "items": 3,
+   "categories": {
+    "game": 3
+   },
+   "pixels": 11059200
+  },
+  "2048x1024": {
+   "items": 1,
+   "categories": {
+    "game": 1
+   },
+   "pixels": 2097152
+  },
+  "1350x2925": {
+   "items": 1,
+   "categories": {
+    "game": 1
+   },
+   "pixels": 3948750
+  },
+  "3840x1824": {
+   "items": 1,
+   "categories": {
+    "game": 1
+   },
+   "pixels": 7004160
+  },
+  "3549x1702": {
+   "items": 1,
+   "categories": {
+    "game": 1
+   },
+   "pixels": 6040398
+  },
+  "1152x1440": {
+   "items": 1,
+   "categories": {
+    "game": 1
+   },
+   "pixels": 1658880
+  },
+  "3840x2160": {
+   "items": 5,
+   "categories": {
+    "game": 4,
+    "photo": 1
+   },
+   "pixels": 41472000
+  },
+  "1600x1000": {
+   "items": 1,
+   "categories": {
+    "photo": 1
+   },
+   "pixels": 1600000
+  },
+  "1920x1200": {
+   "items": 1,
+   "categories": {
+    "photo": 1
+   },
+   "pixels": 2304000
+  },
+  "3648x2736": {
+   "items": 7,
+   "categories": {
+    "photo": 7
+   },
+   "pixels": 69866496
+  },
+  "2736x3648": {
+   "items": 3,
+   "categories": {
+    "photo": 3
+   },
+   "pixels": 29942784
+  },
+  "1024x768": {
+   "items": 1,
+   "categories": {
+    "photo": 1
+   },
+   "pixels": 786432
+  },
+  "768x1024": {
+   "items": 1,
+   "categories": {
+    "photo": 1
+   },
+   "pixels": 786432
+  },
+  "2976x1984": {
+   "items": 2,
+   "categories": {
+    "photo": 2
+   },
+   "pixels": 11808768
+  },
+  "1024x1280": {
+   "items": 1,
+   "categories": {
+    "photo": 1
+   },
+   "pixels": 1310720
+  },
+  "1280x1024": {
+   "items": 1,
+   "categories": {
+    "photo": 1
+   },
+   "pixels": 1310720
+  },
+  "440x8425": {
+   "items": 1,
+   "categories": {
+    "photo": 1
+   },
+   "pixels": 3707000
+  },
+  "2664x4000": {
+   "items": 1,
+   "categories": {
+    "photo": 1
+   },
+   "pixels": 10656000
+  },
+  "4000x2664": {
+   "items": 1,
+   "categories": {
+    "photo": 1
+   },
+   "pixels": 10656000
+  },
+  "2400x1080": {
+   "items": 1,
+   "categories": {
+    "photo": 1
+   },
+   "pixels": 2592000
+  },
+  "4000x2250": {
+   "items": 1,
+   "categories": {
+    "photo": 1
+   },
+   "pixels": 9000000
+  }
+ },
+ "alpha_summary": {
+  "items_with_alpha_channel": 29,
+  "items_alpha_varying": 3,
+  "by_category": {
+   "screen": {
+    "with_alpha_channel": 16,
+    "alpha_varying": 0
+   },
+   "game": {
+    "with_alpha_channel": 13,
+    "alpha_varying": 3
+   }
+  }
+ },
+ "alpha_items": [
+  {
+   "id": "hscreen00",
+   "category": "screen",
+   "group": "screen_snip",
+   "width": 2219,
+   "height": 1397,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 3099943,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen01",
+   "category": "screen",
+   "group": "screen_snip",
+   "width": 2404,
+   "height": 885,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 2127540,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen02",
+   "category": "screen",
+   "group": "screen_snip",
+   "width": 1657,
+   "height": 498,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 825186,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen03",
+   "category": "screen",
+   "group": "screen_snip",
+   "width": 1075,
+   "height": 1231,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 1323325,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen04",
+   "category": "screen",
+   "group": "screen_snip",
+   "width": 2385,
+   "height": 713,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 1700505,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen05",
+   "category": "screen",
+   "group": "screen_snip",
+   "width": 1731,
+   "height": 1439,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 2490909,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen06",
+   "category": "screen",
+   "group": "screen_snip",
+   "width": 1668,
+   "height": 1439,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 2400252,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen07",
+   "category": "screen",
+   "group": "screen_snip",
+   "width": 1685,
+   "height": 904,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 1523240,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen08",
+   "category": "screen",
+   "group": "screen_desktop4k",
+   "width": 3840,
+   "height": 2400,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 9216000,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen09",
+   "category": "screen",
+   "group": "screen_desktop4k",
+   "width": 3840,
+   "height": 2400,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 9216000,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen10",
+   "category": "screen",
+   "group": "screen_desktop4k",
+   "width": 3840,
+   "height": 2400,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 9216000,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen11",
+   "category": "screen",
+   "group": "screen_desktop4k",
+   "width": 3840,
+   "height": 2400,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 9216000,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen12",
+   "category": "screen",
+   "group": "screen_desktop4k",
+   "width": 3840,
+   "height": 2400,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 9216000,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen13",
+   "category": "screen",
+   "group": "screen_desktop4k",
+   "width": 3840,
+   "height": 2400,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 9216000,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen14",
+   "category": "screen",
+   "group": "screen_desktop4k",
+   "width": 3840,
+   "height": 2400,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 9216000,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hscreen15",
+   "category": "screen",
+   "group": "screen_desktop4k",
+   "width": 3840,
+   "height": 2400,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 9216000,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hgame00",
+   "category": "game",
+   "group": "game0",
+   "width": 3440,
+   "height": 1440,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 4953600,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hgame04",
+   "category": "game",
+   "group": "game1",
+   "width": 3440,
+   "height": 1440,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 4953600,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hgame05",
+   "category": "game",
+   "group": "game1",
+   "width": 2560,
+   "height": 1440,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 155,
+    "alpha_max": 255,
+    "alpha_nonopaque": 180222,
+    "alpha_zero": 0,
+    "alpha_pixels": 3686400,
+    "alpha_nonopaque_frac": 0.04888834635416667,
+    "flattened_diagnostic": true
+   },
+   "alpha_varying": true
+  },
+  {
+   "id": "hgame06",
+   "category": "game",
+   "group": "game1",
+   "width": 3840,
+   "height": 2400,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 9216000,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hgame07",
+   "category": "game",
+   "group": "game1",
+   "width": 2560,
+   "height": 1440,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 3686400,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hgame08",
+   "category": "game",
+   "group": "game2",
+   "width": 3840,
+   "height": 1824,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "alpha_nonopaque": 4483821,
+    "alpha_zero": 35444,
+    "alpha_pixels": 7004160,
+    "alpha_nonopaque_frac": 0.6401654159813597,
+    "flattened_diagnostic": true
+   },
+   "alpha_varying": true
+  },
+  {
+   "id": "hgame09",
+   "category": "game",
+   "group": "game2",
+   "width": 3440,
+   "height": 1440,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 4953600,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hgame10",
+   "category": "game",
+   "group": "game2",
+   "width": 3549,
+   "height": 1702,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "alpha_nonopaque": 3876082,
+    "alpha_zero": 1767,
+    "alpha_pixels": 6040398,
+    "alpha_nonopaque_frac": 0.6416931467098691,
+    "flattened_diagnostic": true
+   },
+   "alpha_varying": true
+  },
+  {
+   "id": "hgame11",
+   "category": "game",
+   "group": "game2",
+   "width": 1152,
+   "height": 1440,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 1658880,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hgame12",
+   "category": "game",
+   "group": "game3",
+   "width": 3840,
+   "height": 2160,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 8294400,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hgame13",
+   "category": "game",
+   "group": "game3",
+   "width": 3840,
+   "height": 2160,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 8294400,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hgame14",
+   "category": "game",
+   "group": "game3",
+   "width": 3840,
+   "height": 2160,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 8294400,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  },
+  {
+   "id": "hgame15",
+   "category": "game",
+   "group": "game3",
+   "width": 3840,
+   "height": 2160,
+   "alpha": {
+    "mode": "RGBA",
+    "has_alpha": true,
+    "alpha_min": 255,
+    "alpha_max": 255,
+    "alpha_nonopaque": 0,
+    "alpha_zero": 0,
+    "alpha_pixels": 8294400,
+    "alpha_nonopaque_frac": 0.0
+   },
+   "alpha_varying": false
+  }
+ ],
+ "gaps": {
+  "auto": "round6 已用全部 7 相机×10 帧（70 项）；round7 未包含 auto，不得把 auto 结果称为独立留出。",
+  "window_cua": "round7 仅新增 1 张 CUA 窗口截图（hwin00，DeepSeek Harness 窗口）；批量新抓取在委派会话受 CUA 自动审批拒绝，未继续。",
+  "screen_legacy": "screen 类为 OneDrive Pictures 下两个 round6 未用截图文件夹的 16 张历史屏幕截图（8 张可变尺寸截图 + 8 张 3840x2400 桌面截图）；内容含桌面 UI/游戏画面，不是新采集的 CUA window 类；单独统计，不冒充 window_cua。",
+  "alpha": "RGBA/RGBA 变体按 round6 相同规则在 RGB(32,36,43) 上扁平化，仅作诊断并标注 alpha_varying；不是 alpha 无损结论。",
+  "photos_new_folders": "新增 6 个 round6 未用文件夹（匿名 photo_newA..F，映射仅在本 ignored manifest 的 groups.photo_folder_map 中）。"
+ },
+ "total_pixels": 344617906,
+ "total_raw_bytes": 1684388122,
+ "round6_overlap_check": {
+  "source_sha_intersection": 0,
+  "source_files_checked": 57
+ },
+ "conversions": {
+  "rgb24": "8-bit interleaved RGB24, row-major top-down. Source RGB (PNG/JPEG decoded with Pillow, no ICC transform). If alpha varies: straight alpha composited over RGB(32,36,43) as a diagnostic only (item flagged alpha_varying).",
+  "i420": "Dataset preparation only (not codec behavior). BT.601 limited-range integer approximation from rgb24: Y=((66R+129G+25B+128)>>8)+16; U=((-38R-74G+112B+128)>>8)+128; V=((112R-94G-18B+128)>>8)+128; clip 0..255. Chroma: 2x2 box average (sum+2)>>2 after edge-padding odd w/h. Layout Y | U | V; cw=ceil(w/2), ch=ceil(h/2).",
+  "nv12": "Same Y and chroma samples as i420; layout Y | interleaved UV (u0,v0,u1,v1,...)."
+ }
+}

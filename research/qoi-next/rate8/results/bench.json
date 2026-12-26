@@ -1,0 +1,15 @@
+{
+  "schema": "qoi-next-rate8-bench-v1",
+  "note": "scalar reference, single thread, warmup then median of samples; not a gate",
+  "warmup": 2,
+  "samples": 7,
+  "cases": [
+    {"item": "auto_cam00_f00", "layout": "i420", "mode": "w8", "width": 3840, "height": 2160, "pixels": 8294400, "bytes": 4582319, "enc_median_ns": 104077319.0, "dec_median_ns": 123247159.0, "enc_mpps": 79.695, "dec_mpps": 67.299, "enc_raw_MBps": 119.542, "dec_raw_MBps": 100.948},
+    {"item": "auto_cam00_f00", "layout": "nv12", "mode": "w8", "width": 3840, "height": 2160, "pixels": 8294400, "bytes": 4582319, "enc_median_ns": 102651064.0, "dec_median_ns": 119918231.0, "enc_mpps": 80.802, "dec_mpps": 69.167, "enc_raw_MBps": 121.203, "dec_raw_MBps": 103.751},
+    {"item": "photo00", "layout": "rgb24", "mode": "w8", "width": 3840, "height": 2160, "pixels": 8294400, "bytes": 11431722, "enc_median_ns": 236080231.0, "dec_median_ns": 314567266.0, "enc_mpps": 35.134, "dec_mpps": 26.368, "enc_raw_MBps": 105.401, "dec_raw_MBps": 79.103},
+    {"item": "photo00", "layout": "rgb24", "mode": "gw8", "width": 3840, "height": 2160, "pixels": 8294400, "bytes": 8330919, "enc_median_ns": 177643155.0, "dec_median_ns": 215557224.0, "enc_mpps": 46.691, "dec_mpps": 38.479, "enc_raw_MBps": 140.074, "dec_raw_MBps": 115.437},
+    {"item": "game00", "layout": "rgb24", "mode": "gw8", "width": 3440, "height": 1440, "pixels": 4953600, "bytes": 5366171, "enc_median_ns": 118891023.0, "dec_median_ns": 148660855.0, "enc_mpps": 41.665, "dec_mpps": 33.321, "enc_raw_MBps": 124.995, "dec_raw_MBps": 99.964},
+    {"item": "win00", "layout": "i420", "mode": "w8", "width": 2058, "height": 833, "pixels": 1714314, "bytes": 413337, "enc_median_ns": 16562686.0, "dec_median_ns": 11928694.0, "enc_mpps": 103.505, "dec_mpps": 143.713, "enc_raw_MBps": 155.319, "dec_raw_MBps": 215.656},
+    {"item": "win00", "layout": "rgb24", "mode": "gw8", "width": 2058, "height": 833, "pixels": 1714314, "bytes": 698661, "enc_median_ns": 26896213.0, "dec_median_ns": 20580452.0, "enc_mpps": 63.738, "dec_mpps": 83.298, "enc_raw_MBps": 191.214, "dec_raw_MBps": 249.895}
+  ]
+}

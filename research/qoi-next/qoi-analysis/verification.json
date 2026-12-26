@@ -1,0 +1,11 @@
+{
+  "sizes_rows": 196,
+  "raw_files_read": 166,
+  "w8_gw8_budget_checks": 362,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "non_nv12_rows": 166,
+  "nv12_rows_equal_to_i420_checked": 30,
+  "scope": "全部 196 行；166 个非 NV12 raw 分别复算 W8 与 GW8（I420 二者相等），30 个 NV12 对比同项 I420 的 12 列。",
+  "seconds": 71.73
+}

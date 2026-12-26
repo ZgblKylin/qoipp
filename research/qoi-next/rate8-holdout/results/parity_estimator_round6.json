@@ -1,0 +1,7 @@
+{
+ "check": "round6_sizes.csv_W8_GW8_parity",
+ "streams": 196,
+ "matched": 196,
+ "mismatches": [],
+ "seconds": 108.6
+}

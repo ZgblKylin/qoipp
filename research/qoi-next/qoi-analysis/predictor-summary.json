@@ -1,0 +1,188 @@
+{
+  "rgb24/W8/left": {
+    "n": 15,
+    "total_bytes": 29204278,
+    "ref_bytes": 23105147,
+    "gap_bytes": 6099131,
+    "lt_ref_count": 0,
+    "payload_bytes": 24255856.0,
+    "zero_groups": 6266535,
+    "group_count": 12964002
+  },
+  "rgb24/W8/left_carry": {
+    "n": 15,
+    "total_bytes": 29127194,
+    "ref_bytes": 23105147,
+    "gap_bytes": 6022047,
+    "lt_ref_count": 0,
+    "payload_bytes": 24178772.0,
+    "zero_groups": 6268648,
+    "group_count": 12964002
+  },
+  "rgb24/W8/up": {
+    "n": 15,
+    "total_bytes": 27736610,
+    "ref_bytes": 23105147,
+    "gap_bytes": 4631463,
+    "lt_ref_count": 0,
+    "payload_bytes": 22788188.0,
+    "zero_groups": 6476992,
+    "group_count": 12964002
+  },
+  "rgb24/W8/med": {
+    "n": 15,
+    "total_bytes": 25510190,
+    "ref_bytes": 23105147,
+    "gap_bytes": 2405043,
+    "lt_ref_count": 2,
+    "payload_bytes": 20561768.0,
+    "zero_groups": 6747956,
+    "group_count": 12964002
+  },
+  "rgb24/W8/paeth": {
+    "n": 15,
+    "total_bytes": 25840861,
+    "ref_bytes": 23105147,
+    "gap_bytes": 2735714,
+    "lt_ref_count": 1,
+    "payload_bytes": 20892439.0,
+    "zero_groups": 6758512,
+    "group_count": 12964002
+  },
+  "rgb24/GW8/left": {
+    "n": 15,
+    "total_bytes": 26668405,
+    "ref_bytes": 23105147,
+    "gap_bytes": 3563258,
+    "lt_ref_count": 0,
+    "payload_bytes": 21719983.0,
+    "zero_groups": 6045214,
+    "group_count": 12964002
+  },
+  "rgb24/GW8/left_carry": {
+    "n": 15,
+    "total_bytes": 26625595,
+    "ref_bytes": 23105147,
+    "gap_bytes": 3520448,
+    "lt_ref_count": 0,
+    "payload_bytes": 21677173.0,
+    "zero_groups": 6048722,
+    "group_count": 12964002
+  },
+  "rgb24/GW8/up": {
+    "n": 15,
+    "total_bytes": 25275582,
+    "ref_bytes": 23105147,
+    "gap_bytes": 2170435,
+    "lt_ref_count": 2,
+    "payload_bytes": 20327160.0,
+    "zero_groups": 6261554,
+    "group_count": 12964002
+  },
+  "rgb24/GW8/med": {
+    "n": 15,
+    "total_bytes": 23765903,
+    "ref_bytes": 23105147,
+    "gap_bytes": 660756,
+    "lt_ref_count": 5,
+    "payload_bytes": 18817481.0,
+    "zero_groups": 6454856,
+    "group_count": 12964002
+  },
+  "rgb24/GW8/paeth": {
+    "n": 15,
+    "total_bytes": 23995862,
+    "ref_bytes": 23105147,
+    "gap_bytes": 890715,
+    "lt_ref_count": 4,
+    "payload_bytes": 19047440.0,
+    "zero_groups": 6463979,
+    "group_count": 12964002
+  },
+  "i420/W8/left": {
+    "n": 16,
+    "total_bytes": 12269597,
+    "ref_bytes": 10935120,
+    "gap_bytes": 1334477,
+    "lt_ref_count": 0,
+    "payload_bytes": 10022525.0,
+    "zero_groups": 2956640,
+    "group_count": 5843539
+  },
+  "i420/W8/left_carry": {
+    "n": 16,
+    "total_bytes": 12148893,
+    "ref_bytes": 10935120,
+    "gap_bytes": 1213773,
+    "lt_ref_count": 0,
+    "payload_bytes": 9901821.0,
+    "zero_groups": 2961795,
+    "group_count": 5843539
+  },
+  "i420/W8/up": {
+    "n": 16,
+    "total_bytes": 11546902,
+    "ref_bytes": 10935120,
+    "gap_bytes": 611782,
+    "lt_ref_count": 2,
+    "payload_bytes": 9299830.0,
+    "zero_groups": 3050353,
+    "group_count": 5843539
+  },
+  "i420/W8/med": {
+    "n": 16,
+    "total_bytes": 10744184,
+    "ref_bytes": 10935120,
+    "gap_bytes": -190936,
+    "lt_ref_count": 6,
+    "payload_bytes": 8497112.0,
+    "zero_groups": 3100281,
+    "group_count": 5843539
+  },
+  "i420/W8/paeth": {
+    "n": 16,
+    "total_bytes": 10885217,
+    "ref_bytes": 10935120,
+    "gap_bytes": -49903,
+    "lt_ref_count": 6,
+    "payload_bytes": 8638145.0,
+    "zero_groups": 3104475,
+    "group_count": 5843539
+  },
+  "best_estimate_per_pair": {
+    "n": 31,
+    "total_bytes": 34045720,
+    "ref_bytes": 34040267,
+    "gap_bytes": 5453,
+    "lt_ref_count": 11,
+    "still_fail": [
+      "win00/i420",
+      "win02/i420",
+      "win02/rgb24",
+      "win06/i420",
+      "win14/i420",
+      "win14/rgb24",
+      "win04/i420",
+      "win04/rgb24",
+      "win07/i420",
+      "win07/rgb24",
+      "win08/i420",
+      "win08/rgb24",
+      "win09/i420",
+      "win09/rgb24",
+      "win10/i420",
+      "win10/rgb24",
+      "win12/i420",
+      "win12/rgb24",
+      "game04/rgb24",
+      "game05/rgb24"
+    ],
+    "best_choice_counts": {
+      "left": 0,
+      "left_carry": 0,
+      "up": 0,
+      "med": 19,
+      "paeth": 12
+    }
+  }
+}

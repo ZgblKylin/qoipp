@@ -1,10 +1,10 @@
 # QOI Next 调研与评估证据索引
 
-本目录是 [qoi-next-plan.md](../../qoi-next-plan.md) 方向的调研与方案评估证据。第一轮综合结论见 [docs/qoi-next-evaluation.md](../../docs/qoi-next-evaluation.md)，第二轮验证与 CUDA 适配见 [docs/qoi-next-validation-2.md](../../docs/qoi-next-validation-2.md)，第三轮验证见 [docs/qoi-next-validation-3.md](../../docs/qoi-next-validation-3.md)，第四轮验证见 [docs/qoi-next-validation-4.md](../../docs/qoi-next-validation-4.md)，第五轮验证见 [docs/qoi-next-validation-5.md](../../docs/qoi-next-validation-5.md)，第六轮验证见 [docs/qoi-next-validation-6.md](../../docs/qoi-next-validation-6.md)。
+本目录是 [qoi-next-plan.md](../../qoi-next-plan.md) 方向的调研与方案评估证据。第一轮综合结论见 [docs/qoi-next-evaluation.md](../../docs/qoi-next-evaluation.md)，第二轮验证与 CUDA 适配见 [docs/qoi-next-validation-2.md](../../docs/qoi-next-validation-2.md)，第三轮验证见 [docs/qoi-next-validation-3.md](../../docs/qoi-next-validation-3.md)，第四轮验证见 [docs/qoi-next-validation-4.md](../../docs/qoi-next-validation-4.md)，第五轮验证见 [docs/qoi-next-validation-5.md](../../docs/qoi-next-validation-5.md)，第六轮验证见 [docs/qoi-next-validation-6.md](../../docs/qoi-next-validation-6.md)，第七轮压缩率专项见 [docs/qoi-next-validation-7.md](../../docs/qoi-next-validation-7.md)。
 
 **下一轮入口**　[第三至第五轮审阅意见](../../docs/qoi-next-validation-5.md#6-第三至第五轮审阅意见)汇总已验证的结果和待验证的假设。[第六轮验证计划](PLAN.md#第六轮验证)要求保留全分辨率 alpha，统一码流标志，集成编解码路径，并用原版 QOY 的四通道路径对照 YUVA420P。
 
-**硬性约束（2026-12-26）**　用户明确：候选完整码流尺寸必须严格小于上游 QOI/QOY；否则引入新块格式只为性能不成立，不如继续在上游方案上深挖（如 SIMD）。第六轮真实集 **0/196** 条流更小（**196/196 全部更大**），当前未通过；后续从[第七轮重点：码流尺寸硬约束](PLAN.md#第七轮重点码流尺寸硬约束)开始，先回到压缩率验证，暂停纯性能扩张。详见[第六轮报告 §0/§7](../../docs/qoi-next-validation-6.md#0-用户复核后的硬性约束2026-12-26)。
+**硬性约束（2026-12-26）**　用户明确：候选完整码流尺寸必须严格小于上游 QOI/QOY；否则引入新块格式只为性能不成立，不如继续在上游方案上深挖（如 SIMD）。第六轮真实集 **0/196** 条流更小（**196/196 全部更大**），当前未通过；后续从[第七轮重点：码流尺寸硬约束](PLAN.md#第七轮重点码流尺寸硬约束)开始，先回到压缩率验证，暂停纯性能扩张。 **第七轮 W8/GW8 完整码流实测**：W8 133/196、GW8 157/196 严格更小（总字节 −1.56%/−8.25%）；车载 I420 70/70、照片 RGB24 GW8 16/16 全胜，但全局硬约束仍未通过（留出集 GW8 74/130）。详见[第七轮报告](../../docs/qoi-next-validation-7.md)。详见[第六轮报告 §0/§7](../../docs/qoi-next-validation-6.md#0-用户复核后的硬性约束2026-12-26)。
 
 **继续调研**请从[第三轮验证](PLAN.md#第三轮验证)开始。先在同一套 YUV 基准中对比 6 块共享标签、精简位宽和完整多档位。候选表区分了字节估算与编解码实测。
 
@@ -42,5 +42,10 @@
 | [encoder-bench/REPORT.md](encoder-bench/REPORT.md) | 第六轮：dt-none vs lean-hot vs LZ4 同轮；win_img0 三轮全过；语料/真实集统计 |
 | [qoy4-bench/REPORT.md](qoy4-bench/REPORT.md) | 第六轮：QOY4/qoypp/YUVA420P 同 Y/U/V/A 对照；候选 bpp 2.32×QOY4、速度更快 |
 | [realset/REPORT.md](realset/REPORT.md) | 第六轮：118项真实测试集（auto/window/game/photo）码率、解码、编码对照；数据在 ignored bin |
+| [rate8/REPORT.md](rate8/REPORT.md) | 第七轮：W8/GW8 完整码流（QNR8）实测；196/196 与估算对账、392/392 往返；总字节 −1.56%/−8.25%，133/157 胜出 |
+| [rate8-verify/REPORT.md](rate8-verify/REPORT.md) | 第七轮：独立估算/独立解码复核；392/392 实际流逐字节一致；用户估算表全确认 |
+| [qoi-analysis/REPORT.md](qoi-analysis/REPORT.md) | 第七轮：失败窗口/游戏样本的 QOI/QOY 字节贡献；失败集更正为39行/35唯一对；MED 预估 |
+| [rate8-holdout/REPORT.md](rate8-holdout/REPORT.md) | 第七轮：57项/130流独立留出集；GW8 74/130 −3.81%；photo RGB 22/24、screen 失败；无独立 auto |
+| [rate8-rice/REPORT.md](rate8-rice/REPORT.md) | 第七轮：GH16/GH16+run 独立估算+标量原型；174/180胜出、−17% 字节、复杂度/误码风险 |
 
-过程草稿、独立复核记录与运行日志已清理；复核结论已并入综合报告与各验证计数。大型原始图像与构建产物位于被 `.gitignore` 的 `/bin/` 下，不纳入版本控制；`analysis/prepare_real.py` 可重建辅助真实图原始数据。第六轮真实测试集（auto/窗口/游戏/照片的 raw 与 CUA 截图）保留在 ignored 的 `bin/qoi-next-research/data/round6/` 供后续复用；来源路径映射只在 ignored manifest，报告仅用匿名 ID。
+过程草稿、独立复核记录与运行日志已清理；复核结论已并入综合报告与各验证计数。大型原始图像与构建产物位于被 `.gitignore` 的 `/bin/` 下，不纳入版本控制；`analysis/prepare_real.py` 可重建辅助真实图原始数据。第六轮真实测试集（auto/窗口/游戏/照片的 raw 与 CUA 截图）保留在 ignored 的 `bin/qoi-next-research/data/round6/`，第七轮独立留出集（photo/game/window/screen）保留在 ignored 的 `bin/qoi-next-research/data/round7/`，供后续复用；来源路径映射只在 ignored manifest，报告仅用匿名 ID。

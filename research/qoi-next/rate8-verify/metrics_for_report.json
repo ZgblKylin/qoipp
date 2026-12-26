@@ -1,0 +1,234 @@
+{
+  "W8": {
+    "blocks": 205498186,
+    "raw_tail": 448140,
+    "hist": {
+      "0": 37361586,
+      "2": 58594731,
+      "3": 32967894,
+      "4": 25340272,
+      "5": 21132990,
+      "6": 15140875,
+      "7": 9742785,
+      "8": 5217053
+    },
+    "padding_mod8_streams": {
+      "0": 164,
+      "3": 8,
+      "1": 7,
+      "6": 1,
+      "4": 5,
+      "2": 4,
+      "5": 2,
+      "7": 5
+    },
+    "nonzero_padding_streams": 32,
+    "best": {
+      "item": "auto_cam06_f08/i420",
+      "ratio": 0.8727906158886131,
+      "ref": 2886155,
+      "bytes": 2519009
+    },
+    "worst": {
+      "item": "win12/rgb24",
+      "ratio": 4.201946237595144,
+      "ref": 83032,
+      "bytes": 348896
+    },
+    "wins": 133,
+    "losses": 63,
+    "smallest_win_bytes": [
+      150,
+      "win15/i420"
+    ],
+    "smallest_win_pct": [
+      0.013221543712186385,
+      "win15/i420"
+    ],
+    "smallest_loss_bytes": [
+      7045,
+      "win11/i420"
+    ],
+    "auto_min_saving_pct": [
+      5.161321292023389,
+      "auto_cam02_f05/i420"
+    ],
+    "auto_max_saving_pct": [
+      12.720938411138693,
+      "auto_cam06_f08/i420"
+    ],
+    "photo_rgb_winners": [
+      "photo07",
+      "photo12"
+    ],
+    "photo_rgb_savings_minmax": [
+      -18.71250293621208,
+      8.923717716929984
+    ],
+    "group_counts": {
+      "车载 I420": {
+        "lt": 70,
+        "n": 70
+      },
+      "NV12 复核": {
+        "lt": 26,
+        "n": 30
+      },
+      "窗口 I420": {
+        "lt": 4,
+        "n": 16
+      },
+      "窗口 RGB24": {
+        "lt": 0,
+        "n": 16
+      },
+      "游戏 I420": {
+        "lt": 12,
+        "n": 16
+      },
+      "游戏 RGB24": {
+        "lt": 7,
+        "n": 16
+      },
+      "照片 I420": {
+        "lt": 12,
+        "n": 16
+      },
+      "照片 RGB24": {
+        "lt": 2,
+        "n": 16
+      }
+    },
+    "largest_win_bytes": [
+      1036004,
+      "game13/rgb24"
+    ],
+    "largest_loss_bytes": [
+      2622266,
+      "photo11/rgb24"
+    ]
+  },
+  "GW8": {
+    "blocks": 205498186,
+    "raw_tail": 448140,
+    "hist": {
+      "0": 40399602,
+      "2": 60610672,
+      "3": 41401482,
+      "4": 23268896,
+      "5": 16643321,
+      "6": 11619820,
+      "7": 7595620,
+      "8": 3958773
+    },
+    "padding_mod8_streams": {
+      "0": 164,
+      "3": 8,
+      "1": 7,
+      "6": 1,
+      "4": 5,
+      "2": 4,
+      "5": 2,
+      "7": 5
+    },
+    "nonzero_padding_streams": 32,
+    "best": {
+      "item": "photo01/rgb24",
+      "ratio": 0.7988571992216932,
+      "ref": 6001746,
+      "bytes": 4794538
+    },
+    "worst": {
+      "item": "win12/rgb24",
+      "ratio": 3.7696912033914636,
+      "ref": 83032,
+      "bytes": 313005
+    },
+    "wins": 157,
+    "losses": 39,
+    "smallest_win_bytes": [
+      150,
+      "win15/i420"
+    ],
+    "smallest_win_pct": [
+      0.013221543712186385,
+      "win15/i420"
+    ],
+    "smallest_loss_bytes": [
+      7045,
+      "win11/i420"
+    ],
+    "auto_min_saving_pct": [
+      5.161321292023389,
+      "auto_cam02_f05/i420"
+    ],
+    "auto_max_saving_pct": [
+      12.720938411138693,
+      "auto_cam06_f08/i420"
+    ],
+    "photo_rgb_winners": [
+      "photo00",
+      "photo01",
+      "photo02",
+      "photo03",
+      "photo04",
+      "photo05",
+      "photo06",
+      "photo07",
+      "photo08",
+      "photo09",
+      "photo10",
+      "photo11",
+      "photo12",
+      "photo13",
+      "photo14",
+      "photo15"
+    ],
+    "photo_rgb_savings_minmax": [
+      12.443654079950694,
+      20.114280077830685
+    ],
+    "group_counts": {
+      "车载 I420": {
+        "lt": 70,
+        "n": 70
+      },
+      "NV12 复核": {
+        "lt": 26,
+        "n": 30
+      },
+      "窗口 I420": {
+        "lt": 4,
+        "n": 16
+      },
+      "窗口 RGB24": {
+        "lt": 6,
+        "n": 16
+      },
+      "游戏 I420": {
+        "lt": 12,
+        "n": 16
+      },
+      "游戏 RGB24": {
+        "lt": 11,
+        "n": 16
+      },
+      "照片 I420": {
+        "lt": 12,
+        "n": 16
+      },
+      "照片 RGB24": {
+        "lt": 16,
+        "n": 16
+      }
+    },
+    "largest_win_bytes": [
+      2885322,
+      "photo11/rgb24"
+    ],
+    "largest_loss_bytes": [
+      910963,
+      "game05/rgb24"
+    ]
+  }
+}
