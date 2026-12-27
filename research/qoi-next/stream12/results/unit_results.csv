@@ -1,0 +1,16 @@
+category,checks,failed
+workspace,22,0
+encoder_roundtrip,648,0
+encoder_replay,540,0
+decoder_chunks,1080,0
+decoder_rowsink,216,0
+synthetic_example,4,0
+stage_boundary,24,0
+output_stage,8,0
+row_poison,2,0
+negative,16,0
+decoder_tentative,2,0
+decoder_sticky,4,0
+header_errors,12,0
+grammar_errors,9,0
+decoder_capacity,7,0

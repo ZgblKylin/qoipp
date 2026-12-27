@@ -1,0 +1,37 @@
+rgb 5 / 59 fails 0 t 7.6
+rgb 10 / 59 fails 0 t 11.8
+rgb 15 / 59 fails 0 t 27.8
+rgb 20 / 59 fails 0 t 53.4
+rgb 25 / 59 fails 0 t 68.3
+rgb 30 / 59 fails 0 t 84.1
+rgb 35 / 59 fails 0 t 107.7
+rgb 40 / 59 fails 0 t 128.3
+rgb 45 / 59 fails 0 t 145.9
+rgb 50 / 59 fails 0 t 170.8
+rgb 55 / 59 fails 0 t 206.2
+rgb 59 / 59 fails 0 t 227.2
+SECTION rgb {"tested": 59, "old_new_equal": 59, "decode_old_ok": 59, "decode_new_ok": 59, "legacy_sha_ok": 59, "raw_bytes": 1161307146, "legacy_bytes": 373124116, "qnc2_bytes": 373122995, "payload_bits": 2984977607, "expected_streams": 59, "failures": 0, "elapsed_s": 227.2}
+{
+  "mode": {
+    "target": "cli798_new (798, SHA D8D2...) vs cli798_old (frozen c7fd824 873, SHA 88ECA...)"
+  },
+  "started_sections": [
+    "rgb"
+  ],
+  "rgb59": {
+    "tested": 59,
+    "old_new_equal": 59,
+    "decode_old_ok": 59,
+    "decode_new_ok": 59,
+    "legacy_sha_ok": 59,
+    "raw_bytes": 1161307146,
+    "legacy_bytes": 373124116,
+    "qnc2_bytes": 373122995,
+    "payload_bits": 2984977607,
+    "expected_streams": 59,
+    "failures": 0,
+    "elapsed_s": 227.2
+  },
+  "failures": 0,
+  "failure_detail": []
+}

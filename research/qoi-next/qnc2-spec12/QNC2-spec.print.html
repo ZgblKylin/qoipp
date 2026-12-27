@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QNC2 v1 规范：四个正式 profile</title>
+<style>
+@page { size: A4; margin: 6mm 7mm 6mm 7mm; }
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 7.2pt; }
+body { font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif; color: #10151b;
+       font-size: 7.2pt; line-height: 1.10; margin: 0; text-align: justify; }
+h1 { font-size: 13.2pt; line-height: 1.1; margin: 0 0 2pt; color: #123b5c; letter-spacing: .1pt; }
+h2 { font-size: 8.7pt; line-height: 1.13; margin: 3.4pt 0 1.1pt; padding: 0 0 0.8pt; color: #123b5c;
+     border-bottom: 0.55pt solid #86a3bd; break-after: avoid; }
+h3 { font-size: 7.75pt; line-height: 1.13; margin: 2.2pt 0 0.8pt; color: #17476d; break-after: avoid; }
+p { margin: 0.85pt 0; }
+ul, ol { margin: 1.1pt 0; padding-left: 12.5pt; }
+li { margin: 0.5pt 0; }
+strong { font-weight: 700; color: #0b1420; }
+code { font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+       font-size: 0.885em; background: #f0f3f6; padding: 0 0.8pt; border-radius: 1.2pt;
+       overflow-wrap: anywhere; word-break: break-word; }
+pre { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 0.815em;
+      line-height: 1.18; background: #f5f7f9; border-left: 1.8pt solid #7d9ab5;
+      padding: 1.8pt 3.5pt; margin: 1.8pt 0 2.2pt; white-space: pre-wrap;
+      overflow-wrap: anywhere; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; font-size: 6.55pt; line-height: 1.12;
+        margin: 1.6pt 0 2.4pt; table-layout: auto; }
+th, td { border: 0.35pt solid #a3b3c2; padding: 0.65pt 1.45pt; vertical-align: top;
+         text-align: left; overflow-wrap: anywhere; word-break: break-word; }
+th { background: #e8eef4; font-weight: 700; }
+tbody tr:nth-child(even) { background: #fafbfd; }
+tr { break-inside: avoid; }
+a { color: #1b4e7a; text-decoration: none; }
+hr { border: 0; border-top: 0.5pt solid #9db1c4; margin: 3pt 0; }
+@media screen { body { width: 192mm; margin: 9mm auto; padding: 4mm; background: #fff; box-shadow: 0 0 8px #bbb; } }
+</style></head><body>
+<h1>QNC2 v1 规范：四个正式 profile（第十二轮收口草案）</h1>
+<p><strong>状态与范围。</strong> 本规范定义 QNC2 外封与当前正式核心接受的四种载荷：RGB24 <code>0x00</code>、I420 <code>0x01</code>、RGBA32 <code>0x24</code>、YUVA420P <code>0x15</code>。QNC2 外壳与本文字节语义按第十一轮正式 C99 及 <code>review-rate11</code> 简化 C99 冻结；<strong>最终 Alpha 载荷尚未作产品冻结</strong>。4:4:4、4:2:2、NV12、packed/hybrid 未实现，不在本规范内；不声称任何性能结论。<code>D</code> 表示解码器必须遵守，<code>E</code> 表示当前 C99 规范编码器的选择规则（只约束编码输出；解码器须接受所有语法合法流，包括非最短编码，除明示的非规范检查外不做最小性判定）。位串一律按<strong>传输先后</strong>书写；数值字段 LSB-first：n-bit 值 v 的 bit j（<code>(v&gt;&gt;j)&amp;1</code>）先发，j=0..n−1。</p>
+<h2>1. 容器、位序与校验</h2>
+<pre><code>偏移  0..3   4      5..H-1                  H..H+P-1       H+P..H+P+3
+      QNC2   flags  ULEB128 W | ULEB128 H    载荷 p bit      CRC32 u32LE
+H = 5 + len(LEB W) + len(LEB H) ∈ [7,11]；P = ceil(p/8)；合法总长 = H+P+4。
+</code></pre>
+<p><strong>正式 profile（只按完整 flags 查表；不拆位猜解）。</strong> <code>cw=ceil(W/2)</code>，<code>ch=ceil(H/2)</code>；raw 为行主序连续字节，无行/平面填充；颜色不做转换，straight alpha 不预乘、透明像素隐藏 RGB 保留。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">flags</th>
+<th>名称</th>
+<th>raw 布局（按此顺序）</th>
+<th>raw 字节数</th>
+<th>载荷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right"><code>0x00</code></td>
+<td>RGB24</td>
+<td>每像素 R,G,B（3 B）</td>
+<td><code>3WH</code></td>
+<td>§3（RGB8 四模式）</td>
+</tr>
+<tr>
+<td style="text-align:right"><code>0x01</code></td>
+<td>I420</td>
+<td>Y=<code>W×H</code>，U、V=<code>cw×ch</code></td>
+<td><code>WH+2cwch</code></td>
+<td>§4（flags7 语法）</td>
+</tr>
+<tr>
+<td style="text-align:right"><code>0x24</code></td>
+<td>RGBA32</td>
+<td>每像素 R,G,B,A（4 B，A 为 straight）</td>
+<td><code>4WH</code></td>
+<td>§3（b=8 第二表，12-bit INDEX2）</td>
+</tr>
+<tr>
+<td style="text-align:right"><code>0x15</code></td>
+<td>YUVA420P</td>
+<td>Y=<code>W×H</code>，U、V=<code>cw×ch</code>，A=<code>W×H</code>（全分辨率，最后平面）</td>
+<td><code>2WH+2cwch</code></td>
+<td>§5（ROW RUN + gap8）</td>
+</tr>
+</tbody>
+</table>
+<p>flags 位义仅作历史定位：bits0..1=LAYOUT（0 packed，1 planar），bit2=ALPHA，bits3..5=SYNTAX，bits6..7 保留。正式解码器只接受上表四个精确值；其余任何值（包括 <code>0x04</code>、<code>0x05</code>、<code>0x0D</code>、<code>0x1C</code>、<code>0x2C</code>、保留组合、保留位非零）→ <code>ERR_FLAGS</code>。其中 <code>0x04</code>=RGBA10（旧）、<code>0x05</code>=YUVA10 基线（旧）、<code>0x0D</code>=YUVA ROW RUN（旧 syntax1）、<code>0x1C/0x2C</code>=RGBA11 的 b=6/10 实验变体（10/14-bit INDEX2）；它们都<strong>不是</strong>正式 profile，正式核心不自作主张按别的载荷解释。<code>ERR_UNSUPPORTED</code> 为部分实现保留（只实现了部分正式 profile 时可对已知合法但未实现的 profile 返回它）；完整正式 C99 对非四值一律 <code>ERR_FLAGS</code>。已有旧 magic <code>QNC1,QNRG,QNRY,QNY8,QNY9,QNA9,QNXT</code> → <code>ERR_LEGACY</code>；其它非 <code>QNC2</code> → <code>ERR_MAGIC</code>。QNC1/QNRG/QNA9 等旧流须显式重打包，绝不静默迁移。</p>
+<p><strong>位序（表 1）。</strong> 位号 j（0 起，按读/写先后）位于 <code>payload[j&gt;&gt;3]</code> 的 bit <code>(j&amp;7)</code>；字节内 bit0 先。字段之间、像素之间、组/块/行/平面之间均<strong>不补齐</strong>，连续拼接；仅整帧末尾补到字节边界：若 <code>p%8≠0</code>，末载荷字节的高 <code>8−(p%8)</code> 位必须为 0（<code>D</code>，否则 <code>ERR_PADDING</code>）。例外：§5 的 Elias gamma 把计数 n 的 <code>(k+1)</code> 位按逻辑 MSB-first 发送，但这些逻辑位仍依次写入字节低位。</p>
+<pre><code>位序号 j:    0  1  2  3  4  5  6  7 |  8  9 10 11 12 13 14 15 | ...
+字节与位:   payload[0] 的 b0..b7   |  payload[1] 的 b0..b7  | ...
+含义:       先发字段最低位 → 下一字段；不按字节/行/平面补齐；仅整帧末补零
+位串写法:   “10” = 先发 1 再发 0；“1111” = 四个 1；“10”作 2-bit 数值时值为 1
+</code></pre>
+<p><strong>ULEB128 宽高。</strong> 每字节低 7 位数据（小端 7-bit 组），最高位=续位；最多 3 字节；必须最短：多字节编码的末字节不得为 <code>0x00</code>。例 <code>1→01, 127→7F, 128→80 01, 256→80 02, 65536→80 80 04</code>。<code>W</code> 后紧接纳 <code>H</code>。字节不足→<code>ERR_TRUNCATED</code>；多字节末零→<code>ERR_GRAMMAR</code>；<code>W==0||H==0</code>→<code>ERR_DIMENSIONS</code>；值&gt;65536、或 3 字节后仍续、或需第 4 字节→<code>ERR_LIMIT</code>。宽高用 64-bit 算 raw 字节数（§上表），<code>&gt;0xFFFFFFFF</code> 或超 <code>size_t</code>→<code>ERR_LIMIT</code>；实现可另设更小资源上限（<code>ERR_LIMIT</code>/<code>ERR_CAPACITY</code>）。<code>H</code> 不另存长度/版本/位长/头 CRC。</p>
+<p><strong>CRC 与尾。</strong> 尾只有末 4 B：<code>CRC-32/ISO-HDLC(stream[0..H+P))</code> 的 u32LE（反射多项式 <code>0xEDB88320</code>，初值/终异或 <code>0xFFFFFFFF</code>，等于 zlib.crc32）。覆盖头全部字节+全部载荷整字节（含末字节零补位）；CRC 自身不参与。无 <code>payload_bits</code>、<code>total_length</code> 或尾 CRC 之外的字段；载荷长度只能由语法推出。</p>
+<p><strong>一次性解码校验顺序与错误（<code>D</code>）：</strong></p>
+<ol>
+<li><code>stream</code>、<code>d</code>、<code>out_pixels</code> 任一 NULL→<code>ERR_ARG</code>（不写 <code>d</code>/<code>*out_pixels</code>）；三者均非空后立即 <code>d</code> 清零、<code>*out_pixels=NULL</code>，其后任何失败均保持清零。<code>len&lt;4</code>→<code>ERR_TRUNCATED</code>；magic 属上述旧表→<code>ERR_LEGACY</code>；否则≠<code>QNC2</code>→<code>ERR_MAGIC</code>。</li>
+<li><code>len&lt;5</code>→<code>ERR_TRUNCATED</code>；flags 不在四值→<code>ERR_FLAGS</code>（见上）。</li>
+<li>依次读 W、H ULEB：依次可能 <code>ERR_TRUNCATED/GRAMMAR/LIMIT/DIMENSIONS</code>；算 raw；超限 <code>ERR_LIMIT</code>。</li>
+<li>API 包装：<code>out_format</code> 须为 <code>KEEP=0xFFFFFFFF</code> 或流原生 format，否则 <code>ERR_ARG</code>（在头错误之后、长度检查之前）。再 <code>len&lt;H+4</code>→<code>ERR_TRUNCATED</code>；<code>len==H+4</code>（零载荷；任何合法帧至少 1 bit）→参考 C99 返回 <code>ERR_LIMIT</code>；<code>payload_bytes&gt;0x1FFFFFFFFFFFFFFF</code>（2^61−1）→<code>ERR_LIMIT</code>（参考实现防 <code>payload_bytes*8</code> 溢出）。分配输出失败→<code>ERR_CAPACITY</code>。</li>
+<li>从 <code>H</code> 以可用位 <code>8*(len−H−4)</code> 为上限按 profile 解析载荷。任何位读取越过上限→<code>ERR_TRUNCATED</code>；语法类错误按各 profile（<code>ERR_GRAMMAR/ERR_BITS/ERR_PREFIX/ERR_RUN</code>）。完成后得消耗位数 <code>p</code>。</li>
+<li><code>P=ceil(p/8)</code>。若 <code>P&lt;len−H−4</code>→<code>ERR_TRAILING</code>；若 <code>P&gt;len−H−4</code>→<code>ERR_TRUNCATED</code>（通常已在读位时报错）；再验末字节未用高位→<code>ERR_PADDING</code>；再验尾 CRC→<code>ERR_CRC</code>。</li>
+<li>全通过才返回 <code>OK</code> 并建立 committed 视图；成功时填写 <code>d-&gt;width,height,format</code>、<code>flags</code>（0x15→1，其余0）、<code>colorspace=0</code>。此前写入调用方缓冲/输出的字节均为 tentative；一次性 C99 失败时释放并返回空输出；流式实现必须到 CRC 通过才可提交。多错并存时按上述顺序的第一个适用检查报告。</li>
+</ol>
+<h2>2. 共用基本量：ZigZag、GH 块、gamma</h2>
+<p><strong>ZigZag/预测。</strong> 有符号差 <code>d=(int8_t)(s−pred)</code>（模 256 落 −128..127）；<code>u = d≥0 ? 2d : −2d−1</code>（0..255）；反变换 <code>unzz(u)=(u&amp;1) ? −((u&gt;&gt;1)+1) : (u&gt;&gt;1)</code>；重建 <code>s=(pred+unzz(u)) mod 256</code>。<code>W(m)</code>：<code>m=0→0；1..3→2；4..7→3；8..15→4；16..31→5；32..63→6；64..127→7；128..255→8</code>。GH 4-bit 标签 0..7 的定宽 <code>w</code> 依次为 <code>{0,2,3,4,5,6,7,8}</code>（标签=w==0?0:w−1；<strong>没有 1-bit 宽度</strong>）。3-bit 宽度码 <code>q</code> 解码为 <code>q==0?0:q+1</code>。</p>
+<p><strong>GH 块（标签 0..14；长度 n=1..16；§4/§5 共用）。</strong> 先读 4-bit tag；已知预测器 pred（LEFT 或 UP）；对 i=0..n−1 逐样本读残差并立即重建。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">tag</th>
+<th>模式</th>
+<th>每样本读取（LSB-first）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0..7</td>
+<td>定宽 <code>w=WT[tag]</code></td>
+<td>读 <code>w</code> bit 得 u（w=0 → u=0，无位）</td>
+</tr>
+<tr>
+<td style="text-align:right">8..13</td>
+<td>Rice <code>k=tag−8</code>（0..5）</td>
+<td>读一元 <code>q</code>=首个 1 之前的 0 个数（<code>q&gt;255</code>→<code>ERR_BITS</code>）；读 <code>k</code> bit 低余数 low；`u=(q&lt;&lt;k)</td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td>截断 Rice</td>
+<td>先读至多 4 bit：其中首个 1 之前有 z 个 0（z=0..3）→<code>u=z</code>；若前 4 bit 全 0，再读 8 bit 得 u，<strong>u&lt;4→<code>ERR_GRAMMAR</code></strong>；否则 u∈4..255</td>
+</tr>
+</tbody>
+</table>
+<p><code>tag=15</code> 不是 GH 体标签（只作外层扩展）。每个样本的重建：UP 时 <code>pred=above[x+i]</code>（同平面上一已解码行，y 必须&gt;0）；LEFT 时块首 <code>prev=(x==0?0:cur[x−1])</code>，块内 <code>prev</code>=本块前一重建样本；算出 <code>cur[x+i]=(pred+unzz(u))&amp;255</code>，LEFT 再令 <code>prev=cur[x+i]</code>。位流不足→<code>ERR_TRUNCATED</code>。<strong>解码器不要求最短宽度/Rice</strong>（任何合法 tag/位长均接受）；只有标签 14 的转义 u&lt;4 与 Rice 越界是上述结构错误。</p>
+<p><strong>Elias gamma（正整数 n，非 n−1；§5 行 run 与 gap8 计数）。</strong> <code>k=floor(log2 n)</code>；传输：k 个 0 bit，随后 n 的 k+1 位二进制，<strong>最高位先</strong>（首个为 1，再 k 个低位由高到低），共 2k+1 bit：<code>1→1</code>，<code>2→010</code>，<code>3→011</code>，<code>4→00100</code>，<code>15→0001111</code>（=第一个示例的收尾），<code>256→8 个 0 + 1 00000000</code>。解码：数连续 0 到首个 1 得 k；<strong>k&gt;16→<code>ERR_RUN</code></strong>；再读 k bit，先读者为高位：<code>r=(r&lt;&lt;1)|bit</code>；<code>n=(1&lt;&lt;k)|r</code>（恒≥1）。读到 EOF 仍未结束→<code>ERR_TRUNCATED</code>。逻辑 MSB-first 仅指这些逻辑位顺序，字节仍 LSB-first。</p>
+<h2>3. RGB24 <code>0x00</code> 与 RGBA32 <code>0x24</code>：8 像素组、QOI 码字</h2>
+<h3>3.1 状态与更新</h3>
+<p>RGB：<code>v=(R&lt;&lt;16)|(G&lt;&lt;8)|B</code>，<code>row_bytes=3W</code>。RGBA：<code>v=(R&lt;&lt;24)|(G&lt;&lt;16)|(B&lt;&lt;8)|A</code>，<code>row_bytes=4W</code>。<code>color[64]</code> 初值 RGB 为 <code>EMPTY=0xFFFFFFFF</code>（RGB 有效值只有 24-bit，<code>0xFFFFFF</code> 是白色不是 EMPTY）；RGBA 为全 0。<code>prev</code> 初值 RGB=<code>0x000000</code>，RGBA=<code>0x000000FF</code>。RGBA 另有 <code>tab2[256]</code>（全 0）与<strong>仅编码器</strong>的 <code>hint[64]</code>（全 0）；解码器无 hint。RGB 无 hint/tab2。</p>
+<ul>
+<li><code>slot(v)</code>：RGB <code>(3R+5G+7B+11·255)&amp;63 = (3R+5G+7B+53)&amp;63</code>；RGBA <code>(3R+5G+7B+11A)&amp;63</code>。<code>rgbkey</code>（仅 RGBA hint）=<code>(3R+5G+7B)&amp;63</code>。RGBA <code>bucket(v)=((uint32_t)(v*2654435761u))&gt;&gt;24</code>（32-bit 乘法回绕后取高 8 位）。</li>
+<li>每行开始 <code>left</code> 域值清零：RGB <code>(R−G,G,B−G)</code>，RGBA <code>(R−G,G,B−G,A)</code>（mod 256）。完整组无论模式，组末 <code>left=(最后输出像素的域值)</code>；短尾不参与 <code>left</code>。</li>
+<li><strong>普通更新</strong>（GW8、COPY_UP、RGB 短尾的每像素）：仅当 <code>v≠prev</code>：RGB <code>color[slot(v)]=v</code>；RGBA <code>color[slot(v)]=v; tab2[bucket(v)]=v</code>；然后 <code>prev=v</code>。<code>v==prev</code> 不改任何表/prev。</li>
+<li><strong>显式码字更新</strong>（MASK 的 mask bit=1、RGBA 短尾 <code>same=0</code> 后的 QOI 码字）：得 v 后令 <code>oldprev=prev</code>；<strong>无条件</strong> <code>color[slot(v)]=v; prev=v</code>（即使 v==oldprev；旧的 QOI 语义，目标是 <code>slot(v)</code> 而非 INDEX 的源槽）；RGBA 仅当 <code>v≠oldprev</code> 时写 <code>tab2[bucket(v)]=v</code>。</li>
+<li><strong>不更新</strong>：RUN 输出的像素；MASK bit=0 重复的 prev；RGBA 短尾 <code>same=1</code> 的 prev。<code>hint</code> 仅编码器使用：RGBA 编码器每次 <code>v≠prev</code> 的普通/显式提交（含 GW8、COPY_UP、MASK 变化像素、短尾）均写 <code>hint[rgbkey]=slot(v)</code>；解码器从不读/写 hint。</li>
+</ul>
+<h3>3.2 完整组（8 像素；x=0,8,16,…；仅剩 ≥8 时）</h3>
+<p>前缀按传输顺序逐位读：首 bit <code>0</code>→GW8；否则第二 bit <code>0</code>→RUN；否则第三 bit <code>0</code>→MASK、<code>1</code>→COPY_UP（即位串 <code>0</code> / <code>10</code> / <code>110</code> / <code>111</code>）。逐组解码如下：</p>
+<ul>
+<li><strong>GW8</strong>：读 <code>nc</code> 个 3-bit 宽度码（RGB <code>nc=3</code> 顺序 R−G,G,B−G；RGBA <code>nc=4</code> 顺序 R−G,G,B−G,A），位宽 <code>w</code>：<code>q==0→0</code>，<code>q=1..7→q+1</code>；随后 8 像素<strong>像素交织</strong>：k=0..7，依次对每个通道 j 读 <code>w_j</code> bit 的 u（<code>w_j=0</code> 则无位、u=0），域值 <code>tv[j]=(left[j]+unzz(u[j]))&amp;255</code>，更新 <code>left[j]=tv[j]</code>。输出（域值非最终 RGB）：RGB <code>R=(tv[0]+tv[1])&amp;255,G=tv[1],B=(tv[2]+tv[1])&amp;255</code>；RGBA 同式且 <code>A=tv[3]</code>。每像素输出后做普通更新。总位数 RGB <code>10+8Σw</code>，RGBA <code>13+8Σw</code>。</li>
+<li><strong>RUN</strong>：读 8-bit <code>cm1</code>，<code>n=cm1+1</code>（1..256 组）；必须 <code>n ≤ floor(W/8)−x/8</code>（当前行剩余完整组数），否则 <code>ERR_RUN</code>。输出 <code>n×8</code> 个当前 <code>prev</code>；不改任何状态；只覆盖完整组，不进入短尾/不跨行；首组/行首也可用（<code>prev</code> 为初值或上行保留值）。</li>
+<li><strong>MASK</strong>：读 8-bit <code>mask</code>（bit k 对应组内第 k 像素，k=0 最左）。k=0..7：bit=0 → 输出当前 <code>prev</code>，不改状态；bit=1 → 读一个 §3.3 码字得 v，输出 v 并执行显式码字更新。后一像素看到更新后的 prev/表。</li>
+<li><strong>COPY_UP</strong>：仅 <code>y&gt;0</code> 且 <code>row_bytes≤49152</code>（RGB <code>3W≤49152</code>，即 W≤16384；RGBA <code>4W≤49152</code>，即 W≤12288）；否则 <code>ERR_PREFIX</code>。把上一行同 x 的 8 个像素原样复制到输出（RGB 24 B / RGBA 32 B），再按 k=0..7 对每个像素做普通更新；组末 <code>left=最后复制的像素域值</code>。</li>
+</ul>
+<p><strong>短尾</strong>（每行所有完整组之后，<code>r=W%8</code> 个像素，x=W−r..W−1；无组前缀/掩码）：RGB 每像素依次读 R,G,B 三个 8-bit 字段并普通更新；RGBA 每像素读 1-bit <code>same</code>：<code>1</code>→输出当前 prev 且不改状态，<code>0</code>→读一个 §3.3 码字并显式更新。短尾前不读/不写 RUN；短尾不更新 <code>left</code>。</p>
+<h3>3.3 QOI 像素码字（MASK bit=1 与 RGBA 短尾 same=0 共用；LSB-first 连续位流，非字节对齐）</h3>
+<p>先读 8-bit 字段 <code>b0</code>（数值；各位在流中仍低位先）。总位数含 b0。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">b0（数值）</th>
+<th style="text-align:right">总位</th>
+<th>解码（RGB 与 RGBA 的差异明示）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right"><code>0x00..0x3F</code></td>
+<td style="text-align:right">8</td>
+<td><strong>INDEX</strong>：<code>s=b0&amp;63</code>，<code>v=color[s]</code>。RGB：<code>v==EMPTY</code>→<code>ERR_GRAMMAR</code>；否则 R,G,B 取 v。RGBA：<code>color</code> 初值 0 合法（INDEX 0 可得 (0,0,0,0)）；R,G,B,A 取 v。</td>
+</tr>
+<tr>
+<td style="text-align:right"><code>0x40..0x7F</code></td>
+<td style="text-align:right">8</td>
+<td><strong>DIFF</strong>：<code>dr=((b0&gt;&gt;4)&amp;3)−2, dg=((b0&gt;&gt;2)&amp;3)−2, db=(b0&amp;3)−2</code>；RGB=prev.RGB+(dr,dg,db) mod256；RGBA 同且 A=prev.A。</td>
+</tr>
+<tr>
+<td style="text-align:right"><code>0x80..0xBF</code></td>
+<td style="text-align:right">16</td>
+<td><strong>LUMA</strong>：再读 8-bit b1；<code>dg=(b0&amp;63)−32, dr=dg+((b1&gt;&gt;4)&amp;15)−8, db=dg+(b1&amp;15)−8</code>；RGB 按 prev RGB 加；RGBA 同且 A=prev.A。</td>
+</tr>
+<tr>
+<td style="text-align:right"><code>0xC0..0xDF</code></td>
+<td style="text-align:right">17</td>
+<td><strong>仅 RGBA — REF17</strong>：读 1-bit hi，再读 8-bit 新 A；`slot=(b0&amp;31)</td>
+</tr>
+<tr>
+<td style="text-align:right"><code>0xE0..0xEF</code></td>
+<td style="text-align:right">12</td>
+<td><strong>仅 RGBA（0x24）— INDEX2</strong>：读 4-bit hi；`idx=(b0&amp;15)</td>
+</tr>
+<tr>
+<td style="text-align:right"><code>0xF0..0xFD</code></td>
+<td style="text-align:right">—</td>
+<td>两种 profile 均 <code>ERR_GRAMMAR</code></td>
+</tr>
+<tr>
+<td style="text-align:right"><code>0xFE</code></td>
+<td style="text-align:right">32</td>
+<td><strong>RGB literal</strong>：再依次读 R,G,B 各 8-bit（字段低位先）；RGB 得 (R,G,B)；RGBA 得 (R,G,B,prev.A)。</td>
+</tr>
+<tr>
+<td style="text-align:right"><code>0xFF</code></td>
+<td style="text-align:right">40</td>
+<td><strong>RGBA literal</strong>：再依次读 R,G,B,A 各 8-bit；RGB 下非法→<code>ERR_GRAMMAR</code>。</td>
+</tr>
+</tbody>
+</table>
+<p>因此 RGB 非法首字节为 <code>0xC0..0xFD</code> 与 <code>0xFF</code>（<code>0xFE</code> 为 RGB literal）；RGBA 非法首字节恰为 <code>0xF0..0xFD</code>。码字完成后按 §3.1 的显式码字更新统一提交（REF17 的 A 只来自流中的 8 bit；INDEX2 写回 <code>tab2[bucket(v)]=v</code> 是幂等的，且只在 <code>v≠oldprev</code> 时）。</p>
+<h3>3.4 规范编码器选择（E；解码不依赖）</h3>
+<p>完整组按 k=0..7 扫描：先像素计算 GW8 域残差并更新行内 <code>left</code>（即使 v==prev 也更新）；v==prev 时 mask bit=0、不选码、不改表；v≠prev 时置 mask bit、<code>changes++</code>、用当前 <code>prev,color,hint,tab2</code> 选码（RGB 只有 <code>prev,color</code>）、累计 <code>pxbits</code>，并<strong>立即提交</strong>（<code>color[slot(v)]=v; prev=v</code>；RGBA 同时 <code>hint[rgbkey]=slot(v); tab2[bucket(v)]=v</code>）。同组后续像素看到新状态；即使最终选 GW8/COPY_UP 未发送码字，这些提交也保留。选码优先级：</p>
+<ol>
+<li>RGB（仅此一类）：<code>color[slot(v)]==v</code>→INDEX 8；否则 DIFF 条件（dr,dg,db 均∈[−2,1]）→DIFF 8；否则 LUMA 条件（dg∈[−32,31]，<code>rd=(int8_t)(dr−dg)</code>、<code>bd=(int8_t)(db−dg)</code> 均∈[−8,7]）→LUMA 16；否则 RGB 32。此处 dr,dg,db 为 <code>(int8_t)(R−prevR)</code> 等模 256 差。</li>
+<li>RGBA：① <code>color[slot(v)]==v</code>→旧 INDEX 8（最高优先，命中第二表也不换）；② 否则若 <code>A≠prev.A</code>：取旧 <code>h=hint[rgbkey]</code>，若旧 <code>color[h].RGB==v.RGB</code>→REF17（slot=h, 新 A）17，否则 RGBA literal 40；③ 否则（A 未变）按 RGB 的 DIFF 8/LUMA 16/RGB literal 32 规则（RGB 字段不变）；④ 若 <code>tab2[bucket(v)]==v</code> 且旧最佳位数&gt;12（即严格更短；旧长集合 {8,16,17,32,40}，12 只胜 16/17/32/40）→INDEX2 12。查表必须先于写表。</li>
+</ol>
+<p>组模式：<code>changes==0</code>→挂起 RUN（每个 RUN token 共 10 bit=2-bit 前缀 <code>10</code>+8-bit <code>cm1</code>，覆盖 <code>cm1+1</code>=1..256 个完整组；达到 256 组先 flush；pending 期间不写其它位）；否则先 flush 挂起 RUN。若 <code>equal_up</code>（y&gt;0、row_bytes≤49152、本组 8 像素字节==上一行同 x 8 像素）→COPY_UP（3 bit；即使 changes&gt;0）。否则 <code>cg=(RGBA?13:10)+8Σw</code>（w 对各通道 OR 后的 ZigZag 残差取 <code>W(·)</code>）、<code>cm=11+pxbits</code>；<code>cg≤cm</code>→GW8（平手取 GW8），否则 MASK。GW8 写前缀0+各通道3-bit宽度码 <code>q=w?w−1:0</code>+像素交织残差；MASK 写前缀 <code>110</code>+8-bit mask+按 k 递增写 mask=1 的已选码字。RUN flush、短尾前均先结束挂起 RUN。行首 <code>left=0</code>；组末按最后输出像素重算（GW8 等价）。行末先 flush RUN，再写短尾。<code>finish</code>：末字节补零、追加 CRC 尾。所有 v≠prev 像素（含 GW8/COPY_UP/短尾）都更新 <code>hint[rgbkey]=slot(v)</code>（RGBA）；<code>qn_slot</code> 用 A 项，<code>rgbkey</code> 不含 A。</p>
+<h2>4. I420 <code>0x01</code>（固定 flags7 语义）</h2>
+<p>平面顺序 Y,U,V；每平面 <code>pw×ph</code> 独立解码、独立重置首行/LEFT/上一行状态（无跨平面复制或预测）。无 alpha，无 ROW RUN/gamma，无 gap8。行内块长 <code>n=min(16,pw−x)</code>；n=16 为完整块，行末 n=1..15 为短尾，<strong>短尾也走 GH，无原始字节短尾</strong>。每平面的行：</p>
+<ul>
+<li><code>y=0</code>：无行标志位，直接从 x=0 读块。</li>
+<li><code>y&gt;0</code>：行首先读 1 bit：<code>1</code>→COPY_ROW：立刻把上面一行本平面的 <code>pw</code> 字节复制为当前行，不读块、不再有其它位；<code>0</code>→CODED_ROW：继续按下面读块直到 x=pw。</li>
+</ul>
+<p><strong>CODED_ROW 块（x=0,16,…；每块先读 4-bit tag）。</strong></p>
+<ul>
+<li>tag 0..14：按 LEFT GH 块（§2）解 n 个样本，预测器块首 <code>prev=(x==0?0:cur[x−1])</code>。</li>
+<li>tag=15：读 1-bit <code>ext</code>。<code>ext=0</code>→<strong>zero-RUN</strong>：仅 n=16，否则 <code>ERR_RUN</code>；再读 8-bit <code>c−1</code>，<code>c=1..256</code>；必须 <code>c≤(pw−x)/16</code>，否则 <code>ERR_RUN</code>；把当前左值 <code>pv=(x==0?0:cur[x−1])</code> 连续填 <code>c×16</code> 个样本，<code>x+=16c</code>，继续（不跨行/不覆盖短尾）。<code>ext=1</code>→读 4-bit <code>inner</code>：<strong>顺序是先读 inner 再判首行</strong>；<code>inner=15</code>→<code>ERR_GRAMMAR</code>（I420 没有 gap8 体）；<code>inner=0..14</code> 且 <code>y==0</code>→<code>ERR_PREFIX</code>；<code>y&gt;0</code> 时用 UP 预测器 <code>above[x+i]</code> 解 GH 体（长度 n，body tag=inner）。即 UP 总前缀 5 bit（<code>1111</code>+<code>1</code>）加内部 GH 的 4-bit 标签（UP 相对 LEFT 多 5 bit）。</li>
+</ul>
+<p>填充位只在三平面全部完成后补一次；平面/行之间不齐。截断/补零/尾随/CRC 按 §1。<code>tag14</code>/Rice 错误同 §2；首行直接出现 tag0..14 的 LEFT 块合法；首行 tag15+ext1+inner0..14→<code>ERR_PREFIX</code>；首行 inner=15 先报 <code>ERR_GRAMMAR</code>。<strong>E（规范编码器）：</strong> 每行 y&gt;0 且整行==上行→写行位1并结束该行，否则写0（y=0 无位）。完整块 LEFT 残差全零→累计 zero-RUN；在非零完整块/短尾/行末 flush：每满 256 块写 <code>1111 0</code>+8 bit <code>count−1=255</code>（256 块）；余数 r：<code>4≤r&lt;256</code> 写一个 <code>1111 0</code>+<code>r−1</code>，<code>1≤r≤3</code> 写 r 个独立 <code>0000</code>，r=0 不写。其它块（非零完整块、所有短尾）：对 LEFT/UP 各算 GH 最小候选（定宽按 <code>W(OR u)</code>、Rice k=0..5、tag14；代价分别为 n·w、n(1+k)+Σ(u&gt;&gt;k)、Σ(u&lt;4?u+1:12)；平手优先定宽，再较小 k，再 tag14；<code>H_n=4+最小代价</code>）。y&gt;0 时 UP 仅当 <code>H_n(uU)+5 &lt; H_n(uL)</code> 严格成立才选（写 tag15+ext1+inner=最优GH标签+UP 体）；否则 LEFT。y=0 只 LEFT。完整全零 LEFT 块直接进 RUN，不比较 UP（I420 无 gap8）；短尾左残差全零仍按上述 GH 选择（不并入 RUN）。</p>
+<h2>5. YUVA420P <code>0x15</code>（ROW RUN + 四平面 gap8）</h2>
+<p>四平面 Y,U,V,A 顺序（§1）；每平面 <code>pw×ph</code> 独立；四平面完成后只补一次零。<strong>行级包络</strong>（每平面 y=0..ph−1，行首按位读前缀，不按字节对齐）：</p>
+<table>
+<thead>
+<tr>
+<th>传输位</th>
+<th>名称</th>
+<th>后续</th>
+<th>解码（D）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>CODED_ROW</td>
+<td>该行块流</td>
+<td>调用下方块解码一行，y+=1；y=0 也显式写此 0；y&gt;0 时它兼作非复制信号</td>
+</tr>
+<tr>
+<td><code>10</code></td>
+<td>REPEAT_RUN</td>
+<td>gamma(n)</td>
+<td>仅 y&gt;0，否则（在 gamma 之前）<code>ERR_PREFIX</code>；读 n；<code>1≤n≤ph−y</code> 否则 <code>ERR_RUN</code>；把上一已解码行的 pw 字节复制为接下来 n 行；y+=n</td>
+</tr>
+<tr>
+<td><code>11</code></td>
+<td>CONST_RUN</td>
+<td>8-bit v，gamma(n)</td>
+<td>任意 y（含 0）；读 v（0..255）再 gamma(n)；<code>1≤n≤ph−y</code> 否则 <code>ERR_RUN</code>；接下来 n 行全部填 pw 个 v；y+=n</td>
+</tr>
+</tbody>
+</table>
+<p>run 不跨平面；平面开始时无上一行，各记录清零。CODED_ROW 的 <code>above</code>=同平面第 y−1 行（y&gt;0 时；若此前是 run，则 above 是 run 填出的行内容）。LEFT 在每个 CODED_ROW 行首重置为 0；RUN/复制不改写本平面之外状态。gamma 及错误见 §2。</p>
+<p><strong>CODED_ROW 内块（x=0,16,…；n=min(16,pw−x)；每块先读 4-bit tag）：</strong></p>
+<ul>
+<li>tag 0..14：LEFT GH 块（§2），长度 n，含短尾 n=1..15。</li>
+<li>tag=15：读 <code>ext</code>。<code>ext=0</code>→legacy zero-RUN，与 §4 的 zero-RUN 完全相同（仅 n=16；<code>ERR_RUN</code> 否则；8-bit c−1；c≤(pw−x)/16；填 c×16 个左值 pv；x+=16c；短尾位置出现→<code>ERR_RUN</code>）。<code>ext=1</code>→读 4-bit <code>inner</code>：
+<ul>
+<li><code>inner=0..14</code>：legacy UP GH：<code>y==0</code>→<code>ERR_PREFIX</code>；否则用 above 预测器按 §2 解 GH 体（body tag=inner，长度 n）。<strong>必须读完 inner 后才判首行</strong>。</li>
+<li><code>inner=15</code>：<strong>gap8</strong>（0x15 合法扩展，不是旧 profiles 的嵌套错误）。再读 1-bit <code>pred</code>（0=LEFT，1=UP；<strong>y=0 时该位仍必须存在且只能为 0</strong>；<code>pred==1 &amp;&amp; y==0</code>→<code>ERR_PREFIX</code>；y&gt;0 两者均可）。块头共 10 bit：<code>tag=1111 | ext=1 | inner=1111 | pred</code>。</li>
+</ul>
+</li>
+</ul>
+<p><strong>gap8 体（长度 n 个样本，n=16 或 1..15 短尾）。</strong> 按 pred 取预测器：LEFT 时块首 <code>pv=(x==0?0:cur[x−1])</code>，块内 pv=上一重建样本；UP 时每个样本的预测器为 <code>above[x+i]</code>。从 i=0 循环到 i=n：</p>
+<ol>
+<li>读 <code>gamma</code> 得 <code>gn≥1</code>；<code>g=gn−1</code>。若 <code>g &gt; n−i</code>→<code>ERR_RUN</code>（零段越过块尾）；<code>k&gt;16</code> 的 gamma 错误见 §2。</li>
+<li>写 g 个零残差样本：LEFT 每个都等于当前 pv（pv 不变）；UP 每个等于 <code>above[x+i+j]</code>。令 i+=g。</li>
+<li>若 i==n → 块结束（允许以零段结尾：编码器只写了 <code>gamma(g+1)</code>，无其它计数/结束符）。否则读 8-bit <code>u</code>：<strong>u==0→<code>ERR_GRAMMAR</code></strong>；<code>d=unzz(u)</code>；预测器 <code>p = UP ? above[x+i] : pv</code>；<code>cur[x+i]=(p+d)&amp;255</code>；LEFT 令 <code>pv=cur[x+i]</code>；i++，回到 1。</li>
+</ol>
+<p><code>g=0</code> 合法（先读 gamma(1)=单个 <code>1</code>，再读非零 8-bit u）；如果块以非零残差结束，写完该 8 bit 即结束、<strong>没有终止符</strong>。解码器接受合法但非最短的 gap8（例如完整全零 LEFT 块用 <code>gamma(n+1)</code> 的 gap8 也可解），只做结构/范围/值检查。<code>tag14</code>、Rice 错误同 §2。</p>
+<p><strong>E（规范编码器）：</strong> 行包络按整行单遍：若整行 pw 个样本全等→CONST_RUN（即使 y&gt;0 且该行也等于上行，<strong>常量优先于 REPEAT</strong>）；否则若 y&gt;0 且整行==上一行→REPEAT_RUN；否则写 <code>0</code>+CODED_ROW。相邻行同类合并：CONST 须 v 相同；REPEAT 只要求同类；遇到不同类/CODED/平面末先 flush 旧 run；编码器只保存 kind/value/count，不预扫描整图。块：先按 §4 的完整块规则处理 LEFT 全零完整块的 zero-RUN（flush 规则/代价完全同 §4；短尾左全零不并入 RUN）。对其余每个块（非全零完整块、所有短尾 n=1..15）：<code>H_old=min(H_LEFT, y&gt;0 ? H_UP : ∞)</code>，其中 <code>H_LEFT=H_n(uL)</code>，<code>H_UP=5+H_n(uU)</code>（§4 的 GH 最优候选及平手规则）；<code>G_LEFT=10+Σ gammaBits(g+1)+8·nz(uL)</code>，<code>G_UP</code> 同式（仅 y&gt;0）；<code>gammaBits(m)=2⌊log2 m⌋+1</code>，g 为各零残差段长度，nz=非零残差个数；<code>G=min(G_LEFT,G_UP)</code>（y=0 时只 <code>G_LEFT</code>）。<strong>仅当 <code>G&lt;H_old</code> 严格更短</strong>才选 gap8，pred 取 LEFT 当 <code>G_LEFT≤G_UP</code>（平手 LEFT）否则 UP；否则选旧模式：UP 仅当 <code>H_UP&lt;H_LEFT</code> 严格（平手 LEFT），否则 LEFT。y=0 时 pred 恒 0、只比较 gap8 LEFT。每个平面的最后 flush 行 run 与零残差 run；四平面连续、整帧末只补一次零。</p>
+<h2>6. 示例、边界与冻结声明</h2>
+<p>五条完整最小流（A–E）及逐 bit 手算、位序图、载荷结构与 CRC 尾见 <a href="WORKED_EXAMPLES.md">WORKED_EXAMPLES.md</a>；<code>check_examples.py</code> 按本文规则独立解码并生成 <code>examples.json</code>。A=RGB24 RUN，B=RGBA32 短尾 INDEX0，C=I420 全零 GH，D=RGBA32 REF17→REF17→INDEX2，E=YUVA gap8+CONST_RUN。</p>
+<p><strong>边界摘要（D）：</strong> 非法首字节、INDEX(EMPTY)、INDEX2 校验失败、tag14 u&lt;4、Rice 越界、越行 RUN、首行 UP、gap8 零段越界或 u==0、截断/补零/尾随/CRC 错、旧 magic、非正式 flags 一律非 OK；完整枚举见 §1–§5 与附录。合法非最短码字/宽度/Rice/UP/gap8/行包络必须接受；0x15 首行合法 LEFT gap8 不得误拒。</p>
+<p><strong>未冻结/不做：</strong> 最终 Alpha 载荷未冻结；4:4:4/4:2:2/NV12 未定义；packed/hybrid 无码流；不作性能结论。编码器的 <code>hint/tab2</code> 与 cost 平手规则只约束编码一致性；解码器只执行上述语法与结构检查。</p>
+
+</body></html>

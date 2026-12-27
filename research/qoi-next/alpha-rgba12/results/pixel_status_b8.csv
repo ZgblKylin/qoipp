@@ -1,0 +1,7 @@
+image,status,changed_pixels,qoi_word_bits,final_pick_bits,savings_bits,t2_hit,t2_eligible,INDEX2_final_count,old_kinds,final_kinds
+r11a10,INDEX8_color_hit,368,2944,2944,0,357,0,0,INDEX:368,INDEX:368
+r11a10,collision_miss_overwrite,190,6080,4940,1140,31,31,31,DIFF:4;LUMA:38;REF17:31;RGB:60;RGBA:57,DIFF:4;INDEX2:31;LUMA:35;REF17:16;RGB:57;RGBA:47
+r11a10,cold_miss_unseen_slot,63,2072,1704,368,0,0,0,DIFF:3;LUMA:9;REF17:16;RGB:17;RGBA:18,DIFF:3;LUMA:9;REF17:16;RGB:17;RGBA:18
+r11a23,INDEX8_color_hit,294,2352,2352,0,294,0,0,INDEX:294,INDEX:294
+r11a23,collision_miss_overwrite,3,104,84,20,1,1,1,RGB:2;RGBA:1,INDEX2:1;RGB:1;RGBA:1
+r11a23,cold_miss_unseen_slot,26,976,838,138,0,0,0,LUMA:2;REF17:6;RGB:2;RGBA:16,LUMA:2;REF17:6;RGB:2;RGBA:16

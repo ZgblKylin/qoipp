@@ -1,0 +1,467 @@
+{
+  "task": "stream12 / task-68",
+  "tree": "tree-12baf26830d48f66",
+  "branch": "feat-qoi-next",
+  "actual_yuva": {
+    "rows": 119,
+    "raw_bytes_total": 187906340,
+    "ref_bytes_total": 21851087,
+    "enc_equal_staged_tested_rows": 119,
+    "enc_equal_staged_passed_rows": 119,
+    "enc_equal_replay_tested_rows": 119,
+    "enc_equal_replay_passed_rows": 119,
+    "dec_whole_patterns_ok_tested_rows": 119,
+    "dec_whole_patterns_ok_passed_rows": 119,
+    "dec_rowsink_patterns_ok_tested_rows": 119,
+    "dec_rowsink_patterns_ok_passed_rows": 119,
+    "neg_crc_flips_ok_tested_rows": 119,
+    "neg_crc_flips_ok_passed_rows": 119,
+    "neg_trailing_ok_tested_rows": 119,
+    "neg_trailing_ok_passed_rows": 119,
+    "neg_truncated_ok_tested_rows": 119,
+    "neg_truncated_ok_passed_rows": 119,
+    "neg_padding_ok_tested_rows": 119,
+    "neg_padding_ok_passed_rows": 119,
+    "cap_whole_ok_tested_rows": 119,
+    "cap_whole_ok_passed_rows": 119,
+    "cap_row_ok_tested_rows": 119,
+    "cap_row_ok_passed_rows": 119,
+    "cap_history_ok_tested_rows": 119,
+    "cap_history_ok_passed_rows": 119,
+    "cap_scratch_ok_tested_rows": 119,
+    "cap_scratch_ok_passed_rows": 119,
+    "enc_new_calls_staged_max": 0,
+    "enc_new_calls_staged_sum": 0,
+    "enc_new_calls_replay_max": 0,
+    "enc_new_calls_replay_sum": 0,
+    "dec_new_calls_max_max": 0,
+    "dec_new_calls_max_sum": 0,
+    "external_reads_equal_raw_all": true,
+    "stage_bytes_peak_max": 48,
+    "stage_data_peak_max": 64,
+    "group_bytes_peak_max": 16,
+    "held_peak_max": 1,
+    "padding_eligible": 104,
+    "relabel_0d_rejected": 117,
+    "relabel_0d_ok": 2,
+    "patterns_per_mode_max": 9,
+    "crc_flips_tested_max": 4,
+    "trailing_variants_max": 2,
+    "truncations_max": 3,
+    "decode_tested_rows": 119,
+    "neg_tested_rows": 119,
+    "tally": {
+      "checks": 2849,
+      "failed": 0,
+      "categories": {
+        "actual_manifest": {
+          "checks": 357,
+          "failed": 0
+        },
+        "actual_encode": {
+          "checks": 1071,
+          "failed": 0
+        },
+        "actual_output_stage": {
+          "checks": 8,
+          "failed": 0
+        },
+        "actual_decode": {
+          "checks": 357,
+          "failed": 0
+        },
+        "actual_negative": {
+          "checks": 461,
+          "failed": 0
+        },
+        "actual_capacity": {
+          "checks": 476,
+          "failed": 0
+        },
+        "actual_relabel": {
+          "checks": 119,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "actual_i420_encode_all": {
+    "rows": 320,
+    "raw_bytes_total": 2078679780,
+    "ref_bytes_total": 618922107,
+    "enc_equal_staged_tested_rows": 320,
+    "enc_equal_staged_passed_rows": 320,
+    "enc_equal_replay_tested_rows": 320,
+    "enc_equal_replay_passed_rows": 320,
+    "dec_whole_patterns_ok_tested_rows": 0,
+    "dec_whole_patterns_ok_passed_rows": 0,
+    "dec_rowsink_patterns_ok_tested_rows": 0,
+    "dec_rowsink_patterns_ok_passed_rows": 0,
+    "neg_crc_flips_ok_tested_rows": 0,
+    "neg_crc_flips_ok_passed_rows": 0,
+    "neg_trailing_ok_tested_rows": 0,
+    "neg_trailing_ok_passed_rows": 0,
+    "neg_truncated_ok_tested_rows": 0,
+    "neg_truncated_ok_passed_rows": 0,
+    "neg_padding_ok_tested_rows": 0,
+    "neg_padding_ok_passed_rows": 0,
+    "cap_whole_ok_tested_rows": 0,
+    "cap_whole_ok_passed_rows": 0,
+    "cap_row_ok_tested_rows": 0,
+    "cap_row_ok_passed_rows": 0,
+    "cap_history_ok_tested_rows": 0,
+    "cap_history_ok_passed_rows": 0,
+    "cap_scratch_ok_tested_rows": 0,
+    "cap_scratch_ok_passed_rows": 0,
+    "enc_new_calls_staged_max": 0,
+    "enc_new_calls_staged_sum": 0,
+    "enc_new_calls_replay_max": 0,
+    "enc_new_calls_replay_sum": 0,
+    "dec_new_calls_max_max": 0,
+    "dec_new_calls_max_sum": 0,
+    "external_reads_equal_raw_all": true,
+    "stage_bytes_peak_max": 229,
+    "stage_data_peak_max": 245,
+    "group_bytes_peak_max": 16,
+    "held_peak_max": 1,
+    "padding_eligible": 0,
+    "relabel_0d_rejected": 0,
+    "relabel_0d_ok": 0,
+    "patterns_per_mode_max": 1,
+    "crc_flips_tested_max": 1,
+    "trailing_variants_max": 1,
+    "truncations_max": 2,
+    "decode_tested_rows": 0,
+    "neg_tested_rows": 0,
+    "tally": {
+      "checks": 3936,
+      "failed": 0,
+      "categories": {
+        "actual_manifest": {
+          "checks": 960,
+          "failed": 0
+        },
+        "actual_encode": {
+          "checks": 2880,
+          "failed": 0
+        },
+        "actual_output_stage": {
+          "checks": 96,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "actual_i420_single": {
+    "rows": 320,
+    "raw_bytes_total": 2078679780,
+    "ref_bytes_total": 618922107,
+    "enc_equal_staged_tested_rows": 320,
+    "enc_equal_staged_passed_rows": 320,
+    "enc_equal_replay_tested_rows": 320,
+    "enc_equal_replay_passed_rows": 320,
+    "dec_whole_patterns_ok_tested_rows": 320,
+    "dec_whole_patterns_ok_passed_rows": 320,
+    "dec_rowsink_patterns_ok_tested_rows": 320,
+    "dec_rowsink_patterns_ok_passed_rows": 320,
+    "neg_crc_flips_ok_tested_rows": 0,
+    "neg_crc_flips_ok_passed_rows": 0,
+    "neg_trailing_ok_tested_rows": 0,
+    "neg_trailing_ok_passed_rows": 0,
+    "neg_truncated_ok_tested_rows": 0,
+    "neg_truncated_ok_passed_rows": 0,
+    "neg_padding_ok_tested_rows": 0,
+    "neg_padding_ok_passed_rows": 0,
+    "cap_whole_ok_tested_rows": 0,
+    "cap_whole_ok_passed_rows": 0,
+    "cap_row_ok_tested_rows": 0,
+    "cap_row_ok_passed_rows": 0,
+    "cap_history_ok_tested_rows": 0,
+    "cap_history_ok_passed_rows": 0,
+    "cap_scratch_ok_tested_rows": 0,
+    "cap_scratch_ok_passed_rows": 0,
+    "enc_new_calls_staged_max": 0,
+    "enc_new_calls_staged_sum": 0,
+    "enc_new_calls_replay_max": 0,
+    "enc_new_calls_replay_sum": 0,
+    "dec_new_calls_max_max": 0,
+    "dec_new_calls_max_sum": 0,
+    "external_reads_equal_raw_all": true,
+    "stage_bytes_peak_max": 229,
+    "stage_data_peak_max": 245,
+    "group_bytes_peak_max": 16,
+    "held_peak_max": 1,
+    "padding_eligible": 0,
+    "relabel_0d_rejected": 0,
+    "relabel_0d_ok": 0,
+    "patterns_per_mode_max": 1,
+    "crc_flips_tested_max": 1,
+    "trailing_variants_max": 1,
+    "truncations_max": 2,
+    "decode_tested_rows": 320,
+    "neg_tested_rows": 0,
+    "tally": {
+      "checks": 4864,
+      "failed": 0,
+      "categories": {
+        "actual_manifest": {
+          "checks": 960,
+          "failed": 0
+        },
+        "actual_encode": {
+          "checks": 2880,
+          "failed": 0
+        },
+        "actual_output_stage": {
+          "checks": 64,
+          "failed": 0
+        },
+        "actual_decode": {
+          "checks": 960,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "actual_i420_full": {
+    "rows": 30,
+    "raw_bytes_total": 198329730,
+    "ref_bytes_total": 54037129,
+    "enc_equal_staged_tested_rows": 30,
+    "enc_equal_staged_passed_rows": 30,
+    "enc_equal_replay_tested_rows": 30,
+    "enc_equal_replay_passed_rows": 30,
+    "dec_whole_patterns_ok_tested_rows": 30,
+    "dec_whole_patterns_ok_passed_rows": 30,
+    "dec_rowsink_patterns_ok_tested_rows": 30,
+    "dec_rowsink_patterns_ok_passed_rows": 30,
+    "neg_crc_flips_ok_tested_rows": 30,
+    "neg_crc_flips_ok_passed_rows": 30,
+    "neg_trailing_ok_tested_rows": 30,
+    "neg_trailing_ok_passed_rows": 30,
+    "neg_truncated_ok_tested_rows": 30,
+    "neg_truncated_ok_passed_rows": 30,
+    "neg_padding_ok_tested_rows": 30,
+    "neg_padding_ok_passed_rows": 30,
+    "cap_whole_ok_tested_rows": 30,
+    "cap_whole_ok_passed_rows": 30,
+    "cap_row_ok_tested_rows": 30,
+    "cap_row_ok_passed_rows": 30,
+    "cap_history_ok_tested_rows": 30,
+    "cap_history_ok_passed_rows": 30,
+    "cap_scratch_ok_tested_rows": 30,
+    "cap_scratch_ok_passed_rows": 30,
+    "enc_new_calls_staged_max": 0,
+    "enc_new_calls_staged_sum": 0,
+    "enc_new_calls_replay_max": 0,
+    "enc_new_calls_replay_sum": 0,
+    "dec_new_calls_max_max": 0,
+    "dec_new_calls_max_sum": 0,
+    "external_reads_equal_raw_all": true,
+    "stage_bytes_peak_max": 79,
+    "stage_data_peak_max": 95,
+    "group_bytes_peak_max": 16,
+    "held_peak_max": 1,
+    "padding_eligible": 24,
+    "relabel_0d_rejected": 0,
+    "relabel_0d_ok": 0,
+    "patterns_per_mode_max": 9,
+    "crc_flips_tested_max": 4,
+    "trailing_variants_max": 2,
+    "truncations_max": 3,
+    "decode_tested_rows": 30,
+    "neg_tested_rows": 30,
+    "tally": {
+      "checks": 740,
+      "failed": 0,
+      "categories": {
+        "actual_manifest": {
+          "checks": 90,
+          "failed": 0
+        },
+        "actual_encode": {
+          "checks": 270,
+          "failed": 0
+        },
+        "actual_output_stage": {
+          "checks": 56,
+          "failed": 0
+        },
+        "actual_decode": {
+          "checks": 90,
+          "failed": 0
+        },
+        "actual_negative": {
+          "checks": 114,
+          "failed": 0
+        },
+        "actual_capacity": {
+          "checks": 120,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "actual_yuva_0d": {
+    "rows": 119,
+    "raw_bytes_total": 187906340,
+    "ref_bytes_total": 22324999,
+    "enc_equal_staged_tested_rows": 119,
+    "enc_equal_staged_passed_rows": 119,
+    "enc_equal_replay_tested_rows": 119,
+    "enc_equal_replay_passed_rows": 119,
+    "dec_whole_patterns_ok_tested_rows": 0,
+    "dec_whole_patterns_ok_passed_rows": 0,
+    "dec_rowsink_patterns_ok_tested_rows": 0,
+    "dec_rowsink_patterns_ok_passed_rows": 0,
+    "neg_crc_flips_ok_tested_rows": 0,
+    "neg_crc_flips_ok_passed_rows": 0,
+    "neg_trailing_ok_tested_rows": 0,
+    "neg_trailing_ok_passed_rows": 0,
+    "neg_truncated_ok_tested_rows": 0,
+    "neg_truncated_ok_passed_rows": 0,
+    "neg_padding_ok_tested_rows": 0,
+    "neg_padding_ok_passed_rows": 0,
+    "cap_whole_ok_tested_rows": 0,
+    "cap_whole_ok_passed_rows": 0,
+    "cap_row_ok_tested_rows": 0,
+    "cap_row_ok_passed_rows": 0,
+    "cap_history_ok_tested_rows": 0,
+    "cap_history_ok_passed_rows": 0,
+    "cap_scratch_ok_tested_rows": 0,
+    "cap_scratch_ok_passed_rows": 0,
+    "enc_new_calls_staged_max": 0,
+    "enc_new_calls_staged_sum": 0,
+    "enc_new_calls_replay_max": 0,
+    "enc_new_calls_replay_sum": 0,
+    "dec_new_calls_max_max": 0,
+    "dec_new_calls_max_sum": 0,
+    "external_reads_equal_raw_all": true,
+    "stage_bytes_peak_max": 48,
+    "stage_data_peak_max": 64,
+    "group_bytes_peak_max": 16,
+    "held_peak_max": 1,
+    "padding_eligible": 0,
+    "relabel_0d_rejected": 0,
+    "relabel_0d_ok": 0,
+    "patterns_per_mode_max": 1,
+    "crc_flips_tested_max": 1,
+    "trailing_variants_max": 1,
+    "truncations_max": 2,
+    "decode_tested_rows": 0,
+    "neg_tested_rows": 0,
+    "tally": {
+      "checks": 1460,
+      "failed": 0,
+      "categories": {
+        "actual_manifest": {
+          "checks": 357,
+          "failed": 0
+        },
+        "actual_encode": {
+          "checks": 1071,
+          "failed": 0
+        },
+        "actual_output_stage": {
+          "checks": 32,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "unit": {
+    "checks": 2594,
+    "failed": 0,
+    "categories": {
+      "workspace": {
+        "checks": 22,
+        "failed": 0
+      },
+      "encoder_roundtrip": {
+        "checks": 648,
+        "failed": 0
+      },
+      "encoder_replay": {
+        "checks": 540,
+        "failed": 0
+      },
+      "decoder_chunks": {
+        "checks": 1080,
+        "failed": 0
+      },
+      "decoder_rowsink": {
+        "checks": 216,
+        "failed": 0
+      },
+      "synthetic_example": {
+        "checks": 4,
+        "failed": 0
+      },
+      "stage_boundary": {
+        "checks": 24,
+        "failed": 0
+      },
+      "output_stage": {
+        "checks": 8,
+        "failed": 0
+      },
+      "row_poison": {
+        "checks": 2,
+        "failed": 0
+      },
+      "negative": {
+        "checks": 16,
+        "failed": 0
+      },
+      "decoder_tentative": {
+        "checks": 2,
+        "failed": 0
+      },
+      "decoder_sticky": {
+        "checks": 4,
+        "failed": 0
+      },
+      "header_errors": {
+        "checks": 12,
+        "failed": 0
+      },
+      "grammar_errors": {
+        "checks": 9,
+        "failed": 0
+      },
+      "decoder_capacity": {
+        "checks": 7,
+        "failed": 0
+      }
+    }
+  },
+  "reference_generation": {
+    "note": "actual streams regenerated from restored raw using read-only reference sources; all 119 old45+new74 and 306+14 are design/regression sets, not a new holdout.",
+    "yuva15": {
+      "items": 119,
+      "ref_sha_matches_recorded_actual": 119,
+      "ref_bytes_match_recorded_actual": 119,
+      "ref_payload_bits_match_recorded_actual": 119,
+      "elapsed_s": 25.67
+    },
+    "yuva0d_control": {
+      "items": 119
+    },
+    "i420_01": {
+      "items": 320,
+      "review_rate8_rows": 306,
+      "video_rows": 14,
+      "recorded_c99ref11_csv_rows_compared_total_bytes": 45,
+      "recorded_c99ref11_qnc2_bytes_matches": 45,
+      "mem10_actual_bytes_rows_nonempty": 0,
+      "mem10_actual_bytes_minus_QNY9_32_matches_payload_bytes": 0,
+      "elapsed_s": 196.14
+    },
+    "reference_sources": {
+      "yuva15": "research/qoi-next/yuva11/qn_yuva11.hpp",
+      "yuva0d": "same syntax=1",
+      "i420": "research/qoi-next/c99ref11/qoi_next.h via qnref.c"
+    }
+  },
+  "workspace_csv_rows": 10
+}

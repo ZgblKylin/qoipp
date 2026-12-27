@@ -1,0 +1,42 @@
+image,section,term,classification,bits,bytes,share_of_net_gap_pct,note
+r11a10,reference,QOI_total_bits,reference,12704,1588,,14 B QOI header + QOI payload + 8 B end marker
+r11a10,reference,candidate_b8_total_bits,reference,13376,1672,,7 B QNC2 header + ceil(payload/8) + 4 B CRC
+r11a10,reference,net_gap_bits,reference,672,84,,net payload gap 753 bits; fixed/pad delta -81 bits
+r11a10,payload_reference,QOI_payload_bits,reference,12528,1566,,11096 word bits + 1432 RUN bits (179 RUN codes)
+r11a10,payload_reference,candidate_b8_payload_bits,reference,13281,1660.125000,,9588 all-pick word bits + 1432 QOI RUN baseline + 2261 grouping
+r11a10,word_substitution,INDEX2_from_LUMA,offset_saving,-12,-1.500000,-1.7857,3 picks; QOI word -> candidate word; negative = bits saved
+r11a10,word_substitution,INDEX2_from_REF17,offset_saving,-420,-52.500000,-62.5000,15 picks; QOI word -> candidate word; negative = bits saved
+r11a10,word_substitution,INDEX2_from_RGB,offset_saving,-60,-7.500000,-8.9286,3 picks; QOI word -> candidate word; negative = bits saved
+r11a10,word_substitution,INDEX2_from_RGBA,offset_saving,-280,-35,-41.6667,10 picks; QOI word -> candidate word; negative = bits saved
+r11a10,word_substitution,REF17_retained,offset_saving,-736,-92,-109.5238,32 picks; QOI word -> candidate word; negative = bits saved
+r11a10,word_substitution,word_substitution_subtotal,subtotal,-1508,-188.500000,-224.4048,"counterfactual baseline: every changed pixel emits its chosen candidate word, incl. internal picks"
+r11a10,grouping,RUN_mode_net_vs_QOI_RUN_share,positive_cost_source,720.882977,90.110372,107.2743,candidate RUN codes (10 bits each) minus QOI RUN share (8/n per repeated pixel)
+r11a10,grouping,MASK_changed_side_prefix3_plus_mask_on,positive_cost_source,1123,140.375000,167.1131,3-bit prefix/group plus one 1-bit mask flag per changed pixel; QOI has no group header
+r11a10,grouping,MASK_repeat_mask0_minus_QOI_RUN_share,positive_cost_source,453.245461,56.655683,67.4472,1 mask bit per repeat pixel inside MASK minus its QOI RUN byte share
+r11a10,grouping,GW8_net_vs_picks_plus_QOI_RUN_share,offset_saving,-27.128438,-3.391055,-4.0370,actual GW8 group cost minus baseline words for changed pixels and QOI RUN share for repeats
+r11a10,grouping,COPY_UP_net_vs_picks_plus_QOI_RUN_share,offset_saving,-9,-1.125000,-1.3393,actual 3-bit COPY_UP group cost minus baseline words and QOI RUN share
+r11a10,grouping,grouping_subtotal,subtotal,2261,282.625000,336.4583,sum of five grouping terms = candidate payload minus all-pick word baseline and QOI RUN bits
+r11a10,fixed_overhead,QNC2_header_minus_QOI_header,offset_saving,-56,-7,-8.3333,7 B - 14 B
+r11a10,fixed_overhead,QNC2_CRC_minus_QOI_endmarker,offset_saving,-32,-4,-4.7619,4 B CRC32 - 8 B QOI end marker
+r11a10,fixed_overhead,payload_zero_padding_bits,positive_cost_source,7,0.875000,1.0417,QOI opcodes are byte aligned; QNC2 payload rounds up to a byte
+r11a10,fixed_overhead,fixed_and_padding_subtotal,subtotal,-81,-10.125000,-12.0536,sum of header/CRC/pad terms
+r11a10,check,sum_of_subtotals_equals_net_gap,check,672,84,100.0000,word substitution + grouping + fixed overhead = candidate total - QOI total
+r11a23,reference,QOI_total_bits,reference,5608,701,,14 B QOI header + QOI payload + 8 B end marker
+r11a23,reference,candidate_b8_total_bits,reference,6384,798,,7 B QNC2 header + ceil(payload/8) + 4 B CRC
+r11a23,reference,net_gap_bits,reference,776,97,,net payload gap 857 bits; fixed/pad delta -81 bits
+r11a23,payload_reference,QOI_payload_bits,reference,5432,679,,3432 word bits + 2000 RUN bits (250 RUN codes)
+r11a23,payload_reference,candidate_b8_payload_bits,reference,6289,786.125000,,3274 all-pick word bits + 2000 QOI RUN baseline + 1015 grouping
+r11a23,word_substitution,INDEX2_from_RGB,offset_saving,-20,-2.500000,-2.5773,1 picks; QOI word -> candidate word; negative = bits saved
+r11a23,word_substitution,REF17_retained,offset_saving,-138,-17.250000,-17.7835,6 picks; QOI word -> candidate word; negative = bits saved
+r11a23,word_substitution,word_substitution_subtotal,subtotal,-158,-19.750000,-20.3608,"counterfactual baseline: every changed pixel emits its chosen candidate word, incl. internal picks"
+r11a23,grouping,RUN_mode_net_vs_QOI_RUN_share,positive_cost_source,1054.969178,131.871147,135.9496,candidate RUN codes (10 bits each) minus QOI RUN share (8/n per repeated pixel)
+r11a23,grouping,MASK_changed_side_prefix3_plus_mask_on,positive_cost_source,468,58.500000,60.3093,3-bit prefix/group plus one 1-bit mask flag per changed pixel; QOI has no group header
+r11a23,grouping,MASK_repeat_mask0_minus_QOI_RUN_share,positive_cost_source,283.568661,35.446083,36.5424,1 mask bit per repeat pixel inside MASK minus its QOI RUN byte share
+r11a23,grouping,GW8_net_vs_picks_plus_QOI_RUN_share,positive_cost_source,4.096774,0.512097,0.5279,actual GW8 group cost minus baseline words for changed pixels and QOI RUN share for repeats
+r11a23,grouping,COPY_UP_net_vs_picks_plus_QOI_RUN_share,offset_saving,-795.634613,-99.454327,-102.5302,actual 3-bit COPY_UP group cost minus baseline words and QOI RUN share
+r11a23,grouping,grouping_subtotal,subtotal,1015,126.875000,130.7990,sum of five grouping terms = candidate payload minus all-pick word baseline and QOI RUN bits
+r11a23,fixed_overhead,QNC2_header_minus_QOI_header,offset_saving,-56,-7,-7.2165,7 B - 14 B
+r11a23,fixed_overhead,QNC2_CRC_minus_QOI_endmarker,offset_saving,-32,-4,-4.1237,4 B CRC32 - 8 B QOI end marker
+r11a23,fixed_overhead,payload_zero_padding_bits,positive_cost_source,7,0.875000,0.9021,QOI opcodes are byte aligned; QNC2 payload rounds up to a byte
+r11a23,fixed_overhead,fixed_and_padding_subtotal,subtotal,-81,-10.125000,-10.4381,sum of header/CRC/pad terms
+r11a23,check,sum_of_subtotals_equals_net_gap,check,776,97,100.0000,word substitution + grouping + fixed overhead = candidate total - QOI total

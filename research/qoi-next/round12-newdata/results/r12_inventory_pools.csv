@@ -1,0 +1,11 @@
+pool,listed_images,png_files,png_valid_signature,png_bad_signature,alpha_capable_png,png_alpha_constant,alpha_varying_size_rejected,alpha_varying_size_ok_records,errors,size_qualified_unique_source_sha,selected_items,same_family_excluded_alternates,excluded_unique_or_unselected,exclusion_reason
+matlab_r2018b_sample_data,134796,121360,121318,42,72967,8386,59668,4913,0,941,0,0,941,excluded_software_ui_icons_docs_screenshots_and_rendered_simulation_textures
+wsl_arch_usr_share,2247,2201,2201,0,2140,8,2081,51,0,48,0,0,48,excluded_software_icons_docs_diagrams
+windows_public_media,36,0,0,0,0,0,0,0,0,0,0,0,0,no_png_only_opaque_jpeg_wallpapers
+msys2_usr_share,34,34,34,0,20,0,18,2,0,2,0,0,2,excluded_mintty_icons
+qt_bundle,42238,37982,37918,64,27285,2460,14672,10147,6,3819,4,5,3810,excluded_software_ui_icons_docs_tests_rendered_illustrations_and_same_family_alternates
+microsoft_office_templates,1065,951,924,27,830,140,311,379,0,282,0,0,282,excluded_product_logos_icons_promo_illustrations
+openttd_bundle,1,0,0,0,0,0,0,0,0,0,0,0,0,no_png_only_bmp
+appdata_new_software,26,1,1,0,1,0,0,1,0,1,0,0,1,excluded_app_notification_icon
+public_repo_allpick,1,1,1,0,1,1,0,0,0,0,0,0,0,png_alpha_constant_or_no_size_qualified_alpha_varying
+public_repo_allattackpreview,1,1,1,0,1,0,0,1,0,1,0,0,1,excluded_commercial_game_mod_preview

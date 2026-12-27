@@ -1,0 +1,33 @@
+{
+  "gcc_version": "gcc (GCC) 16.2.1 20260810",
+  "git_head_from_runtime_message": "c7fd824",
+  "headers": {
+    "old873": {
+      "sha256": "88eca7a0ac320258e31383dc08b931f3893864e5f28b4c51c17881b6b00342b8",
+      "bytes": 39612
+    },
+    "review_rate11_798": {
+      "sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0",
+      "bytes": 36425
+    },
+    "c99ref12_final": {
+      "sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0",
+      "bytes": 36425
+    }
+  },
+  "strict_c99": {
+    "old": {
+      "rc": 0,
+      "stderr_bytes": 0
+    },
+    "new": {
+      "rc": 0,
+      "stderr_bytes": 0
+    },
+    "final": {
+      "rc": 0,
+      "stderr_bytes": 0
+    }
+  },
+  "strict_flags": "gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror"
+}

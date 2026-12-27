@@ -1,0 +1,12 @@
+{
+  "crafted_cases": 2432,
+  "by_format": {
+    "rgb": 767,
+    "rgba": 334,
+    "i420": 690,
+    "yuva": 641
+  },
+  "failures": 0,
+  "failure_detail": [],
+  "elapsed_s": 7.04
+}

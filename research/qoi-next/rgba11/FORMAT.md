@@ -204,9 +204,9 @@
 sha256=a51b0dbf657c56dbb14c31549a34815fff654e2cec2a35336ac6088d7dfb66a4
 ```
 
-### v3：W=3,H=1 raw `[(00 00 00 01),(00 00 00 65),(00 00 00 01)]`，`0x24`（b=8）
+### v3：W=3,H=1 raw `[(00 00 00 01),(00 00 00 41),(00 00 00 01)]`（**勘误**：原文此处误写`00 00 00 65`；所列18B/49bit流实际对应A=0x41，若用0x65会得到17B/45bit且INDEX2不命中），`0x24`（b=8）
 
-首像素 REF17(slot0,A=1)；第二像素同 RGB 不同 A 也发 REF17(slot11,A=65) 并覆盖旧槽 11；第三像素同 v 在 t2 的 bucket(0x00000001)=158 命中，12 bit 的 INDEX2 严格短于 17 bit REF17，被选中。`qoi_ref17=2, qoi_index2=1, payload_bits=49`，验证 REF17 与 INDEX2 并存与状态更新。
+首像素 REF17(slot0,A=1)；第二像素同 RGB 不同 A 也发 REF17(slot11,A=0x41) 并覆盖旧槽 11；第三像素同 v 在 t2 的 bucket(0x00000001)=158 命中，12 bit 的 INDEX2 严格短于 17 bit REF17，被选中。`qoi_ref17=2, qoi_index2=1, payload_bits=49`，验证 REF17 与 INDEX2 并存与状态更新。
 
 ```
 514e4332240301 80055816c43d01 a7773d86  (18 B)

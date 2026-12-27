@@ -1,0 +1,4 @@
+image,status,changed_pixels,qoi_word_bits,final_pick_bits,savings_bits,t2_hit,t2_eligible,INDEX2_final_count,old_kinds,final_kinds
+r11a23,INDEX8_color_hit,294,2352,2352,0,294,0,0,INDEX:294,INDEX:294
+r11a23,collision_miss_overwrite,3,104,84,20,1,1,1,RGB:2;RGBA:1,INDEX2:1;RGB:1;RGBA:1
+r11a23,cold_miss_unseen_slot,26,976,838,138,0,0,0,LUMA:2;REF17:6;RGB:2;RGBA:16,LUMA:2;REF17:6;RGB:2;RGBA:16

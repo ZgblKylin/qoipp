@@ -1,0 +1,358 @@
+{
+  "task": "task-63",
+  "tree": "tree-12baf26830d48f66",
+  "timeline_task": "c99-simplify12",
+  "candidate": {
+    "path": "research/qoi-next/c99ref12/qoi_next.h",
+    "sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0",
+    "bytes": 36425,
+    "counted": 798,
+    "physical": 852,
+    "budget": 800,
+    "within_budget": true
+  },
+  "baseline873": {
+    "path": "research/qoi-next/c99ref11/qoi_next.h",
+    "copy": "bin/qoi-next-research/build-c99ref12/baseline873/qoi_next.h",
+    "sha256": "88eca7a0ac320258e31383dc08b931f3893864e5f28b4c51c17881b6b00342b8",
+    "bytes": 39612,
+    "counted": 873,
+    "physical": 923
+  },
+  "review_rate11_sha256": "D8D2A97724BED62775BA1F0EAEF21D774EA16F4607E8B00CB4CD72905BAB84F0",
+  "patch": {
+    "source": "bin/qoi-next-research/review-rate11/simplify.patch",
+    "sha256": "62fea67d11f0956e6af4888eb9c75749f8209ce354cf90bd9bae6dad63104011",
+    "git_apply_check": "pass",
+    "apply_result_normalized_sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0",
+    "apply_result_equals_candidate": true,
+    "note": "Windows git apply with core.autocrlf=true wrote CRLF to the temp copy; after LF normalization hash/cmp equal candidate. git apply --check on baseline worktree also passed.",
+    "hunks": 17,
+    "insertions": 99,
+    "deletions": 170,
+    "hunk_headers_equal_generated_diff": true
+  },
+  "generated_diff": {
+    "path": "results/diff_c99ref11_to_c99ref12.patch",
+    "hunks": 17,
+    "insertions": 99,
+    "deletions": 170,
+    "hunk_headers": [
+      "@@ -1,4 +1,4 @@",
+      "@@ -35,7 +35,7 @@ enum {",
+      "@@ -56,7 +56,7 @@ int qoi_next_decode(const uint8_t *stream, size_t size, qoi_next_desc *d, uint32",
+      "@@ -77,14 +77,15 @@ static uint32_t qn_crc32(const uint8_t *p, size_t n) {",
+      "@@ -93,13 +94,11 @@ static int qn_raw(QnBW *w, const uint8_t *p, size_t n) {",
+      "@@ -107,23 +106,6 @@ static void qn_put(QnBW *w, uint32_t v, int n) {",
+      "@@ -229,7 +211,7 @@ static uint64_t qn_code(QnState *s, int ch, uint32_t v, unsigned *outbits) {",
+      "@@ -258,22 +240,15 @@ static int qn_gpix(QnBR *br, int ch, QnState *s, uint8_t *px) {",
+      "@@ -294,7 +269,6 @@ static int qn_gpix(QnBR *br, int ch, QnState *s, uint8_t *px) {",
+      "@@ -347,7 +321,7 @@ static int qn_rgb_put(QnBW *w, const uint8_t *px, uint32_t width, uint32_t heigh",
+      "@@ -362,111 +336,71 @@ static int qn_rgb_put(QnBW *w, const uint8_t *px, uint32_t width, uint32_t heigh",
+      "@@ -506,14 +440,14 @@ static void qn_gh_put(QnBW *w, const uint8_t *u, int n, QnPlan p) {",
+      "@@ -559,7 +493,7 @@ static int qn_gamma_k(uint32_t n) {",
+      "@@ -577,26 +511,22 @@ static int qn_gamma_get(QnBR *br, uint32_t *out) {",
+      "@@ -632,18 +562,18 @@ static void qn_zero_run(QnBW *w, uint32_t *pending) {",
+      "@@ -795,9 +725,7 @@ static int qn_fmt_flags(uint32_t fmt) {",
+      "@@ -877,7 +805,8 @@ int qoi_next_encode(const void *pixels, const qoi_next_desc *d, uint8_t **out_st"
+    ],
+    "generator": "git diff --no-index from LF copies with a/research/qoi-next/c99ref11 and b/research/qoi-next/c99ref12 labels"
+  },
+  "functions_removed_by_refactor": [
+    "qn_finish",
+    "qn_gap_len",
+    "qn_gap_put",
+    "qn_put_zero",
+    "qn_putv"
+  ],
+  "functions_added_by_refactor": [
+    "qn_gap"
+  ],
+  "error_code_occurrences": {
+    "QOI_NEXT_OK": {
+      "baseline": 8,
+      "candidate": 8
+    },
+    "QOI_NEXT_ERR_ARG": {
+      "baseline": 5,
+      "candidate": 5
+    },
+    "QOI_NEXT_ERR_MAGIC": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "QOI_NEXT_ERR_LEGACY": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "QOI_NEXT_ERR_FLAGS": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "QOI_NEXT_ERR_UNSUPPORTED": {
+      "baseline": 1,
+      "candidate": 1
+    },
+    "QOI_NEXT_ERR_GRAMMAR": {
+      "baseline": 9,
+      "candidate": 9
+    },
+    "QOI_NEXT_ERR_LIMIT": {
+      "baseline": 8,
+      "candidate": 8
+    },
+    "QOI_NEXT_ERR_DIMENSIONS": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "QOI_NEXT_ERR_TRUNCATED": {
+      "baseline": 7,
+      "candidate": 7
+    },
+    "QOI_NEXT_ERR_TRAILING": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "QOI_NEXT_ERR_PADDING": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "QOI_NEXT_ERR_CRC": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "QOI_NEXT_ERR_BITS": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "QOI_NEXT_ERR_PREFIX": {
+      "baseline": 5,
+      "candidate": 5
+    },
+    "QOI_NEXT_ERR_RUN": {
+      "baseline": 8,
+      "candidate": 8
+    },
+    "QOI_NEXT_ERR_CAPACITY": {
+      "baseline": 3,
+      "candidate": 3
+    }
+  },
+  "invariant_token_occurrences": {
+    "tab2": {
+      "baseline": 7,
+      "candidate": 7
+    },
+    "hint": {
+      "baseline": 7,
+      "candidate": 7
+    },
+    "0xC0u": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "0xDFu": {
+      "baseline": 1,
+      "candidate": 1
+    },
+    "0xE0u": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "0xEFu": {
+      "baseline": 1,
+      "candidate": 1
+    },
+    "0xFEu": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "0xFFu": {
+      "baseline": 2,
+      "candidate": 3
+    },
+    "qn_gap": {
+      "baseline": 7,
+      "candidate": 6
+    },
+    "gap8": {
+      "baseline": 11,
+      "candidate": 13
+    },
+    "qn_gpix": {
+      "baseline": 3,
+      "candidate": 2
+    },
+    "qn_rgb_put": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "qn_rgb_get": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "qn_gap_get": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "qn_block": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "qn_row_put": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "qn_row_get": {
+      "baseline": 3,
+      "candidate": 3
+    },
+    "qn_yuv_put": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "qn_yuv_get": {
+      "baseline": 2,
+      "candidate": 2
+    },
+    "qn_fmt_flags": {
+      "baseline": 3,
+      "candidate": 4
+    },
+    "qn_flags_fmt": {
+      "baseline": 2,
+      "candidate": 2
+    }
+  },
+  "formal_flags": {
+    "encoder_table_lf": [
+      0,
+      36,
+      1,
+      21
+    ],
+    "encoder_hex": [
+      "0x0",
+      "0x24",
+      "0x1",
+      "0x15"
+    ],
+    "decoder_reverse_maps_same_four_only": true,
+    "historical_rejected_examples": [
+      "0x04",
+      "0x05",
+      "0x0D",
+      "0x1C",
+      "0x2C"
+    ],
+    "row_run_comment_fixed_to_0x15": true
+  },
+  "hunks": [
+    {
+      "header": "@@ -1,4 +1,4 @@",
+      "baseline_start": 1,
+      "candidate_start": 1,
+      "candidate_nearest_fn": "?"
+    },
+    {
+      "header": "@@ -35,7 +35,7 @@ enum {",
+      "baseline_start": 35,
+      "candidate_start": 35,
+      "candidate_nearest_fn": "?"
+    },
+    {
+      "header": "@@ -56,7 +56,7 @@ int qoi_next_decode(const uint8_t *stream, size_t size, qoi_next_desc *d, uint32",
+      "baseline_start": 56,
+      "candidate_start": 56,
+      "candidate_nearest_fn": "?"
+    },
+    {
+      "header": "@@ -77,14 +77,15 @@ static uint32_t qn_crc32(const uint8_t *p, size_t n) {",
+      "baseline_start": 77,
+      "candidate_start": 77,
+      "candidate_nearest_fn": "qn_grow"
+    },
+    {
+      "header": "@@ -93,13 +94,11 @@ static int qn_raw(QnBW *w, const uint8_t *p, size_t n) {",
+      "baseline_start": 93,
+      "candidate_start": 94,
+      "candidate_nearest_fn": "qn_raw"
+    },
+    {
+      "header": "@@ -107,23 +106,6 @@ static void qn_put(QnBW *w, uint32_t v, int n) {",
+      "baseline_start": 107,
+      "candidate_start": 106,
+      "candidate_nearest_fn": "qn_put"
+    },
+    {
+      "header": "@@ -229,7 +211,7 @@ static uint64_t qn_code(QnState *s, int ch, uint32_t v, unsigned *outbits) {",
+      "baseline_start": 229,
+      "candidate_start": 211,
+      "candidate_nearest_fn": "qn_code"
+    },
+    {
+      "header": "@@ -258,22 +240,15 @@ static int qn_gpix(QnBR *br, int ch, QnState *s, uint8_t *px) {",
+      "baseline_start": 258,
+      "candidate_start": 240,
+      "candidate_nearest_fn": "qn_gpix"
+    },
+    {
+      "header": "@@ -294,7 +269,6 @@ static int qn_gpix(QnBR *br, int ch, QnState *s, uint8_t *px) {",
+      "baseline_start": 294,
+      "candidate_start": 269,
+      "candidate_nearest_fn": "qn_gpix"
+    },
+    {
+      "header": "@@ -347,7 +321,7 @@ static int qn_rgb_put(QnBW *w, const uint8_t *px, uint32_t width, uint32_t heigh",
+      "baseline_start": 347,
+      "candidate_start": 321,
+      "candidate_nearest_fn": "qn_rgb_put"
+    },
+    {
+      "header": "@@ -362,111 +336,71 @@ static int qn_rgb_put(QnBW *w, const uint8_t *px, uint32_t width, uint32_t heigh",
+      "baseline_start": 362,
+      "candidate_start": 336,
+      "candidate_nearest_fn": "qn_rgb_put"
+    },
+    {
+      "header": "@@ -506,14 +440,14 @@ static void qn_gh_put(QnBW *w, const uint8_t *u, int n, QnPlan p) {",
+      "baseline_start": 506,
+      "candidate_start": 440,
+      "candidate_nearest_fn": "qn_gh_put"
+    },
+    {
+      "header": "@@ -559,7 +493,7 @@ static int qn_gamma_k(uint32_t n) {",
+      "baseline_start": 559,
+      "candidate_start": 493,
+      "candidate_nearest_fn": "qn_gamma_k"
+    },
+    {
+      "header": "@@ -577,26 +511,22 @@ static int qn_gamma_get(QnBR *br, uint32_t *out) {",
+      "baseline_start": 577,
+      "candidate_start": 511,
+      "candidate_nearest_fn": "qn_gamma_get"
+    },
+    {
+      "header": "@@ -632,18 +562,18 @@ static void qn_zero_run(QnBW *w, uint32_t *pending) {",
+      "baseline_start": 632,
+      "candidate_start": 562,
+      "candidate_nearest_fn": "qn_block"
+    },
+    {
+      "header": "@@ -795,9 +725,7 @@ static int qn_fmt_flags(uint32_t fmt) {",
+      "baseline_start": 795,
+      "candidate_start": 725,
+      "candidate_nearest_fn": "qn_fmt_flags"
+    },
+    {
+      "header": "@@ -877,7 +805,8 @@ int qoi_next_encode(const void *pixels, const qoi_next_desc *d, uint8_t **out_st",
+      "baseline_start": 877,
+      "candidate_start": 805,
+      "candidate_nearest_fn": "qoi_next_encode"
+    }
+  ],
+  "notes": [
+    "baseline copy is byte-identical to research/qoi-next/c99ref11/qoi_next.h",
+    "only behavior-relevant changes are the four simplifications reviewed in DIFF_REVIEW.md; other edits are comments/refactor"
+  ]
+}

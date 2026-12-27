@@ -1,0 +1,181 @@
+{
+  "task": "task-63",
+  "tree": "tree-12baf26830d48f66",
+  "timeline_task": "c99-simplify12",
+  "baseline": "c7fd824 + review-rate11 798-line simplification (D8D2A977...)",
+  "started": "2026-12-27T23:05:26+0800",
+  "rgba_palette": {
+    "cases": 6,
+    "encode_equal": 6,
+    "roundtrip_ok": 6,
+    "index2_total": 2015,
+    "index_total": 1495,
+    "mask_groups": 709,
+    "gw8_groups": 178
+  },
+  "gap8_extras": {
+    "cases": 10,
+    "encode_equal": 10,
+    "roundtrip_ok": 10,
+    "ref_stats": {
+      "gap8_blocks": 840,
+      "gap8_full_blocks": 832,
+      "gap8_tail_blocks": 8,
+      "gap8_left_blocks": 438,
+      "gap8_up_blocks": 402,
+      "gap8_nonzero_samples": 1454
+    }
+  },
+  "negative": {
+    "prefixes": 139,
+    "prefixes_rejected": 139,
+    "bad_magic": 1,
+    "legacy": 7,
+    "flags": 252,
+    "uleb": 10,
+    "crc": 5,
+    "trailing": 10,
+    "padding": 19,
+    "crafted_ok": 9,
+    "crafted_rejects": 30,
+    "mismatch_outfmt": 4,
+    "api_ok": 15,
+    "api_total": 15,
+    "rgba_index2_rejects": 2,
+    "rgba_literal_illegal": 14
+  },
+  "synthetic": {
+    "cases": 470,
+    "roundtrip_ok": 470,
+    "ref_payload_equal": 470,
+    "ref_cases": 470,
+    "bytes_total": 551514,
+    "by_format": {
+      "rgb": {
+        "cases": 118,
+        "roundtrip_ok": 118,
+        "ref_payload_equal": 118,
+        "ref_cases": 118
+      },
+      "rgba": {
+        "cases": 118,
+        "roundtrip_ok": 118,
+        "ref_payload_equal": 118,
+        "ref_cases": 118
+      },
+      "i420": {
+        "cases": 118,
+        "roundtrip_ok": 118,
+        "ref_payload_equal": 118,
+        "ref_cases": 118
+      },
+      "yuva": {
+        "cases": 116,
+        "roundtrip_ok": 116,
+        "ref_payload_equal": 116,
+        "ref_cases": 116
+      }
+    },
+    "rgba11_ref_stats": {
+      "qoi_index2": 29271,
+      "qoi_ref17": 111,
+      "qoi_index": 574,
+      "qoi_diff": 121,
+      "qoi_luma": 53,
+      "qoi_rgb": 2,
+      "qoi_rgba": 1309,
+      "gw8_groups": 2772,
+      "mask_groups": 3741,
+      "copy_up_groups": 1702,
+      "run_groups": 6539
+    },
+    "yuva11_ref_stats": {
+      "gap8_blocks": 0,
+      "gap8_full_blocks": 0,
+      "gap8_tail_blocks": 0,
+      "gap8_left_blocks": 0,
+      "gap8_up_blocks": 0,
+      "gap8_nonzero_samples": 0
+    }
+  },
+  "core_lines": {
+    "file": "qoi_next.h",
+    "counted_nonblank_noncomment": 798,
+    "physical": 852,
+    "budget": 800,
+    "within_budget": true,
+    "margin": 2,
+    "modules": {
+      "api_declarations": 29,
+      "bit_crc_buffers": 66,
+      "color_rgb_rgba": 270,
+      "planar_flags7_rowrun": 303,
+      "qnc2_container_api": 130
+    },
+    "optional_cli": {
+      "file": "qnref.c",
+      "counted_nonblank_noncomment": 117,
+      "physical": 120,
+      "in_budget": false
+    },
+    "method": "count_lines.py: strip // and /* */, count any remaining non-whitespace line"
+  },
+  "identity": {
+    "candidate_qoi_next_h_sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0",
+    "baseline873_qoi_next_h_sha256": "88eca7a0ac320258e31383dc08b931f3893864e5f28b4c51c17881b6b00342b8"
+  },
+  "cross873": {
+    "rgba_palette": {
+      "cases": 6,
+      "encode_equal": 6,
+      "old_decodes_candidate_ok": 6,
+      "candidate_decodes_old_ok": 6
+    },
+    "gap8_extras": {
+      "cases": 10,
+      "encode_equal": 10,
+      "old_decodes_candidate_ok": 10,
+      "candidate_decodes_old_ok": 10
+    },
+    "synthetic_rgb": {
+      "cases": 118,
+      "encode_equal": 118,
+      "old_decodes_candidate_ok": 118,
+      "candidate_decodes_old_ok": 118
+    },
+    "synthetic_rgba": {
+      "cases": 118,
+      "encode_equal": 118,
+      "old_decodes_candidate_ok": 118,
+      "candidate_decodes_old_ok": 118
+    },
+    "synthetic_i420": {
+      "cases": 118,
+      "encode_equal": 118,
+      "old_decodes_candidate_ok": 118,
+      "candidate_decodes_old_ok": 118
+    },
+    "synthetic_yuva": {
+      "cases": 116,
+      "encode_equal": 116,
+      "old_decodes_candidate_ok": 116,
+      "candidate_decodes_old_ok": 116
+    }
+  },
+  "negative_dual873": {
+    "decode_calls": 229,
+    "status_equal": 229,
+    "success_output_equal": 15,
+    "header_calls": 282,
+    "header_equal": 282
+  },
+  "sections_requested": [
+    "rgba_palette",
+    "gap8_extras",
+    "negative",
+    "synthetic"
+  ],
+  "failures": 0,
+  "failure_detail": [],
+  "finished": "2026-12-27T23:07:35+0800"
+}

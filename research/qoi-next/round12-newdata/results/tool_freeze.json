@@ -1,0 +1,19 @@
+{
+ "qnref_source": {
+  "sha256": "fec0b62a1e1f9b04fae68ce8e45f0caea8839e0ab7314f019bde8447c6d7107f",
+  "bytes": 5332
+ },
+ "qoi_next_h": {
+  "sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0",
+  "bytes": 36425
+ },
+ "qnref_binary": {
+  "sha256": "e916c9e9fed0df8169e8157fd4c82fd9144574ddc8dda669636b7d1a44497505",
+  "bytes": 38360
+ },
+ "alpha_baseline_binary": {
+  "sha256": "f1be0e5c7d05749ba61a25ef0698b3974f3031f639826de95d454b911f16d268",
+  "bytes": 88440
+ },
+ "note": "RGBA11 0x24 and YUVA11 0x15 encoded/decoded with frozen review-rate11 simplified C99 qnref (gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror). Upstream QOI RGBA32/QOY4 from round9-newdata/baseline_alpha.cpp compiled g++ -O2 -std=c++14 with benchmark/qoi_ref.cpp, qoy_ref.c, qoypp_bench_image.cpp."
+}

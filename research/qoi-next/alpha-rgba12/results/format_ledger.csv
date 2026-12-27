@@ -1,0 +1,170 @@
+image,profile,flags,section,item,count,bits,bytes,note
+r11a10,base,0x04,container,QNC2 header,1,56,7,7 B
+r11a10,base,0x04,container,CRC32 trailer,1,32,4,4 B
+r11a10,base,0x04,container,payload zero padding,1,4,0.500000,ceil(payload_bits/8)*8-payload_bits
+r11a10,base,0x04,RUN,2-bit prefix,175,350,43.750000,175 codes
+r11a10,base,0x04,RUN,8-bit count-minus-1,175,1400,175,175 codes
+r11a10,base,0x04,COPY_UP,3-bit prefix,1,3,0.375000,whole group
+r11a10,base,0x04,GW8,1-bit prefix,9,9,1.125000,
+r11a10,base,0x04,GW8,4 x 3-bit widths,9,108,13.500000,
+r11a10,base,0x04,GW8,pixel-interleaved residuals,9,592,74,8 pixels x sum widths
+r11a10,base,0x04,MASK,3-bit prefix,178,534,66.750000,
+r11a10,base,0x04,MASK,mask=1 bits (changed pixels),589,589,73.625000,
+r11a10,base,0x04,MASK,mask=0 bits (repeat pixels),835,835,104.375000,
+r11a10,base,0x04,MASK,word:INDEX,363,2904,363,8 bits/word; emitted in MASK groups
+r11a10,base,0x04,MASK,word:DIFF,7,56,7,8 bits/word; emitted in MASK groups
+r11a10,base,0x04,MASK,word:LUMA,40,640,80,16 bits/word; emitted in MASK groups
+r11a10,base,0x04,MASK,word:RGB,77,2464,308,32 bits/word; emitted in MASK groups
+r11a10,base,0x04,MASK,word:RGBA,62,2480,310,40 bits/word; emitted in MASK groups
+r11a10,base,0x04,MASK,word:REF17,40,680,85,17 bits/word; emitted in MASK groups
+r11a10,base,0x04,TAIL,raw tail pixels,0,0,0,W%8=0 -> none
+r11a10,b6,0x1C,container,QNC2 header,1,56,7,7 B
+r11a10,b6,0x1C,container,CRC32 trailer,1,32,4,4 B
+r11a10,b6,0x1C,container,payload zero padding,1,2,0.250000,ceil(payload_bits/8)*8-payload_bits
+r11a10,b6,0x1C,RUN,2-bit prefix,175,350,43.750000,175 codes
+r11a10,b6,0x1C,RUN,8-bit count-minus-1,175,1400,175,175 codes
+r11a10,b6,0x1C,COPY_UP,3-bit prefix,1,3,0.375000,whole group
+r11a10,b6,0x1C,GW8,1-bit prefix,9,9,1.125000,
+r11a10,b6,0x1C,GW8,4 x 3-bit widths,9,108,13.500000,
+r11a10,b6,0x1C,GW8,pixel-interleaved residuals,9,592,74,8 pixels x sum widths
+r11a10,b6,0x1C,MASK,3-bit prefix,178,534,66.750000,
+r11a10,b6,0x1C,MASK,mask=1 bits (changed pixels),589,589,73.625000,
+r11a10,b6,0x1C,MASK,mask=0 bits (repeat pixels),835,835,104.375000,
+r11a10,b6,0x1C,MASK,word:INDEX,363,2904,363,8 bits/word; emitted in MASK groups
+r11a10,b6,0x1C,MASK,word:INDEX2,13,130,16.250000,10 bits/word; emitted in MASK groups
+r11a10,b6,0x1C,MASK,word:DIFF,7,56,7,8 bits/word; emitted in MASK groups
+r11a10,b6,0x1C,MASK,word:LUMA,39,624,78,16 bits/word; emitted in MASK groups
+r11a10,b6,0x1C,MASK,word:RGB,76,2432,304,32 bits/word; emitted in MASK groups
+r11a10,b6,0x1C,MASK,word:RGBA,59,2360,295,40 bits/word; emitted in MASK groups
+r11a10,b6,0x1C,MASK,word:REF17,32,544,68,17 bits/word; emitted in MASK groups
+r11a10,b6,0x1C,TAIL,raw tail pixels,0,0,0,W%8=0 -> none
+r11a10,b8,0x24,container,QNC2 header,1,56,7,7 B
+r11a10,b8,0x24,container,CRC32 trailer,1,32,4,4 B
+r11a10,b8,0x24,container,payload zero padding,1,7,0.875000,ceil(payload_bits/8)*8-payload_bits
+r11a10,b8,0x24,RUN,2-bit prefix,175,350,43.750000,175 codes
+r11a10,b8,0x24,RUN,8-bit count-minus-1,175,1400,175,175 codes
+r11a10,b8,0x24,COPY_UP,3-bit prefix,1,3,0.375000,whole group
+r11a10,b8,0x24,GW8,1-bit prefix,9,9,1.125000,
+r11a10,b8,0x24,GW8,4 x 3-bit widths,9,108,13.500000,
+r11a10,b8,0x24,GW8,pixel-interleaved residuals,9,592,74,8 pixels x sum widths
+r11a10,b8,0x24,MASK,3-bit prefix,178,534,66.750000,
+r11a10,b8,0x24,MASK,mask=1 bits (changed pixels),589,589,73.625000,
+r11a10,b8,0x24,MASK,mask=0 bits (repeat pixels),835,835,104.375000,
+r11a10,b8,0x24,MASK,word:INDEX,363,2904,363,8 bits/word; emitted in MASK groups
+r11a10,b8,0x24,MASK,word:INDEX2,27,324,40.500000,12 bits/word; emitted in MASK groups
+r11a10,b8,0x24,MASK,word:DIFF,7,56,7,8 bits/word; emitted in MASK groups
+r11a10,b8,0x24,MASK,word:LUMA,39,624,78,16 bits/word; emitted in MASK groups
+r11a10,b8,0x24,MASK,word:RGB,74,2368,296,32 bits/word; emitted in MASK groups
+r11a10,b8,0x24,MASK,word:RGBA,54,2160,270,40 bits/word; emitted in MASK groups
+r11a10,b8,0x24,MASK,word:REF17,25,425,53.125000,17 bits/word; emitted in MASK groups
+r11a10,b8,0x24,TAIL,raw tail pixels,0,0,0,W%8=0 -> none
+r11a10,b10,0x2C,container,QNC2 header,1,56,7,7 B
+r11a10,b10,0x2C,container,CRC32 trailer,1,32,4,4 B
+r11a10,b10,0x2C,container,payload zero padding,1,5,0.625000,ceil(payload_bits/8)*8-payload_bits
+r11a10,b10,0x2C,RUN,2-bit prefix,175,350,43.750000,175 codes
+r11a10,b10,0x2C,RUN,8-bit count-minus-1,175,1400,175,175 codes
+r11a10,b10,0x2C,COPY_UP,3-bit prefix,1,3,0.375000,whole group
+r11a10,b10,0x2C,GW8,1-bit prefix,9,9,1.125000,
+r11a10,b10,0x2C,GW8,4 x 3-bit widths,9,108,13.500000,
+r11a10,b10,0x2C,GW8,pixel-interleaved residuals,9,592,74,8 pixels x sum widths
+r11a10,b10,0x2C,MASK,3-bit prefix,178,534,66.750000,
+r11a10,b10,0x2C,MASK,mask=1 bits (changed pixels),589,589,73.625000,
+r11a10,b10,0x2C,MASK,mask=0 bits (repeat pixels),835,835,104.375000,
+r11a10,b10,0x2C,MASK,word:INDEX,363,2904,363,8 bits/word; emitted in MASK groups
+r11a10,b10,0x2C,MASK,word:INDEX2,35,490,61.250000,14 bits/word; emitted in MASK groups
+r11a10,b10,0x2C,MASK,word:DIFF,7,56,7,8 bits/word; emitted in MASK groups
+r11a10,b10,0x2C,MASK,word:LUMA,38,608,76,16 bits/word; emitted in MASK groups
+r11a10,b10,0x2C,MASK,word:RGB,74,2368,296,32 bits/word; emitted in MASK groups
+r11a10,b10,0x2C,MASK,word:RGBA,51,2040,255,40 bits/word; emitted in MASK groups
+r11a10,b10,0x2C,MASK,word:REF17,21,357,44.625000,17 bits/word; emitted in MASK groups
+r11a10,b10,0x2C,TAIL,raw tail pixels,0,0,0,W%8=0 -> none
+r11a10,qoi,,container,"QOI header (qoif,width,height,channels,colorspace)",1,112,14,14 B
+r11a10,qoi,,payload,op:INDEX,368,2944,368,8 bits/op
+r11a10,qoi,,payload,op:DIFF,7,56,7,8 bits/op
+r11a10,qoi,,payload,op:LUMA,47,752,94,16 bits/op
+r11a10,qoi,,payload,op:RGB,77,2464,308,32 bits/op
+r11a10,qoi,,payload,op:RGBA,122,4880,610,40 bits/op
+r11a10,qoi,,payload,op:RUN,179,1432,179,8 bits/op
+r11a10,qoi,,container,QOI end marker,1,64,8,8 B
+r11a23,base,0x04,container,QNC2 header,1,56,7,7 B
+r11a23,base,0x04,container,CRC32 trailer,1,32,4,4 B
+r11a23,base,0x04,container,payload zero padding,1,3,0.375000,ceil(payload_bits/8)*8-payload_bits
+r11a23,base,0x04,RUN,2-bit prefix,262,524,65.500000,262 codes
+r11a23,base,0x04,RUN,8-bit count-minus-1,262,2096,262,262 codes
+r11a23,base,0x04,COPY_UP,3-bit prefix,109,327,40.875000,whole group
+r11a23,base,0x04,GW8,1-bit prefix,1,1,0.125000,
+r11a23,base,0x04,GW8,4 x 3-bit widths,1,12,1.500000,
+r11a23,base,0x04,GW8,pixel-interleaved residuals,1,0,0,8 pixels x sum widths
+r11a23,base,0x04,MASK,3-bit prefix,85,255,31.875000,
+r11a23,base,0x04,MASK,mask=1 bits (changed pixels),213,213,26.625000,
+r11a23,base,0x04,MASK,mask=0 bits (repeat pixels),467,467,58.375000,
+r11a23,base,0x04,MASK,word:INDEX,184,1472,184,8 bits/word; emitted in MASK groups
+r11a23,base,0x04,MASK,word:LUMA,2,32,4,16 bits/word; emitted in MASK groups
+r11a23,base,0x04,MASK,word:RGB,4,128,16,32 bits/word; emitted in MASK groups
+r11a23,base,0x04,MASK,word:RGBA,17,680,85,40 bits/word; emitted in MASK groups
+r11a23,base,0x04,MASK,word:REF17,6,102,12.750000,17 bits/word; emitted in MASK groups
+r11a23,base,0x04,TAIL,raw tail pixels,0,0,0,W%8=0 -> none
+r11a23,b6,0x1C,container,QNC2 header,1,56,7,7 B
+r11a23,b6,0x1C,container,CRC32 trailer,1,32,4,4 B
+r11a23,b6,0x1C,container,payload zero padding,1,1,0.125000,ceil(payload_bits/8)*8-payload_bits
+r11a23,b6,0x1C,RUN,2-bit prefix,262,524,65.500000,262 codes
+r11a23,b6,0x1C,RUN,8-bit count-minus-1,262,2096,262,262 codes
+r11a23,b6,0x1C,COPY_UP,3-bit prefix,109,327,40.875000,whole group
+r11a23,b6,0x1C,GW8,1-bit prefix,1,1,0.125000,
+r11a23,b6,0x1C,GW8,4 x 3-bit widths,1,12,1.500000,
+r11a23,b6,0x1C,GW8,pixel-interleaved residuals,1,0,0,8 pixels x sum widths
+r11a23,b6,0x1C,MASK,3-bit prefix,85,255,31.875000,
+r11a23,b6,0x1C,MASK,mask=1 bits (changed pixels),213,213,26.625000,
+r11a23,b6,0x1C,MASK,mask=0 bits (repeat pixels),467,467,58.375000,
+r11a23,b6,0x1C,MASK,word:INDEX,184,1472,184,8 bits/word; emitted in MASK groups
+r11a23,b6,0x1C,MASK,word:INDEX2,1,10,1.250000,10 bits/word; emitted in MASK groups
+r11a23,b6,0x1C,MASK,word:LUMA,2,32,4,16 bits/word; emitted in MASK groups
+r11a23,b6,0x1C,MASK,word:RGB,3,96,12,32 bits/word; emitted in MASK groups
+r11a23,b6,0x1C,MASK,word:RGBA,17,680,85,40 bits/word; emitted in MASK groups
+r11a23,b6,0x1C,MASK,word:REF17,6,102,12.750000,17 bits/word; emitted in MASK groups
+r11a23,b6,0x1C,TAIL,raw tail pixels,0,0,0,W%8=0 -> none
+r11a23,b8,0x24,container,QNC2 header,1,56,7,7 B
+r11a23,b8,0x24,container,CRC32 trailer,1,32,4,4 B
+r11a23,b8,0x24,container,payload zero padding,1,7,0.875000,ceil(payload_bits/8)*8-payload_bits
+r11a23,b8,0x24,RUN,2-bit prefix,262,524,65.500000,262 codes
+r11a23,b8,0x24,RUN,8-bit count-minus-1,262,2096,262,262 codes
+r11a23,b8,0x24,COPY_UP,3-bit prefix,109,327,40.875000,whole group
+r11a23,b8,0x24,GW8,1-bit prefix,1,1,0.125000,
+r11a23,b8,0x24,GW8,4 x 3-bit widths,1,12,1.500000,
+r11a23,b8,0x24,GW8,pixel-interleaved residuals,1,0,0,8 pixels x sum widths
+r11a23,b8,0x24,MASK,3-bit prefix,85,255,31.875000,
+r11a23,b8,0x24,MASK,mask=1 bits (changed pixels),213,213,26.625000,
+r11a23,b8,0x24,MASK,mask=0 bits (repeat pixels),467,467,58.375000,
+r11a23,b8,0x24,MASK,word:INDEX,184,1472,184,8 bits/word; emitted in MASK groups
+r11a23,b8,0x24,MASK,word:INDEX2,1,12,1.500000,12 bits/word; emitted in MASK groups
+r11a23,b8,0x24,MASK,word:LUMA,2,32,4,16 bits/word; emitted in MASK groups
+r11a23,b8,0x24,MASK,word:RGB,3,96,12,32 bits/word; emitted in MASK groups
+r11a23,b8,0x24,MASK,word:RGBA,17,680,85,40 bits/word; emitted in MASK groups
+r11a23,b8,0x24,MASK,word:REF17,6,102,12.750000,17 bits/word; emitted in MASK groups
+r11a23,b8,0x24,TAIL,raw tail pixels,0,0,0,W%8=0 -> none
+r11a23,b10,0x2C,container,QNC2 header,1,56,7,7 B
+r11a23,b10,0x2C,container,CRC32 trailer,1,32,4,4 B
+r11a23,b10,0x2C,container,payload zero padding,1,5,0.625000,ceil(payload_bits/8)*8-payload_bits
+r11a23,b10,0x2C,RUN,2-bit prefix,262,524,65.500000,262 codes
+r11a23,b10,0x2C,RUN,8-bit count-minus-1,262,2096,262,262 codes
+r11a23,b10,0x2C,COPY_UP,3-bit prefix,109,327,40.875000,whole group
+r11a23,b10,0x2C,GW8,1-bit prefix,1,1,0.125000,
+r11a23,b10,0x2C,GW8,4 x 3-bit widths,1,12,1.500000,
+r11a23,b10,0x2C,GW8,pixel-interleaved residuals,1,0,0,8 pixels x sum widths
+r11a23,b10,0x2C,MASK,3-bit prefix,85,255,31.875000,
+r11a23,b10,0x2C,MASK,mask=1 bits (changed pixels),213,213,26.625000,
+r11a23,b10,0x2C,MASK,mask=0 bits (repeat pixels),467,467,58.375000,
+r11a23,b10,0x2C,MASK,word:INDEX,184,1472,184,8 bits/word; emitted in MASK groups
+r11a23,b10,0x2C,MASK,word:INDEX2,1,14,1.750000,14 bits/word; emitted in MASK groups
+r11a23,b10,0x2C,MASK,word:LUMA,2,32,4,16 bits/word; emitted in MASK groups
+r11a23,b10,0x2C,MASK,word:RGB,3,96,12,32 bits/word; emitted in MASK groups
+r11a23,b10,0x2C,MASK,word:RGBA,17,680,85,40 bits/word; emitted in MASK groups
+r11a23,b10,0x2C,MASK,word:REF17,6,102,12.750000,17 bits/word; emitted in MASK groups
+r11a23,b10,0x2C,TAIL,raw tail pixels,0,0,0,W%8=0 -> none
+r11a23,qoi,,container,"QOI header (qoif,width,height,channels,colorspace)",1,112,14,14 B
+r11a23,qoi,,payload,op:INDEX,294,2352,294,8 bits/op
+r11a23,qoi,,payload,op:LUMA,2,32,4,16 bits/op
+r11a23,qoi,,payload,op:RGB,4,128,16,32 bits/op
+r11a23,qoi,,payload,op:RGBA,23,920,115,40 bits/op
+r11a23,qoi,,payload,op:RUN,250,2000,250,8 bits/op
+r11a23,qoi,,container,QOI end marker,1,64,8,8 B

@@ -1,0 +1,28 @@
+{
+ "schema": "qoi-next-round12-newdata-validation-v1",
+ "total": 4,
+ "raw_files": 16,
+ "raw_bad": [],
+ "source_sha_in_union_forbidden": 0,
+ "source_path_in_historical": 0,
+ "source_parent_in_historical": 0,
+ "source_shas_unique": 4,
+ "source_parents_unique": 4,
+ "raw_sha_in_historical_count": {
+  "rgba32": 0,
+  "i420": 0,
+  "alpha": 0,
+  "yuva420p": 0
+ },
+ "cross_item_raw_dups": {
+  "rgba32": 0,
+  "i420": 0,
+  "alpha": 0,
+  "yuva420p": 0
+ },
+ "all_alpha_varying": true,
+ "hidden_rgb_preserved_all": true,
+ "hidden_nonzero_rgb_pixels_total": 379388,
+ "hidden_unique_rgb_total": 6666,
+ "passed": true
+}

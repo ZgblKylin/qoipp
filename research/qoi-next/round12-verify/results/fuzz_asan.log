@@ -1,0 +1,25 @@
+fuzz 200 / 2408 fails 0 t 0.5
+fuzz 400 / 2408 fails 0 t 0.8
+fuzz 600 / 2408 fails 0 t 1.1
+fuzz 800 / 2408 fails 0 t 1.4
+fuzz 1000 / 2408 fails 0 t 1.7
+fuzz 1200 / 2408 fails 0 t 2.1
+fuzz 1400 / 2408 fails 0 t 2.4
+fuzz 1600 / 2408 fails 0 t 2.7
+fuzz 1800 / 2408 fails 0 t 3.1
+fuzz 2000 / 2408 fails 0 t 3.5
+fuzz 2200 / 2408 fails 0 t 4.3
+fuzz 2400 / 2408 fails 0 t 28.1
+rowrun 50 / 117 fails 0 t 28.8
+rowrun 100 / 117 fails 0 t 29.0
+{
+  "fuzz_cases": 2408,
+  "rowrun_boundary_cases": 117,
+  "total_cases": 2525,
+  "failures": 0,
+  "failure_detail": [],
+  "elapsed_s": 29.0,
+  "old_sha256": "88eca7a0ac320258e31383dc08b931f3893864e5f28b4c51c17881b6b00342b8",
+  "new_sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0",
+  "target_exe": "cli798_new_asan"
+}

@@ -1,0 +1,147 @@
+{
+ "schema": "qoi-next-alpha12-stream-accounting-v1",
+ "items": 14,
+ "all_ok": true,
+ "checks": [
+  {
+   "item": "real_icon_ignore",
+   "ok": true,
+   "issues": [],
+   "bytes": 4810,
+   "payload_bits": 38385,
+   "header_bytes": 7,
+   "pad_bits": 7,
+   "decode_raw_equal": 1
+  },
+  {
+   "item": "real_icon_ribbon",
+   "ok": true,
+   "issues": [],
+   "bytes": 16232,
+   "payload_bits": 129749,
+   "header_bytes": 9,
+   "pad_bits": 3,
+   "decode_raw_equal": 1
+  },
+  {
+   "item": "real_icon_family",
+   "ok": true,
+   "issues": [],
+   "bytes": 19762,
+   "payload_bits": 157991,
+   "header_bytes": 9,
+   "pad_bits": 1,
+   "decode_raw_equal": 1
+  },
+  {
+   "item": "syn_icon_antialiased",
+   "ok": true,
+   "issues": [],
+   "bytes": 34409,
+   "payload_bits": 275162,
+   "header_bytes": 9,
+   "pad_bits": 6,
+   "decode_raw_equal": 1
+  },
+  {
+   "item": "r10a31",
+   "ok": true,
+   "issues": [],
+   "bytes": 12096,
+   "payload_bits": 96674,
+   "header_bytes": 7,
+   "pad_bits": 6,
+   "decode_raw_equal": 1
+  },
+  {
+   "item": "r10a33",
+   "ok": true,
+   "issues": [],
+   "bytes": 8802,
+   "payload_bits": 70328,
+   "header_bytes": 7,
+   "pad_bits": 0,
+   "decode_raw_equal": 1
+  },
+  {
+   "item": "r10a37",
+   "ok": true,
+   "issues": [],
+   "bytes": 11238,
+   "payload_bits": 89809,
+   "header_bytes": 7,
+   "pad_bits": 7,
+   "decode_raw_equal": 1
+  },
+  {
+   "item": "r10a41",
+   "ok": true,
+   "issues": [],
+   "bytes": 8895,
+   "payload_bits": 71067,
+   "header_bytes": 7,
+   "pad_bits": 5,
+   "decode_raw_equal": 1
+  },
+  {
+   "item": "r10a42",
+   "ok": true,
+   "issues": [],
+   "bytes": 13411,
+   "payload_bits": 107197,
+   "header_bytes": 7,
+   "pad_bits": 3,
+   "decode_raw_equal": 1
+  },
+  {
+   "item": "r10a44",
+   "ok": true,
+   "issues": [],
+   "bytes": 12467,
+   "payload_bits": 99647,
+   "header_bytes": 7,
+   "pad_bits": 1,
+   "decode_raw_equal": 1
+  },
+  {
+   "item": "r10a52",
+   "ok": true,
+   "issues": [],
+   "bytes": 9627,
+   "payload_bits": 76926,
+   "header_bytes": 7,
+   "pad_bits": 2,
+   "decode_raw_equal": 1
+  },
+  {
+   "item": "r10a54",
+   "ok": true,
+   "issues": [],
+   "bytes": 6612,
+   "payload_bits": 52801,
+   "header_bytes": 7,
+   "pad_bits": 7,
+   "decode_raw_equal": 1
+  },
+  {
+   "item": "r10u07",
+   "ok": true,
+   "issues": [],
+   "bytes": 6285,
+   "payload_bits": 50175,
+   "header_bytes": 9,
+   "pad_bits": 1,
+   "decode_raw_equal": 1
+  },
+  {
+   "item": "r11a12",
+   "ok": true,
+   "issues": [],
+   "bytes": 11496,
+   "payload_bits": 91858,
+   "header_bytes": 9,
+   "pad_bits": 6,
+   "decode_raw_equal": 1
+  }
+ ]
+}

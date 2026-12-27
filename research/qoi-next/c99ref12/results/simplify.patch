@@ -1,0 +1,423 @@
+diff --git a/research/qoi-next/c99ref11/qoi_next.h b/research/qoi-next/c99ref11/qoi_next.h
+index 1379308..8a2e48a 100644
+--- a/research/qoi-next/c99ref11/qoi_next.h
++++ b/research/qoi-next/c99ref11/qoi_next.h
+@@ -1,4 +1,4 @@
+-/* qoi_next.h - QOI Next round-11 formal C99 reference core.
++/* qoi_next.h - experimental simplification of the round-11 C99 reference.
+  * Formal container QNC2: magic "QNC2", 1-byte layoutflags, ULEB128 width and
+  * height (1..65536), LSB-first payload, 4-byte CRC-32/ISO-HDLC tail over
+  * [0,total-4). layoutflags: bits0..1 base layout (0 packed RGB, 1 planar
+@@ -35,7 +35,7 @@ enum {
+     QOI_NEXT_ERR_BITS, QOI_NEXT_ERR_PREFIX, QOI_NEXT_ERR_RUN, QOI_NEXT_ERR_CAPACITY
+ };
+ #define QOI_NEXT_KEEP 0xFFFFFFFFu
+-#define QOI_NEXT_ROW_RUN 1u  /* desc.flags: encode YUVA420P as QNC2 0x0D */
++#define QOI_NEXT_ROW_RUN 1u  /* desc.flags: encode YUVA420P as QNC2 0x15 */
+ typedef struct qoi_next_desc { uint32_t width, height, format, colorspace, flags; } qoi_next_desc;
+ typedef struct qoi_next_header { uint32_t width, height, format, flags; size_t header_size; } qoi_next_header;
+
+@@ -56,7 +56,7 @@ int qoi_next_decode(const uint8_t *stream, size_t size, qoi_next_desc *d, uint32
+ #include <stdlib.h>
+ #include <string.h>
+
+-typedef struct { uint8_t *p; size_t n, cap; uint64_t acc, bits; unsigned have; int err; } QnBW;
++typedef struct { uint8_t *p; size_t n, cap; uint64_t acc; unsigned have; int err; } QnBW;
+ typedef struct { const uint8_t *d; uint64_t bits, pos; int code; } QnBR;
+
+ static uint32_t qn_rd32(const uint8_t *p) {
+@@ -77,14 +77,15 @@ static uint32_t qn_crc32(const uint8_t *p, size_t n) {
+ static int qn_grow(QnBW *w, size_t extra) {
+     if (w->err) return 0;
+     if (w->cap - w->n >= extra) return 1;
+-    {
+-        size_t cap = w->cap ? w->cap : 256;
+-        uint8_t *np;
+-        while (cap - w->n < extra) cap *= 2;
+-        np = (uint8_t *)realloc(w->p, cap);
+-        if (!np) { w->err = 1; return 0; }
+-        w->p = np; w->cap = cap;
+-    }
++    size_t cap = w->cap ? w->cap : 256;
++    while (cap - w->n < extra) {
++        if (cap > SIZE_MAX / 2) { w->err = 1; return 0; }
++        cap *= 2;
++    }
++    uint8_t *np = (uint8_t *)realloc(w->p, cap);
++    if (!np) { w->err = 1; return 0; }
++    w->p = np;
++    w->cap = cap;
+     return 1;
+ }
+ static int qn_raw(QnBW *w, const uint8_t *p, size_t n) {
+@@ -93,13 +94,11 @@ static int qn_raw(QnBW *w, const uint8_t *p, size_t n) {
+     w->n += n;
+     return 1;
+ }
+-static void qn_put(QnBW *w, uint32_t v, int n) {
+-    uint64_t mask;
++/* Nonzero fields are at most 40 bits. Only unary zero runs can be longer. */
++static void qn_put(QnBW *w, uint64_t v, int n) {
+     if (n <= 0 || w->err) return;
+-    mask = n >= 32 ? 0xFFFFFFFFull : ((1ull << n) - 1ull);
+-    w->acc |= (((uint64_t)v) & mask) << w->have;
++    if (v) w->acc |= (v & ((1ull << n) - 1)) << w->have;
+     w->have += (unsigned)n;
+-    w->bits += (uint64_t)n;
+     while (w->have >= 8) {
+         if (!qn_grow(w, 1)) return;
+         w->p[w->n++] = (uint8_t)w->acc;
+@@ -107,23 +106,6 @@ static void qn_put(QnBW *w, uint32_t v, int n) {
+         w->have -= 8;
+     }
+ }
+-static void qn_put_zero(QnBW *w, int n) {
+-    while (n >= 32) { qn_put(w, 0, 32); n -= 32; }
+-    if (n > 0) qn_put(w, 0, n);
+-}
+-static void qn_putv(QnBW *w, uint64_t v, int n) {
+-    while (n > 32) { qn_put(w, (uint32_t)v, 32); v >>= 32; n -= 32; }
+-    qn_put(w, (uint32_t)v, n);
+-}
+-static int qn_finish(QnBW *w) {
+-    if (w->err) return 0;
+-    if (w->have > 0) {
+-        if (!qn_grow(w, 1)) return 0;
+-        w->p[w->n++] = (uint8_t)w->acc;
+-        w->acc = 0; w->have = 0;
+-    }
+-    return 1;
+-}
+ static int qn_get(QnBR *r, int n, uint32_t *out) {
+     uint64_t byte, v = 0, mask;
+     int shift, i;
+@@ -229,7 +211,7 @@ static uint64_t qn_code(QnState *s, int ch, uint32_t v, unsigned *outbits) {
+     return code;
+ }
+ /* Read one QOI pixel codeword (including the v2 17-bit color reference). */
+-static int qn_gpix(QnBR *br, int ch, QnState *s, uint8_t *px) {
++static int qn_gpix(QnBR *br, int ch, QnState *s) {
+     uint32_t b, t, pv = s->prev, v;
+     unsigned pr, pg, pb, pa = 255u, r, g, bl, a;
+     if (!qn_get(br, 8, &b)) return 0;
+@@ -258,22 +240,15 @@ static int qn_gpix(QnBR *br, int ch, QnState *s, uint8_t *px) {
+             break;
+         }
+         default:
+-            if (b == 0xFEu) {
+-                if (!qn_get(br, 8, &t)) return 0;
+-                r = (uint8_t)t;
+-                if (!qn_get(br, 8, &t)) return 0;
+-                g = (uint8_t)t;
+-                if (!qn_get(br, 8, &t)) return 0;
+-                bl = (uint8_t)t;
+-            } else if (ch == 4 && b == 0xFFu) {
+-                if (!qn_get(br, 8, &t)) return 0;
+-                r = (uint8_t)t;
+-                if (!qn_get(br, 8, &t)) return 0;
+-                g = (uint8_t)t;
+-                if (!qn_get(br, 8, &t)) return 0;
+-                bl = (uint8_t)t;
+-                if (!qn_get(br, 8, &t)) return 0;
+-                a = (uint8_t)t;
++            if (b == 0xFEu || (ch == 4 && b == 0xFFu)) {
++                if (!qn_get(br, 24, &t)) return 0;
++                r = t & 255u;
++                g = (t >> 8) & 255u;
++                bl = t >> 16;
++                if (b == 0xFFu) {
++                    if (!qn_get(br, 8, &t)) return 0;
++                    a = t;
++                }
+             } else if (ch == 4 && b >= 0xC0u && b <= 0xDFu) {
+                 uint32_t hi, da;
+                 if (!qn_get(br, 1, &hi)) return 0;
+@@ -294,7 +269,6 @@ static int qn_gpix(QnBR *br, int ch, QnState *s, uint8_t *px) {
+     if (ch == 4 && v != s->prev) s->tab2[(v * 2654435761u) >> 24] = v;
+     s->color[qn_slot(v, ch)] = v;
+     s->prev = v;
+-    px[0] = (uint8_t)r; px[1] = (uint8_t)g; px[2] = (uint8_t)bl; if (ch == 4) px[3] = (uint8_t)a;
+     return 1;
+ }
+
+@@ -347,7 +321,7 @@ static int qn_rgb_put(QnBW *w, const uint8_t *px, uint32_t width, uint32_t heigh
+                     for (int k = 0; k < 8; k++) for (int j = 0; j < nc; j++) if (ww[j]) qn_put(w, z[j][k], ww[j]);
+                 } else {
+                     qn_put(w, 3, 3); qn_put(w, mask, 8);
+-                    for (int k = 0; k < 8; k++) if ((mask >> k) & 1u) qn_putv(w, qc[k], (int)qb[k]);
++                    for (int k = 0; k < 8; k++) if ((mask >> k) & 1u) qn_put(w, qc[k], (int)qb[k]);
+                 }
+             }
+         }
+@@ -362,111 +336,71 @@ static int qn_rgb_put(QnBW *w, const uint8_t *px, uint32_t width, uint32_t heigh
+                 if (v == st.prev) { qn_put(w, 1, 1); continue; }
+                 qn_put(w, 0, 1);
+                 code = qn_code(&st, 4, v, &nb);
+-                qn_putv(w, code, (int)nb);
++                qn_put(w, code, (int)nb);
+             }
+         }
+     }
+     return !w->err;
+ }
++/* Group prefixes 0, 10, 110, 111. Tails share the pixel output path. */
+ static int qn_rgb_get(QnBR *br, uint8_t *out, uint32_t width, uint32_t height, int ch) {
+     QnState st;
+-    size_t row = (size_t)width * (size_t)ch;
+-    int nc = ch == 4 ? 4 : 3, hist = row <= 49152u;
++    size_t row = (size_t)width * ch;
+     qn_init(&st, ch);
+     for (uint32_t y = 0; y < height; y++) {
+-        uint8_t *ro = out + (size_t)y * row;
+-        unsigned lv[4] = {0, 0, 0, 0};
+-        uint32_t x = 0;
+-        while (x + 8u <= width) {
+-            uint32_t b0;
+-            if (!qn_get(br, 1, &b0)) return 0;
+-            if (b0 == 0u) {
+-                uint32_t cw[4], zz;
+-                int ww[4];
+-                unsigned z[4][8];
+-                for (int j = 0; j < nc; j++) {
+-                    if (!qn_get(br, 3, &cw[j])) return 0;
+-                    ww[j] = cw[j] ? (int)cw[j] + 1 : 0;
+-                }
+-                for (int k = 0; k < 8; k++) for (int j = 0; j < nc; j++) {
+-                    zz = 0;
+-                    if (ww[j] && !qn_get(br, ww[j], &zz)) return 0;
+-                    z[j][k] = (uint8_t)zz;
+-                }
+-                for (int k = 0; k < 8; k++) {
+-                    uint8_t *p = ro + (size_t)(x + (uint32_t)k) * (size_t)ch;
+-                    unsigned tv[4];
+-                    for (int j = 0; j < nc; j++) tv[j] = (lv[j] + (unsigned)qn_unzz(z[j][k])) & 255u;
+-                    p[0] = (uint8_t)(tv[0] + tv[1]); p[1] = (uint8_t)tv[1]; p[2] = (uint8_t)(tv[2] + tv[1]);
+-                    if (ch == 4) p[3] = (uint8_t)tv[3];
+-                    for (int j = 0; j < nc; j++) lv[j] = tv[j];
+-                    qn_note(&st, ch, qn_pack(ch, p[0], p[1], p[2], ch == 4 ? p[3] : 255u));
++        uint8_t *p = out + (size_t)y * row;
++        for (uint32_t left = width; left;) {
++            enum { GW, RUN, MASK, COPY, TAIL };
++            int mode = left < 8 ? TAIL : GW;
++            uint32_t n = mode == TAIL ? 1u : 8u, bits, mask = 0;
++            int widths[4] = {0};
++            while (mode < COPY) {
++                if (!qn_get(br, 1, &bits)) return 0;
++                if (!bits) break;
++                mode++;
++            }
++            if (mode == GW) {
++                for (int j = 0; j < ch; j++) {
++                    if (!qn_get(br, 3, &bits)) return 0;
++                    widths[j] = qn_wtab[bits];
+                 }
+-                x += 8u;
++            } else if (mode == RUN) {
++                if (!qn_get(br, 8, &bits)) return 0;
++                n = 8 * (bits + 1);
++                if (n > left) { br->code = QOI_NEXT_ERR_RUN; return 0; }
++            } else if (mode == MASK) {
++                if (!qn_get(br, 8, &mask)) return 0;
++            } else if (mode == COPY) {
++                if (!y || row > 49152u) { br->code = QOI_NEXT_ERR_PREFIX; return 0; }
++                memcpy(p, p - row, 8u * ch);
++            } else if (ch == 4) {
++                if (!qn_get(br, 1, &bits)) return 0;
++                mask = !bits;
+             } else {
+-                uint32_t b1;
+-                if (!qn_get(br, 1, &b1)) return 0;
+-                if (b1 == 0u) {
+-                    uint32_t cm1, cnt;
+-                    if (!qn_get(br, 8, &cm1)) return 0;
+-                    cnt = cm1 + 1u;
+-                    if (cnt > width / 8u - x / 8u) { br->code = QOI_NEXT_ERR_RUN; return 0; }
+-                    for (uint32_t i = 0; i < cnt; i++) {
+-                        for (uint32_t k = 0; k < 8u; k++) {
+-                            uint8_t *p = ro + (size_t)(x + k) * (size_t)ch;
+-                            for (int j = 0; j < ch; j++) p[j] = (uint8_t)(st.prev >> (8 * (ch - 1 - j)));
+-                        }
+-                        x += 8u;
+-                    }
+-                } else {
+-                    uint32_t b2;
+-                    if (!qn_get(br, 1, &b2)) return 0;
+-                    if (b2 == 0u) {
+-                        uint32_t mask;
+-                        if (!qn_get(br, 8, &mask)) return 0;
+-                        for (int k = 0; k < 8; k++) {
+-                            uint8_t p[4];
+-                            for (int j = 0; j < ch; j++) p[j] = (uint8_t)(st.prev >> (8 * (ch - 1 - j)));
+-                            if ((mask >> k) & 1u) { if (!qn_gpix(br, ch, &st, p)) return 0; }
+-                            memcpy(ro + (size_t)(x + (uint32_t)k) * (size_t)ch, p, (size_t)ch);
+-                        }
+-                        x += 8u;
+-                    } else {
+-                        if (y == 0 || !hist) { br->code = QOI_NEXT_ERR_PREFIX; return 0; }
+-                        memcpy(ro + (size_t)x * (size_t)ch,
+-                               out + (size_t)(y - 1) * row + (size_t)x * (size_t)ch, (size_t)8 * (size_t)ch);
+-                        for (int k = 0; k < 8; k++) {
+-                            const uint8_t *p = ro + (size_t)(x + (uint32_t)k) * (size_t)ch;
+-                            qn_note(&st, ch, qn_pack(ch, p[0], p[1], p[2], ch == 4 ? p[3] : 255u));
+-                        }
+-                        x += 8u;
++                if (!qn_get(br, 24, &bits)) return 0;
++                for (int j = 0; j < ch; j++) p[j] = (uint8_t)(bits >> (8 * j));
++            }
++            for (uint32_t k = 0; k < n; k++, p += ch) {
++                if (mode == GW) {
++                    /* A linear change of coordinates commutes with modular addition. */
++                    int d[4] = {0};
++                    for (int j = 0; j < ch; j++) {
++                        if (!qn_get(br, widths[j], &bits)) return 0;
++                        d[j] = qn_unzz(bits);
+                     }
++                    d[0] += d[1];
++                    d[2] += d[1];
++                    for (int j = 0; j < ch; j++)
++                        p[j] = (uint8_t)(d[j] + (left == width && !k ? 0 : p[j - ch]));
++                } else if (mode == RUN || mode == MASK || (mode == TAIL && ch == 4)) {
++                    if ((mask & 1u) && !qn_gpix(br, ch, &st)) return 0;
++                    mask >>= 1;
++                    for (int j = 0; j < ch; j++) p[j] = (uint8_t)(st.prev >> (8 * (ch - j - 1)));
++                    continue;
+                 }
++                qn_note(&st, ch, qn_pack(ch, p[0], p[1], p[2], ch == 4 ? p[3] : 255u));
+             }
+-            {
+-                const uint8_t *last = ro + (size_t)(x - 1u) * (size_t)ch;
+-                lv[0] = (unsigned)((last[0] - last[1]) & 255); lv[1] = last[1];
+-                lv[2] = (unsigned)((last[2] - last[1]) & 255); lv[3] = ch == 4 ? last[3] : 0;
+-            }
+-        }
+-        if (ch == 4) {
+-            for (; x < width; x++) {
+-                uint32_t same;
+-                uint8_t pix[4];
+-                if (!qn_get(br, 1, &same)) return 0;
+-                pix[0] = (uint8_t)(st.prev >> 24); pix[1] = (uint8_t)(st.prev >> 16);
+-                pix[2] = (uint8_t)(st.prev >> 8); pix[3] = (uint8_t)st.prev;
+-                if (same == 0u && !qn_gpix(br, 4, &st, pix)) return 0;
+-                memcpy(ro + (size_t)x * 4u, pix, 4u);
+-            }
+-        } else {
+-            for (; x < width; x++) {
+-                uint8_t pix[3];
+-                uint32_t t;
+-                for (int j = 0; j < 3; j++) { if (!qn_get(br, 8, &t)) return 0; pix[j] = (uint8_t)t; }
+-                memcpy(ro + (size_t)x * 3u, pix, 3u);
+-                qn_note(&st, 3, qn_pack(3, pix[0], pix[1], pix[2], 255u));
+-            }
++            left -= n;
+         }
+     }
+     return 1;
+@@ -506,14 +440,14 @@ static void qn_gh_put(QnBW *w, const uint8_t *u, int n, QnPlan p) {
+         int k = tag - 8;
+         for (int i = 0; i < n; i++) {
+             unsigned v = u[i];
+-            qn_put_zero(w, (int)(v >> k)); qn_put(w, 1, 1);
++            qn_put(w, 0, (int)(v >> k)); qn_put(w, 1, 1);
+             if (k) qn_put(w, v & ((1u << k) - 1u), k);
+         }
+     } else {
+         for (int i = 0; i < n; i++) {
+             unsigned v = u[i];
+-            if (v < 4) { qn_put_zero(w, (int)v); qn_put(w, 1, 1); }
+-            else { qn_put_zero(w, 4); qn_put(w, v, 8); }
++            if (v < 4) { qn_put(w, 0, (int)v); qn_put(w, 1, 1); }
++            else { qn_put(w, 0, 4); qn_put(w, v, 8); }
+         }
+     }
+ }
+@@ -559,7 +493,7 @@ static int qn_gamma_k(uint32_t n) {
+ /* gamma(n): k=floor(log2 n) zero bits then n in k+1 bits MSB-first. */
+ static void qn_gamma_put(QnBW *w, uint32_t n) {
+     int k = qn_gamma_k(n);
+-    qn_put_zero(w, k);
++    qn_put(w, 0, k);
+     for (int i = k; i >= 0; i--) qn_put(w, (n >> i) & 1u, 1);
+ }
+ static int qn_gamma_get(QnBR *br, uint32_t *out) {
+@@ -577,26 +511,22 @@ static int qn_gamma_get(QnBR *br, uint32_t *out) {
+     *out = (1u << k) | r;
+     return 1;
+ }
+-static unsigned qn_gap_len(const uint8_t *u, int n) {
++/* w == NULL measures the exact same sequence used for emission. */
++static unsigned qn_gap(QnBW *w, const uint8_t *u, int n) {
+     unsigned bits = 0;
+-    int i = 0;
+-    while (i < n) {
+-        uint32_t g = 0;
+-        while (i < n && u[i] == 0) { g++; i++; }
+-        bits += (unsigned)(2 * qn_gamma_k(g + 1u) + 1);
+-        if (i < n) { bits += 8u; i++; }
++    for (int i = 0; i < n;) {
++        int start = i;
++        while (i < n && !u[i]) i++;
++        uint32_t g = (uint32_t)(i - start) + 1u;
++        if (w) qn_gamma_put(w, g);
++        bits += 2u * qn_gamma_k(g) + 1u;
++        if (i == n) break;
++        if (w) qn_put(w, u[i], 8);
++        bits += 8;
++        i++;
+     }
+     return bits;
+ }
+-static void qn_gap_put(QnBW *w, const uint8_t *u, int n) {
+-    int i = 0;
+-    while (i < n) {
+-        uint32_t g = 0;
+-        while (i < n && u[i] == 0) { g++; i++; }
+-        qn_gamma_put(w, g + 1u);
+-        if (i < n) qn_put(w, u[i++], 8);
+-    }
+-}
+ static int qn_gap_get(QnBR *br, int n, uint8_t *cur, const uint8_t *up, uint32_t x, int pred_up) {
+     int i = 0;
+     unsigned pv = pred_up ? 0u : (x ? cur[x - 1u] : 0u);
+@@ -632,18 +562,18 @@ static void qn_zero_run(QnBW *w, uint32_t *pending) {
+ static void qn_block(QnBW *w, const uint8_t *cur, const uint8_t *up, uint32_t x, int n, const uint8_t *ul, int gap8) {
+     QnPlan lp = qn_plan(ul, n), pu;
+     uint8_t uu[16];
+-    unsigned gl = qn_gap_len(ul, n), gu = 0, pred_up = 0;
++    unsigned gl = gap8 ? qn_gap(NULL, ul, n) : 0, gu = 0, pred_up = 0;
+     int useup = 0;
+     if (up) {
+         for (int i = 0; i < n; i++) uu[i] = (uint8_t)qn_zz((unsigned)((int)cur[x + (uint32_t)i] - (int)up[x + (uint32_t)i]));
+         pu = qn_plan(uu, n);
+         useup = pu.bits + 5 < lp.bits;
+-        gu = qn_gap_len(uu, n);
++        gu = gap8 ? qn_gap(NULL, uu, n) : 0;
+         pred_up = gu < gl;
+     }
+     if (gap8 && 10u + (pred_up ? gu : gl) < (unsigned)(useup ? pu.bits + 5 : lp.bits)) {
+         qn_put(w, 15, 4); qn_put(w, 1, 1); qn_put(w, 15, 4); qn_put(w, pred_up, 1);
+-        qn_gap_put(w, pred_up ? uu : ul, n);
++        qn_gap(w, pred_up ? uu : ul, n);
+         return;
+     }
+     if (useup) {
+@@ -795,9 +725,7 @@ static int qn_fmt_flags(uint32_t fmt) {
+     return fmt < 4u ? (int)lf[fmt] : -1;
+ }
+ static uint32_t qn_flags_fmt(unsigned lf) {
+-    static const uint8_t keys[4] = {0x00, 0x24, 0x01, 0x15};
+-    static const uint8_t vals[4] = {QOI_NEXT_RGB, QOI_NEXT_RGBA, QOI_NEXT_I420, QOI_NEXT_YUVA420P};
+-    for (int i = 0; i < 4; i++) if (keys[i] == lf) return vals[i];
++    for (uint32_t i = 0; i < 4; i++) if (qn_fmt_flags(i) == (int)lf) return i;
+     return QOI_NEXT_KEEP;
+ }
+ static int qn_raw_size(uint32_t fmt, uint32_t w, uint32_t h, uint64_t *out) {
+@@ -877,7 +805,8 @@ int qoi_next_encode(const void *pixels, const qoi_next_desc *d, uint8_t **out_st
+         ok = qn_rgb_put(&w, (const uint8_t *)pixels, d->width, d->height, d->format == QOI_NEXT_RGBA ? 4 : 3);
+     else
+         ok = qn_yuv_put(&w, (const uint8_t *)pixels, d->width, d->height, d->format == QOI_NEXT_YUVA420P ? 4 : 3, d->flags == QOI_NEXT_ROW_RUN);
+-    if (!ok || !qn_finish(&w)) goto bad;
++    if (w.have) qn_put(&w, 0, 8 - (int)w.have);
++    if (!ok || w.err) goto bad;
+     qn_wr32(tail, qn_crc32(w.p, w.n));
+     if (!qn_raw(&w, tail, 4)) goto bad;
+     *out_stream = w.p; *out_size = w.n;

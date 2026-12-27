@@ -1,0 +1,780 @@
+{
+  "task": "task-65 / alpha-rgba12",
+  "timeline_tree": "tree-12baf26830d48f66",
+  "generated_utc": "2026-12-27T15:10:50.305177+00:00",
+  "scope": "P0 read-only cost analysis of two RGBA11 negative items; no codec/syntax change, no performance claim, no extrapolation to the 25-item set",
+  "items": {
+    "r11a10": {
+      "width": 80,
+      "height": 80,
+      "pixels": 6400,
+      "bucket": "c256",
+      "source_type": "open_source_app_graphics",
+      "raw_sha256": "7eac8cb4143d9bc621319101c93a2c74248d4f8f4ff5cb62f6b203acbd20e41a",
+      "same_repeat_pixels": 5779,
+      "changed_pixels": 621,
+      "qoi": {
+        "bytes": 1588,
+        "sha256": "6b9274ad68706152bb3cc003e2e27d23f1fdd801e085ff15a9c6d2743423b380",
+        "total_bits": 12704,
+        "payload_bits": 12528,
+        "word_bits": 11096,
+        "run_bits": 1432,
+        "run_codes": 179,
+        "op_counts": {
+          "RGBA": 122,
+          "RUN": 179,
+          "INDEX": 368,
+          "DIFF": 7,
+          "LUMA": 47,
+          "RGB": 77
+        },
+        "op_bits": {
+          "RGBA": 4880,
+          "RUN": 1432,
+          "INDEX": 2944,
+          "DIFF": 56,
+          "LUMA": 752,
+          "RGB": 2464
+        }
+      },
+      "profiles": {
+        "base": {
+          "bytes": 1717,
+          "delta_bytes_vs_qoi": 129,
+          "payload_bits": 13644,
+          "pad_bits": 4,
+          "mode_counts": {
+            "RUN": 612,
+            "GW8": 9,
+            "MASK": 178,
+            "COPY_UP": 1
+          },
+          "run_codes": 175,
+          "emitted_counts": {
+            "INDEX": 363,
+            "INDEX2": 0,
+            "DIFF": 7,
+            "LUMA": 40,
+            "RGB": 77,
+            "RGBA": 62,
+            "REF17": 40
+          }
+        },
+        "b6": {
+          "bytes": 1695,
+          "delta_bytes_vs_qoi": 107,
+          "payload_bits": 13470,
+          "pad_bits": 2,
+          "mode_counts": {
+            "RUN": 612,
+            "GW8": 9,
+            "MASK": 178,
+            "COPY_UP": 1
+          },
+          "run_codes": 175,
+          "emitted_counts": {
+            "INDEX": 363,
+            "INDEX2": 13,
+            "DIFF": 7,
+            "LUMA": 39,
+            "RGB": 76,
+            "RGBA": 59,
+            "REF17": 32
+          }
+        },
+        "b8": {
+          "bytes": 1672,
+          "delta_bytes_vs_qoi": 84,
+          "payload_bits": 13281,
+          "pad_bits": 7,
+          "mode_counts": {
+            "RUN": 612,
+            "GW8": 9,
+            "MASK": 178,
+            "COPY_UP": 1
+          },
+          "run_codes": 175,
+          "emitted_counts": {
+            "INDEX": 363,
+            "INDEX2": 27,
+            "DIFF": 7,
+            "LUMA": 39,
+            "RGB": 74,
+            "RGBA": 54,
+            "REF17": 25
+          }
+        },
+        "b10": {
+          "bytes": 1667,
+          "delta_bytes_vs_qoi": 79,
+          "payload_bits": 13243,
+          "pad_bits": 5,
+          "mode_counts": {
+            "RUN": 612,
+            "GW8": 9,
+            "MASK": 178,
+            "COPY_UP": 1
+          },
+          "run_codes": 175,
+          "emitted_counts": {
+            "INDEX": 363,
+            "INDEX2": 35,
+            "DIFF": 7,
+            "LUMA": 38,
+            "RGB": 74,
+            "RGBA": 51,
+            "REF17": 21
+          }
+        }
+      },
+      "b8": {
+        "total_bytes": 1672,
+        "total_bits": 13376,
+        "header_bytes": 7,
+        "payload_bits": 13281,
+        "payload_bytes": 1661,
+        "pad_bits": 7,
+        "net_gap_bits": 672,
+        "net_gap_bytes": 84,
+        "payload_gap_bits": 753,
+        "word_savings_bits": 1508,
+        "grouping_bits": 2261,
+        "grouping_components": {
+          "RUN": 720.8829769299729,
+          "MASK_changed_side": 1123,
+          "MASK_repeat_extra": 453.2454610732478,
+          "GW8": -27.128438003220612,
+          "COPY_UP": -9
+        },
+        "savings_by_path": {
+          "REF17_retained": {
+            "count": 32,
+            "saving_bits": 736
+          },
+          "INDEX2_from_REF17": {
+            "count": 15,
+            "saving_bits": 420
+          },
+          "INDEX2_from_RGB": {
+            "count": 3,
+            "saving_bits": 60
+          },
+          "INDEX2_from_RGBA": {
+            "count": 10,
+            "saving_bits": 280
+          },
+          "INDEX2_from_LUMA": {
+            "count": 3,
+            "saving_bits": 12
+          }
+        },
+        "emitted_savings_bits": 1283,
+        "internal_savings_bits": 225,
+        "fixed_pad_delta_bits": -81,
+        "multiplier_vs_net_gap_pct": {
+          "MASK_changed_side": 167.11309523809524,
+          "RUN": 107.27425251934119,
+          "MASK_repeat_extra": 67.44724123113807,
+          "word_savings": -224.4047619047619,
+          "GW8": -4.036969940955448,
+          "COPY_UP": -1.3392857142857142,
+          "fixed_pad": -12.053571428571429
+        },
+        "run_stats": {
+          "total_repeat_pixels": 5779,
+          "maximal_repeat_runs": 150,
+          "qoi_run_codes": 179,
+          "qoi_run_bits": 1432,
+          "candidate_run_groups": 612,
+          "candidate_run_codes": 175,
+          "candidate_run_bits": 1750,
+          "candidate_run_pixels": 4896,
+          "lost_repeats": 883,
+          "lost_roles": {
+            "mask0": 835,
+            "gw8": 41,
+            "copyup": 7
+          },
+          "all": {
+            "runs": 150,
+            "pixels": 5779,
+            "qoi_codes": 179,
+            "qoi_bits": 1432,
+            "candidate_groups": 612,
+            "candidate_pixels": 4896,
+            "candidate_codes": 175,
+            "candidate_bits": 1750,
+            "lost": 883,
+            "extra_row_split_codes": 46
+          },
+          "covered": {
+            "runs": 129,
+            "pixels": 5676,
+            "qoi_codes": 158,
+            "qoi_bits": 1264,
+            "candidate_groups": 612,
+            "candidate_pixels": 4896,
+            "candidate_codes": 175,
+            "candidate_bits": 1750,
+            "lost": 780,
+            "extra_row_split_codes": 46
+          },
+          "uncovered": {
+            "runs": 21,
+            "pixels": 103,
+            "qoi_codes": 21,
+            "qoi_bits": 168,
+            "candidate_groups": 0,
+            "candidate_pixels": 0,
+            "candidate_codes": 0,
+            "candidate_bits": 0,
+            "lost": 103,
+            "extra_row_split_codes": 0
+          },
+          "lost_zero": {
+            "runs": 0,
+            "pixels": 0,
+            "qoi_codes": 0,
+            "qoi_bits": 0,
+            "candidate_groups": 0,
+            "candidate_pixels": 0,
+            "candidate_codes": 0,
+            "candidate_bits": 0,
+            "lost": 0,
+            "extra_row_split_codes": 0
+          },
+          "lost_positive": {
+            "runs": 150,
+            "pixels": 5779,
+            "qoi_codes": 179,
+            "qoi_bits": 1432,
+            "candidate_groups": 612,
+            "candidate_pixels": 4896,
+            "candidate_codes": 175,
+            "candidate_bits": 1750,
+            "lost": 883,
+            "extra_row_split_codes": 46
+          },
+          "single_row": {
+            "runs": 90,
+            "pixels": 4005,
+            "qoi_codes": 118,
+            "qoi_bits": 944,
+            "candidate_groups": 418,
+            "candidate_pixels": 3344,
+            "candidate_codes": 81,
+            "candidate_bits": 810,
+            "lost": 661,
+            "extra_row_split_codes": 0
+          },
+          "multi_row": {
+            "runs": 60,
+            "pixels": 1774,
+            "qoi_codes": 61,
+            "qoi_bits": 488,
+            "candidate_groups": 194,
+            "candidate_pixels": 1552,
+            "candidate_codes": 94,
+            "candidate_bits": 940,
+            "lost": 222,
+            "extra_row_split_codes": 46
+          },
+          "length_lt8": {
+            "runs": 15,
+            "pixels": 41,
+            "qoi_codes": 15,
+            "qoi_bits": 120,
+            "candidate_groups": 0,
+            "candidate_pixels": 0,
+            "candidate_codes": 0,
+            "candidate_bits": 0,
+            "lost": 41,
+            "extra_row_split_codes": 0
+          },
+          "length_ge8": {
+            "runs": 135,
+            "pixels": 5738,
+            "qoi_codes": 164,
+            "qoi_bits": 1312,
+            "candidate_groups": 612,
+            "candidate_pixels": 4896,
+            "candidate_codes": 175,
+            "candidate_bits": 1750,
+            "lost": 842,
+            "extra_row_split_codes": 46
+          },
+          "row_split_extra_codes": 46,
+          "row_split_extra_bits": 460,
+          "coverage_equals_global_linear_groups": true,
+          "coverage_zero_from_row_boundary": true,
+          "max_candidate_groups_per_code": 10,
+          "candidate_cheaper_runs": 49,
+          "candidate_equal_runs": 0,
+          "candidate_more_expensive_runs": 101,
+          "run_only_cand_minus_qoi_bits_total": 318
+        },
+        "t2": {
+          "b8": {
+            "hits_total": 388,
+            "hits_seen_before": 388,
+            "hits_old8": 357,
+            "hits_eligible": 31,
+            "INDEX2_emitted": 27,
+            "INDEX2_internal_eligible": 4,
+            "occupied_buckets": 156,
+            "multi_color_buckets": 44,
+            "colors_in_multi_color_buckets": 98,
+            "max_colors_per_bucket": 5
+          },
+          "by_profile": {
+            "base": {
+              "hits_total": 0,
+              "hits_seen_before": 0,
+              "hits_old8": 0,
+              "hits_eligible": 0,
+              "INDEX2_emitted": 0,
+              "INDEX2_internal_eligible": 0
+            },
+            "b6": {
+              "hits_total": 339,
+              "hits_seen_before": 339,
+              "hits_old8": 324,
+              "hits_eligible": 15,
+              "INDEX2_emitted": 13,
+              "INDEX2_internal_eligible": 2
+            },
+            "b8": {
+              "hits_total": 388,
+              "hits_seen_before": 388,
+              "hits_old8": 357,
+              "hits_eligible": 31,
+              "INDEX2_emitted": 27,
+              "INDEX2_internal_eligible": 4
+            },
+            "b10": {
+              "hits_total": 402,
+              "hits_seen_before": 402,
+              "hits_old8": 363,
+              "hits_eligible": 39,
+              "INDEX2_emitted": 35,
+              "INDEX2_internal_eligible": 4
+            }
+          }
+        },
+        "top_blocks": {
+          "max_positive_delta_vs_qoi_amortized_bits": 10.777778,
+          "max_positive_block": 567,
+          "max_positive_block_y": 56,
+          "max_positive_block_x0": 56,
+          "max_positive_block_mode": "MASK",
+          "top10_positive_sum_delta_bits": 106.104603,
+          "top10_positive_share_of_net_gap_pct": 15.789375446428572
+        },
+        "lost_repeat_billing": {
+          "mask0_pixels": 835,
+          "mask0_bits": 835,
+          "gw8_pixels": 41,
+          "gw8_residual_bits": 303,
+          "copyup_pixels": 7,
+          "copyup_groups": 1
+        },
+        "modes": {
+          "counts": {
+            "RUN": 612,
+            "GW8": 9,
+            "MASK": 178,
+            "COPY_UP": 1
+          },
+          "bits": {
+            "RUN": 1750,
+            "GW8": 709,
+            "MASK": 10819,
+            "COPY_UP": 3,
+            "TAIL": 0
+          }
+        }
+      },
+      "mode_consistent_all_profiles": true
+    },
+    "r11a23": {
+      "width": 96,
+      "height": 96,
+      "pixels": 9216,
+      "bucket": "lt64",
+      "source_type": "software_ui_graphics",
+      "raw_sha256": "0463639ed04ea1fe09c946f12eee8122e471cacb2bd5c5c29b08116f4ca3b2ab",
+      "same_repeat_pixels": 8893,
+      "changed_pixels": 323,
+      "qoi": {
+        "bytes": 701,
+        "sha256": "509f8a09d7f1321802cf796cf32ac541c830ed063ca2438581aa1287ff4bb3e2",
+        "total_bits": 5608,
+        "payload_bits": 5432,
+        "word_bits": 3432,
+        "run_bits": 2000,
+        "run_codes": 250,
+        "op_counts": {
+          "INDEX": 294,
+          "RUN": 250,
+          "RGBA": 23,
+          "LUMA": 2,
+          "RGB": 4
+        },
+        "op_bits": {
+          "INDEX": 2352,
+          "RUN": 2000,
+          "RGBA": 920,
+          "LUMA": 32,
+          "RGB": 128
+        }
+      },
+      "profiles": {
+        "base": {
+          "bytes": 800,
+          "delta_bytes_vs_qoi": 99,
+          "payload_bits": 6309,
+          "pad_bits": 3,
+          "mode_counts": {
+            "RUN": 957,
+            "GW8": 1,
+            "MASK": 85,
+            "COPY_UP": 109
+          },
+          "run_codes": 262,
+          "emitted_counts": {
+            "INDEX": 184,
+            "INDEX2": 0,
+            "DIFF": 0,
+            "LUMA": 2,
+            "RGB": 4,
+            "RGBA": 17,
+            "REF17": 6
+          }
+        },
+        "b6": {
+          "bytes": 797,
+          "delta_bytes_vs_qoi": 96,
+          "payload_bits": 6287,
+          "pad_bits": 1,
+          "mode_counts": {
+            "RUN": 957,
+            "GW8": 1,
+            "MASK": 85,
+            "COPY_UP": 109
+          },
+          "run_codes": 262,
+          "emitted_counts": {
+            "INDEX": 184,
+            "INDEX2": 1,
+            "DIFF": 0,
+            "LUMA": 2,
+            "RGB": 3,
+            "RGBA": 17,
+            "REF17": 6
+          }
+        },
+        "b8": {
+          "bytes": 798,
+          "delta_bytes_vs_qoi": 97,
+          "payload_bits": 6289,
+          "pad_bits": 7,
+          "mode_counts": {
+            "RUN": 957,
+            "GW8": 1,
+            "MASK": 85,
+            "COPY_UP": 109
+          },
+          "run_codes": 262,
+          "emitted_counts": {
+            "INDEX": 184,
+            "INDEX2": 1,
+            "DIFF": 0,
+            "LUMA": 2,
+            "RGB": 3,
+            "RGBA": 17,
+            "REF17": 6
+          }
+        },
+        "b10": {
+          "bytes": 798,
+          "delta_bytes_vs_qoi": 97,
+          "payload_bits": 6291,
+          "pad_bits": 5,
+          "mode_counts": {
+            "RUN": 957,
+            "GW8": 1,
+            "MASK": 85,
+            "COPY_UP": 109
+          },
+          "run_codes": 262,
+          "emitted_counts": {
+            "INDEX": 184,
+            "INDEX2": 1,
+            "DIFF": 0,
+            "LUMA": 2,
+            "RGB": 3,
+            "RGBA": 17,
+            "REF17": 6
+          }
+        }
+      },
+      "b8": {
+        "total_bytes": 798,
+        "total_bits": 6384,
+        "header_bytes": 7,
+        "payload_bits": 6289,
+        "payload_bytes": 787,
+        "pad_bits": 7,
+        "net_gap_bits": 776,
+        "net_gap_bytes": 97,
+        "payload_gap_bits": 857,
+        "word_savings_bits": 158,
+        "grouping_bits": 1015,
+        "grouping_components": {
+          "RUN": 1054.9691781956246,
+          "MASK_changed_side": 468,
+          "MASK_repeat_extra": 283.56866064619993,
+          "GW8": 4.096774193548387,
+          "COPY_UP": -795.6346130353729
+        },
+        "savings_by_path": {
+          "REF17_retained": {
+            "count": 6,
+            "saving_bits": 138
+          },
+          "INDEX2_from_RGB": {
+            "count": 1,
+            "saving_bits": 20
+          }
+        },
+        "emitted_savings_bits": 158,
+        "internal_savings_bits": 0,
+        "fixed_pad_delta_bits": -81,
+        "multiplier_vs_net_gap_pct": {
+          "MASK_changed_side": 60.30927835051546,
+          "RUN": 135.94963636541553,
+          "MASK_repeat_extra": 36.54235317605669,
+          "word_savings": -20.36082474226804,
+          "GW8": 0.5279348187562355,
+          "COPY_UP": -102.53023363857899,
+          "fixed_pad": -10.438144329896907
+        },
+        "run_stats": {
+          "total_repeat_pixels": 8893,
+          "maximal_repeat_runs": 177,
+          "qoi_run_codes": 250,
+          "qoi_run_bits": 2000,
+          "candidate_run_groups": 957,
+          "candidate_run_codes": 262,
+          "candidate_run_bits": 2620,
+          "candidate_run_pixels": 7656,
+          "lost_repeats": 1237,
+          "lost_roles": {
+            "mask0": 467,
+            "gw8": 7,
+            "copyup": 763
+          },
+          "all": {
+            "runs": 177,
+            "pixels": 8893,
+            "qoi_codes": 250,
+            "qoi_bits": 2000,
+            "candidate_groups": 957,
+            "candidate_pixels": 7656,
+            "candidate_codes": 262,
+            "candidate_bits": 2620,
+            "lost": 1237,
+            "extra_row_split_codes": 95
+          },
+          "covered": {
+            "runs": 167,
+            "pixels": 8817,
+            "qoi_codes": 240,
+            "qoi_bits": 1920,
+            "candidate_groups": 957,
+            "candidate_pixels": 7656,
+            "candidate_codes": 262,
+            "candidate_bits": 2620,
+            "lost": 1161,
+            "extra_row_split_codes": 95
+          },
+          "uncovered": {
+            "runs": 10,
+            "pixels": 76,
+            "qoi_codes": 10,
+            "qoi_bits": 80,
+            "candidate_groups": 0,
+            "candidate_pixels": 0,
+            "candidate_codes": 0,
+            "candidate_bits": 0,
+            "lost": 76,
+            "extra_row_split_codes": 0
+          },
+          "lost_zero": {
+            "runs": 5,
+            "pixels": 248,
+            "qoi_codes": 7,
+            "qoi_bits": 56,
+            "candidate_groups": 31,
+            "candidate_pixels": 248,
+            "candidate_codes": 9,
+            "candidate_bits": 90,
+            "lost": 0,
+            "extra_row_split_codes": 4
+          },
+          "lost_positive": {
+            "runs": 172,
+            "pixels": 8645,
+            "qoi_codes": 243,
+            "qoi_bits": 1944,
+            "candidate_groups": 926,
+            "candidate_pixels": 7408,
+            "candidate_codes": 253,
+            "candidate_bits": 2530,
+            "lost": 1237,
+            "extra_row_split_codes": 91
+          },
+          "single_row": {
+            "runs": 112,
+            "pixels": 3100,
+            "qoi_codes": 124,
+            "qoi_bits": 992,
+            "candidate_groups": 285,
+            "candidate_pixels": 2280,
+            "candidate_codes": 102,
+            "candidate_bits": 1020,
+            "lost": 820,
+            "extra_row_split_codes": 0
+          },
+          "multi_row": {
+            "runs": 65,
+            "pixels": 5793,
+            "qoi_codes": 126,
+            "qoi_bits": 1008,
+            "candidate_groups": 672,
+            "candidate_pixels": 5376,
+            "candidate_codes": 160,
+            "candidate_bits": 1600,
+            "lost": 417,
+            "extra_row_split_codes": 95
+          },
+          "length_lt8": {
+            "runs": 5,
+            "pixels": 19,
+            "qoi_codes": 5,
+            "qoi_bits": 40,
+            "candidate_groups": 0,
+            "candidate_pixels": 0,
+            "candidate_codes": 0,
+            "candidate_bits": 0,
+            "lost": 19,
+            "extra_row_split_codes": 0
+          },
+          "length_ge8": {
+            "runs": 172,
+            "pixels": 8874,
+            "qoi_codes": 245,
+            "qoi_bits": 1960,
+            "candidate_groups": 957,
+            "candidate_pixels": 7656,
+            "candidate_codes": 262,
+            "candidate_bits": 2620,
+            "lost": 1218,
+            "extra_row_split_codes": 95
+          },
+          "row_split_extra_codes": 95,
+          "row_split_extra_bits": 950,
+          "coverage_equals_global_linear_groups": true,
+          "coverage_zero_from_row_boundary": true,
+          "max_candidate_groups_per_code": 12,
+          "candidate_cheaper_runs": 24,
+          "candidate_equal_runs": 0,
+          "candidate_more_expensive_runs": 153,
+          "run_only_cand_minus_qoi_bits_total": 620
+        },
+        "t2": {
+          "b8": {
+            "hits_total": 295,
+            "hits_seen_before": 294,
+            "hits_old8": 294,
+            "hits_eligible": 1,
+            "INDEX2_emitted": 1,
+            "INDEX2_internal_eligible": 0,
+            "occupied_buckets": 28,
+            "multi_color_buckets": 1,
+            "colors_in_multi_color_buckets": 2,
+            "max_colors_per_bucket": 2
+          },
+          "by_profile": {
+            "base": {
+              "hits_total": 0,
+              "hits_seen_before": 0,
+              "hits_old8": 0,
+              "hits_eligible": 0,
+              "INDEX2_emitted": 0,
+              "INDEX2_internal_eligible": 0
+            },
+            "b6": {
+              "hits_total": 289,
+              "hits_seen_before": 288,
+              "hits_old8": 288,
+              "hits_eligible": 1,
+              "INDEX2_emitted": 1,
+              "INDEX2_internal_eligible": 0
+            },
+            "b8": {
+              "hits_total": 295,
+              "hits_seen_before": 294,
+              "hits_old8": 294,
+              "hits_eligible": 1,
+              "INDEX2_emitted": 1,
+              "INDEX2_internal_eligible": 0
+            },
+            "b10": {
+              "hits_total": 295,
+              "hits_seen_before": 294,
+              "hits_old8": 294,
+              "hits_eligible": 1,
+              "INDEX2_emitted": 1,
+              "INDEX2_internal_eligible": 0
+            }
+          }
+        },
+        "top_blocks": {
+          "max_positive_delta_vs_qoi_amortized_bits": 10.612903,
+          "max_positive_block": 957,
+          "max_positive_block_y": 79,
+          "max_positive_block_x0": 72,
+          "max_positive_block_mode": "MASK",
+          "top10_positive_sum_delta_bits": 102.929325,
+          "top10_positive_share_of_net_gap_pct": 13.264088273195876
+        },
+        "lost_repeat_billing": {
+          "mask0_pixels": 467,
+          "mask0_bits": 467,
+          "gw8_pixels": 7,
+          "gw8_residual_bits": 0,
+          "copyup_pixels": 763,
+          "copyup_groups": 109
+        },
+        "modes": {
+          "counts": {
+            "RUN": 957,
+            "GW8": 1,
+            "MASK": 85,
+            "COPY_UP": 109
+          },
+          "bits": {
+            "RUN": 2620,
+            "GW8": 13,
+            "MASK": 3329,
+            "COPY_UP": 327,
+            "TAIL": 0
+          }
+        }
+      },
+      "mode_consistent_all_profiles": true
+    }
+  }
+}

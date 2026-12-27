@@ -1,0 +1,25 @@
+{
+  "mode": {
+    "target": "cli798_new (798, SHA D8D2...) vs cli798_old (frozen c7fd824 873, SHA 88ECA...)"
+  },
+  "started_sections": [
+    "i420"
+  ],
+  "i420_306": {
+    "rows": 306,
+    "raw_available": 306,
+    "tested": 306,
+    "old_new_equal": 306,
+    "decode_old_ok": 306,
+    "decode_new_ok": 306,
+    "raw_bytes": 1993420980,
+    "stream_bytes": 600714542,
+    "bits_meta_present": 0,
+    "bits_meta_match": 0,
+    "expected_rows": 306,
+    "failures": 0,
+    "elapsed_s": 635.5
+  },
+  "failures": 0,
+  "failure_detail": []
+}

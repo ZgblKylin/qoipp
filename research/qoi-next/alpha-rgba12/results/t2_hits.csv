@@ -1,0 +1,9 @@
+image,profile,b,flags,hits_total,hits_seen_before,hits_old8,hits_eligible,INDEX2_emitted,INDEX2_internal_eligible,hits_oldbest_INDEX,hits_oldbest_DIFF,hits_oldbest_REF17,hits_oldbest_RGBA,hits_oldbest_RGB,hits_oldbest_LUMA,eligible_oldbest_REF17,eligible_oldbest_RGBA,eligible_oldbest_RGB,eligible_oldbest_LUMA,t2_slots,distinct_rgba_values,occupied_buckets,multi_color_buckets,colors_in_multi_color_buckets,max_colors_per_bucket
+r11a10,base,0,0x04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,210,0,0,0,0
+r11a10,b6,6,0x1C,339,339,324,15,13,2,324,0,8,3,1,3,8,3,1,3,64,210,63,60,207,7
+r11a10,b8,8,0x24,388,388,357,31,27,4,357,0,15,10,3,3,15,10,3,3,256,210,156,44,98,5
+r11a10,b10,10,0x2C,402,402,363,39,35,4,363,0,19,13,3,4,19,13,3,4,1024,210,201,9,18,2
+r11a23,base,0,0x04,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,29,0,0,0,0
+r11a23,b6,6,0x1C,289,288,288,1,1,0,288,0,0,0,1,0,0,0,1,0,64,29,25,4,8,2
+r11a23,b8,8,0x24,295,294,294,1,1,0,294,0,0,0,1,0,0,0,1,0,256,29,28,1,2,2
+r11a23,b10,10,0x2C,295,294,294,1,1,0,294,0,0,0,1,0,0,0,1,0,1024,29,29,0,0,1

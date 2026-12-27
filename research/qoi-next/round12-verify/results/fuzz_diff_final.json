@@ -1,0 +1,11 @@
+{
+  "fuzz_cases": 2408,
+  "rowrun_boundary_cases": 117,
+  "total_cases": 2525,
+  "failures": 0,
+  "failure_detail": [],
+  "elapsed_s": 27.43,
+  "old_sha256": "88eca7a0ac320258e31383dc08b931f3893864e5f28b4c51c17881b6b00342b8",
+  "new_sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0",
+  "target_exe": "cli798_final"
+}

@@ -1,0 +1,45 @@
+c99ref12 diff audit: baseline 873 -> candidate 798
+candidate sha256 d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0 bytes 36425 counted 798 physical 852
+baseline  sha256 88eca7a0ac320258e31383dc08b931f3893864e5f28b4c51c17881b6b00342b8 bytes 39612 counted 873 physical 923
+hunks 17 insertions 99 deletions 170 (same hunk headers/counts as simplify.patch)
+  @@ -1,4 +1,4 @@                  nearest_fn=?
+  @@ -35,7 +35,7 @@ enum {         nearest_fn=?
+  @@ -56,7 +56,7 @@ int qoi_next_decode(const uint8_t *stream, size_t size, qoi_next_desc *d, uint32 nearest_fn=?
+  @@ -77,14 +77,15 @@ static uint32_t qn_crc32(const uint8_t *p, size_t n) { nearest_fn=qn_grow
+  @@ -93,13 +94,11 @@ static int qn_raw(QnBW *w, const uint8_t *p, size_t n) { nearest_fn=qn_raw
+  @@ -107,23 +106,6 @@ static void qn_put(QnBW *w, uint32_t v, int n) { nearest_fn=qn_put
+  @@ -229,7 +211,7 @@ static uint64_t qn_code(QnState *s, int ch, uint32_t v, unsigned *outbits) { nearest_fn=qn_code
+  @@ -258,22 +240,15 @@ static int qn_gpix(QnBR *br, int ch, QnState *s, uint8_t *px) { nearest_fn=qn_gpix
+  @@ -294,7 +269,6 @@ static int qn_gpix(QnBR *br, int ch, QnState *s, uint8_t *px) { nearest_fn=qn_gpix
+  @@ -347,7 +321,7 @@ static int qn_rgb_put(QnBW *w, const uint8_t *px, uint32_t width, uint32_t heigh nearest_fn=qn_rgb_put
+  @@ -362,111 +336,71 @@ static int qn_rgb_put(QnBW *w, const uint8_t *px, uint32_t width, uint32_t heigh nearest_fn=qn_rgb_put
+  @@ -506,14 +440,14 @@ static void qn_gh_put(QnBW *w, const uint8_t *u, int n, QnPlan p) { nearest_fn=qn_gh_put
+  @@ -559,7 +493,7 @@ static int qn_gamma_k(uint32_t n) { nearest_fn=qn_gamma_k
+  @@ -577,26 +511,22 @@ static int qn_gamma_get(QnBR *br, uint32_t *out) { nearest_fn=qn_gamma_get
+  @@ -632,18 +562,18 @@ static void qn_zero_run(QnBW *w, uint32_t *pending) { nearest_fn=qn_block
+  @@ -795,9 +725,7 @@ static int qn_fmt_flags(uint32_t fmt) { nearest_fn=qn_fmt_flags
+  @@ -877,7 +805,8 @@ int qoi_next_encode(const void *pixels, const qoi_next_desc *d, uint8_t **out_st nearest_fn=qoi_next_encode
+formal flags encoder table: 0x0, 0x24, 0x1, 0x15
+error-code occurrence counts identical baseline/candidate: True
+  tab2         baseline=7 candidate=7
+  hint         baseline=7 candidate=7
+  0xC0u        baseline=2 candidate=2
+  0xDFu        baseline=1 candidate=1
+  0xE0u        baseline=2 candidate=2
+  0xEFu        baseline=1 candidate=1
+  0xFEu        baseline=2 candidate=2
+  0xFFu        baseline=2 candidate=3
+  qn_gap       baseline=7 candidate=6
+  gap8         baseline=11 candidate=13
+  qn_gpix      baseline=3 candidate=2
+  qn_rgb_put   baseline=2 candidate=2
+  qn_rgb_get   baseline=2 candidate=2
+  qn_gap_get   baseline=2 candidate=2
+  qn_block     baseline=2 candidate=2
+  qn_row_put   baseline=2 candidate=2
+  qn_row_get   baseline=3 candidate=3
+  qn_yuv_put   baseline=2 candidate=2
+  qn_yuv_get   baseline=2 candidate=2
+  qn_fmt_flags baseline=3 candidate=4
+  qn_flags_fmt baseline=2 candidate=2
+removed helper functions: qn_finish, qn_gap_len, qn_gap_put, qn_put_zero, qn_putv; added: qn_gap

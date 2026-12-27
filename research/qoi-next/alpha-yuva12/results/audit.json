@@ -1,0 +1,53 @@
+{
+ "schema": "qoi-next-alpha12-audit-v1",
+ "all_passed": true,
+ "reencode_items": 14,
+ "reencode_bytes_and_sha_match": 14,
+ "reencode_decode_raw_equal": 14,
+ "accounting_items": 14,
+ "accounting_all_ok": true,
+ "accounting_payload_bits_match": 14,
+ "delta_decomposition_14_exact": true,
+ "qoy_streams_parsed": 14,
+ "qoy_reference_matches": 14,
+ "binary_alpha_all144": {
+  "items": 144,
+  "binary_items": 10,
+  "wins": 9,
+  "ties": 0,
+  "losses": 1
+ },
+ "r11a12": {
+  "candidate_bytes": 11496,
+  "qoy4_bytes": 11026,
+  "qoy3_bytes": 10584,
+  "delta": 470,
+  "marginal": 442,
+  "qoy_alpha_chunk_bytes": 442,
+  "joint": 0,
+  "Y_bits": 62403,
+  "U_bits": 12127,
+  "V_bits": 10554,
+  "A_bits": 6774,
+  "A_gap8_blocks": 0,
+  "delta_terms": {
+   "candidate_bytes": 11496,
+   "qoy4_bytes": 11026,
+   "delta_vs_qoy4": 470,
+   "yuv_minus_qoy3_chunks_bytes": 73.5,
+   "A_minus_marginal_bytes": 404.75,
+   "A_minus_qoy_alpha_chunks_bytes": 404.75,
+   "fixed_container_delta_bytes": -9,
+   "padding_bytes": 0.75,
+   "delta_reconstructed": 470.0
+  }
+ },
+ "tool_hashes": {
+  "bin/qoi-next-research/build-alpha-yuva12/yuva11_tool": "f47b8fb8c32e0245ebaaf424802d952abef60a8613e13daa0c8579e15c28983f",
+  "bin/qoi-next-research/build-alpha-yuva12/qoy_actual": "d0635085edcd26682a55074fb2d16406b529443e0cd301f4879eee7f25ace4a2",
+  "third_party/qoy.h": "be5bd3225fc4670ed5f3436895cc3793b718024932bfd84fd8f3b8b6e1ebdb53",
+  "research/qoi-next/yuva11/yuva11_tool.cpp": "a90d85c7a3301a7af335cf61a87b08e2617193f19a713d22cf0a45c3deee1c25",
+  "research/qoi-next/yuva11/qn_yuva11.hpp": "99fcf5bbcd87ba5c9d1382c38ecbaf1b71b94fa1cbe84dc5c9cafb064dd8219d",
+  "research/qoi-next/round11-verify/qoy_actual.c": "f37556b7606b39a0edb32fdc0bdb75e8061a95b4298cd8fcf750a59bce7e4904"
+ }
+}

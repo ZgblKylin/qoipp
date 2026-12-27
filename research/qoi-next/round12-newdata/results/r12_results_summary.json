@@ -1,0 +1,325 @@
+{
+ "schema": "qoi-next-round12-newdata-results-v1",
+ "note": "Small purposive local natural/texture sample, not random, not a new blind holdout for population inference. Actual complete-stream bytes only; no estimates, no speed claims.",
+ "items": [
+  {
+   "id": "r12n00",
+   "category": "natural_cutout",
+   "family": "qt_leaf_photo_cutouts",
+   "width": 110,
+   "height": 110,
+   "pixels": 12100,
+   "K_rgba": 6310,
+   "K_rgb": 6274,
+   "qoi_bytes": 27386,
+   "qoi_bpp": 18.106446280991737,
+   "qoi_roundtrip": 1,
+   "qoi_stream_sha256": "af318a61e58df62ef707cac3f7c60b256385e71d2101aa74f3ee83eb83e466b8",
+   "qoy4_bytes": 11849,
+   "qoy4_bpp": 7.834049586776859,
+   "qoy4_roundtrip": 1,
+   "qoy4_layout_roundtrip": 1,
+   "qoy4_stream_sha256": "459e0b605f5af5b5bd933c52605305f541aaea4b36fe152c0f6859ecc49e9f64",
+   "rgba11_0x24_bytes": 21686,
+   "rgba11_0x24_bpp": 14.33785123966942,
+   "rgba11_0x24_delta_bytes_vs_qoi": -5700,
+   "rgba11_0x24_savings_pct": 20.81355437084642,
+   "rgba11_0x24_outcome": "win",
+   "rgba11_0x24_flags": 36,
+   "rgba11_0x24_roundtrip": 1,
+   "rgba11_0x24_stream_sha256": "7e9cb8dec475b51cf1cac3c26e39b38eeb401aa9a76fc7d19e1db4b47103b156",
+   "yuva11_0x15_bytes": 11399,
+   "yuva11_0x15_bpp": 7.536528925619835,
+   "yuva11_0x15_delta_bytes_vs_qoy4": -450,
+   "yuva11_0x15_savings_pct": 3.7977888429403324,
+   "yuva11_0x15_outcome": "win",
+   "yuva11_0x15_flags": 21,
+   "yuva11_0x15_roundtrip": 1,
+   "yuva11_0x15_stream_sha256": "36b823488bdc981569451dd10c41d3d15914dd8a54c4235685a5af0d2f57facb"
+  },
+  {
+   "id": "r12n01",
+   "category": "natural_cutout",
+   "family": "qt_photographic_object_cutouts",
+   "width": 400,
+   "height": 301,
+   "pixels": 120400,
+   "K_rgba": 49469,
+   "K_rgb": 49283,
+   "qoi_bytes": 219724,
+   "qoi_bpp": 14.599601328903654,
+   "qoi_roundtrip": 1,
+   "qoi_stream_sha256": "33543e5593171a2237e05616c5a9afd3962f713d3330c38365f8b884e92c7814",
+   "qoy4_bytes": 84442,
+   "qoy4_bpp": 5.6107641196013285,
+   "qoy4_roundtrip": 1,
+   "qoy4_layout_roundtrip": 1,
+   "qoy4_stream_sha256": "7cb376066312dfc2f26763239607fb19706252f855d4550a3d4c38b5ff7f5520",
+   "rgba11_0x24_bytes": 125203,
+   "rgba11_0x24_bpp": 8.319136212624585,
+   "rgba11_0x24_delta_bytes_vs_qoi": -94521,
+   "rgba11_0x24_savings_pct": 43.01805901949719,
+   "rgba11_0x24_outcome": "win",
+   "rgba11_0x24_flags": 36,
+   "rgba11_0x24_roundtrip": 1,
+   "rgba11_0x24_stream_sha256": "b86294859add47c7a39f121a443252a43e10c42e456c9f46e58ddcfdfd9d3464",
+   "yuva11_0x15_bytes": 60045,
+   "yuva11_0x15_bpp": 3.989700996677741,
+   "yuva11_0x15_delta_bytes_vs_qoy4": -24397,
+   "yuva11_0x15_savings_pct": 28.89202055848985,
+   "yuva11_0x15_outcome": "win",
+   "yuva11_0x15_flags": 21,
+   "yuva11_0x15_roundtrip": 1,
+   "yuva11_0x15_stream_sha256": "f17ae2f6da0145216cab4f4e597748c93873901be4452e2d2a6d7f1919606f1a"
+  },
+  {
+   "id": "r12n02",
+   "category": "texture_material",
+   "family": "qt3d_solarsystemscope_texture_maps",
+   "width": 1024,
+   "height": 512,
+   "pixels": 524288,
+   "K_rgba": 48826,
+   "K_rgb": 15903,
+   "qoi_bytes": 1231682,
+   "qoi_bpp": 18.793975830078125,
+   "qoi_roundtrip": 1,
+   "qoi_stream_sha256": "5c1625b969bdd7aa2696b9ec068751a6047bb903f520c3428d25029b54172658",
+   "qoy4_bytes": 461000,
+   "qoy4_bpp": 7.0343017578125,
+   "qoy4_roundtrip": 1,
+   "qoy4_layout_roundtrip": 1,
+   "qoy4_stream_sha256": "e60d5e3f5c931eb81b5659a22768910277872dfc84c3d7183be1176541feb712",
+   "rgba11_0x24_bytes": 658561,
+   "rgba11_0x24_bpp": 10.048843383789062,
+   "rgba11_0x24_delta_bytes_vs_qoi": -573121,
+   "rgba11_0x24_savings_pct": 46.53157227271325,
+   "rgba11_0x24_outcome": "win",
+   "rgba11_0x24_flags": 36,
+   "rgba11_0x24_roundtrip": 1,
+   "rgba11_0x24_stream_sha256": "48bf50d11e038d2022b86073e79d01ca7e03aecb3efa7607addc53d9a958e631",
+   "yuva11_0x15_bytes": 352615,
+   "yuva11_0x15_bpp": 5.3804779052734375,
+   "yuva11_0x15_delta_bytes_vs_qoy4": -108385,
+   "yuva11_0x15_savings_pct": 23.510845986984815,
+   "yuva11_0x15_outcome": "win",
+   "yuva11_0x15_flags": 21,
+   "yuva11_0x15_roundtrip": 1,
+   "yuva11_0x15_stream_sha256": "e570775894bf5897194c4a901a23031c65bd1af326772a140cbc1dc147df1d9f"
+  },
+  {
+   "id": "r12n03",
+   "category": "texture_material",
+   "family": "qt3d_nasa_uranus_ring",
+   "width": 1024,
+   "height": 512,
+   "pixels": 524288,
+   "K_rgba": 69100,
+   "K_rgb": 67322,
+   "qoi_bytes": 865048,
+   "qoi_bpp": 13.1995849609375,
+   "qoi_roundtrip": 1,
+   "qoi_stream_sha256": "54e3dd5de474635c666966f24dd1c0e379c98caf3d77dab8fdd0554f7dd7f1b8",
+   "qoy4_bytes": 330415,
+   "qoy4_bpp": 5.0417327880859375,
+   "qoy4_roundtrip": 1,
+   "qoy4_layout_roundtrip": 1,
+   "qoy4_stream_sha256": "267feab118f7fedb967fc157cdf347b415b0aabe540fe189a9ac9f5e0cac9e93",
+   "rgba11_0x24_bytes": 650616,
+   "rgba11_0x24_bpp": 9.9276123046875,
+   "rgba11_0x24_delta_bytes_vs_qoi": -214432,
+   "rgba11_0x24_savings_pct": 24.78845104549112,
+   "rgba11_0x24_outcome": "win",
+   "rgba11_0x24_flags": 36,
+   "rgba11_0x24_roundtrip": 1,
+   "rgba11_0x24_stream_sha256": "51c50585cbcf947a3929d2ac7497134fe1b80a86cb449d2a0edab3b51b099ae7",
+   "yuva11_0x15_bytes": 275334,
+   "yuva11_0x15_bpp": 4.201263427734375,
+   "yuva11_0x15_delta_bytes_vs_qoy4": -55081,
+   "yuva11_0x15_savings_pct": 16.6702480214276,
+   "yuva11_0x15_outcome": "win",
+   "yuva11_0x15_flags": 21,
+   "yuva11_0x15_roundtrip": 1,
+   "yuva11_0x15_stream_sha256": "e917b1c8bcd4e14631207960748484982dbb1789c533dd3eef8bc77df8e8e131"
+  }
+ ],
+ "by_category": {
+  "natural_cutout": {
+   "items": 2,
+   "pixels": 132500,
+   "qoi_bytes": 247110,
+   "rgba11_0x24_bytes": 146889,
+   "rgba_delta_bytes": -100221,
+   "rgba_savings_pct": 40.55724171421634,
+   "rgba_outcomes": {
+    "win": 2,
+    "tie": 0,
+    "loss": 0
+   },
+   "qoy4_bytes": 96291,
+   "yuva11_0x15_bytes": 71444,
+   "yuva_delta_bytes": -24847,
+   "yuva_savings_pct": 25.804073070172706,
+   "yuva_outcomes": {
+    "win": 2,
+    "tie": 0,
+    "loss": 0
+   }
+  },
+  "texture_material": {
+   "items": 2,
+   "pixels": 1048576,
+   "qoi_bytes": 2096730,
+   "rgba11_0x24_bytes": 1309177,
+   "rgba_delta_bytes": -787553,
+   "rgba_savings_pct": 37.56101167055367,
+   "rgba_outcomes": {
+    "win": 2,
+    "tie": 0,
+    "loss": 0
+   },
+   "qoy4_bytes": 791415,
+   "yuva11_0x15_bytes": 627949,
+   "yuva_delta_bytes": -163466,
+   "yuva_savings_pct": 20.654902927035753,
+   "yuva_outcomes": {
+    "win": 2,
+    "tie": 0,
+    "loss": 0
+   }
+  }
+ },
+ "by_family": {
+  "qt3d_nasa_uranus_ring": {
+   "items": 1,
+   "pixels": 524288,
+   "qoi_bytes": 865048,
+   "rgba11_0x24_bytes": 650616,
+   "rgba_delta_bytes": -214432,
+   "rgba_savings_pct": 24.78845104549112,
+   "rgba_outcomes": {
+    "win": 1,
+    "tie": 0,
+    "loss": 0
+   },
+   "qoy4_bytes": 330415,
+   "yuva11_0x15_bytes": 275334,
+   "yuva_delta_bytes": -55081,
+   "yuva_savings_pct": 16.6702480214276,
+   "yuva_outcomes": {
+    "win": 1,
+    "tie": 0,
+    "loss": 0
+   }
+  },
+  "qt3d_solarsystemscope_texture_maps": {
+   "items": 1,
+   "pixels": 524288,
+   "qoi_bytes": 1231682,
+   "rgba11_0x24_bytes": 658561,
+   "rgba_delta_bytes": -573121,
+   "rgba_savings_pct": 46.53157227271325,
+   "rgba_outcomes": {
+    "win": 1,
+    "tie": 0,
+    "loss": 0
+   },
+   "qoy4_bytes": 461000,
+   "yuva11_0x15_bytes": 352615,
+   "yuva_delta_bytes": -108385,
+   "yuva_savings_pct": 23.510845986984815,
+   "yuva_outcomes": {
+    "win": 1,
+    "tie": 0,
+    "loss": 0
+   }
+  },
+  "qt_leaf_photo_cutouts": {
+   "items": 1,
+   "pixels": 12100,
+   "qoi_bytes": 27386,
+   "rgba11_0x24_bytes": 21686,
+   "rgba_delta_bytes": -5700,
+   "rgba_savings_pct": 20.81355437084642,
+   "rgba_outcomes": {
+    "win": 1,
+    "tie": 0,
+    "loss": 0
+   },
+   "qoy4_bytes": 11849,
+   "yuva11_0x15_bytes": 11399,
+   "yuva_delta_bytes": -450,
+   "yuva_savings_pct": 3.7977888429403324,
+   "yuva_outcomes": {
+    "win": 1,
+    "tie": 0,
+    "loss": 0
+   }
+  },
+  "qt_photographic_object_cutouts": {
+   "items": 1,
+   "pixels": 120400,
+   "qoi_bytes": 219724,
+   "rgba11_0x24_bytes": 125203,
+   "rgba_delta_bytes": -94521,
+   "rgba_savings_pct": 43.01805901949719,
+   "rgba_outcomes": {
+    "win": 1,
+    "tie": 0,
+    "loss": 0
+   },
+   "qoy4_bytes": 84442,
+   "yuva11_0x15_bytes": 60045,
+   "yuva_delta_bytes": -24397,
+   "yuva_savings_pct": 28.89202055848985,
+   "yuva_outcomes": {
+    "win": 1,
+    "tie": 0,
+    "loss": 0
+   }
+  }
+ },
+ "overall": {
+  "items": 4,
+  "pixels": 1181076,
+  "qoi_bytes": 2343840,
+  "rgba11_0x24_bytes": 1456066,
+  "rgba_delta_bytes": -887774,
+  "rgba_savings_pct": 37.8769028602635,
+  "rgba_outcomes": {
+   "win": 4,
+   "tie": 0,
+   "loss": 0
+  },
+  "qoy4_bytes": 887706,
+  "yuva11_0x15_bytes": 699393,
+  "yuva_delta_bytes": -188313,
+  "yuva_savings_pct": 21.21344228832519,
+  "yuva_outcomes": {
+   "win": 4,
+   "tie": 0,
+   "loss": 0
+  }
+ },
+ "all_roundtrips": true,
+ "flags_all_expected": true,
+ "tools": {
+  "qnref_source": {
+   "sha256": "fec0b62a1e1f9b04fae68ce8e45f0caea8839e0ab7314f019bde8447c6d7107f",
+   "bytes": 5332
+  },
+  "qoi_next_h": {
+   "sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0",
+   "bytes": 36425
+  },
+  "qnref_binary": {
+   "sha256": "e916c9e9fed0df8169e8157fd4c82fd9144574ddc8dda669636b7d1a44497505",
+   "bytes": 38360
+  },
+  "alpha_baseline_binary": {
+   "sha256": "f1be0e5c7d05749ba61a25ef0698b3974f3031f639826de95d454b911f16d268",
+   "bytes": 88440
+  },
+  "note": "RGBA11 0x24 and YUVA11 0x15 encoded/decoded with frozen review-rate11 simplified C99 qnref (gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror). Upstream QOI RGBA32/QOY4 from round9-newdata/baseline_alpha.cpp compiled g++ -O2 -std=c++14 with benchmark/qoi_ref.cpp, qoy_ref.c, qoypp_bench_image.cpp."
+ }
+}

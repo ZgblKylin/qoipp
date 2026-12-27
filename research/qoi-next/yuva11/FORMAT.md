@@ -126,7 +126,7 @@ tag15  1bit     inner15 1bit (0=LEFT, 1=UP)
 
 **成本**（供编码选择与 rate.ps1 的 `Extra.z[0]` 对照）：`C_gap(P) = 10 + Σ gammaBits(g+1) + 8*nz`，其中 nz=非零残差个数，gammaBits(m)=2*floor(log2 m)+1；即 10 bit 头 + `rl+8*nz`。
 
-**整块全零**：完整 16 样本块若 LEFT 残差全零，编码器仍按原 RUN 规则处理（计入 pending zero RUN，不比较 UP，也不比较/不选择 gap8）；短尾 LEFT 全零仍按旧 GH 短尾（通常 4 bit tag0，不并入 RUN）；gap8 候选对短尾仍参与成本比较但不可能更短。解码端只拒结构非法，不禁止合法的非最短 gap8（例如 g=n 的全零 LEFT gap8 可解），但编码器绝不发出这种全零完整块 gap8。
+**整块全零**：完整 16 样本块若 LEFT 残差全零，编码器仍按原 RUN 规则处理（计入 pending zero RUN，不比较 UP，也不比较/不选择 gap8）；短尾 LEFT 全零仍按旧 GH 短尾（通常 4 bit tag0，不并入 RUN）；gap8 候选对短尾仍参与成本比较，**并且可能更短**（第十二轮spec12勘误：原文“对短尾不可能更短”不成立）。例如 W=15,H=1、Y=[0×14,128]、U/V/A=0 时，GH tag14 为30 bit，而短尾 gap8 为 `10+gamma(15)(7)+8=25 bit`，实际编码选择 gap8，实测19字节流`514e4332150f01fec3ff0f70800304407fdd7c`且独立解码复原。解码端只拒结构非法，不禁止合法的非最短 gap8（例如 g=n 的全零 LEFT gap8 可解），但编码器绝不发出这种全零完整块 gap8。
 
 ### 3.3 未改动的旧 GH/Rice/tag14/UP 子语法（解码按 tag 驱动）
 

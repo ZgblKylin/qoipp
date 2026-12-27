@@ -1,0 +1,419 @@
+{
+  "task": "task-63",
+  "tree": "tree-12baf26830d48f66",
+  "timeline_task": "c99-simplify12",
+  "baseline": "c7fd824 + review-rate11 798-line simplification (D8D2A977...)",
+  "started": "2026-12-27T23:19:03+0800",
+  "finished": "2026-12-27T23:30:02+0800",
+  "execution": {
+    "mode": "fresh fixed-harness runs of final binaries, independent section groups in parallel; i420 split into 8 slices",
+    "groups": {
+      "base": [
+        "synthetic",
+        "rgba_palette",
+        "gap8_extras",
+        "negative"
+      ],
+      "rgb": [
+        "real_rgb"
+      ],
+      "alpha": [
+        "real_rgba_b8",
+        "real_yuva"
+      ],
+      "new": [
+        "round11_new25",
+        "real_video"
+      ],
+      "i420": [
+        "real_i420 8 slices"
+      ]
+    },
+    "i420_slices": [
+      {
+        "slice": "0:39",
+        "rows": 39
+      },
+      {
+        "slice": "39:78",
+        "rows": 39
+      },
+      {
+        "slice": "78:116",
+        "rows": 38
+      },
+      {
+        "slice": "116:154",
+        "rows": 38
+      },
+      {
+        "slice": "154:192",
+        "rows": 38
+      },
+      {
+        "slice": "192:230",
+        "rows": 38
+      },
+      {
+        "slice": "230:268",
+        "rows": 38
+      },
+      {
+        "slice": "268:306",
+        "rows": 38
+      }
+    ],
+    "harness_fix": "An earlier serial attempt registered only a test-harness key-name mismatch (YUVA tool prints left_blocks/up_blocks; CSV columns are legacy_left_blocks/legacy_up_blocks). Mapping fixed; stream/SHA/bytes/raw/decode checks did not fail. Final summary is from fresh runs after the fix."
+  },
+  "synthetic": {
+    "cases": 470,
+    "roundtrip_ok": 470,
+    "ref_payload_equal": 470,
+    "ref_cases": 470,
+    "bytes_total": 551514,
+    "by_format": {
+      "rgb": {
+        "cases": 118,
+        "roundtrip_ok": 118,
+        "ref_payload_equal": 118,
+        "ref_cases": 118
+      },
+      "rgba": {
+        "cases": 118,
+        "roundtrip_ok": 118,
+        "ref_payload_equal": 118,
+        "ref_cases": 118
+      },
+      "i420": {
+        "cases": 118,
+        "roundtrip_ok": 118,
+        "ref_payload_equal": 118,
+        "ref_cases": 118
+      },
+      "yuva": {
+        "cases": 116,
+        "roundtrip_ok": 116,
+        "ref_payload_equal": 116,
+        "ref_cases": 116
+      }
+    },
+    "rgba11_ref_stats": {
+      "qoi_index2": 29271,
+      "qoi_ref17": 111,
+      "qoi_index": 574,
+      "qoi_diff": 121,
+      "qoi_luma": 53,
+      "qoi_rgb": 2,
+      "qoi_rgba": 1309,
+      "gw8_groups": 2772,
+      "mask_groups": 3741,
+      "copy_up_groups": 1702,
+      "run_groups": 6539
+    },
+    "yuva11_ref_stats": {
+      "gap8_blocks": 0,
+      "gap8_full_blocks": 0,
+      "gap8_tail_blocks": 0,
+      "gap8_left_blocks": 0,
+      "gap8_up_blocks": 0,
+      "gap8_nonzero_samples": 0
+    }
+  },
+  "rgba_palette": {
+    "cases": 6,
+    "encode_equal": 6,
+    "roundtrip_ok": 6,
+    "index2_total": 2015,
+    "index_total": 1495,
+    "mask_groups": 709,
+    "gw8_groups": 178
+  },
+  "gap8_extras": {
+    "cases": 10,
+    "encode_equal": 10,
+    "roundtrip_ok": 10,
+    "ref_stats": {
+      "gap8_blocks": 840,
+      "gap8_full_blocks": 832,
+      "gap8_tail_blocks": 8,
+      "gap8_left_blocks": 438,
+      "gap8_up_blocks": 402,
+      "gap8_nonzero_samples": 1454
+    }
+  },
+  "negative": {
+    "prefixes": 139,
+    "prefixes_rejected": 139,
+    "bad_magic": 1,
+    "legacy": 7,
+    "flags": 252,
+    "uleb": 10,
+    "crc": 5,
+    "trailing": 10,
+    "padding": 19,
+    "crafted_ok": 9,
+    "crafted_rejects": 30,
+    "mismatch_outfmt": 4,
+    "api_ok": 15,
+    "api_total": 15,
+    "rgba_index2_rejects": 2,
+    "rgba_literal_illegal": 14
+  },
+  "real_rgb": {
+    "streams_expected": 59,
+    "streams_total_available": 59,
+    "tested": 59,
+    "decode_ok": 59,
+    "encode_equal": 59,
+    "ref_meta_ok": 59,
+    "c99_cpp_decode_ok": 59,
+    "old_bytes": 373124116,
+    "qnc2_bytes": 373122995,
+    "payload_bits": 2984977607
+  },
+  "real_rgba_b8": {
+    "rows_total_available": 119,
+    "expected_items": 119,
+    "raw_available": 119,
+    "tested": 119,
+    "sha_ok": 119,
+    "size_ok": 119,
+    "header_ok": 119,
+    "ref_encode_equal": 119,
+    "ref_encode_recorded_sha_ok": 119,
+    "decode_ok": 119,
+    "ref_decode_c99_ok": 119,
+    "total_bytes": 38428022,
+    "actual_stream_files_present": false,
+    "method": "candidate/reference encoders reproduce committed actual stream sha256 and bytes; stream then decoded"
+  },
+  "real_yuva": {
+    "rows_total_available": 119,
+    "raw_available": 119,
+    "raw_sha_ok": 119,
+    "tested": 119,
+    "sha_ok": 119,
+    "size_ok": 119,
+    "header_ok": 119,
+    "ref_encode_equal": 119,
+    "ref_encode_recorded_sha_ok": 119,
+    "ref_meta_ok": 119,
+    "ref_stats_match": 119,
+    "decode_ok": 119,
+    "ref_decode_c99_ok": 119,
+    "total_bytes": 21851087,
+    "actual_stream_files_present": false,
+    "method": "candidate/reference encoders reproduce committed actual stream sha256 and bytes; YUVA tool stats checked; stream then decoded",
+    "gap8_blocks": 454439,
+    "gap8_full_blocks": 452065,
+    "gap8_tail_blocks": 2374,
+    "gap8_left_blocks": 181267,
+    "gap8_up_blocks": 273172,
+    "gap8_nonzero_samples": 1822857
+  },
+  "round11_new25": {
+    "items_expected": 25,
+    "rows_total_available": 25,
+    "layouts": {
+      "rgba": {
+        "expected_items": 25,
+        "rows_total_available": 25,
+        "raw_available": 25,
+        "raw_sha_ok": 25,
+        "tested": 25,
+        "sha_ok": 25,
+        "size_ok": 25,
+        "header_ok": 25,
+        "ref_encode_equal": 25,
+        "ref_encode_recorded_sha_ok": 25,
+        "decode_ok": 25,
+        "ref_decode_c99_ok": 25,
+        "total_bytes": 501126,
+        "method": "round11 new-25 actual stream sha256/bytes from r11_candidates_actual.csv; reference encoder must reproduce; candidate stream decoded"
+      },
+      "yuva": {
+        "expected_items": 25,
+        "rows_total_available": 25,
+        "raw_available": 25,
+        "raw_sha_ok": 25,
+        "tested": 25,
+        "sha_ok": 25,
+        "size_ok": 25,
+        "header_ok": 25,
+        "ref_encode_equal": 25,
+        "ref_encode_recorded_sha_ok": 25,
+        "decode_ok": 25,
+        "ref_decode_c99_ok": 25,
+        "total_bytes": 427760,
+        "method": "round11 new-25 actual stream sha256/bytes from r11_candidates_actual.csv; reference encoder must reproduce; candidate stream decoded"
+      }
+    }
+  },
+  "real_video": {
+    "rows_total_available": 14,
+    "sampled_rows": 14,
+    "raw_available": 14,
+    "tested": 14,
+    "c99_encode_stream_equal_ref": 14,
+    "c99_decode_ref_ok": 14,
+    "cpp_decode_c99_payload_ok": 14,
+    "csv_expected_bytes_match": 14,
+    "old_bytes": 18207831,
+    "qnc2_bytes": 18207565,
+    "payload_bits": 145659020,
+    "csv_expected_bytes": 18207831,
+    "note": "14 round9 new video frames, held out from the 306 table"
+  },
+  "real_i420": {
+    "rows_total_available": 306,
+    "sampled_rows": 306,
+    "raw_available": 306,
+    "tested": 306,
+    "c99_encode_stream_equal_ref": 306,
+    "c99_decode_ref_ok": 306,
+    "cpp_decode_c99_payload_ok": 306,
+    "csv_expected_bytes_match": 306,
+    "old_bytes": 600720356,
+    "qnc2_bytes": 600714542,
+    "payload_bits": 4805683466,
+    "csv_expected_bytes": 600720356,
+    "slices": [
+      "0:39",
+      "39:78",
+      "78:116",
+      "116:154",
+      "154:192",
+      "192:230",
+      "230:268",
+      "268:306"
+    ],
+    "note": "full 306-row table run as 8 independent row slices in parallel; every row executed all candidate/reference/old873 checks"
+  },
+  "core_lines": {
+    "file": "qoi_next.h",
+    "counted_nonblank_noncomment": 798,
+    "physical": 852,
+    "budget": 800,
+    "within_budget": true,
+    "margin": 2,
+    "modules": {
+      "api_declarations": 29,
+      "bit_crc_buffers": 66,
+      "color_rgb_rgba": 270,
+      "planar_flags7_rowrun": 303,
+      "qnc2_container_api": 130
+    },
+    "optional_cli": {
+      "file": "qnref.c",
+      "counted_nonblank_noncomment": 117,
+      "physical": 120,
+      "in_budget": false
+    },
+    "method": "count_lines.py: strip // and /* */, count any remaining non-whitespace line"
+  },
+  "identity": {
+    "candidate_qoi_next_h_sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0",
+    "baseline873_qoi_next_h_sha256": "88eca7a0ac320258e31383dc08b931f3893864e5f28b4c51c17881b6b00342b8"
+  },
+  "cross873": {
+    "synthetic_rgb": {
+      "cases": 118,
+      "encode_equal": 118,
+      "old_decodes_candidate_ok": 118,
+      "candidate_decodes_old_ok": 118
+    },
+    "synthetic_rgba": {
+      "cases": 118,
+      "encode_equal": 118,
+      "old_decodes_candidate_ok": 118,
+      "candidate_decodes_old_ok": 118
+    },
+    "synthetic_i420": {
+      "cases": 118,
+      "encode_equal": 118,
+      "old_decodes_candidate_ok": 118,
+      "candidate_decodes_old_ok": 118
+    },
+    "synthetic_yuva": {
+      "cases": 116,
+      "encode_equal": 116,
+      "old_decodes_candidate_ok": 116,
+      "candidate_decodes_old_ok": 116
+    },
+    "rgba_palette": {
+      "cases": 6,
+      "encode_equal": 6,
+      "old_decodes_candidate_ok": 6,
+      "candidate_decodes_old_ok": 6
+    },
+    "gap8_extras": {
+      "cases": 10,
+      "encode_equal": 10,
+      "old_decodes_candidate_ok": 10,
+      "candidate_decodes_old_ok": 10
+    },
+    "real_rgb": {
+      "cases": 59,
+      "encode_equal": 59,
+      "old_decodes_candidate_ok": 59,
+      "candidate_decodes_old_ok": 59
+    },
+    "real_rgba_b8": {
+      "cases": 119,
+      "encode_equal": 119,
+      "old_decodes_candidate_ok": 119,
+      "candidate_decodes_old_ok": 119
+    },
+    "real_yuva": {
+      "cases": 119,
+      "encode_equal": 119,
+      "old_decodes_candidate_ok": 119,
+      "candidate_decodes_old_ok": 119
+    },
+    "round11_new25_rgba": {
+      "cases": 25,
+      "encode_equal": 25,
+      "old_decodes_candidate_ok": 25,
+      "candidate_decodes_old_ok": 25
+    },
+    "round11_new25_yuva": {
+      "cases": 25,
+      "encode_equal": 25,
+      "old_decodes_candidate_ok": 25,
+      "candidate_decodes_old_ok": 25
+    },
+    "i420_newvideo": {
+      "cases": 14,
+      "encode_equal": 14,
+      "old_decodes_candidate_ok": 14,
+      "candidate_decodes_old_ok": 14
+    },
+    "i420_i420": {
+      "cases": 306,
+      "encode_equal": 306,
+      "old_decodes_candidate_ok": 306,
+      "candidate_decodes_old_ok": 306
+    }
+  },
+  "negative_dual873": {
+    "decode_calls": 229,
+    "status_equal": 229,
+    "success_output_equal": 15,
+    "header_calls": 282,
+    "header_equal": 282
+  },
+  "sections_requested": [
+    "synthetic",
+    "rgba_palette",
+    "gap8_extras",
+    "negative",
+    "real_rgb",
+    "real_rgba_b8",
+    "real_yuva",
+    "round11_new25",
+    "real_video",
+    "real_i420"
+  ],
+  "failures": 0,
+  "failure_detail": []
+}

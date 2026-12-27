@@ -1,0 +1,32 @@
+r11 5 / 25 fails 0 t 0.4
+r11 10 / 25 fails 0 t 0.7
+r11 15 / 25 fails 0 t 1.1
+r11 20 / 25 fails 0 t 1.3
+r11 25 / 25 fails 0 t 1.5
+SECTION r11 {"items": 25, "layout_rows": 50, "old_new_equal": 50, "recorded_sha_ok": 50, "recorded_bytes_ok": 50, "rawwsize_ok": 50, "raw_sha_ok": 50, "decode_old_ok": 50, "decode_new_ok": 50, "raw_bytes": 20731404, "stream_bytes": 928886, "failures": 0, "elapsed_s": 1.5, "evidence_mode": "rebuilt from recovered raw; raw SHA/bytes matched r11_items.csv; stream matched recorded r11_candidates_actual.csv SHA-256/bytes"}
+{
+  "mode": {
+    "target": "cli798_new (798, SHA D8D2...) vs cli798_old (frozen c7fd824 873, SHA 88ECA...)"
+  },
+  "started_sections": [
+    "r11"
+  ],
+  "r11_25": {
+    "items": 25,
+    "layout_rows": 50,
+    "old_new_equal": 50,
+    "recorded_sha_ok": 50,
+    "recorded_bytes_ok": 50,
+    "rawwsize_ok": 50,
+    "raw_sha_ok": 50,
+    "decode_old_ok": 50,
+    "decode_new_ok": 50,
+    "raw_bytes": 20731404,
+    "stream_bytes": 928886,
+    "failures": 0,
+    "elapsed_s": 1.5,
+    "evidence_mode": "rebuilt from recovered raw; raw SHA/bytes matched r11_items.csv; stream matched recorded r11_candidates_actual.csv SHA-256/bytes"
+  },
+  "failures": 0,
+  "failure_detail": []
+}

@@ -1,0 +1,55 @@
+header/container: 1309 fails 0 t 0.5
+crc/tail: 2017 fails 0 t 0.7
+bitflip/random: 14468 fails 0 t 5.6
+padding/trailing precedence: 14512 fails 0 t 5.7
+target illegal: 14597 fails 0 t 5.7
+{
+  "total_assertions": 14597,
+  "by_category": {
+    "hdr": 1473,
+    "flags": 256,
+    "legacy": 21,
+    "header": 188,
+    "uleb": 145,
+    "outfmt": 36,
+    "arg": 12,
+    "enc_desc": 19,
+    "crc": 168,
+    "truncation": 240,
+    "trailing": 105,
+    "bitflip": 6414,
+    "random_payload": 4200,
+    "randraw": 1200,
+    "padding": 35,
+    "illegal": 85
+  },
+  "failures": 0,
+  "failure_detail": [],
+  "old_new_code_mismatch_kinds": [],
+  "code_histogram": {
+    "OK/OK": 3780,
+    "ARG/ARG": 28,
+    "MAGIC/MAGIC": 1161,
+    "LEGACY/LEGACY": 21,
+    "FLAGS/FLAGS": 485,
+    "GRAMMAR/GRAMMAR": 742,
+    "LIMIT/LIMIT": 443,
+    "DIMENSIONS/DIMENSIONS": 70,
+    "TRUNCATED/TRUNCATED": 2696,
+    "TRAILING/TRAILING": 886,
+    "PADDING/PADDING": 160,
+    "CRC/CRC": 621,
+    "BITS/BITS": 17,
+    "PREFIX/PREFIX": 833,
+    "RUN/RUN": 1150
+  },
+  "dec_success_by_category": {
+    "outfmt": 8,
+    "bitflip": 3761,
+    "random_payload": 6,
+    "padding": 3,
+    "illegal": 2
+  },
+  "expected_misses": [],
+  "elapsed_s": 5.72
+}

@@ -1,0 +1,8 @@
+task=task-65 alpha-rgba12
+commit=c7fd82488f8c074d3ef1a18de3ca7615c705172c
+branch=feat-qoi-next
+date_utc=2026-12-27T15:10:26Z
+uname=Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 GNU/Linux
+g++=g++ (GCC) 16.2.1 20260810
+python=Python 3.14.10
+tool_sha256=04a46a5e529f2e21e906c544c4702fdd24a9cc4421dd1eb786a04e6c81fbb586

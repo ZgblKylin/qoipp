@@ -1,0 +1,204 @@
+{
+  "ok": true,
+  "items": {
+    "r11a10": {
+      "bucket": "c256",
+      "source_type": "open_source_app_graphics",
+      "width": 80,
+      "height": 80,
+      "pixels": 6400,
+      "raw_bytes": 25600,
+      "raw_sha256": "7eac8cb4143d9bc621319101c93a2c74248d4f8f4ff5cb62f6b203acbd20e41a",
+      "raw_matches_r11_items_csv": true,
+      "qoi": {
+        "bytes": 1588,
+        "sha256": "6b9274ad68706152bb3cc003e2e27d23f1fdd801e085ff15a9c6d2743423b380",
+        "matches_tracked_bytes": true,
+        "matches_tracked_sha": true,
+        "roundtrip_exact_python": true,
+        "ops": {
+          "RGBA": 122,
+          "RUN": 179,
+          "INDEX": 368,
+          "DIFF": 7,
+          "LUMA": 47,
+          "RGB": 77
+        },
+        "bits": {
+          "RGBA": 4880,
+          "RUN": 1432,
+          "INDEX": 2944,
+          "DIFF": 56,
+          "LUMA": 752,
+          "RGB": 2464
+        },
+        "payload_bits": 12528,
+        "word_bits": 11096,
+        "run_bits": 1432
+      },
+      "profiles": {
+        "base": {
+          "bytes": 1717,
+          "sha256": "4e72935b1d34a24f5b69bcbf057fc71415339570815a9176bf887b573d710dc2",
+          "matches_tracked": true,
+          "model_byte_exact": true,
+          "cpp_stats_equal_model": true,
+          "roundtrip_exact": true,
+          "header_bytes": 7,
+          "payload_bits": 13644,
+          "payload_bytes": 1706,
+          "pad_bits": 4,
+          "total_bytes": 1717,
+          "delta_bytes_vs_qoi": 129
+        },
+        "b6": {
+          "bytes": 1695,
+          "sha256": "23a4d409d45c02275f9005caaf212718012cb859a52726525b27aa1d7cfba07d",
+          "matches_tracked": true,
+          "model_byte_exact": true,
+          "cpp_stats_equal_model": true,
+          "roundtrip_exact": true,
+          "header_bytes": 7,
+          "payload_bits": 13470,
+          "payload_bytes": 1684,
+          "pad_bits": 2,
+          "total_bytes": 1695,
+          "delta_bytes_vs_qoi": 107
+        },
+        "b8": {
+          "bytes": 1672,
+          "sha256": "824451cefda3909ee9e63cf915314be82afb421b05cad5b1e57cd81873b7716a",
+          "matches_tracked": true,
+          "model_byte_exact": true,
+          "cpp_stats_equal_model": true,
+          "roundtrip_exact": true,
+          "header_bytes": 7,
+          "payload_bits": 13281,
+          "payload_bytes": 1661,
+          "pad_bits": 7,
+          "total_bytes": 1672,
+          "delta_bytes_vs_qoi": 84
+        },
+        "b10": {
+          "bytes": 1667,
+          "sha256": "6bbb47fa6adeef1e5e36b661ed227892cf00a7ea515f27a80f74fcb351504c3e",
+          "matches_tracked": true,
+          "model_byte_exact": true,
+          "cpp_stats_equal_model": true,
+          "roundtrip_exact": true,
+          "header_bytes": 7,
+          "payload_bits": 13243,
+          "payload_bytes": 1656,
+          "pad_bits": 5,
+          "total_bytes": 1667,
+          "delta_bytes_vs_qoi": 79
+        }
+      }
+    },
+    "r11a23": {
+      "bucket": "lt64",
+      "source_type": "software_ui_graphics",
+      "width": 96,
+      "height": 96,
+      "pixels": 9216,
+      "raw_bytes": 36864,
+      "raw_sha256": "0463639ed04ea1fe09c946f12eee8122e471cacb2bd5c5c29b08116f4ca3b2ab",
+      "raw_matches_r11_items_csv": true,
+      "qoi": {
+        "bytes": 701,
+        "sha256": "509f8a09d7f1321802cf796cf32ac541c830ed063ca2438581aa1287ff4bb3e2",
+        "matches_tracked_bytes": true,
+        "matches_tracked_sha": true,
+        "roundtrip_exact_python": true,
+        "ops": {
+          "INDEX": 294,
+          "RUN": 250,
+          "RGBA": 23,
+          "LUMA": 2,
+          "RGB": 4
+        },
+        "bits": {
+          "INDEX": 2352,
+          "RUN": 2000,
+          "RGBA": 920,
+          "LUMA": 32,
+          "RGB": 128
+        },
+        "payload_bits": 5432,
+        "word_bits": 3432,
+        "run_bits": 2000
+      },
+      "profiles": {
+        "base": {
+          "bytes": 800,
+          "sha256": "44eb498b59dd41cfdfe7e3e567acfe04200995a62e98116554a819bb6df2024c",
+          "matches_tracked": true,
+          "model_byte_exact": true,
+          "cpp_stats_equal_model": true,
+          "roundtrip_exact": true,
+          "header_bytes": 7,
+          "payload_bits": 6309,
+          "payload_bytes": 789,
+          "pad_bits": 3,
+          "total_bytes": 800,
+          "delta_bytes_vs_qoi": 99
+        },
+        "b6": {
+          "bytes": 797,
+          "sha256": "07cbb2b86aca11b9e15ca6f64ab03e3f831d771165e19696cd1fcae300b93db9",
+          "matches_tracked": true,
+          "model_byte_exact": true,
+          "cpp_stats_equal_model": true,
+          "roundtrip_exact": true,
+          "header_bytes": 7,
+          "payload_bits": 6287,
+          "payload_bytes": 786,
+          "pad_bits": 1,
+          "total_bytes": 797,
+          "delta_bytes_vs_qoi": 96
+        },
+        "b8": {
+          "bytes": 798,
+          "sha256": "0143c8a81512710872aac3dc043998b5b02a8764384f36bc7386c45b20703273",
+          "matches_tracked": true,
+          "model_byte_exact": true,
+          "cpp_stats_equal_model": true,
+          "roundtrip_exact": true,
+          "header_bytes": 7,
+          "payload_bits": 6289,
+          "payload_bytes": 787,
+          "pad_bits": 7,
+          "total_bytes": 798,
+          "delta_bytes_vs_qoi": 97
+        },
+        "b10": {
+          "bytes": 798,
+          "sha256": "0d55016db3ad55311d1f24a069e63abc6f613725d7ee7d78ed7151362beb31a1",
+          "matches_tracked": true,
+          "model_byte_exact": true,
+          "cpp_stats_equal_model": true,
+          "roundtrip_exact": true,
+          "header_bytes": 7,
+          "payload_bits": 6291,
+          "payload_bytes": 787,
+          "pad_bits": 5,
+          "total_bytes": 798,
+          "delta_bytes_vs_qoi": 97
+        }
+      }
+    }
+  },
+  "artifact_sha256": {
+    "research/qoi-next/rgba11/rgba11_tool.cpp": "8291ecdc738ac34e2270e9034b7e0500d9ec74c9b858b2cd2ee2b3cba7149770",
+    "research/qoi-next/rgba11/qn_rgba11.hpp": "fa27d5e604ef0258a55ed68490c37c5f639d3d93a4f1ba6405f32cbc7ade31f9",
+    "research/qoi-next/rgba11/FORMAT.md": "4981cce479f18652d62b0cd40a15a5e307ba78513be50c7a94afa167bfff36b8",
+    "bin/qoi-next-research/build-alpha-rgba12/bin/rgba11_tool": "04a46a5e529f2e21e906c544c4702fdd24a9cc4421dd1eb786a04e6c81fbb586",
+    "bin/qoi-next-research/build-alpha-rgba12/bin/qoi_upstream_tool": "901cd3ddfe2f355a4dd7187e1ded87ecc3f491fa97028b65d2ce8ad67d289f93",
+    "research/qoi-next/alpha-rgba12/scripts/rgba12_model.py": "a9926705716dddabdec44137d7ac98db149fdc0536f372e2ceb7a62e660785f3",
+    "research/qoi-next/alpha-rgba12/scripts/qoi_upstream_tool.cpp": "89fe53fb7356faf303a02a795bb641fb5b9c21c28bd3d7ca202af177e5e9c670"
+  },
+  "all_models_byte_exact": true,
+  "all_cpp_stats_equal_model": true,
+  "all_roundtrips_exact": true,
+  "no_codec_or_syntax_changes": true
+}

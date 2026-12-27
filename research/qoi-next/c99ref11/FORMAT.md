@@ -18,7 +18,7 @@
 
 ## 2. RGB24（layoutflags 0x00，RGB8 四模式组）
 
-- 像素 3B R,G,B。每行按 x 从左到右处理，8 像素为一组（仅当剩余≥8）；不足 8 的短尾按行尾单独处理。颜色状态 `QnState`：64 槽 `color[64]` 初始全 `0xFFFFFFFF`，`prev=0x00000000`，无 hint 条目用于 RGB。`rgbkey=(3R+5G+7B)&63`，`k=rgbkey`；`qn_note(v)` 仅在 `v!=prev` 时 `color[k]=v; prev=v`。
+- 像素 3B R,G,B。每行按 x 从左到右处理，8 像素为一组（仅当剩余≥8）；不足 8 的短尾按行尾单独处理。颜色状态 `QnState`：64 槽 `color[64]` 初始全 `0xFFFFFFFF`，`prev=0x00000000`，无 hint 条目用于 RGB。`rgbkey=(3R+5G+7B+11·255)&63=(3R+5G+7B+53)&63`，`k=rgbkey`；`qn_note(v)`（**文字勘误，第十二轮spec12审计**：原文漏写默认A=255的`11·255=53`；代码一直正确，RGBA的hint键另为`(3R+5G+7B)&63`。） 仅在 `v!=prev` 时 `color[k]=v; prev=v`。
 - 每组计算 8 像素的通道预测残差：对 4 通道编码 vv=(R-G,G,B-G,A)（RGB 仅前3）；相对当前行上一重建像素的 vv 差做 ZigZag → `z[j][k]=zz(vv_cur−vv_prev)`（以字节回绕差值）；每通道所需宽度等级 `W(m)=0 if m=0; 2 if <4; 3 if <8; 4 if <16; 5 if <32; 6 if <64; 7 if <128; 8`。全零变化像素组（8 像素 v==prev）累计 RUN。
 - 组模式（前导码）：
   - 组前缀按位判定（LSB-first 读）：先读 1bit：`0`→GW8（再读每个实际通道 3bit `q`：q=0 表示该通道 W=0，否则 W=q+1；随后 8 个像素，每像素按 R-G,G,B-G,A 的顺序各写 W bit 的 ZigZag 残差；4 通道共 13bit 头，3 通道共 10bit 头）；若首 bit=`1`，再读 1bit：`0`→RUN（`10`+8bit `run−1`，计数1..256，只覆盖整组，编码端超过256先 flush）；若仍为`1`，再读 1bit：`0`→MASK（`110`+8bit mask+置位像素码字），`1`→COPY_UP（`111`）。

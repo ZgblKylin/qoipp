@@ -1,0 +1,60 @@
+yuva 10 / 119 fails 0 t 1.1
+yuva 20 / 119 fails 0 t 15.1
+yuva 30 / 119 fails 0 t 18.0
+yuva 40 / 119 fails 0 t 20.1
+yuva 50 / 119 fails 0 t 24.2
+yuva 60 / 119 fails 0 t 26.4
+yuva 70 / 119 fails 0 t 28.4
+yuva 80 / 119 fails 0 t 29.3
+yuva 90 / 119 fails 0 t 29.5
+yuva 100 / 119 fails 0 t 29.6
+yuva 110 / 119 fails 0 t 30.1
+yuva 119 / 119 fails 0 t 31.2
+SECTION yuva {"rows": 119, "tested": 119, "old_new_equal": 119, "recorded_sha_ok": 119, "recorded_bytes_ok": 119, "raw_sha_ok": 119, "decode_old_ok": 119, "decode_new_ok": 119, "raw_bytes": 187906340, "stream_bytes": 21851087, "recorded_stream_bytes": 21851087, "decode_old_new_equal": 119, "expected_rows": 119, "failures": 0, "elapsed_s": 31.2, "actual_files_present": false, "evidence_mode": "rebuilt from raw, raw SHA matched; stream matched recorded actual SHA-256/bytes (yuva11 comparison.csv)"}
+video 14 / 14 fails 0 t 19.7
+SECTION video {"rows": 14, "raw_available": 14, "tested": 14, "old_new_equal": 14, "decode_old_ok": 14, "decode_new_ok": 14, "raw_bytes": 85258800, "stream_bytes": 18207565, "bits_meta_present": 14, "bits_meta_match": 14, "expected_rows": 14, "failures": 0, "elapsed_s": 19.7}
+{
+  "mode": {
+    "target": "cli798_new (798, SHA D8D2...) vs cli798_old (frozen c7fd824 873, SHA 88ECA...)"
+  },
+  "started_sections": [
+    "yuva",
+    "video"
+  ],
+  "yuva119": {
+    "rows": 119,
+    "tested": 119,
+    "old_new_equal": 119,
+    "recorded_sha_ok": 119,
+    "recorded_bytes_ok": 119,
+    "raw_sha_ok": 119,
+    "decode_old_ok": 119,
+    "decode_new_ok": 119,
+    "raw_bytes": 187906340,
+    "stream_bytes": 21851087,
+    "recorded_stream_bytes": 21851087,
+    "decode_old_new_equal": 119,
+    "expected_rows": 119,
+    "failures": 0,
+    "elapsed_s": 31.2,
+    "actual_files_present": false,
+    "evidence_mode": "rebuilt from raw, raw SHA matched; stream matched recorded actual SHA-256/bytes (yuva11 comparison.csv)"
+  },
+  "video14": {
+    "rows": 14,
+    "raw_available": 14,
+    "tested": 14,
+    "old_new_equal": 14,
+    "decode_old_ok": 14,
+    "decode_new_ok": 14,
+    "raw_bytes": 85258800,
+    "stream_bytes": 18207565,
+    "bits_meta_present": 14,
+    "bits_meta_match": 14,
+    "expected_rows": 14,
+    "failures": 0,
+    "elapsed_s": 19.7
+  },
+  "failures": 0,
+  "failure_detail": []
+}

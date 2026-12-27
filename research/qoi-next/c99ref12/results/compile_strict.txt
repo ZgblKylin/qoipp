@@ -1,0 +1,4 @@
+command: gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror research/qoi-next/c99ref12/qnref.c -o bin/qoi-next-research/build-c99ref12/qnref
+exit: 0
+stderr_bytes: 0
+compiler: gcc (GCC) 16.2.1 20260810

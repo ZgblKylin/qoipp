@@ -1,0 +1,153 @@
+== section synthetic
+synthetic rgb {'cases': 118, 'roundtrip_ok': 118, 'ref_payload_equal': 118, 'ref_cases': 118}
+synthetic rgba {'cases': 118, 'roundtrip_ok': 118, 'ref_payload_equal': 118, 'ref_cases': 118}
+synthetic i420 {'cases': 118, 'roundtrip_ok': 118, 'ref_payload_equal': 118, 'ref_cases': 118}
+synthetic yuva {'cases': 116, 'roundtrip_ok': 116, 'ref_payload_equal': 116, 'ref_cases': 116}
+== done synthetic 75.6s
+== section rgba_palette
+== done rgba_palette 1.4s
+== section gap8_extras
+== done gap8_extras 1.4s
+== section negative
+== done negative 13.9s
+== section real_rgb
+== done real_rgb 423.4s
+== section real_rgba_b8
+rgba b8 30 / 119
+rgba b8 60 / 119
+rgba b8 90 / 119
+== done real_rgba_b8 97.4s
+== section real_yuva
+FAIL yuva ref stats vs csv real_icon_answer
+FAIL yuva ref stats vs csv real_icon_ignore
+FAIL yuva ref stats vs csv real_icon_ribbon
+FAIL yuva ref stats vs csv real_icon_family
+FAIL yuva ref stats vs csv real_icon_tinytile
+FAIL yuva ref stats vs csv real_icon_splash
+FAIL yuva ref stats vs csv real_icon_icecream
+FAIL yuva ref stats vs csv real_ui_card_paused
+FAIL yuva ref stats vs csv syn_text_strip_aa
+FAIL yuva ref stats vs csv syn_alpha_ramp
+FAIL yuva ref stats vs csv syn_alpha_radial
+FAIL yuva ref stats vs csv syn_sprite_flat
+FAIL yuva ref stats vs csv syn_icon_antialiased
+FAIL yuva ref stats vs csv syn_flat_transparent
+FAIL yuva ref stats vs csv syn_flat_semitransparent
+FAIL yuva ref stats vs csv r8win00
+FAIL yuva ref stats vs csv r8game09
+FAIL yuva ref stats vs csv r8game11
+FAIL yuva ref stats vs csv r9a00
+FAIL yuva ref stats vs csv r9a01
+FAIL yuva ref stats vs csv r9a02
+FAIL yuva ref stats vs csv r9a03
+FAIL yuva ref stats vs csv r9a04
+FAIL yuva ref stats vs csv r9a05
+FAIL yuva ref stats vs csv r9a06
+FAIL yuva ref stats vs csv r9a07
+FAIL yuva ref stats vs csv r9a08
+FAIL yuva ref stats vs csv r9a09
+FAIL yuva ref stats vs csv r9a10
+FAIL yuva ref stats vs csv r9a11
+yuva b8/gap8 30 / 119
+FAIL yuva ref stats vs csv r9a12
+FAIL yuva ref stats vs csv r9a13
+FAIL yuva ref stats vs csv r9a14
+FAIL yuva ref stats vs csv r9a15
+FAIL yuva ref stats vs csv r9a16
+FAIL yuva ref stats vs csv r9a17
+FAIL yuva ref stats vs csv r9a18
+FAIL yuva ref stats vs csv r9a19
+FAIL yuva ref stats vs csv r9a20
+FAIL yuva ref stats vs csv r9a21
+FAIL yuva ref stats vs csv r9a22
+FAIL yuva ref stats vs csv r9a23
+FAIL yuva ref stats vs csv r9a24
+FAIL yuva ref stats vs csv r9a25
+FAIL yuva ref stats vs csv r9a26
+FAIL yuva ref stats vs csv r10a00
+FAIL yuva ref stats vs csv r10a01
+FAIL yuva ref stats vs csv r10a02
+FAIL yuva ref stats vs csv r10a03
+FAIL yuva ref stats vs csv r10a04
+FAIL yuva ref stats vs csv r10a05
+FAIL yuva ref stats vs csv r10a06
+FAIL yuva ref stats vs csv r10a07
+FAIL yuva ref stats vs csv r10a08
+FAIL yuva ref stats vs csv r10a09
+FAIL yuva ref stats vs csv r10a10
+FAIL yuva ref stats vs csv r10a11
+FAIL yuva ref stats vs csv r10a12
+FAIL yuva ref stats vs csv r10a13
+FAIL yuva ref stats vs csv r10a14
+yuva b8/gap8 60 / 119
+FAIL yuva ref stats vs csv r10a15
+FAIL yuva ref stats vs csv r10a16
+FAIL yuva ref stats vs csv r10a17
+FAIL yuva ref stats vs csv r10a18
+FAIL yuva ref stats vs csv r10a19
+FAIL yuva ref stats vs csv r10a20
+FAIL yuva ref stats vs csv r10a21
+FAIL yuva ref stats vs csv r10a22
+FAIL yuva ref stats vs csv r10a23
+FAIL yuva ref stats vs csv r10a24
+FAIL yuva ref stats vs csv r10a25
+FAIL yuva ref stats vs csv r10a26
+FAIL yuva ref stats vs csv r10a27
+FAIL yuva ref stats vs csv r10a28
+FAIL yuva ref stats vs csv r10a29
+FAIL yuva ref stats vs csv r10a30
+FAIL yuva ref stats vs csv r10a31
+FAIL yuva ref stats vs csv r10a32
+FAIL yuva ref stats vs csv r10a33
+FAIL yuva ref stats vs csv r10a34
+FAIL yuva ref stats vs csv r10a35
+FAIL yuva ref stats vs csv r10a36
+FAIL yuva ref stats vs csv r10a37
+FAIL yuva ref stats vs csv r10a38
+FAIL yuva ref stats vs csv r10a39
+FAIL yuva ref stats vs csv r10a40
+FAIL yuva ref stats vs csv r10a41
+FAIL yuva ref stats vs csv r10a42
+FAIL yuva ref stats vs csv r10a43
+FAIL yuva ref stats vs csv r10a44
+yuva b8/gap8 90 / 119
+FAIL yuva ref stats vs csv r10a45
+FAIL yuva ref stats vs csv r10a46
+FAIL yuva ref stats vs csv r10a47
+FAIL yuva ref stats vs csv r10a48
+FAIL yuva ref stats vs csv r10a49
+FAIL yuva ref stats vs csv r10a50
+FAIL yuva ref stats vs csv r10a51
+FAIL yuva ref stats vs csv r10a52
+FAIL yuva ref stats vs csv r10a53
+FAIL yuva ref stats vs csv r10a54
+FAIL yuva ref stats vs csv r10a55
+FAIL yuva ref stats vs csv r10a56
+FAIL yuva ref stats vs csv r10a57
+FAIL yuva ref stats vs csv r10a58
+FAIL yuva ref stats vs csv r10a59
+FAIL yuva ref stats vs csv r10a60
+FAIL yuva ref stats vs csv r10u00
+FAIL yuva ref stats vs csv r10u01
+FAIL yuva ref stats vs csv r10u02
+FAIL yuva ref stats vs csv r10u03
+FAIL yuva ref stats vs csv r10u04
+FAIL yuva ref stats vs csv r10u05
+FAIL yuva ref stats vs csv r10u06
+FAIL yuva ref stats vs csv r10u07
+FAIL yuva ref stats vs csv r10u08
+FAIL yuva ref stats vs csv r10u09
+FAIL yuva ref stats vs csv r10u10
+FAIL yuva ref stats vs csv r10u11
+FAIL yuva ref stats vs csv r10u12
+== done real_yuva 82.5s
+== section round11_new25
+round11_new25 rgba 10 / 25
+round11_new25 rgba 20 / 25
+round11_new25 yuva 10 / 25
+round11_new25 yuva 20 / 25
+== done round11_new25 12.0s
+== section real_video
+== done real_video 36.1s
+== section real_i420
+i420 25 / 306 bits 686768383

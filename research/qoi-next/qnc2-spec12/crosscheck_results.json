@@ -1,0 +1,132 @@
+{
+  "reference": "review-rate11/build/qnref (formal C99 whole-image API)",
+  "seed": 12012,
+  "sizes": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      15,
+      3
+    ],
+    [
+      16,
+      1
+    ],
+    [
+      17,
+      4
+    ],
+    [
+      23,
+      7
+    ],
+    [
+      24,
+      3
+    ],
+    [
+      31,
+      2
+    ],
+    [
+      32,
+      5
+    ],
+    [
+      33,
+      3
+    ]
+  ],
+  "patterns": [
+    "zero",
+    "fill",
+    "rows",
+    "grad",
+    "few",
+    "rand",
+    "smallrand"
+  ],
+  "cases": 392,
+  "ok": 392,
+  "by_format_ok": {
+    "i420": 98,
+    "rgb": 98,
+    "rgba": 98,
+    "yuva": 98
+  },
+  "targeted_count": 5,
+  "targeted_ok": 5,
+  "targeted": [
+    {
+      "label": "COPY_UP_rgb",
+      "format": "rgb",
+      "width": 16,
+      "height": 3,
+      "ok": true,
+      "bytes": 47,
+      "payload_bits": 288
+    },
+    {
+      "label": "COPY_UP_rgba",
+      "format": "rgba",
+      "width": 16,
+      "height": 3,
+      "ok": true,
+      "bytes": 58,
+      "payload_bits": 374
+    },
+    {
+      "label": "COPY_ROW_i420",
+      "format": "i420",
+      "width": 32,
+      "height": 4,
+      "ok": true,
+      "bytes": 48,
+      "payload_bits": 293
+    },
+    {
+      "label": "REPEAT_RUN_yuva",
+      "format": "yuva",
+      "width": 32,
+      "height": 4,
+      "ok": true,
+      "bytes": 129,
+      "payload_bits": 943
+    },
+    {
+      "label": "CONST_THEN_CODED_yuva",
+      "format": "yuva",
+      "width": 16,
+      "height": 2,
+      "ok": true,
+      "bytes": 17,
+      "payload_bits": 48
+    }
+  ],
+  "total_checked": 397,
+  "total_ok": 397,
+  "errors": [],
+  "note": "Independent Python decoder written from QNC2-spec.md; qnref only used as encoder; raw/stream scratch in /tmp/spec12/xcheck."
+}

@@ -1,0 +1,28 @@
+{
+  "note": "actual streams regenerated from restored raw using read-only reference sources; all 119 old45+new74 and 306+14 are design/regression sets, not a new holdout.",
+  "yuva15": {
+    "items": 119,
+    "ref_sha_matches_recorded_actual": 119,
+    "ref_bytes_match_recorded_actual": 119,
+    "ref_payload_bits_match_recorded_actual": 119,
+    "elapsed_s": 25.67
+  },
+  "yuva0d_control": {
+    "items": 119
+  },
+  "i420_01": {
+    "items": 320,
+    "review_rate8_rows": 306,
+    "video_rows": 14,
+    "recorded_c99ref11_csv_rows_compared_total_bytes": 45,
+    "recorded_c99ref11_qnc2_bytes_matches": 45,
+    "mem10_actual_bytes_rows_nonempty": 0,
+    "mem10_actual_bytes_minus_QNY9_32_matches_payload_bytes": 0,
+    "elapsed_s": 196.14
+  },
+  "reference_sources": {
+    "yuva15": "research/qoi-next/yuva11/qn_yuva11.hpp",
+    "yuva0d": "same syntax=1",
+    "i420": "research/qoi-next/c99ref11/qoi_next.h via qnref.c"
+  }
+}
