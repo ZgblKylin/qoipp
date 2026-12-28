@@ -1,0 +1,67 @@
+{
+ "suite": {
+  "expected": 2,
+  "ok": 2,
+  "failed": 0,
+  "checks": {
+   "cand_decodes_cand": 2,
+   "cand_decodes_ref": 2,
+   "cand_eq_ref": 2,
+   "encode_cand": 2,
+   "encode_ref": 2,
+   "old_meta": 2,
+   "old_payload_migrates": 2,
+   "payload_bits_record": 2,
+   "raw_size": 2,
+   "ref_decodes_cand": 2
+  }
+ },
+ "results": [
+  {
+   "layout": "rgb",
+   "id": "r8win00",
+   "w": 1282,
+   "h": 721,
+   "fmt": 0,
+   "ok": true,
+   "error": null,
+   "checks": {
+    "raw_size": true,
+    "encode_cand": true,
+    "encode_ref": true,
+    "cand_eq_ref": true,
+    "payload_bits_record": true,
+    "old_meta": true,
+    "old_payload_migrates": true,
+    "cand_decodes_cand": true,
+    "cand_decodes_ref": true,
+    "ref_decodes_cand": true
+   },
+   "stream_bytes": 1076600,
+   "stream_sha256": "bb396e656253ad4117b2e7e01bd2ad2c2cf1b33d5739dc138dcd1de9e8385582"
+  },
+  {
+   "layout": "rgb",
+   "id": "r8win01",
+   "w": 2058,
+   "h": 833,
+   "fmt": 0,
+   "ok": true,
+   "error": null,
+   "checks": {
+    "raw_size": true,
+    "encode_cand": true,
+    "encode_ref": true,
+    "cand_eq_ref": true,
+    "payload_bits_record": true,
+    "old_meta": true,
+    "old_payload_migrates": true,
+    "cand_decodes_cand": true,
+    "cand_decodes_ref": true,
+    "ref_decodes_cand": true
+   },
+   "stream_bytes": 242624,
+   "stream_sha256": "bf5d5df743dbeeba9e51c902cbc9a485ebbf67a95e56c134cef6442818e6333f"
+  }
+ ]
+}

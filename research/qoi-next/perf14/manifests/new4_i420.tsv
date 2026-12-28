@@ -1,0 +1,5 @@
+id	layout	stratum	category	width	height	raw_path	raw_bytes	raw_sha256
+r12n00	i420	new4/qt_leaf_photo_cutouts	qt_leaf_photo_cutouts	110	110	bin/qoi-next-research/build-round12-newdata/raw/r12n00/i420.raw	18150	8f28ca29f45298eb1f0f26810284955ee4a588a7695a40478b0d628c7d7e280b
+r12n01	i420	new4/qt_photographic_object_cutouts	qt_photographic_object_cutouts	400	301	bin/qoi-next-research/build-round12-newdata/raw/r12n01/i420.raw	180800	f6f52122ac1ce725f2c2dbbf75282dbdf6808cc7b6fc51fd9786ba842ff9757c
+r12n02	i420	new4/qt3d_solarsystemscope_texture_maps	qt3d_solarsystemscope_texture_maps	1024	512	bin/qoi-next-research/build-round12-newdata/raw/r12n02/i420.raw	786432	2891bd591fdff58376d8770234bd1cae34db3343ad06b919e8268ae3b0608dc7
+r12n03	i420	new4/qt3d_nasa_uranus_ring	qt3d_nasa_uranus_ring	1024	512	bin/qoi-next-research/build-round12-newdata/raw/r12n03/i420.raw	786432	0c19d6d102ae32f1cdb11f1e06bd746a9c10afae66945584ab443f624acc587b

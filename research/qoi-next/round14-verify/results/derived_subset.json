@@ -1,0 +1,423 @@
+{
+  "total": 21,
+  "ok": 21,
+  "failed": 0,
+  "note": "actual-material-derived raws with independent transforms; C roundtrip; Python decode only for derived raw <=20000 bytes",
+  "results": [
+    {
+      "kind": "rgb",
+      "id": "r8screen03",
+      "w": 675,
+      "h": 673,
+      "fmt": 6,
+      "flags": "0x81",
+      "raw_bytes": 1362825,
+      "stream_bytes": 95051,
+      "stream_sha256": "b61de04608006c448cc2a1a3ad34d703a0a9743e067a799b2e1aae854e0bf09f",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true
+      }
+    },
+    {
+      "kind": "rgb",
+      "id": "r8screen06",
+      "w": 768,
+      "h": 767,
+      "fmt": 6,
+      "flags": "0x81",
+      "raw_bytes": 1767168,
+      "stream_bytes": 551707,
+      "stream_sha256": "1d5ac530ccb20c5bf9ebf0d1458cdb0810dee7b05a1e49f732dad1202214fa78",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true
+      }
+    },
+    {
+      "kind": "rgb",
+      "id": "r8photo03",
+      "w": 1024,
+      "h": 768,
+      "fmt": 6,
+      "flags": "0x81",
+      "raw_bytes": 2359296,
+      "stream_bytes": 947172,
+      "stream_sha256": "67fa6ea4ad2aabc446bfb36f0ffbf19231bcd29eeec7dd00d84a3093557b74b0",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true
+      }
+    },
+    {
+      "kind": "rgb",
+      "id": "r8photo04",
+      "w": 1024,
+      "h": 768,
+      "fmt": 6,
+      "flags": "0x81",
+      "raw_bytes": 2359296,
+      "stream_bytes": 787393,
+      "stream_sha256": "b62f156a219990ee6276c32362aa9d85bc5ddb25596a5738208bc10b678c7ecc",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true
+      }
+    },
+    {
+      "kind": "rgba",
+      "id": "r9a04",
+      "w": 30,
+      "h": 30,
+      "fmt": 7,
+      "flags": "0x95",
+      "raw_bytes": 3600,
+      "stream_bytes": 1077,
+      "stream_sha256": "09cd774e6ef97f871d09d307616f2a2d494d3168e88a8387aa105eeacf51f490",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true,
+        "py_decode": true
+      },
+      "payload_bits": 8523
+    },
+    {
+      "kind": "rgba",
+      "id": "r9a05",
+      "w": 30,
+      "h": 30,
+      "fmt": 7,
+      "flags": "0x95",
+      "raw_bytes": 3600,
+      "stream_bytes": 708,
+      "stream_sha256": "c9b0ebf7d25b6695f7d8a404d84ea51d50c8df8f5b82c8c4b4d1721226dd9c5b",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true,
+        "py_decode": true
+      },
+      "payload_bits": 5569
+    },
+    {
+      "kind": "rgba",
+      "id": "r9a06",
+      "w": 30,
+      "h": 30,
+      "fmt": 7,
+      "flags": "0x95",
+      "raw_bytes": 3600,
+      "stream_bytes": 726,
+      "stream_sha256": "54a227e5917941d9300b3f403523b244d13b34d25dc3fee3f1d8789276aefd78",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true,
+        "py_decode": true
+      },
+      "payload_bits": 5717
+    },
+    {
+      "kind": "rgba",
+      "id": "r9a07",
+      "w": 30,
+      "h": 30,
+      "fmt": 7,
+      "flags": "0x95",
+      "raw_bytes": 3600,
+      "stream_bytes": 1039,
+      "stream_sha256": "f8e16332fe60019ec3966bec9a8c985dcebb7a454333a2cba49633c1b806b2b5",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true,
+        "py_decode": true
+      },
+      "payload_bits": 8217
+    },
+    {
+      "kind": "rgba",
+      "id": "real_icon_answer",
+      "w": 96,
+      "h": 96,
+      "fmt": 7,
+      "flags": "0x95",
+      "raw_bytes": 36864,
+      "stream_bytes": 1787,
+      "stream_sha256": "e50da6f2102a5f62f05a104e4098590437f9a8841c75b02734ed51193b94b159",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true
+      }
+    },
+    {
+      "kind": "i420",
+      "id": "win02",
+      "w": 800,
+      "h": 548,
+      "fmt": 4,
+      "flags": "0x41",
+      "raw_bytes": 876800,
+      "stream_bytes": 63955,
+      "stream_sha256": "35784d9fe3d91157f1f571fa106299c623d5262f28ed450038c1cbcd72b53be3",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true
+      }
+    },
+    {
+      "kind": "i420",
+      "id": "r8screen03",
+      "w": 675,
+      "h": 673,
+      "fmt": 4,
+      "flags": "0x41",
+      "raw_bytes": 909223,
+      "stream_bytes": 93954,
+      "stream_sha256": "29062c7d0672993fc8ffc75c08167a899ada48ea24ebef1d6e367e1173731989",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true
+      }
+    },
+    {
+      "kind": "i420",
+      "id": "r8screen06",
+      "w": 768,
+      "h": 767,
+      "fmt": 4,
+      "flags": "0x41",
+      "raw_bytes": 1178112,
+      "stream_bytes": 297455,
+      "stream_sha256": "c87c65827c24c8432e55438bb27a94ba076489eede0ff1eeb0e51927c648bae5",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true
+      }
+    },
+    {
+      "kind": "i420",
+      "id": "win13",
+      "w": 1115,
+      "h": 628,
+      "fmt": 4,
+      "flags": "0x41",
+      "raw_bytes": 1401068,
+      "stream_bytes": 365295,
+      "stream_sha256": "72605f3508debd8a60f2cbe1cdae7ee0f35fa79b053ee364cc181826799e2161",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true
+      }
+    },
+    {
+      "kind": "i420",
+      "id": "r9v00",
+      "w": 842,
+      "h": 1050,
+      "fmt": 4,
+      "flags": "0x41",
+      "raw_bytes": 1768200,
+      "stream_bytes": 109728,
+      "stream_sha256": "79662b8ea2efb05326e228c06356eeaa97f0e176c51f3c90175600a5b72ab9d4",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true
+      }
+    },
+    {
+      "kind": "i420",
+      "id": "r9v07",
+      "w": 842,
+      "h": 1050,
+      "fmt": 4,
+      "flags": "0x41",
+      "raw_bytes": 1768200,
+      "stream_bytes": 132131,
+      "stream_sha256": "8c55f9cdc7ec8439a2ee2c30c66cd49760aab1d873b417debbeee1950ea3d550",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true
+      }
+    },
+    {
+      "kind": "i420",
+      "id": "r9v13",
+      "w": 3840,
+      "h": 2160,
+      "fmt": 4,
+      "flags": "0x41",
+      "raw_bytes": 16588800,
+      "stream_bytes": 2922452,
+      "stream_sha256": "33f921eb6761bf9d209d2b40ea12823884b4c86df6746f8968077dd0d0ead5ea",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true
+      }
+    },
+    {
+      "kind": "yuva",
+      "id": "r9a04",
+      "w": 30,
+      "h": 30,
+      "fmt": 5,
+      "flags": "0x55",
+      "raw_bytes": 2700,
+      "stream_bytes": 746,
+      "stream_sha256": "677504826a6830e3426954950d6f48e41644be190761a161f93f0295a583f49b",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true,
+        "py_decode": true
+      },
+      "payload_bits": 5878
+    },
+    {
+      "kind": "yuva",
+      "id": "r9a05",
+      "w": 30,
+      "h": 30,
+      "fmt": 5,
+      "flags": "0x55",
+      "raw_bytes": 2700,
+      "stream_bytes": 542,
+      "stream_sha256": "68fd85fe3549cd8851d2c26c49eb1e23190f6786b99f5d03da0bde5cdc0b3020",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true,
+        "py_decode": true
+      },
+      "payload_bits": 4243
+    },
+    {
+      "kind": "yuva",
+      "id": "r9a06",
+      "w": 30,
+      "h": 30,
+      "fmt": 5,
+      "flags": "0x55",
+      "raw_bytes": 2700,
+      "stream_bytes": 559,
+      "stream_sha256": "30c8366013aae98fb2b9b8396c296805bbf4183be2fa230dc109540863339ebd",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true,
+        "py_decode": true
+      },
+      "payload_bits": 4377
+    },
+    {
+      "kind": "yuva",
+      "id": "r9a07",
+      "w": 30,
+      "h": 30,
+      "fmt": 5,
+      "flags": "0x55",
+      "raw_bytes": 2700,
+      "stream_bytes": 731,
+      "stream_sha256": "1c49e8f36e0c2f620fc0b51679383101d29f6e2b70e4c77f79fa8408796bf68e",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true,
+        "py_decode": true
+      },
+      "payload_bits": 5754
+    },
+    {
+      "kind": "yuva",
+      "id": "real_icon_answer",
+      "w": 96,
+      "h": 96,
+      "fmt": 5,
+      "flags": "0x55",
+      "raw_bytes": 27648,
+      "stream_bytes": 4428,
+      "stream_sha256": "ac3cce89141685b8ea41c116e49d46ed28ad35ce76f85c7fcd3bc84b3c686bad",
+      "checks": {
+        "derive": true,
+        "derived_size": true,
+        "c_roundtrip": true,
+        "header": true,
+        "crc": true,
+        "length": true
+      }
+    }
+  ]
+}

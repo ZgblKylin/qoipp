@@ -1,0 +1,88 @@
+{
+  "old_actual_tested": 646,
+  "old_actual_expected": 646,
+  "new_derived_tested": 646,
+  "new_derived_expected": 646,
+  "missing_suites": [],
+  "suites_passed": true,
+  "flags": {
+    "accepted": {
+      "candidate": {
+        "0x00": [
+          0,
+          0
+        ],
+        "0x01": [
+          2,
+          0
+        ],
+        "0x15": [
+          3,
+          1
+        ],
+        "0x24": [
+          1,
+          0
+        ],
+        "0x41": [
+          4,
+          0
+        ],
+        "0x55": [
+          5,
+          1
+        ],
+        "0x81": [
+          6,
+          0
+        ],
+        "0x95": [
+          7,
+          1
+        ]
+      },
+      "c99ref12": {
+        "0x00": [
+          0,
+          0
+        ],
+        "0x01": [
+          2,
+          0
+        ],
+        "0x15": [
+          3,
+          1
+        ],
+        "0x24": [
+          1,
+          0
+        ]
+      },
+      "copy799": {
+        "0x00": [
+          0,
+          0
+        ],
+        "0x01": [
+          2,
+          0
+        ],
+        "0x15": [
+          3,
+          1
+        ],
+        "0x24": [
+          1,
+          0
+        ]
+      }
+    },
+    "candidate_exactly_8": true,
+    "c99ref12_exactly_4": true,
+    "copy799_exactly_4": true,
+    "cross_flag_rules_ok": true,
+    "failures": 0,
+    "passed": true
+  }
+}

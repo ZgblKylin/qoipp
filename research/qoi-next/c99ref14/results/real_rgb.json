@@ -1,0 +1,18 @@
+{
+  "expected": 59,
+  "rows": 59,
+  "raw_available": 59,
+  "old_stream_meta_ok": 59,
+  "migrated_eq_candidate": 59,
+  "candidate_eq_c99ref12": 59,
+  "candidate_decode_candidate_ok": 59,
+  "candidate_decode_c12_ok": 59,
+  "c12_decode_candidate_ok": 59,
+  "tested": 59,
+  "total_qnc2_bytes": 373122995,
+  "total_qnr9_bytes": 373124116,
+  "total_payload_bits": 2984977607,
+  "expected_ok": true,
+  "failures": 0,
+  "passed": true
+}

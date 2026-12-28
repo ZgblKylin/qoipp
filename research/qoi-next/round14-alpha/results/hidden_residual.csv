@@ -1,0 +1,17 @@
+id,width,height,corpus,conversion,hidden_rgb_used_in_yuv,hidden_transparent_px,hidden_nonzero_rgb_px,hidden_unique_rgb,hidden_y_non16_px,hidden_y_abs_sum,hidden_y_unique,hidden_y_min,hidden_y_max,allzero_chroma_samples,allzero_chroma_u_non128,allzero_chroma_v_non128,mixed_alpha_chroma_samples,mixed_hidden_nonzero_samples,hidden_chroma_affect_samples,hidden_chroma_affect_allzero,hidden_chroma_affect_mixed,hidden_chroma_diff_sum,hidden_chroma_diff_max,formula_bad_samples,bg_y_values,bg_uv_values
+real_icon_ignore,96,96,legacy15-flatten-bg,"flatten over RGB(32,36,43) then BT.601 4:2:0",0,7248,7248,1,7248,224688,1,47,47,1684,1684,1684,176,176,,,,,,0,47,132/126
+real_icon_ribbon,256,256,legacy15-flatten-bg,"flatten over RGB(32,36,43) then BT.601 4:2:0",0,47775,0,0,47775,1481025,1,47,47,11690,11690,11690,497,0,,,,,,0,47,132/126
+real_icon_family,256,256,legacy15-flatten-bg,"flatten over RGB(32,36,43) then BT.601 4:2:0",0,49287,0,0,49287,1527897,1,47,47,12010,12010,12010,626,0,,,,,,0,47,132/126
+syn_icon_antialiased,512,512,legacy15-flatten-bg,"flatten over RGB(32,36,43) then BT.601 4:2:0",0,119164,3,2,119164,3694084,1,47,47,29176,29176,29176,1261,2,,,,,,0,47,132/126
+r10a31,120,120,round10-straight,straight RGB (all pixels) BT.601 4:2:0,1,3864,369,284,369,45433,85,38,224,903,76,76,138,126,203,77,126,8096,137,0,,
+r10a33,120,120,round10-straight,straight RGB (all pixels) BT.601 4:2:0,1,6333,301,267,301,47016,110,35,235,1522,70,70,123,105,174,70,104,7445,99,0,,
+r10a37,120,120,round10-straight,straight RGB (all pixels) BT.601 4:2:0,1,4656,287,265,287,34777,71,26,235,1106,69,69,115,101,170,69,101,7384,107,0,,
+r10a41,120,120,round10-straight,straight RGB (all pixels) BT.601 4:2:0,1,6223,303,257,303,40606,116,24,235,1500,89,89,120,96,182,89,93,7538,103,0,,
+r10a42,120,120,round10-straight,straight RGB (all pixels) BT.601 4:2:0,1,4283,427,354,427,48026,115,21,214,1000,109,109,144,126,235,109,126,8842,137,0,,
+r10a44,120,120,round10-straight,straight RGB (all pixels) BT.601 4:2:0,1,3781,353,216,353,41820,85,30,214,886,81,81,118,113,194,81,113,8809,137,0,,
+r10a52,120,120,round10-straight,straight RGB (all pixels) BT.601 4:2:0,1,8316,350,288,350,36826,127,18,220,2004,90,90,150,129,219,90,129,8089,88,0,,
+r10a54,120,120,round10-straight,straight RGB (all pixels) BT.601 4:2:0,1,9060,288,266,287,47232,84,17,235,2222,70,69,88,88,153,70,83,3097,62,0,,
+r10u07,2480,1200,round10-straight,straight RGB (all pixels) BT.601 4:2:0,1,2844445,2844445,1,2844445,622933455,1,235,235,710979,0,0,385,385,0,0,0,0,0,0,,
+r11a12,152,180,round11-straight,straight RGB (all pixels) BT.601 4:2:0,1,12894,12894,1,12894,51576,1,20,20,3142,3142,3142,163,163,3277,3142,135,9627,3,0,,
+r11a10,80,80,round11-straight,straight RGB (all pixels) BT.601 4:2:0,1,184,184,1,184,40296,1,235,235,32,0,0,32,32,0,0,0,0,0,0,,
+r13n00,1024,2048,round13-straight,straight RGB (all pixels) BT.601 4:2:0,1,1850961,0,0,0,0,0,,,459952,0,0,5576,0,0,0,0,0,0,0,,

@@ -1,0 +1,3 @@
+layout,id,w,h,fmt,ok,stream_bytes,stream_sha256,error,cand_decodes_cand,cand_decodes_ref,cand_eq_ref,encode_cand,encode_ref,raw_size,ref_decodes_cand
+i420,auto_cam00_f00,3840,2160,2,True,3685157,ecdc13dbe8719508cb4baf858763304082f4c0f01a31b6a2eb37e88471672680,,True,True,True,True,True,True,True
+i420,auto_cam00_f01,3840,2160,2,True,3676033,534a1b03be2d62815be3f8be96b8a5e1ff68f1f910b8ae62259ce0b4d1561f0b,,True,True,True,True,True,True,True

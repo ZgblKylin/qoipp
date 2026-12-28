@@ -1,0 +1,27 @@
+[
+ {
+  "id": "r11a10",
+  "w": 80,
+  "h": 80,
+  "qoi_bytes": 1588,
+  "rgba24_bytes": 1625,
+  "delta_bytes": 37,
+  "candidate_header_bytes": 7,
+  "candidate_payload_bits": 12908,
+  "candidate_pad_bits": 4,
+  "qoi_header_bytes": 14,
+  "qoi_eof_bytes": 8,
+  "qoi_payload_bits": 12528,
+  "fixed_gap_bytes": -11,
+  "payload_gap_bytes": "47.500000",
+  "pad_gap_bytes": "0.500000",
+  "candidate_control_bits": 3455,
+  "candidate_data_bits": 9453,
+  "optimistic_sparse_floor_bits": 1756,
+  "label": "THEORETICAL_UPPER_BOUND_NOT_MEASURED",
+  "control_only_upper_bytes": "442.875000",
+  "sparse_result_opt_upper_bytes": "1405",
+  "control_upper_minus_delta_bytes": "405.875000",
+  "sparse_upper_minus_delta_bytes": "1368"
+ }
+]

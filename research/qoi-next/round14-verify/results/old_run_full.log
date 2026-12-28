@@ -1,0 +1,46 @@
+START rgb 59 items
+PROGRESS rgb 20 / 59 elapsed=16.9s
+PROGRESS rgb 40 / 59 elapsed=44.9s
+PROGRESS rgb 59 / 59 elapsed=84.3s
+SUITE rgb {"expected": 59, "ok": 59, "failed": 0, "checks": {"cand_decodes_cand": 59, "cand_decodes_ref": 59, "cand_eq_ref": 59, "encode_cand": 59, "encode_ref": 59, "old_meta": 59, "old_payload_migrates": 59, "payload_bits_record": 59, "raw_size": 59, "ref_decodes_cand": 59}}
+START rgba 148 items
+PROGRESS rgba 20 / 148 elapsed=8.8s
+PROGRESS rgba 40 / 148 elapsed=12.2s
+PROGRESS rgba 60 / 148 elapsed=16.1s
+PROGRESS rgba 80 / 148 elapsed=18.3s
+PROGRESS rgba 100 / 148 elapsed=19.3s
+PROGRESS rgba 120 / 148 elapsed=22.3s
+PROGRESS rgba 140 / 148 elapsed=23.6s
+PROGRESS rgba 148 / 148 elapsed=24.4s
+SUITE rgba {"expected": 148, "ok": 148, "failed": 0, "checks": {"cand_decodes_cand": 148, "cand_decodes_ref": 148, "cand_eq_ref": 148, "copy_bytes_record": 148, "copy_sha_record": 148, "encode_cand": 148, "encode_ref": 148, "raw_sha": 148, "raw_size": 148, "ref_decodes_cand": 148}}
+START i420 306 items
+PROGRESS i420 20 / 306 elapsed=19.5s
+PROGRESS i420 40 / 306 elapsed=26.8s
+PROGRESS i420 60 / 306 elapsed=33.8s
+PROGRESS i420 80 / 306 elapsed=39.7s
+PROGRESS i420 100 / 306 elapsed=48.9s
+PROGRESS i420 120 / 306 elapsed=63.4s
+PROGRESS i420 140 / 306 elapsed=72.9s
+PROGRESS i420 160 / 306 elapsed=87.9s
+PROGRESS i420 180 / 306 elapsed=101.9s
+PROGRESS i420 200 / 306 elapsed=113.9s
+PROGRESS i420 220 / 306 elapsed=128.7s
+PROGRESS i420 240 / 306 elapsed=141.8s
+PROGRESS i420 260 / 306 elapsed=145.3s
+PROGRESS i420 280 / 306 elapsed=147.8s
+PROGRESS i420 300 / 306 elapsed=150.1s
+PROGRESS i420 306 / 306 elapsed=150.8s
+SUITE i420 {"expected": 306, "ok": 306, "failed": 0, "checks": {"cand_decodes_cand": 306, "cand_decodes_ref": 306, "cand_eq_ref": 306, "encode_cand": 306, "encode_ref": 306, "raw_size": 306, "ref_decodes_cand": 306}}
+START video 14 items
+PROGRESS video 14 / 14 elapsed=7.6s
+SUITE video {"expected": 14, "ok": 14, "failed": 0, "checks": {"cand_decodes_cand": 14, "cand_decodes_ref": 14, "cand_eq_ref": 14, "encode_cand": 14, "encode_ref": 14, "payload_bits_record": 14, "raw_sha": 14, "raw_size": 14, "ref_decodes_cand": 14}}
+START yuva 119 items
+PROGRESS yuva 20 / 119 elapsed=5.0s
+PROGRESS yuva 40 / 119 elapsed=7.4s
+PROGRESS yuva 60 / 119 elapsed=10.2s
+PROGRESS yuva 80 / 119 elapsed=12.2s
+PROGRESS yuva 100 / 119 elapsed=13.3s
+PROGRESS yuva 119 / 119 elapsed=15.8s
+SUITE yuva {"expected": 119, "ok": 119, "failed": 0, "checks": {"cand_decodes_cand": 119, "cand_decodes_ref": 119, "cand_eq_ref": 119, "encode_cand": 119, "encode_ref": 119, "payload_bits_record": 119, "raw_sha": 119, "raw_size": 119, "ref_decodes_cand": 119, "stream_sha_record": 119, "total_bytes_record": 119}}
+TOTAL_OK 646 TOTAL 646 FAILS 0
+EXIT=0

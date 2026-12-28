@@ -1,0 +1,144 @@
+{
+  "checked": 23,
+  "fails": [],
+  "rows": [
+    {
+      "label": "ref:c99ref12_798",
+      "path": "research/qoi-next/c99ref12/qoi_next.h",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "ref:copy799",
+      "path": "research/qoi-next/copy799/qoi_next.h",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "ref:review13_merged_799",
+      "path": "bin/qoi-next-research/review-rate13/proto/qoi_next.h",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "ref:c99ref14_candidate_799",
+      "path": "research/qoi-next/c99ref14/qoi_next.h",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "ref:qoi",
+      "path": "third_party/qoi.h",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "ref:qoy",
+      "path": "third_party/qoy.h",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "probe:refpre",
+      "path": "bin/qoi-next-research/build-perf14/probes/refpre/qoi_next.h",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "probe:common",
+      "path": "bin/qoi-next-research/build-perf14/probes/common/qoi_next.h",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "probe:pruned",
+      "path": "bin/qoi-next-research/build-perf14/probes/pruned/qoi_next.h",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "probe:nogap",
+      "path": "bin/qoi-next-research/build-perf14/probes/nogap/qoi_next.h",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "plugin:lz4_fast",
+      "path": "bin/qoi-next-research/build-perf14/plugins/lz4_fast.so",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "plugin:qn798",
+      "path": "bin/qoi-next-research/build-perf14/plugins/qn798.so",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "plugin:qn_base",
+      "path": "bin/qoi-next-research/build-perf14/plugins/qn_base.so",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "plugin:qn_common",
+      "path": "bin/qoi-next-research/build-perf14/plugins/qn_common.so",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "plugin:qn_copy799_orig",
+      "path": "bin/qoi-next-research/build-perf14/plugins/qn_copy799_orig.so",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "plugin:qn_count",
+      "path": "bin/qoi-next-research/build-perf14/plugins/qn_count.so",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "plugin:qn_merged",
+      "path": "bin/qoi-next-research/build-perf14/plugins/qn_merged.so",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "plugin:qn_nogap",
+      "path": "bin/qoi-next-research/build-perf14/plugins/qn_nogap.so",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "plugin:qn_pruned",
+      "path": "bin/qoi-next-research/build-perf14/plugins/qn_pruned.so",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "plugin:qoi_c",
+      "path": "bin/qoi-next-research/build-perf14/plugins/qoi_c.so",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "plugin:qoy_core",
+      "path": "bin/qoi-next-research/build-perf14/plugins/qoy_core.so",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "plugin:qoy_e2e",
+      "path": "bin/qoi-next-research/build-perf14/plugins/qoy_e2e.so",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "label": "driver",
+      "path": "bin/qoi-next-research/build-perf14/perf_driver",
+      "ok": true,
+      "note": "driver_sha256"
+    }
+  ]
+}

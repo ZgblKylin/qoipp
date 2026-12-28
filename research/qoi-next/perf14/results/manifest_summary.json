@@ -1,0 +1,289 @@
+{
+ "caveat": "Existing design/regression corpora only; not a new holdout. Raw paths are relative to worktree root.",
+ "manifests": {
+  "rgba_full144.tsv": {
+   "file": "rgba_full144.tsv",
+   "items": 144,
+   "raw_bytes": 313405260,
+   "categories": [
+    "alpha_radial",
+    "alpha_ramp",
+    "antialias_text_transparent",
+    "antialiased_icon",
+    "c256",
+    "continuous",
+    "flat_color_sprites",
+    "flat_semitransparent",
+    "flat_transparent",
+    "illustration_alpha",
+    "lt64",
+    "new_char_card",
+    "new_char_expressions",
+    "new_reaction_small",
+    "new_sysui_fresh",
+    "new_ui_logo",
+    "r9_alpha",
+    "round8_alpha",
+    "thousands",
+    "ui_card_alpha",
+    "ui_icon_color",
+    "ui_icon_line",
+    "ui_icon_ribbon",
+    "ui_icon_sparse"
+   ]
+  },
+  "rgba_full148.tsv": {
+   "file": "rgba_full148.tsv",
+   "items": 148,
+   "raw_bytes": 318129564,
+   "categories": [
+    "alpha_radial",
+    "alpha_ramp",
+    "antialias_text_transparent",
+    "antialiased_icon",
+    "c256",
+    "continuous",
+    "flat_color_sprites",
+    "flat_semitransparent",
+    "flat_transparent",
+    "illustration_alpha",
+    "lt64",
+    "new_char_card",
+    "new_char_expressions",
+    "new_reaction_small",
+    "new_sysui_fresh",
+    "new_ui_logo",
+    "qt3d_nasa_uranus_ring",
+    "qt3d_solarsystemscope_texture_maps",
+    "qt_leaf_photo_cutouts",
+    "qt_photographic_object_cutouts",
+    "r9_alpha",
+    "round8_alpha",
+    "thousands",
+    "ui_card_alpha",
+    "ui_icon_color",
+    "ui_icon_line",
+    "ui_icon_ribbon",
+    "ui_icon_sparse"
+   ]
+  },
+  "yuva_full119.tsv": {
+   "file": "yuva_full119.tsv",
+   "items": 119,
+   "raw_bytes": 187906340,
+   "categories": [
+    "alpha_radial",
+    "alpha_ramp",
+    "antialias_text_transparent",
+    "antialiased_icon",
+    "flat_color_sprites",
+    "flat_semitransparent",
+    "flat_transparent",
+    "illustration_alpha",
+    "new_char_card",
+    "new_char_expressions",
+    "new_reaction_small",
+    "new_sysui_fresh",
+    "new_ui_logo",
+    "r9_alpha",
+    "round8_alpha",
+    "ui_card_alpha",
+    "ui_icon_color",
+    "ui_icon_line",
+    "ui_icon_ribbon",
+    "ui_icon_sparse"
+   ]
+  },
+  "i420_full320.tsv": {
+   "file": "i420_full320.tsv",
+   "items": 320,
+   "raw_bytes": 2078679780,
+   "categories": [
+    "auto",
+    "game",
+    "photo",
+    "screen",
+    "ui_control",
+    "video",
+    "window"
+   ]
+  },
+  "rgb_full59.tsv": {
+   "file": "rgb_full59.tsv",
+   "items": 59,
+   "raw_bytes": 1161307146,
+   "categories": [
+    "game",
+    "photo",
+    "ui_screen",
+    "window"
+   ]
+  },
+  "new4_rgba.tsv": {
+   "file": "new4_rgba.tsv",
+   "items": 4,
+   "raw_bytes": 4724304,
+   "categories": [
+    "qt3d_nasa_uranus_ring",
+    "qt3d_solarsystemscope_texture_maps",
+    "qt_leaf_photo_cutouts",
+    "qt_photographic_object_cutouts"
+   ]
+  },
+  "new4_i420.tsv": {
+   "file": "new4_i420.tsv",
+   "items": 4,
+   "raw_bytes": 1771814,
+   "categories": [
+    "qt3d_nasa_uranus_ring",
+    "qt3d_solarsystemscope_texture_maps",
+    "qt_leaf_photo_cutouts",
+    "qt_photographic_object_cutouts"
+   ]
+  },
+  "new4_yuva.tsv": {
+   "file": "new4_yuva.tsv",
+   "items": 4,
+   "raw_bytes": 2952890,
+   "categories": [
+    "qt3d_nasa_uranus_ring",
+    "qt3d_solarsystemscope_texture_maps",
+    "qt_leaf_photo_cutouts",
+    "qt_photographic_object_cutouts"
+   ]
+  },
+  "bear_rgba.tsv": {
+   "file": "bear_rgba.tsv",
+   "items": 1,
+   "raw_bytes": 8388608,
+   "categories": [
+    "character_sheet"
+   ]
+  },
+  "bear_i420.tsv": {
+   "file": "bear_i420.tsv",
+   "items": 1,
+   "raw_bytes": 3145728,
+   "categories": [
+    "character_sheet"
+   ]
+  },
+  "bear_yuva.tsv": {
+   "file": "bear_yuva.tsv",
+   "items": 1,
+   "raw_bytes": 5242880,
+   "categories": [
+    "character_sheet"
+   ]
+  },
+  "rgb_strat.tsv": {
+   "file": "rgb_strat.tsv",
+   "items": 12,
+   "raw_bytes": 203866488,
+   "categories": [
+    "game",
+    "photo",
+    "ui_screen",
+    "window"
+   ],
+   "selection_rule": "perf13 main + per-source-group min/median/max ratio + per-category min/max ratio, cap 32; recorded compression ratio only (no timing)",
+   "compression_ratio_min_median_max": [
+    0.030456416377314815,
+    0.38824853965032385,
+    0.7018585205078125
+   ]
+  },
+  "rgba_strat.tsv": {
+   "file": "rgba_strat.tsv",
+   "items": 32,
+   "raw_bytes": 51220004,
+   "categories": [
+    "alpha_radial",
+    "alpha_ramp",
+    "antialias_text_transparent",
+    "antialiased_icon",
+    "c256",
+    "continuous",
+    "flat_color_sprites",
+    "flat_semitransparent",
+    "flat_transparent",
+    "illustration_alpha",
+    "lt64",
+    "new_char_card",
+    "new_char_expressions",
+    "new_reaction_small",
+    "new_sysui_fresh",
+    "qt3d_solarsystemscope_texture_maps",
+    "qt_leaf_photo_cutouts",
+    "qt_photographic_object_cutouts",
+    "r9_alpha",
+    "thousands",
+    "ui_icon_line"
+   ],
+   "selection_rule": "perf13 main + per-source-group min/median/max ratio + per-category min/max ratio, cap 32; recorded compression ratio only (no timing)",
+   "compression_ratio_min_median_max": [
+    0.0006383568548387097,
+    0.10032090245995423,
+    0.4862489583333333
+   ]
+  },
+  "i420_strat.tsv": {
+   "file": "i420_strat.tsv",
+   "items": 25,
+   "raw_bytes": 95595682,
+   "categories": [
+    "auto",
+    "game",
+    "photo",
+    "screen",
+    "ui_control",
+    "video",
+    "window"
+   ],
+   "selection_rule": "perf13 main + per-source-group min/median/max ratio + per-category min/max ratio, cap 32; recorded compression ratio only (no timing)",
+   "compression_ratio_min_median_max": [
+    0.02133883101851852,
+    0.25219523111979164,
+    0.6145284016927083
+   ]
+  },
+  "yuva_strat.tsv": {
+   "file": "yuva_strat.tsv",
+   "items": 32,
+   "raw_bytes": 52126010,
+   "categories": [
+    "alpha_radial",
+    "alpha_ramp",
+    "antialias_text_transparent",
+    "antialiased_icon",
+    "flat_color_sprites",
+    "flat_semitransparent",
+    "flat_transparent",
+    "illustration_alpha",
+    "new_char_card",
+    "new_char_expressions",
+    "new_reaction_small",
+    "new_sysui_fresh",
+    "new_ui_logo",
+    "r9_alpha",
+    "round8_alpha",
+    "ui_icon_color",
+    "ui_icon_line"
+   ],
+   "selection_rule": "perf13 main + per-source-group min/median/max ratio + per-category min/max ratio, cap 32; recorded compression ratio only (no timing)",
+   "compression_ratio_min_median_max": [
+    0.00015869140625,
+    0.1320036730945822,
+    0.4483102493074792
+   ]
+  }
+ },
+ "recorded_expected_items": {
+  "rgba_full148": 148,
+  "yuva_full119": 119,
+  "i420_full320": 320,
+  "rgb_full59": 59
+ },
+ "raw_audit_rows": 906,
+ "raw_audit_failures": 0
+}

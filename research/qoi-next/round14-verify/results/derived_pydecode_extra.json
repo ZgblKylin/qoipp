@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "kind": "rgb",
+      "id": "r8screen03",
+      "w": 675,
+      "h": 673,
+      "fmt": 6,
+      "flags": "0x81",
+      "src": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/data/round8/raw/screens/r8screen03_rgb24.raw",
+      "stream_bytes": 95051,
+      "stream_sha256": "b61de04608006c448cc2a1a3ad34d703a0a9743e067a799b2e1aae854e0bf09f",
+      "py_decode": true,
+      "payload_bits": 760301,
+      "py_decode_seconds": 0.42
+    },
+    {
+      "kind": "i420",
+      "id": "r8screen03",
+      "w": 675,
+      "h": 673,
+      "fmt": 4,
+      "flags": "0x41",
+      "src": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/data/round8/raw/screens/r8screen03_i420.raw",
+      "stream_bytes": 93954,
+      "stream_sha256": "29062c7d0672993fc8ffc75c08167a899ada48ea24ebef1d6e367e1173731989",
+      "py_decode": true,
+      "payload_bits": 751521,
+      "py_decode_seconds": 0.44
+    },
+    {
+      "kind": "rgb",
+      "id": "r8screen06",
+      "w": 768,
+      "h": 767,
+      "fmt": 6,
+      "flags": "0x81",
+      "src": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/data/round8/raw/screens/r8screen06_rgb24.raw",
+      "stream_bytes": 551707,
+      "stream_sha256": "1d5ac530ccb20c5bf9ebf0d1458cdb0810dee7b05a1e49f732dad1202214fa78",
+      "py_decode": true,
+      "payload_bits": 4413552,
+      "py_decode_seconds": 2.11
+    },
+    {
+      "kind": "i420",
+      "id": "r8screen06",
+      "w": 768,
+      "h": 767,
+      "fmt": 4,
+      "flags": "0x41",
+      "src": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/data/round8/raw/screens/r8screen06_i420.raw",
+      "stream_bytes": 297455,
+      "stream_sha256": "c87c65827c24c8432e55438bb27a94ba076489eede0ff1eeb0e51927c648bae5",
+      "py_decode": true,
+      "payload_bits": 2379532,
+      "py_decode_seconds": 1.1
+    }
+  ],
+  "ok": 4,
+  "total": 4
+}

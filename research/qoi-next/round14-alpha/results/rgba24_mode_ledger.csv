@@ -1,0 +1,5 @@
+id,mode,records,groups,bits,control,payload,floor
+r11a10,COPY,180,180,540,540,0,0
+r11a10,GW,9,9,709,117,592,175
+r11a10,MASK,178,178,10819,1958,8861,1581
+r11a10,RUN,84,433,840,840,0,0

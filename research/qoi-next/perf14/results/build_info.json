@@ -1,0 +1,121 @@
+{
+ "note": "Perf14 bench-only probes are not part of the 800-line reference budget. Counted lines for copy799=799 (independent review) and for the c99ref14 candidate=799 with budget 800; probe physical lines are recorded separately. qn_merged is compiled from research/qoi-next/c99ref14/qoi_next.h; that source is code-identical to review-rate13/proto except header comments, and both builds produce the byte-identical plugin binary sha256 5c75030b69962ad0c1f3dbf4512e0262313308079935f6504b180851378fe686.",
+ "reference_headers": {
+  "c99ref12_798": {
+   "path": "research/qoi-next/c99ref12/qoi_next.h",
+   "sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0"
+  },
+  "copy799": {
+   "path": "research/qoi-next/copy799/qoi_next.h",
+   "sha256": "5dbf37e764cabbc61ae3daf6fbc4b8bef6e7a7feec2b59ed6e230be3fe61eb94",
+   "counted_lines": 799,
+   "physical_lines": 853
+  },
+  "review13_merged_799": {
+   "path": "bin/qoi-next-research/review-rate13/proto/qoi_next.h",
+   "sha256": "c514d01a12b5ee269de2ab052b164ffe2bb46aa13ba9c403ba757b740a6692f5"
+  },
+  "c99ref14_candidate_799": {
+   "path": "research/qoi-next/c99ref14/qoi_next.h",
+   "sha256": "fb08f73331a53f7501de76fbb7b6da90c7cc20dab1a40450253e7e896ba7917f",
+   "counted_lines": 799,
+   "physical_lines": 848,
+   "used_for": "qn_merged (reference timing plugin)",
+   "evidence": "research/qoi-next/c99ref14/REPORT.md; code-identical to review13 proto (diff only header comment)"
+  },
+  "qoi": {
+   "path": "third_party/qoi.h",
+   "sha256": "34e75142624c233469a08a2b30e5549cce07f03c6b44bb0d4b74f06fcacf12ac"
+  },
+  "qoy": {
+   "path": "third_party/qoy.h",
+   "sha256": "be5bd3225fc4670ed5f3436895cc3793b718024932bfd84fd8f3b8b6e1ebdb53"
+  }
+ },
+ "probe_headers": {
+  "refpre": {
+   "file": "bin/qoi-next-research/build-perf14/probes/refpre/qoi_next.h",
+   "sha256": "83c62ba8f91d17185a2ae9c66ff6fb1670491c794cb9a8e9267bdf1c00c5055e",
+   "physical_lines": 919
+  },
+  "common": {
+   "file": "bin/qoi-next-research/build-perf14/probes/common/qoi_next.h",
+   "sha256": "d556e15b338eb41ed95d9d859c04ae1c67d90aad9602693885b9ddf7dcabcdc5",
+   "physical_lines": 965
+  },
+  "pruned": {
+   "file": "bin/qoi-next-research/build-perf14/probes/pruned/qoi_next.h",
+   "sha256": "ac8005d32bd8a2bbcc2a9bf1622f63891acda76a1cd546a3d30cf34074183ea4",
+   "physical_lines": 982
+  },
+  "nogap": {
+   "file": "bin/qoi-next-research/build-perf14/probes/nogap/qoi_next.h",
+   "sha256": "363ecb551606d197fb54a01d064bd3c762541e6f156f5eeabd20485606e78e0a",
+   "physical_lines": 966
+  }
+ },
+ "probe_notes": {
+  "refpre": "copy799 + caller-owned into APIs only",
+  "common": "CRC table + bounded wide read + unrolled Rice",
+  "pruned": "common + gap8 lower-bound pruning; QN_PROBE_COUNTERS off in timed plugin",
+  "nogap": "common with gap8 emission disabled (control, output differs on YUVA)"
+ },
+ "plugins": {
+  "lz4_fast": {
+   "sha256": "fd85f82a63280ad62e3494d2d802e1d8c397420386142b8de9d0360d5dca7707",
+   "bytes": 16104
+  },
+  "qn798": {
+   "sha256": "4b3ec15cc029146c1966affe0416a030f24e7765243ddda0b7343439e77bf9f9",
+   "bytes": 33272
+  },
+  "qn_base": {
+   "sha256": "0cce8e6d4aa5a46d5090df5c06a72faa55bd3645840aee1628999322a7b6698e",
+   "bytes": 37608
+  },
+  "qn_common": {
+   "sha256": "94798ce9a2a6185dbc9ec54d0857b364e960d3aa5e25ff285d893c8401d5c0cf",
+   "bytes": 41736
+  },
+  "qn_copy799_orig": {
+   "sha256": "2b5b24e9d73b866cd87d88f2b07bbcce0620f7d70f908ffa75d182b31bdb0d9c",
+   "bytes": 33320
+  },
+  "qn_count": {
+   "sha256": "c688714aff3bf6a570152e41e4f0d3ac91200b8e4990bdc2fcdb14c3ec77ed29",
+   "bytes": 41848
+  },
+  "qn_merged": {
+   "sha256": "5c75030b69962ad0c1f3dbf4512e0262313308079935f6504b180851378fe686",
+   "bytes": 33352
+  },
+  "qn_nogap": {
+   "sha256": "c84aad33c3aa6c6636cf295016674f22bc8a93eddb9c19a909c3f634b8da288d",
+   "bytes": 37568
+  },
+  "qn_pruned": {
+   "sha256": "82ff652cbc09e63e9fb154596798ea8bdfbf268956fb3b810e4ccb4647e0448e",
+   "bytes": 41736
+  },
+  "qoi_c": {
+   "sha256": "7f67becf775d0bf15d4067d5682f7c76a56f12044481e4322452b6d2318b2975",
+   "bytes": 15968
+  },
+  "qoy_core": {
+   "sha256": "998e1fe3897ed15447080e6773c9bb27787d77959fd989b28487c297ae556770",
+   "bytes": 28704
+  },
+  "qoy_e2e": {
+   "sha256": "979012cc6a6ea0582d29978273e350c7bf17bc5b4c4f25f6ed215fd929fcd90e",
+   "bytes": 28712
+  }
+ },
+ "driver_sha256": "b55ec7893f3948430488b8d0dec185fb167983f30e4fab542fbff5f540fc70bf",
+ "flags": {
+  "driver": "g++ -O2 -std=c++14 -Wall -Wextra",
+  "probe_plugins": "gcc -O2 -std=c99 -Wall -Wextra -Wshadow -Werror -fPIC -shared",
+  "upstream_plugins": "gcc -O2 -std=c99 -Wall -Wextra -fPIC -shared",
+  "march_native": false,
+  "simd": false
+ }
+}

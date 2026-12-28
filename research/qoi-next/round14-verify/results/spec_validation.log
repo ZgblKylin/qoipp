@@ -1,0 +1,455 @@
+E:\Git\qoipp\.agents\worktrees\feat-qoi-next\bin\qoi-next-research\build-ref14\specvenv\Lib\site-packages\fitz\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+{
+  "hashes": {
+    "QNC2-spec.md": {
+      "bytes": 29276,
+      "sha256": "f079b2f244fa325b23e9ce764e7745a3c1c4516231278f43a7a9416d3057d8ce"
+    },
+    "QNC2-spec.print.html": {
+      "bytes": 41655,
+      "sha256": "aefef61c0bb8e4684be7712bc29e073b681757247f352e81c127dccdcd5ed608"
+    },
+    "QNC2-spec.pdf": {
+      "bytes": 869307,
+      "sha256": "d49b6e3e61024ec82864818b68e4642dda3499a029e53989752a582291615088"
+    },
+    "BUILD_INFO.json": {
+      "bytes": 503,
+      "sha256": "5da94dc16fa6e9825f076f4d9b5165a2453c3e0569b49fd8e110c92bcb3d9bd8"
+    },
+    "validation.json": {
+      "bytes": 3397,
+      "sha256": "ca046b9221581d409065620647834ebfecf987a2f0e38b9be53c884292c2a363"
+    },
+    "examples.json": {
+      "bytes": 5958,
+      "sha256": "423a2d48b2cc8952af26c951623d496542604ec052665e0f6b50369b3d2fb61c"
+    },
+    "crosscheck_results.json": {
+      "bytes": 4663,
+      "sha256": "a42f1c84f7088850011b12f7265d860d97e69a7fd351f32199e96c8b7cfc7803"
+    },
+    "build_print.py": {
+      "bytes": 6302,
+      "sha256": "95a79c9a8e34407a3561bd7f65b53c681c58f2e73cea25f3b119e0dff4149d72"
+    },
+    "check_examples.py": {
+      "bytes": 21813,
+      "sha256": "1df17146a25a4174ed8af2ee436bf4d5ff332231bd7417f4a220af55dd6e95fd"
+    },
+    "crosscheck_ref.py": {
+      "bytes": 9233,
+      "sha256": "241f585555be3e4d7719a0f7086dcc9e0946e1ac8fd2b5fba0e741a1fe2ee98c"
+    },
+    "validate_pdf.py": {
+      "bytes": 7255,
+      "sha256": "6a692ac644985a5fb8f86c06457a88d319bf2373033b1483eaa4f80e605f5632"
+    },
+    "c99ref14/qoi_next.h": {
+      "bytes": 35892,
+      "sha256": "fb08f73331a53f7501de76fbb7b6da90c7cc20dab1a40450253e7e896ba7917f"
+    },
+    "c99ref14/qnref.c": {
+      "bytes": 6267,
+      "sha256": "a58a88290d76ec9f2ef533fb6d69c0e6710a1e7b8bb6ca5f859ae8c217aac8a3"
+    },
+    "c99ref14/count_lines.py": {
+      "bytes": 4435,
+      "sha256": "3b566213ca847c7103fe2836590c809a2f611bcee22dcde0954f29dcf39732bd"
+    },
+    "c99ref14/run_all.sh": {
+      "bytes": 4440,
+      "sha256": "8b0676dd8a5b5e8579e28f7c6079152ee30f2e652dfaddbd2f44cb525ff6a1b6"
+    },
+    "c99ref14/PROVENANCE.json": {
+      "bytes": 2248,
+      "sha256": "17eecfd17b3d410f40d88c6efc4bf5e10ef3f3c72ac78647b3e19f854040143f"
+    }
+  },
+  "checks": {
+    "build_info_hashes": true,
+    "md_bytes_29276": true,
+    "html_bytes_41655": true,
+    "pdf_bytes_869307": true,
+    "pdf_sha_d49b": true,
+    "pypdf_pages": 2,
+    "mupdf_pages": 2,
+    "raw_count": [
+      2
+    ],
+    "pages_all_two": true,
+    "a4": true,
+    "code_spans_total_459": true,
+    "code_spans_all_mupdf": false,
+    "code_spans_all_pypdf": false,
+    "all_keys_mupdf": true,
+    "all_keys_pypdf": true,
+    "last_sentence_present": true,
+    "last_sentence_on_page2": true,
+    "no_replacement_char": true,
+    "all_examples_hex_mupdf": false,
+    "all_examples_hex_pypdf": false,
+    "md_example_rows_11": false,
+    "all_headings_mupdf": false,
+    "all_headings_pypdf": false,
+    "all_blocks_inside_page": true,
+    "renders_1240x1754": true,
+    "wording_four_alpha_yuv_present": true
+  },
+  "renders": [
+    {
+      "page": 1,
+      "width": 1240,
+      "height": 1754,
+      "bytes": 870998,
+      "sha256": "3c69598801228ea54327669f7bcf590040b1bd72655c6b4f7d06510e9c2f85c9"
+    },
+    {
+      "page": 2,
+      "width": 1240,
+      "height": 1754,
+      "bytes": 843259,
+      "sha256": "55c555ea99a58d84e83c48989111f7d32a5bb7346ed5eb31d0cee10a76882d49"
+    }
+  ],
+  "sizes_pypdf": [
+    {
+      "page": 1,
+      "w": 594.95996,
+      "h": 841.91998
+    },
+    {
+      "page": 2,
+      "w": 594.95996,
+      "h": 841.91998
+    }
+  ],
+  "sizes_mupdf": [
+    {
+      "page": 1,
+      "w": 594.9599609375,
+      "h": 841.9199829101562
+    },
+    {
+      "page": 2,
+      "w": 594.9599609375,
+      "h": 841.9199829101562
+    }
+  ],
+  "page_char_counts_mupdf": [
+    8551,
+    8166
+  ],
+  "page_char_counts_pypdf": [
+    8550,
+    8169
+  ],
+  "code_spans": {
+    "total": 459,
+    "missing_mupdf": [
+      "u=(q<<k)\\|low",
+      "slot=(b0&31)\\|(hi<<5)",
+      "idx=(b0&15)\\|(hi<<4)"
+    ],
+    "missing_pypdf": [
+      "u=(q<<k)\\|low",
+      "slot=(b0&31)\\|(hi<<5)",
+      "idx=(b0&15)\\|(hi<<4)"
+    ],
+    "all_mupdf": false,
+    "all_pypdf": false
+  },
+  "keys": {
+    "u=(q<<k)|low": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "u>255": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "slot=(b0&31)|(hi<<5)": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "v=(color[slot].RGB,A)": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "idx=(b0&15)|(hi<<4)": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "idx==bucket(v)": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "all_up": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "COPY_UP": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "cw=ceil(W/sx)": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "2WH+2cwH": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "WH+2cwH": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "799����": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "L+P+4": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "flags7": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "0x41": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "0x55": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "0x81": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "0x95": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "ERR_PADDING": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "ERR_CRC": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "ERR_TRAILING": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "ERR_FLAGS": {
+      "mupdf": true,
+      "pypdf": true
+    }
+  },
+  "last_page_tail": "8��Ԥ�� 800���� 1��ģ�� api / bit+crc / RGB+RGBA / planar / container = 35/62/274/305/123������\n���淶���ܲ���ͻ�� 800�����淶������ NV12������ packed/hybrid YUV �������ʽ/���̲�ӿڣ����������ܽ��ۣ�hint/tab2 �� cost ƽ�ֹ���ֻԼ������һ���ԣ�������ִֻ�������﷨��ṹ��\n�顣\n",
+  "examples_hex_in_pdf": [
+    {
+      "name": "RGB24_RUN1",
+      "in_mupdf": true,
+      "in_pypdf": true
+    },
+    {
+      "name": "I420_16x1_zero",
+      "in_mupdf": true,
+      "in_pypdf": true
+    },
+    {
+      "name": "RGBA32_1x1_INDEX0",
+      "in_mupdf": false,
+      "in_pypdf": false
+    },
+    {
+      "name": "RGBA32_1x1_literal_0xFF",
+      "in_mupdf": false,
+      "in_pypdf": false
+    },
+    {
+      "name": "RGBA32_3x1_REF17_REF17_INDEX2",
+      "in_mupdf": false,
+      "in_pypdf": false
+    },
+    {
+      "name": "YUVA420P_16x1_gap8_CONST",
+      "in_mupdf": false,
+      "in_pypdf": false
+    },
+    {
+      "name": "YUVA420P_15x1_shorttail_gap8",
+      "in_mupdf": false,
+      "in_pypdf": false
+    },
+    {
+      "name": "RGBA_COPY_UP_1group",
+      "in_mupdf": true,
+      "in_pypdf": true
+    },
+    {
+      "name": "RGBA_COPY_UP_2groups",
+      "in_mupdf": true,
+      "in_pypdf": true
+    },
+    {
+      "name": "RGBA_COPY_UP_3groups",
+      "in_mupdf": true,
+      "in_pypdf": true
+    },
+    {
+      "name": "RGBA_RUN_4groups",
+      "in_mupdf": true,
+      "in_pypdf": true
+    },
+    {
+      "name": "I422_8x1_zero",
+      "in_mupdf": true,
+      "in_pypdf": true
+    },
+    {
+      "name": "YUVA422P_8x1_zero",
+      "in_mupdf": true,
+      "in_pypdf": true
+    },
+    {
+      "name": "I444_8x1_zero",
+      "in_mupdf": true,
+      "in_pypdf": true
+    },
+    {
+      "name": "YUVA444P_8x1_zero",
+      "in_mupdf": true,
+      "in_pypdf": true
+    }
+  ],
+  "headings": {
+    "QNC2 v1 �淶���˸���ʽ profile����ʮ���ֺ����ѡ��": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "1. ������λ����У��": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "2. ���û�������ZigZag��GH �顢gamma": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "3. RGB24 `0x00` �� RGBA32 `0x24`��8 �����顢QOI ����": {
+      "mupdf": false,
+      "pypdf": false
+    },
+    "3.1 ״̬�����": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "3.2 �����飨8 ���أ�x=0,8,16,������ʣ ��8 ʱ��": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "3.3 QOI �������֣�MASK bit=1 �� RGBA ��β same=0 ���ã�LSB-first ����λ�������ֽڶ��룩": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "3.4 �淶������ѡ��E�����벻������": {
+      "mupdf": true,
+      "pypdf": true
+    },
+    "4. �� alpha ƽ�� flags7��I420 `0x01` / I422 `0x41` / I444 `0x81`": {
+      "mupdf": false,
+      "pypdf": false
+    },
+    "5. �� alpha ��ƽ�� ROW RUN + ��ƽ�� gap8��YUVA420P `0x15` / YUVA422P `0x55` / YUVA444P `0x95`": {
+      "mupdf": false,
+      "pypdf": false
+    },
+    "6. ʾ������С�����߽��� 800 �пھ�": {
+      "mupdf": true,
+      "pypdf": true
+    }
+  },
+  "max_text_y": 823.4620971679688,
+  "min_bottom_margin_pt": 18.4578857421875,
+  "alpha_yuv_mentions": [
+    18008
+  ],
+  "proof_font_sizes": [
+    {
+      "page": 1,
+      "sizes": [
+        [
+          6.34,
+          3890
+        ],
+        [
+          5.55,
+          2184
+        ],
+        [
+          5.71,
+          1157
+        ],
+        [
+          5.0,
+          519
+        ],
+        [
+          5.08,
+          426
+        ],
+        [
+          7.0,
+          106
+        ],
+        [
+          7.84,
+          69
+        ],
+        [
+          12.0,
+          33
+        ]
+      ]
+    },
+    {
+      "page": 2,
+      "sizes": [
+        [
+          6.34,
+          5249
+        ],
+        [
+          5.55,
+          1559
+        ],
+        [
+          5.71,
+          546
+        ],
+        [
+          5.0,
+          501
+        ],
+        [
+          7.84,
+          130
+        ],
+        [
+          6.86,
+          24
+        ],
+        [
+          7.0,
+          20
+        ]
+      ]
+    }
+  ],
+  "passed": false
+}

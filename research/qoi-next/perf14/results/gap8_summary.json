@@ -1,0 +1,53 @@
+[
+ {
+  "set": "bear_yuva",
+  "blocks": 42630,
+  "left_checks": 42630,
+  "left_skips": 5268,
+  "left_evals": 37362,
+  "up_checks": 42630,
+  "up_skips": 13618,
+  "up_evals": 29012,
+  "gap8_emits": 22005,
+  "checks": 85260,
+  "skips": 18886,
+  "evals": 66374,
+  "skip_rate_pct": 22.151067323481115,
+  "left_skip_rate_pct": 12.357494722026741,
+  "up_skip_rate_pct": 31.94463992493549
+ },
+ {
+  "set": "new4_yuva",
+  "blocks": 107693,
+  "left_checks": 107693,
+  "left_skips": 95241,
+  "left_evals": 12452,
+  "up_checks": 107601,
+  "up_skips": 97108,
+  "up_evals": 10493,
+  "gap8_emits": 5621,
+  "checks": 215294,
+  "skips": 192349,
+  "evals": 22945,
+  "skip_rate_pct": 89.34248051501667,
+  "left_skip_rate_pct": 88.43750290176706,
+  "up_skip_rate_pct": 90.24823189375563
+ },
+ {
+  "set": "yuva_full119",
+  "blocks": 4213029,
+  "left_checks": 4213029,
+  "left_skips": 3114942,
+  "left_evals": 1098087,
+  "up_checks": 4211744,
+  "up_skips": 3251421,
+  "up_evals": 960323,
+  "gap8_emits": 454439,
+  "checks": 8424773,
+  "skips": 6366363,
+  "evals": 2058410,
+  "skip_rate_pct": 75.56717551915048,
+  "left_skip_rate_pct": 73.93592590983826,
+  "up_skip_rate_pct": 77.19892282152001
+ }
+]

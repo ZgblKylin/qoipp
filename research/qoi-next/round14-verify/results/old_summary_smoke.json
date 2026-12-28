@@ -1,0 +1,26 @@
+{
+  "which": [
+    "rgb"
+  ],
+  "jobs": 2,
+  "suites": {
+    "rgb": {
+      "expected": 2,
+      "ok": 2,
+      "failed": 0,
+      "checks": {
+        "cand_decodes_cand": 2,
+        "cand_decodes_ref": 2,
+        "cand_eq_ref": 2,
+        "encode_cand": 2,
+        "encode_ref": 2,
+        "old_meta": 2,
+        "old_payload_migrates": 2,
+        "payload_bits_record": 2,
+        "raw_size": 2,
+        "ref_decodes_cand": 2
+      }
+    }
+  },
+  "failures": []
+}

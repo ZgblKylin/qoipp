@@ -1,0 +1,172 @@
+{
+  "examples": [
+    {
+      "name": "RGB24_RUN1",
+      "flags": 0,
+      "header_bytes": 7,
+      "total_bytes": 13,
+      "payload_bits": 10,
+      "payload_bytes": 2,
+      "hex": "514e433200080101009f2b0b5e",
+      "raw_hex": "000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "I420_16x1_zero",
+      "flags": 1,
+      "header_bytes": 7,
+      "total_bytes": 13,
+      "payload_bits": 12,
+      "payload_bytes": 2,
+      "hex": "514e433201100100001e4cddef",
+      "raw_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "RGBA32_1x1_INDEX0",
+      "flags": 36,
+      "header_bytes": 7,
+      "total_bytes": 13,
+      "payload_bits": 9,
+      "payload_bytes": 2,
+      "hex": "514e4332240101000090dc590e",
+      "raw_hex": "00000000"
+    },
+    {
+      "name": "RGBA32_1x1_literal_0xFF",
+      "flags": 36,
+      "header_bytes": 7,
+      "total_bytes": 17,
+      "payload_bits": 41,
+      "payload_bytes": 6,
+      "hex": "514e4332240101fe0304060800a25a58bf",
+      "raw_hex": "01020304"
+    },
+    {
+      "name": "RGBA32_3x1_REF17_REF17_INDEX2",
+      "flags": 36,
+      "header_bytes": 7,
+      "total_bytes": 18,
+      "payload_bits": 49,
+      "payload_bytes": 7,
+      "hex": "514e433224030180055816c43d01a7773d86",
+      "raw_hex": "000000010000004100000001"
+    },
+    {
+      "name": "YUVA420P_16x1_gap8_CONST",
+      "flags": 21,
+      "header_bytes": 7,
+      "total_bytes": 20,
+      "payload_bits": 69,
+      "payload_bytes": 9,
+      "hex": "514e4332151001fe8bfc183fc0010e10ac0984e9",
+      "raw_hex": "640000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "YUVA420P_15x1_shorttail_gap8",
+      "flags": 21,
+      "header_bytes": 7,
+      "total_bytes": 19,
+      "payload_bits": 59,
+      "payload_bytes": 8,
+      "hex": "514e4332150f01fec3ff0f70800304407fdd7c",
+      "raw_hex": "00000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "RGBA_COPY_UP_1group",
+      "flags": 36,
+      "header_bytes": 7,
+      "total_bytes": 13,
+      "payload_bits": 13,
+      "payload_bytes": 2,
+      "hex": "514e4332240802011c4d400d7c",
+      "raw_hex": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff"
+    },
+    {
+      "name": "RGBA_COPY_UP_2groups",
+      "flags": 36,
+      "header_bytes": 7,
+      "total_bytes": 13,
+      "payload_bits": 16,
+      "payload_bytes": 2,
+      "hex": "514e433224100205fc4118c62d",
+      "raw_hex": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff"
+    },
+    {
+      "name": "RGBA_COPY_UP_3groups",
+      "flags": 36,
+      "header_bytes": 7,
+      "total_bytes": 14,
+      "payload_bits": 19,
+      "payload_bytes": 3,
+      "hex": "514e433224180209fc07957ffa74",
+      "raw_hex": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff"
+    },
+    {
+      "name": "RGBA_RUN_4groups",
+      "flags": 36,
+      "header_bytes": 7,
+      "total_bytes": 14,
+      "payload_bits": 20,
+      "payload_bytes": 3,
+      "hex": "514e43322420020d3400ebece57f",
+      "raw_hex": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff"
+    },
+    {
+      "name": "I422_8x1_zero",
+      "flags": 65,
+      "header_bytes": 7,
+      "total_bytes": 13,
+      "payload_bits": 12,
+      "payload_bytes": 2,
+      "hex": "514e43324108010000276b8322",
+      "raw_hex": "00000000000000000000000000000000"
+    },
+    {
+      "name": "YUVA422P_8x1_zero",
+      "flags": 85,
+      "header_bytes": 7,
+      "total_bytes": 17,
+      "payload_bits": 44,
+      "payload_bytes": 6,
+      "hex": "514e4332550801031ce0000708aba2a0d8",
+      "raw_hex": "000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "I444_8x1_zero",
+      "flags": 129,
+      "header_bytes": 7,
+      "total_bytes": 13,
+      "payload_bits": 12,
+      "payload_bytes": 2,
+      "hex": "514e43328108010000fc8396cb",
+      "raw_hex": "000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "YUVA444P_8x1_zero",
+      "flags": 149,
+      "header_bytes": 7,
+      "total_bytes": 17,
+      "payload_bits": 44,
+      "payload_bytes": 6,
+      "hex": "514e4332950801031ce0000708e3a16760",
+      "raw_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "negative_and_boundary_checks": [
+    "PADDING",
+    "CRC",
+    "TRAILING",
+    "FLAGS (0x04/0x05/0x0D/0x1C/0x2C and 0x40/0x51/0x80/0x85/0x94/0xAD)",
+    "LEGACY",
+    "MAGIC",
+    "TRUNCATED",
+    "I420 inner15 GRAMMAR before first-row PREFIX",
+    "YUVA pred=1 first-row PREFIX",
+    "legal non-minimal gap8 all-zero accepted",
+    "gap8 u==0 GRAMMAR",
+    "gap8 zero-run overrun RUN",
+    "tag14 escaped u<4 GRAMMAR",
+    "INDEX2 unwritten slot GRAMMAR",
+    "RGB INDEX(EMPTY) GRAMMAR",
+    "eight-profile flags table and new geometry examples"
+  ]
+}

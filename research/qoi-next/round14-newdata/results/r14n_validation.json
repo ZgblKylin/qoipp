@@ -1,0 +1,29 @@
+{
+ "schema": "qoi-next-round14-newdata-validation-v1",
+ "total": 8,
+ "raw_files": 32,
+ "source_shas_unique": 8,
+ "source_sha_in_union_forbidden": 0,
+ "raw_sha_in_historical_count": {
+  "rgba32": 0,
+  "i420": 0,
+  "alpha": 0,
+  "yuva420p": 0
+ },
+ "cross_item_raw_dups": {
+  "rgba32": 0,
+  "i420": 0,
+  "alpha": 0,
+  "yuva420p": 0
+ },
+ "all_alpha_varying": true,
+ "hidden_rgb_preserved_all": true,
+ "rgba24_roundtrip_all": true,
+ "yuva15_roundtrip_all": true,
+ "qoi_roundtrip_all": true,
+ "qoy4_roundtrip_all": true,
+ "qoy3_roundtrip_all": true,
+ "flags_correct_all": true,
+ "raw_files_reread_sha_sizes_ok": true,
+ "passed": true
+}

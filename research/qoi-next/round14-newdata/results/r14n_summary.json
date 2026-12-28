@@ -1,0 +1,243 @@
+{
+ "schema": "qoi-next-round14-newdata-summary-v1",
+ "task": {
+  "timeline_tree": "tree-8b8163e81cc6c6a2",
+  "shared_task": "task-80",
+  "agent": "newdata14",
+  "baseline_commit": "c339740",
+  "worktree_branch": "feat-qoi-next"
+ },
+ "preregistration": {
+  "file": "PREREGISTRATION.md",
+  "frozen_before_pixel_reads": true,
+  "caps": {
+   "natural_cutout": 8,
+   "original_character_artwork": 4,
+   "texture_material": 4,
+   "total": 16
+  },
+  "no_encoder_run_before_freeze": true
+ },
+ "network": {
+  "commons": {
+   "api": "commons.wikimedia.org/w/api.php",
+   "categories_queried": 18,
+   "category_file_counts": {
+    "Category:Fruits on transparent background": 8,
+    "Category:Food on transparent background": 245,
+    "Category:Animals on transparent background": 201,
+    "Category:Objects on transparent background": 0,
+    "Category:Objects with transparent background": 196,
+    "Category:Food and beverages with transparent background": 7,
+    "Category:Plants with transparent background": 64,
+    "Category:Flowers with transparent background": 9,
+    "Category:People on transparent background": 0,
+    "Category:People with transparent background": 159,
+    "Category:Fictional characters on transparent background": 57,
+    "Category:Characters on transparent background": 0,
+    "Category:Cartoon characters on transparent background": 0,
+    "Category:Textures on transparent background": 0,
+    "Category:Textures with transparent background": 0,
+    "Category:Feathers on transparent background": 0,
+    "Category:Fabric on transparent background": 0,
+    "Category:Leaves on transparent background": 0
+   },
+   "titles_listed": 938,
+   "titles_with_imageinfo": 938,
+   "metadata_filtered_png_license_size": 741
+  },
+  "commons_searches": {
+   "queries": {
+    "objects on transparent background": {
+     "totalhits": 25291,
+     "hits_returned": 20,
+     "error": null
+    },
+    "people on transparent background": {
+     "totalhits": 26354,
+     "hits_returned": 20,
+     "error": null
+    },
+    "plants on transparent background": {
+     "totalhits": null,
+     "hits_returned": 0,
+     "error": "search_unavailable_after_retries"
+    },
+    "flowers on transparent background": {
+     "totalhits": 4341,
+     "hits_returned": 20,
+     "error": null
+    },
+    "characters on transparent background": {
+     "totalhits": 6357,
+     "hits_returned": 20,
+     "error": null
+    },
+    "texture transparent background": {
+     "totalhits": 1585,
+     "hits_returned": 20,
+     "error": null
+    },
+    "feather transparent background": {
+     "totalhits": 1330,
+     "hits_returned": 20,
+     "error": null
+    },
+    "fabric transparent background": {
+     "totalhits": null,
+     "hits_returned": 0,
+     "error": "search_unavailable_after_retries"
+    }
+   },
+   "note": "first pass hit cirrussearch-too-busy-error (recorded as zero by the failed pass but corrected here); retry pass valid for 6/8; plants/fabric stayed unavailable and are NOT counted as zero results"
+  },
+  "opengameart_direct": {
+   "content_pages_fetched": 0,
+   "note": "no direct opengameart.org content-page request executed within the time bound; OGA-origin works exist in the Commons metadata but none were downloaded/validated directly"
+  },
+  "local_newroot": {
+   "public_code_checkouts_probed": 3,
+   "tracked_png_found": 0,
+   "installed_media_player_dirs_probed": 1,
+   "media_player_png_found": 4,
+   "alpha_size_passed_but_ui_icons_only": 2,
+   "size_rejected": 2,
+   "qualified": 0,
+   "details": "ignored local_newroot_inventory.json"
+  }
+ },
+ "download": {
+  "queued_candidates": 29,
+  "downloaded_ok": 9,
+  "failed_or_not_attempted": 20,
+  "failure_reasons": {
+   "HTTP 429": 1,
+   "deadline_mid_retry": 1,
+   "deadline_not_attempted": 18
+  },
+  "note": "upload.wikimedia.org returned HTTP 429 with Retry-After: 600 after 8 downloads; bounded run stopped instead of waiting"
+ },
+ "selection": {
+  "qualified": 9,
+  "selected": 8,
+  "category_counts_selected": {
+   "natural_cutout": 8
+  },
+  "selected_ids": [
+   "r14n00",
+   "r14n01",
+   "r14n02",
+   "r14n03",
+   "r14n04",
+   "r14n05",
+   "r14n06",
+   "r14n07"
+  ],
+  "selected_families": [
+   "commons_photo_cutout_fruit_mango",
+   "commons_photo_cutout_plant_basil",
+   "commons_photo_cutout_food_eggplant",
+   "commons_photo_cutout_object_lamp",
+   "commons_photo_cutout_food_egg",
+   "commons_photo_cutout_food_cheeseburger",
+   "commons_photo_cutout_food_apricot_pie",
+   "commons_photo_cutout_food_avocado"
+  ],
+  "qualified_but_capped": [
+   "cand08"
+  ],
+  "selection_rule": "within natural_cutout sort qualified by source SHA-256 lexicographic and truncate to cap 8",
+  "families": "distinct subjects/source pages treated as distinct families; 4 selected photos share one photographer but are distinct foods/cameras, no declared common asset pack; sensitivity merge->6 qualified/6 selected",
+  "binary_alpha_items": [
+   "r14n00",
+   "r14n05"
+  ],
+  "binary_alpha_sensitivity": "if binary-alpha items excluded, qualified would be 7 and the capped 9th item would enter selection"
+ },
+ "licenses_selected": {
+  "CC BY-SA 3.0": 2,
+  "CC BY-SA 4.0": 3,
+  "CC BY-SA 3.0 it": 1,
+  "Public domain": 1,
+  "CC BY 4.0": 1
+ },
+ "licenses_all_downloaded": {
+  "CC BY-SA 3.0": 2,
+  "CC BY-SA 4.0": 3,
+  "CC BY 4.0": 2,
+  "Public domain": 1,
+  "CC BY-SA 3.0 it": 1
+ },
+ "license_source_detail": "source titles/pages/authors/licenses only in ignored selection_frozen.json and commons_downloads.json",
+ "alpha_hidden": {
+  "total_pixels": 40861702,
+  "total_source_png_bytes": 34698691,
+  "hidden_transparent_pixels": 20720861,
+  "hidden_nonzero_rgb_pixels": 20685573,
+  "hidden_unique_rgb_sum_not_global": 49398,
+  "hidden_rgb_preserved_all": true,
+  "note": "hidden RGB kept in rgba32.raw, QOI roundtrip and decoded RGBA24; 2 items have binary alpha (colortype2+tRNS / RGBA alpha_unique=2, partial 0%) and pass the frozen alpha_unique>1 gate"
+ },
+ "raw_bytes": {
+  "rgba32_bytes": 163446808,
+  "i420_bytes": 61300356,
+  "alpha_bytes": 40861702,
+  "yuva420p_bytes": 102162058
+ },
+ "codecs": {
+  "items": 8,
+  "qoi_bytes": 34642328,
+  "rgba24_bytes": 30057193,
+  "rgba24_minus_qoi_bytes": -4585135,
+  "rgba24_saves_pct": 13.2356,
+  "rgba_wins": 8,
+  "rgba_ties": 0,
+  "rgba_losses": 0,
+  "qoy4_bytes": 14929378,
+  "yuva15_bytes": 13168203,
+  "yuva15_minus_qoy4_bytes": -1761175,
+  "yuva15_saves_pct": 11.7967,
+  "yuva_wins": 8,
+  "yuva_ties": 0,
+  "yuva_losses": 0,
+  "qoy3_bytes": 14498448,
+  "strict_failures": [],
+  "note": "all bytes from actual written streams and actual decode roundtrips; no speed/timing claim"
+ },
+ "validation": {
+  "schema": "qoi-next-round14-newdata-validation-v1",
+  "total": 8,
+  "raw_files": 32,
+  "source_shas_unique": 8,
+  "source_sha_in_union_forbidden": 0,
+  "raw_sha_in_historical_count": {
+   "rgba32": 0,
+   "i420": 0,
+   "alpha": 0,
+   "yuva420p": 0
+  },
+  "cross_item_raw_dups": {
+   "rgba32": 0,
+   "i420": 0,
+   "alpha": 0,
+   "yuva420p": 0
+  },
+  "all_alpha_varying": true,
+  "hidden_rgb_preserved_all": true,
+  "rgba24_roundtrip_all": true,
+  "yuva15_roundtrip_all": true,
+  "qoi_roundtrip_all": true,
+  "qoy4_roundtrip_all": true,
+  "qoy3_roundtrip_all": true,
+  "flags_correct_all": true,
+  "raw_files_reread_sha_sizes_ok": true,
+  "passed": true
+ },
+ "gaps": [
+  "original_character_artwork: 0 validated; 8 character candidates queued but not downloaded due to rate limit/deadline",
+  "texture_material: 0 validated; texture category queries returned 0 files; top-20 search hits were digital illustrations/renders/logos or unrelated; fabric search unavailable",
+  "20 of 29 queued Commons candidates not downloaded (rate limit)",
+  "OpenGameArt direct content pages not fetched",
+  "sample is purposive, not random; no extrapolation to all alpha images or to performance"
+ ]
+}

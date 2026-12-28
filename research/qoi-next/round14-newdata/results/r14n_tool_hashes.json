@@ -1,0 +1,32 @@
+{
+ "merged_header_qoi_next.h": {
+  "path": "bin/qoi-next-research/build-alpha14/include/qoi_next.h",
+  "sha256": "c514d01a12b5ee269de2ab052b164ffe2bb46aa13ba9c403ba757b740a6692f5"
+ },
+ "qn14_binary": {
+  "path": "bin/qoi-next-research/build-alpha14/bin/qn14",
+  "sha256": "b53adeadbfdb4bdc17897be11221e14df5e39960f8d7bce1a106d18b44d76b23"
+ },
+ "qoi14_binary": {
+  "path": "bin/qoi-next-research/build-alpha14/bin/qoi14",
+  "sha256": "3878c067a6f564de337f25f4e119acd11c8d7322bbf244e9a790cecf33c4f310"
+ },
+ "qoy14_binary": {
+  "path": "bin/qoi-next-research/build-alpha14/bin/qoy14",
+  "sha256": "e05eaad0e996b3da6e5110329b64d720f439cac65f918a7acfc1e9c3d8199a93"
+ },
+ "third_party_qoi.h": {
+  "path": "third_party/qoi.h",
+  "sha256": "34e75142624c233469a08a2b30e5549cce07f03c6b44bb0d4b74f06fcacf12ac"
+ },
+ "third_party_qoy.h": {
+  "path": "third_party/qoy.h",
+  "sha256": "be5bd3225fc4670ed5f3436895cc3793b718024932bfd84fd8f3b8b6e1ebdb53"
+ },
+ "copy799_qnref.c": {
+  "path": "research/qoi-next/copy799/qnref.c",
+  "sha256": "ab639c4770c3eb0496421e9b60de687a11174836d405ff3da62814a1fc69b044"
+ },
+ "expected_merged_header_sha256": "c514d01a12b5ee269de2ab052b164ffe2bb46aa13ba9c403ba757b740a6692f5",
+ "merged_header_match": true
+}

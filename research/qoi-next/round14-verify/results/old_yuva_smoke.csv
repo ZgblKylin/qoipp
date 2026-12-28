@@ -1,0 +1,3 @@
+layout,id,w,h,fmt,ok,stream_bytes,stream_sha256,error,cand_decodes_cand,cand_decodes_ref,cand_eq_ref,encode_cand,encode_ref,payload_bits_record,raw_sha,raw_size,ref_decodes_cand,stream_sha_record,total_bytes_record
+yuva,real_icon_answer,96,96,3,True,4392,da3b9ebbbff8f2f76119f89cd850ef858f8c5b12cef980bf0a0185d7ac3cc297,,True,True,True,True,True,True,True,True,True,True,True
+yuva,real_icon_ignore,96,96,3,True,4810,9e1db43d536a34d2d283a60fcca90e723c740fec7811b3c6b3ec6a738878dd63,,True,True,True,True,True,True,True,True,True,True,True

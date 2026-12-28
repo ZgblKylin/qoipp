@@ -1,0 +1,15 @@
+--- a/bin/qoi-next-research/review-rate13/proto/qoi_next.h
++++ b/bin/qoi-next-research/review-rate13/proto/qoi_next.h
+@@ -1,7 +1,8 @@
+-/* qoi_next.h - geom13 geometry-extension prototype (not a formal profile).
+- * Base: c99ref12 four-layout C99 reference. Includes copy799 E for RGBA, geometry and
+- * a minimal bit reader. Existing payload syntax remains
+- * unchanged. layoutflags: bits0..1 base layout, bit2 ALPHA, bits3..5 SYNTAX,
++/* qoi_next.h - QNC2 v1 C99 reference (c99ref14 candidate, eight profiles).
++ * Base: c99ref12 four-layout C99 reference. Includes copy799 E for RGBA,
++ * the I422/YUVA422P/I444/YUVA444P geometry extension and a minimal bit
++ * reader. Existing payload syntax remains unchanged. layoutflags:
++ * bits0..1 base layout, bit2 ALPHA, bits3..5 SYNTAX,
+  * bits6..7 sampling (0=4:2:0, 1=4:2:2, 2=4:4:4, 3=reserved).
+  *   old: RGB24 0x00  RGBA32 0x24  I420 0x01  YUVA420P 0x15
+  *   new: I422 0x41  YUVA422P 0x55  I444 0x81  YUVA444P 0x95

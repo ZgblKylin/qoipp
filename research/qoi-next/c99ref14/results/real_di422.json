@@ -1,0 +1,14 @@
+{
+  "expected": 320,
+  "rows": 320,
+  "derived_raw_available": 320,
+  "tested": 320,
+  "roundtrip_ok": 320,
+  "header_ok": 320,
+  "total_raw_bytes": 2771541956,
+  "total_stream_bytes": 618987563,
+  "coverage": "actual-material-derived raw (deterministic transform), not native new-layout captures",
+  "expected_ok": true,
+  "failures": 0,
+  "passed": true
+}

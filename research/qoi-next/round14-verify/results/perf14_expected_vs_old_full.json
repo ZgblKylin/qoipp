@@ -1,0 +1,42 @@
+{
+  "rgb": {
+    "checked": 59,
+    "mismatches": [],
+    "n_mismatch": 0
+  },
+  "rgba": {
+    "checked": 148,
+    "mismatches": [],
+    "n_mismatch": 0
+  },
+  "i420": {
+    "checked": 306,
+    "mismatches": [],
+    "n_mismatch": 0
+  },
+  "video": {
+    "checked": 14,
+    "mismatches": [],
+    "n_mismatch": 0
+  },
+  "yuva": {
+    "checked": 119,
+    "mismatches": [],
+    "n_mismatch": 0
+  },
+  "rgba_coverage": {
+    "total": 148,
+    "new4": [
+      "r12n00",
+      "r12n01",
+      "r12n02",
+      "r12n03"
+    ],
+    "full144": 144
+  },
+  "equal_798_copy_where_same_layout": {
+    "yuva_full119": true,
+    "i420_full320": true,
+    "rgb_full59": true
+  }
+}

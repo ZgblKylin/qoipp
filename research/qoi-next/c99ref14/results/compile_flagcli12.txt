@@ -1,0 +1,2 @@
+$ gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror -I research/qoi-next/c99ref12 bin/qoi-next-research/review-rate13/tests/cli.c -o bin/qoi-next-research/build-ref14/flagcli12
+rc=0

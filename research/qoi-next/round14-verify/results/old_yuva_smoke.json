@@ -1,0 +1,70 @@
+{
+ "suite": {
+  "expected": 2,
+  "ok": 2,
+  "failed": 0,
+  "checks": {
+   "cand_decodes_cand": 2,
+   "cand_decodes_ref": 2,
+   "cand_eq_ref": 2,
+   "encode_cand": 2,
+   "encode_ref": 2,
+   "payload_bits_record": 2,
+   "raw_sha": 2,
+   "raw_size": 2,
+   "ref_decodes_cand": 2,
+   "stream_sha_record": 2,
+   "total_bytes_record": 2
+  }
+ },
+ "results": [
+  {
+   "layout": "yuva",
+   "id": "real_icon_answer",
+   "w": 96,
+   "h": 96,
+   "fmt": 3,
+   "ok": true,
+   "error": null,
+   "checks": {
+    "raw_size": true,
+    "raw_sha": true,
+    "encode_cand": true,
+    "encode_ref": true,
+    "cand_eq_ref": true,
+    "stream_sha_record": true,
+    "total_bytes_record": true,
+    "payload_bits_record": true,
+    "cand_decodes_cand": true,
+    "cand_decodes_ref": true,
+    "ref_decodes_cand": true
+   },
+   "stream_bytes": 4392,
+   "stream_sha256": "da3b9ebbbff8f2f76119f89cd850ef858f8c5b12cef980bf0a0185d7ac3cc297"
+  },
+  {
+   "layout": "yuva",
+   "id": "real_icon_ignore",
+   "w": 96,
+   "h": 96,
+   "fmt": 3,
+   "ok": true,
+   "error": null,
+   "checks": {
+    "raw_size": true,
+    "raw_sha": true,
+    "encode_cand": true,
+    "encode_ref": true,
+    "cand_eq_ref": true,
+    "stream_sha_record": true,
+    "total_bytes_record": true,
+    "payload_bits_record": true,
+    "cand_decodes_cand": true,
+    "cand_decodes_ref": true,
+    "ref_decodes_cand": true
+   },
+   "stream_bytes": 4810,
+   "stream_sha256": "9e1db43d536a34d2d283a60fcca90e723c740fec7811b3c6b3ec6a738878dd63"
+  }
+ ]
+}

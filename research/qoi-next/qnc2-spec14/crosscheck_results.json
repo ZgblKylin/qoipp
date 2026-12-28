@@ -1,0 +1,279 @@
+{
+  "reference": "bin/qoi-next-research/build-ref14/qnref (c99ref14 candidate whole-image C99 API)",
+  "seed": 12014,
+  "sizes": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      15,
+      3
+    ],
+    [
+      16,
+      1
+    ],
+    [
+      17,
+      4
+    ],
+    [
+      23,
+      7
+    ],
+    [
+      24,
+      3
+    ],
+    [
+      31,
+      2
+    ],
+    [
+      32,
+      5
+    ],
+    [
+      33,
+      3
+    ]
+  ],
+  "patterns": [
+    "zero",
+    "fill",
+    "rows",
+    "grad",
+    "few",
+    "rand",
+    "smallrand",
+    "rowrep"
+  ],
+  "cases": 896,
+  "ok": 896,
+  "by_format_ok": {
+    "yuva": 112,
+    "rgb": 112,
+    "rgba": 112,
+    "i422": 112,
+    "yuva422p": 112,
+    "i444": 112,
+    "yuva444p": 112,
+    "i420": 112
+  },
+  "targeted_count": 12,
+  "targeted_ok": 12,
+  "targeted": [
+    {
+      "label": "COPY_UP_rgb",
+      "format": "rgb",
+      "width": 16,
+      "height": 3,
+      "ok": true,
+      "bytes": 47,
+      "payload_bits": 288
+    },
+    {
+      "label": "COPY_UP_rgba",
+      "format": "rgba",
+      "width": 16,
+      "height": 3,
+      "ok": true,
+      "bytes": 58,
+      "payload_bits": 374
+    },
+    {
+      "label": "RGBA_SHORT_COPY_UP_1",
+      "format": "rgba",
+      "width": 8,
+      "height": 2,
+      "ok": true,
+      "bytes": 13,
+      "payload_bits": 13
+    },
+    {
+      "label": "RGBA_SHORT_COPY_UP_2",
+      "format": "rgba",
+      "width": 16,
+      "height": 2,
+      "ok": true,
+      "bytes": 13,
+      "payload_bits": 16
+    },
+    {
+      "label": "RGBA_SHORT_COPY_UP_3",
+      "format": "rgba",
+      "width": 24,
+      "height": 2,
+      "ok": true,
+      "bytes": 14,
+      "payload_bits": 19
+    },
+    {
+      "label": "RGBA_SHORT_COPY_UP_4",
+      "format": "rgba",
+      "width": 32,
+      "height": 2,
+      "ok": true,
+      "bytes": 14,
+      "payload_bits": 20
+    },
+    {
+      "label": "COPY_ROW_i420",
+      "format": "i420",
+      "width": 32,
+      "height": 4,
+      "ok": true,
+      "bytes": 72,
+      "payload_bits": 484
+    },
+    {
+      "label": "COPY_ROW_i422",
+      "format": "i422",
+      "width": 32,
+      "height": 4,
+      "ok": true,
+      "bytes": 115,
+      "payload_bits": 831
+    },
+    {
+      "label": "COPY_ROW_i444",
+      "format": "i444",
+      "width": 32,
+      "height": 4,
+      "ok": true,
+      "bytes": 183,
+      "payload_bits": 1375
+    },
+    {
+      "label": "REPEAT_RUN_yuva",
+      "format": "yuva",
+      "width": 32,
+      "height": 4,
+      "ok": true,
+      "bytes": 97,
+      "payload_bits": 684
+    },
+    {
+      "label": "REPEAT_RUN_yuva422p",
+      "format": "yuva422p",
+      "width": 32,
+      "height": 4,
+      "ok": true,
+      "bytes": 140,
+      "payload_bits": 1031
+    },
+    {
+      "label": "REPEAT_RUN_yuva444p",
+      "format": "yuva444p",
+      "width": 32,
+      "height": 4,
+      "ok": true,
+      "bytes": 208,
+      "payload_bits": 1575
+    }
+  ],
+  "examples_count": 15,
+  "examples_ok": 15,
+  "examples": [
+    {
+      "name": "RGB24_RUN1",
+      "format": "rgb",
+      "ok": true
+    },
+    {
+      "name": "I420_16x1_zero",
+      "format": "i420",
+      "ok": true
+    },
+    {
+      "name": "RGBA32_1x1_INDEX0",
+      "format": "rgba",
+      "ok": true
+    },
+    {
+      "name": "RGBA32_1x1_literal_0xFF",
+      "format": "rgba",
+      "ok": true
+    },
+    {
+      "name": "RGBA32_3x1_REF17_REF17_INDEX2",
+      "format": "rgba",
+      "ok": true
+    },
+    {
+      "name": "YUVA420P_16x1_gap8_CONST",
+      "format": "yuva",
+      "ok": true
+    },
+    {
+      "name": "YUVA420P_15x1_shorttail_gap8",
+      "format": "yuva",
+      "ok": true
+    },
+    {
+      "name": "RGBA_COPY_UP_1group",
+      "format": "rgba",
+      "ok": true
+    },
+    {
+      "name": "RGBA_COPY_UP_2groups",
+      "format": "rgba",
+      "ok": true
+    },
+    {
+      "name": "RGBA_COPY_UP_3groups",
+      "format": "rgba",
+      "ok": true
+    },
+    {
+      "name": "RGBA_RUN_4groups",
+      "format": "rgba",
+      "ok": true
+    },
+    {
+      "name": "I422_8x1_zero",
+      "format": "i422",
+      "ok": true
+    },
+    {
+      "name": "YUVA422P_8x1_zero",
+      "format": "yuva422p",
+      "ok": true
+    },
+    {
+      "name": "I444_8x1_zero",
+      "format": "i444",
+      "ok": true
+    },
+    {
+      "name": "YUVA444P_8x1_zero",
+      "format": "yuva444p",
+      "ok": true
+    }
+  ],
+  "total_checked": 908,
+  "total_ok": 908,
+  "errors": [],
+  "note": "Independent Python decoder written from QNC2-spec.md; qnref only used as encoder; raw/stream scratch in /tmp/spec14/xcheck."
+}

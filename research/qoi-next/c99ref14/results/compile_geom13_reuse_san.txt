@@ -1,0 +1,2 @@
+$ gcc -std=c99 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -Wshadow -Werror research/qoi-next/c99ref14/tests/geom13_reuse.c -o bin/qoi-next-research/build-ref14/geom13_reuse_san
+rc=0

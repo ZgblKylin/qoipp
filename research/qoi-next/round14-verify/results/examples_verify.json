@@ -1,0 +1,96 @@
+{
+  "ok": 15,
+  "total": 15,
+  "examples": [
+    {
+      "name": "RGB24_RUN1",
+      "ok": true,
+      "payload_bits": 10,
+      "raw_bytes": 24
+    },
+    {
+      "name": "I420_16x1_zero",
+      "ok": true,
+      "payload_bits": 12,
+      "raw_bytes": 32
+    },
+    {
+      "name": "RGBA32_1x1_INDEX0",
+      "ok": true,
+      "payload_bits": 9,
+      "raw_bytes": 4
+    },
+    {
+      "name": "RGBA32_1x1_literal_0xFF",
+      "ok": true,
+      "payload_bits": 41,
+      "raw_bytes": 4
+    },
+    {
+      "name": "RGBA32_3x1_REF17_REF17_INDEX2",
+      "ok": true,
+      "payload_bits": 49,
+      "raw_bytes": 12
+    },
+    {
+      "name": "YUVA420P_16x1_gap8_CONST",
+      "ok": true,
+      "payload_bits": 69,
+      "raw_bytes": 48
+    },
+    {
+      "name": "YUVA420P_15x1_shorttail_gap8",
+      "ok": true,
+      "payload_bits": 59,
+      "raw_bytes": 46
+    },
+    {
+      "name": "RGBA_COPY_UP_1group",
+      "ok": true,
+      "payload_bits": 13,
+      "raw_bytes": 64
+    },
+    {
+      "name": "RGBA_COPY_UP_2groups",
+      "ok": true,
+      "payload_bits": 16,
+      "raw_bytes": 128
+    },
+    {
+      "name": "RGBA_COPY_UP_3groups",
+      "ok": true,
+      "payload_bits": 19,
+      "raw_bytes": 192
+    },
+    {
+      "name": "RGBA_RUN_4groups",
+      "ok": true,
+      "payload_bits": 20,
+      "raw_bytes": 256
+    },
+    {
+      "name": "I422_8x1_zero",
+      "ok": true,
+      "payload_bits": 12,
+      "raw_bytes": 16
+    },
+    {
+      "name": "YUVA422P_8x1_zero",
+      "ok": true,
+      "payload_bits": 44,
+      "raw_bytes": 24
+    },
+    {
+      "name": "I444_8x1_zero",
+      "ok": true,
+      "payload_bits": 12,
+      "raw_bytes": 24
+    },
+    {
+      "name": "YUVA444P_8x1_zero",
+      "ok": true,
+      "payload_bits": 44,
+      "raw_bytes": 32
+    }
+  ]
+}

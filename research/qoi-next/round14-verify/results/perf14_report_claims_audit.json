@@ -1,0 +1,511 @@
+{
+  "checks": {
+    "file_hashes_match_perf14_final_notice": true,
+    "report_size_lines": true,
+    "report_no_placeholders": true,
+    "report_ci_typo_fixed": true,
+    "report_rounding_fix_no_residual": true,
+    "pairwise_ci_ordered": true,
+    "patch_rgb_enc": true,
+    "patch_rgb_dec": true,
+    "patch_rgba_enc": true,
+    "patch_rgba_dec": true,
+    "patch_i420_enc": true,
+    "patch_i420_dec": true,
+    "patch_yuva_enc": true,
+    "patch_yuva_dec": true,
+    "full_rgb_enc": true,
+    "full_rgb_dec": true,
+    "full_i420_enc": true,
+    "full_i420_dec": true,
+    "full_yuva_enc": true,
+    "full_yuva_dec": true,
+    "full_rgba_enc": true,
+    "full_rgba_dec": true,
+    "gap8_pruned_common_yuva_strat": true,
+    "full_nogap_pruned_yuva_enc": true,
+    "copy799_rgba_full_enc": true,
+    "merged_rgba_full_enc": true,
+    "merged_rgba_full_dec": true,
+    "merged_i420_strat_dec": true,
+    "merged_yuva_strat_dec": true,
+    "merged_yuva_full_dec": true,
+    "merged_i420_strat_enc": true,
+    "merged_yuva_full_enc": true,
+    "qoy_i420_enc": true,
+    "qoy_i420_dec": true,
+    "qoy_yuva_enc": true,
+    "qoy_yuva_dec": true,
+    "qoy_e2e_i420_full_enc": true,
+    "qoy_e2e_i420_full_dec": true,
+    "qoy_e2e_yuva_full_enc": true,
+    "qoy_e2e_yuva_full_dec": true,
+    "qoi_rgb_full_enc": true,
+    "qoi_rgb_full_dec": true,
+    "qoi_rgba_full_enc": true,
+    "qoi_rgba_full_dec": true,
+    "lz4_full_range_claim": true,
+    "abs_rgba_enc_strat": true,
+    "abs_rgba_enc_full": true,
+    "abs_rgba_dec_strat": true,
+    "abs_rgba_dec_full": true,
+    "abs_yuva_enc_strat": true,
+    "abs_yuva_enc_full": true,
+    "abs_yuva_dec_strat": true,
+    "abs_yuva_dec_full": true,
+    "abs_i420_enc_strat": true,
+    "abs_i420_enc_full": true,
+    "abs_i420_dec_strat": true,
+    "abs_i420_dec_full": true,
+    "abs_rgb_enc_strat": true,
+    "abs_rgb_enc_full": true,
+    "abs_rgb_dec_strat": true,
+    "abs_rgb_dec_full": true,
+    "hw_report_table": true,
+    "runs_14": true,
+    "samples_1300_windowA_924_B_376": true,
+    "all_hw_ok_cpu6": true,
+    "window_elapsed_claims": true,
+    "gap8_summary_claim": true,
+    "byte_summary_len_45": true,
+    "byte_rgba_full144_copy799_vs_798": true,
+    "byte_rgba_full148_copy799_vs_798": true,
+    "byte_rgba_main7_copy799_vs_798": true,
+    "byte_bear_rgba_copy799_vs_798": true,
+    "byte_yuva_full119_gap8_vs_nogap": true,
+    "byte_yuva_main7_gap8_vs_nogap": true
+  },
+  "findings": [],
+  "claims": [
+    {
+      "label": "patch_rgb_enc",
+      "ok": true,
+      "values": {
+        "median": 1.1669084815803996
+      }
+    },
+    {
+      "label": "patch_rgb_dec",
+      "ok": true,
+      "values": {
+        "median": 1.6538301036963996
+      }
+    },
+    {
+      "label": "patch_rgba_enc",
+      "ok": true,
+      "values": {
+        "median": 1.1518890133055346
+      }
+    },
+    {
+      "label": "patch_rgba_dec",
+      "ok": true,
+      "values": {
+        "median": 1.393828931060586
+      }
+    },
+    {
+      "label": "patch_i420_enc",
+      "ok": true,
+      "values": {
+        "median": 1.5115758167910613
+      }
+    },
+    {
+      "label": "patch_i420_dec",
+      "ok": true,
+      "values": {
+        "median": 1.5652036304213373
+      }
+    },
+    {
+      "label": "patch_yuva_enc",
+      "ok": true,
+      "values": {
+        "median": 1.9017680543418793
+      }
+    },
+    {
+      "label": "patch_yuva_dec",
+      "ok": true,
+      "values": {
+        "median": 1.6694173833799528
+      }
+    },
+    {
+      "label": "full_rgb_enc",
+      "ok": true,
+      "values": {
+        "median": 1.1517561554473223
+      }
+    },
+    {
+      "label": "full_rgb_dec",
+      "ok": true,
+      "values": {
+        "median": 1.6981068377942055
+      }
+    },
+    {
+      "label": "full_i420_enc",
+      "ok": true,
+      "values": {
+        "median": 1.7100112195580945
+      }
+    },
+    {
+      "label": "full_i420_dec",
+      "ok": true,
+      "values": {
+        "median": 1.5542134263248764
+      }
+    },
+    {
+      "label": "full_yuva_enc",
+      "ok": true,
+      "values": {
+        "median": 1.9662329859822691
+      }
+    },
+    {
+      "label": "full_yuva_dec",
+      "ok": true,
+      "values": {
+        "median": 1.407149989911916,
+        "lo": 0.9635790190845329,
+        "hi": 2.252928939849305
+      }
+    },
+    {
+      "label": "full_rgba_enc",
+      "ok": true,
+      "values": {
+        "median": 1.0895982944018632,
+        "lo": 0.9679518802190606,
+        "hi": 1.2822027054471443
+      }
+    },
+    {
+      "label": "full_rgba_dec",
+      "ok": true,
+      "values": {
+        "median": 1.3709786982725685
+      }
+    },
+    {
+      "label": "gap8_pruned_common_yuva_strat",
+      "ok": true,
+      "values": {
+        "median": 1.4093150703576087,
+        "lo": 1.2861399090013235,
+        "hi": 1.446477676718936
+      }
+    },
+    {
+      "label": "full_nogap_pruned_yuva_enc",
+      "ok": true,
+      "values": {
+        "median": 1.0891170228972278,
+        "lo": 0.9841319981659917,
+        "hi": 1.1508832093677202
+      }
+    },
+    {
+      "label": "copy799_rgba_full_enc",
+      "ok": true,
+      "values": {
+        "median": 1.0019208452259745,
+        "lo": 0.9497878181120647,
+        "hi": 1.135030169184675
+      }
+    },
+    {
+      "label": "merged_rgba_full_enc",
+      "ok": true,
+      "values": {
+        "median": 1.015574686572049,
+        "lo": 0.9902641287203896,
+        "hi": 1.1782518267571804
+      }
+    },
+    {
+      "label": "merged_rgba_full_dec",
+      "ok": true,
+      "values": {
+        "median": 1.029724304600431,
+        "lo": 0.9902631399467625,
+        "hi": 1.0562138165752004
+      }
+    },
+    {
+      "label": "merged_i420_strat_dec",
+      "ok": true,
+      "values": {
+        "median": 1.2816987286847752
+      }
+    },
+    {
+      "label": "merged_yuva_strat_dec",
+      "ok": true,
+      "values": {
+        "median": 1.3246332695419967
+      }
+    },
+    {
+      "label": "merged_yuva_full_dec",
+      "ok": true,
+      "values": {
+        "median": 1.344121210326784
+      }
+    },
+    {
+      "label": "merged_i420_strat_enc",
+      "ok": true,
+      "values": {
+        "median": 0.9732820717628154,
+        "lo": 0.9278843261796121,
+        "hi": 0.9933321738979125
+      }
+    },
+    {
+      "label": "merged_yuva_full_enc",
+      "ok": true,
+      "values": {
+        "median": 0.937393174360703,
+        "lo": 0.9310741643187894,
+        "hi": 1.0450334969209283
+      }
+    },
+    {
+      "label": "qoy_i420_enc",
+      "ok": true,
+      "values": {
+        "median": 1.1624978808071313
+      }
+    },
+    {
+      "label": "qoy_i420_dec",
+      "ok": true,
+      "values": {
+        "median": 1.3351594715237058
+      }
+    },
+    {
+      "label": "qoy_yuva_enc",
+      "ok": true,
+      "values": {
+        "median": 1.4061953643057803
+      }
+    },
+    {
+      "label": "qoy_yuva_dec",
+      "ok": true,
+      "values": {
+        "median": 1.7096533505249585
+      }
+    },
+    {
+      "label": "qoy_e2e_i420_full_enc",
+      "ok": true,
+      "values": {
+        "median": 5.705111717380439
+      }
+    },
+    {
+      "label": "qoy_e2e_i420_full_dec",
+      "ok": true,
+      "values": {
+        "median": 5.245343459340425
+      }
+    },
+    {
+      "label": "qoy_e2e_yuva_full_enc",
+      "ok": true,
+      "values": {
+        "median": 4.497495754813539
+      }
+    },
+    {
+      "label": "qoy_e2e_yuva_full_dec",
+      "ok": true,
+      "values": {
+        "median": 3.408545341914124
+      }
+    },
+    {
+      "label": "qoi_rgb_full_enc",
+      "ok": true,
+      "values": {
+        "median": 4.341067991282664
+      }
+    },
+    {
+      "label": "qoi_rgb_full_dec",
+      "ok": true,
+      "values": {
+        "median": 2.9242330204872076
+      }
+    },
+    {
+      "label": "qoi_rgba_full_enc",
+      "ok": true,
+      "values": {
+        "median": 4.067199813635095
+      }
+    },
+    {
+      "label": "qoi_rgba_full_dec",
+      "ok": true,
+      "values": {
+        "median": 3.105971677741396
+      }
+    },
+    {
+      "label": "lz4_full_ranges",
+      "enc": [
+        6.18,
+        6.72,
+        8.38,
+        9.73
+      ],
+      "dec": [
+        13.57,
+        19.88,
+        21.77,
+        22.22
+      ]
+    },
+    {
+      "label": "abs_rgba_enc_strat",
+      "ok": true,
+      "got": 198.417095,
+      "want": 198.4
+    },
+    {
+      "label": "abs_rgba_enc_full",
+      "ok": true,
+      "got": 140.16115,
+      "want": 140.2
+    },
+    {
+      "label": "abs_rgba_dec_strat",
+      "ok": true,
+      "got": 324.911994,
+      "want": 324.9
+    },
+    {
+      "label": "abs_rgba_dec_full",
+      "ok": true,
+      "got": 258.960865,
+      "want": 259.0
+    },
+    {
+      "label": "abs_yuva_enc_strat",
+      "ok": true,
+      "got": 170.24924,
+      "want": 170.2
+    },
+    {
+      "label": "abs_yuva_enc_full",
+      "ok": true,
+      "got": 124.789041,
+      "want": 124.8
+    },
+    {
+      "label": "abs_yuva_dec_strat",
+      "ok": true,
+      "got": 325.483236,
+      "want": 325.5
+    },
+    {
+      "label": "abs_yuva_dec_full",
+      "ok": true,
+      "got": 187.790473,
+      "want": 187.8
+    },
+    {
+      "label": "abs_i420_enc_strat",
+      "ok": true,
+      "got": 64.1855,
+      "want": 64.2
+    },
+    {
+      "label": "abs_i420_enc_full",
+      "ok": true,
+      "got": 63.194773,
+      "want": 63.2
+    },
+    {
+      "label": "abs_i420_dec_strat",
+      "ok": true,
+      "got": 83.770915,
+      "want": 83.8
+    },
+    {
+      "label": "abs_i420_dec_full",
+      "ok": true,
+      "got": 76.556028,
+      "want": 76.6
+    },
+    {
+      "label": "abs_rgb_enc_strat",
+      "ok": true,
+      "got": 82.531293,
+      "want": 82.5
+    },
+    {
+      "label": "abs_rgb_enc_full",
+      "ok": true,
+      "got": 75.969616,
+      "want": 76.0
+    },
+    {
+      "label": "abs_rgb_dec_strat",
+      "ok": true,
+      "got": 163.500555,
+      "want": 163.5
+    },
+    {
+      "label": "abs_rgb_dec_full",
+      "ok": true,
+      "got": 146.634076,
+      "want": 146.6
+    }
+  ],
+  "hashes": {
+    "REPORT.md": "620861cf83aa7f04c3fff2a1db6ab4688fd7bd0a50bae16d7c1cc3315233e5a1",
+    "results/final_runs.json": "23b1186288a7666af9fbfea1fa2e21cd8c221f200a3d36a82c269e81baa9ff78",
+    "results/timing_summary.csv": "deb12ffb7afc666a3f625615bb1592c7da4927fa425d91848485fddcce54bee8",
+    "results/timing_summary.json": "f87b003a62b500452d7cbf66c3c03274f74f270076335d3f2c6a5674673206af",
+    "results/pairwise.csv": "f9881ffcdd792d83e2dd17ae821401ad7c4eac78d2a07ac78b233da0ad4dfb60",
+    "results/byte_summary.csv": "f5c12aa87866350f6ace226460c8565f80b88ebd7c3f218cace0b5bea106229c",
+    "results/derived_tables.md": "b47edc7638abcc8dcebd7a41c4594c19564614d7822822b69934516fc9bcd431",
+    "results/metrics.json": "b58cdbcc85f520e9d586a9716fb589eaf1e24f002321130bd5ab4e7adce2556a",
+    "results/verify_items.csv": "4d931ff3e64eb9a4a97bcd52c07d3841bb2bf8bdd1e2ee27736d49ae9fa4f48a",
+    "results/verification_summary.json": "4f98e658821737f3faff667c2cbbbe149794b05ec51bbd9ff240bc69f219eae1",
+    "results/cross_decode_798.json": "68c10741fb2ec4e393bb944fd4265f17a6aad35dd24b57a8b4f3f3cbb73d0691",
+    "results/timing_sets_verify.csv": "c9c6acbb2140bb3234084f4c73b54b322fabc9a0e23d0149cbe1caf33f56a1cb",
+    "results/qoy_channel_check.json": "97fcb448c280f5c330814f8c9009db5ccac310c79f1657ee1b79df4a67cd50a2",
+    "results/upstream_known_check.csv": "afd3086b561e8fd29a2a163f6aa2596f394dd49ec41b2857a58f3b2999f46c8e",
+    "results/gap8_counters.csv": "228b28b0fe26457b2437edc03b322bd9b14ff36df9076baabb3aca508abf1fb4",
+    "results/gap8_summary.csv": "5e86d6dd988a2f35f4433ab854639138944030bd046272c6dd920152cc498ffd",
+    "results/environment.json": "8415cbff0c344fad9342dceee412d8e4289f48a3c9730bf97e6932201928765c",
+    "results/quiet_strat_before.txt": "b8015ba467acc41d86d03778f9ac490243ced00a7fd9b4683cb4742fd2ac2157",
+    "results/quiet_strat_after.txt": "77e835f343b1f158acbfb8367d12d7dfc4bd1cc20683f6a7dd5c96f4bb5c482e",
+    "results/quiet_full_refs_alpha_before.txt": "ea440b965fc85373998ed603fbed8643048ff2abe7d853912f6d0d33d040f576",
+    "results/quiet_full_refs_alpha_after.txt": "b3b2094e4decb4c3bcf48ed22dd45f669bb60ea4e4fa1c6f92302d4808110c77"
+  },
+  "suite_elapsed": {
+    "A": 927.65,
+    "B": 2637.32,
+    "total": 3564.97
+  },
+  "quiet": {
+    "quiet_strat_before.txt": "2026-12-29T00:39:30+08:00\n0.59 1.03 1.23 1/717 378214\n    PID COMMAND         %CPU\n 378128 python3         25.0\n 378115 bash             1.9\n     60 systemd-journal  0.0\n    221 systemd          0.0\n     15 init             0.0\n    210 1panel-agent     0.0\n      1 systemd          0.0\n   1103 docker-desktop-  0.0\n    103 systemd-udevd    0.0\n    211 1panel-core      0.0\n      2 init-systemd(ar  0.0\ncpu0 busy_pct=0.0\ncpu1 busy_pct=0.0\ncpu2 busy_pct=0.0\ncpu3 busy_pct=0.0\ncpu4 busy_pct=0.0\ncpu5 busy_pct=0.0\ncpu6 busy_pct=0.0\ncpu7 busy_pct=0.0\ncpu8 busy_pct=0.0\ncpu9 busy_pct=0.0\ncpu10 busy_pct=0.0\ncpu11 busy_pct=0.0\ncpu12 busy_pct=0.0\ncpu13 busy_pct=0.0\ncpu14 busy_pct=0.0\ncpu15 busy_pct=0.0\n",
+    "quiet_strat_after.txt": "2026-12-29T00:54:59+08:00\n1.02 1.02 1.08 1/711 380157\n    PID COMMAND         %CPU\n     60 systemd-journal  0.0\n    221 systemd          0.0\n     15 init             0.0\n    210 1panel-agent     0.0\n      1 systemd          0.0\n   1103 docker-desktop-  0.0\n    103 systemd-udevd    0.0\n 378128 python3          0.0\n    211 1panel-core      0.0\n      2 init-systemd(ar  0.0\n    490 systemd          0.0\ncpu0 busy_pct=1.0\ncpu1 busy_pct=0.0\ncpu2 busy_pct=1.0\ncpu3 busy_pct=0.0\ncpu4 busy_pct=0.0\ncpu5 busy_pct=1.0\ncpu6 busy_pct=0.0\ncpu7 busy_pct=0.0\ncpu8 busy_pct=0.0\ncpu9 busy_pct=1.0\ncpu10 busy_pct=0.0\ncpu11 busy_pct=0.0\ncpu12 busy_pct=0.0\ncpu13 busy_pct=0.0\ncpu14 busy_pct=0.0\ncpu15 busy_pct=0.0\n",
+    "quiet_full_refs_alpha_before.txt": "2026-12-29T01:01:36+08:00\n0.20 0.37 0.75 2/715 381660\n    PID COMMAND         %CPU\n 381574 python3         43.1\n     60 systemd-journal  0.0\n    221 systemd          0.0\n     15 init             0.0\n    210 1panel-agent     0.0\n      1 systemd          0.0\n 380964 systemd-nsresou  0.0\n   1103 docker-desktop-  0.0\n    103 systemd-udevd    0.0\n    211 1panel-core      0.0\n      2 init-systemd(ar  0.0\ncpu0 busy_pct=0.0\ncpu1 busy_pct=0.0\ncpu2 busy_pct=0.0\ncpu3 busy_pct=0.0\ncpu4 busy_pct=0.0\ncpu5 busy_pct=0.0\ncpu6 busy_pct=0.0\ncpu7 busy_pct=0.0\ncpu8 busy_pct=0.0\ncpu9 busy_pct=0.0\ncpu10 busy_pct=0.0\ncpu11 busy_pct=0.0\ncpu12 busy_pct=0.0\ncpu13 busy_pct=1.0\ncpu14 busy_pct=0.0\ncpu15 busy_pct=0.0\n",
+    "quiet_full_refs_alpha_after.txt": "2026-12-29T01:45:35+08:00\n1.10 1.10 1.03 1/711 386764\n    PID COMMAND         %CPU\n     60 systemd-journal  0.0\n    221 systemd          0.0\n     15 init             0.0\n    210 1panel-agent     0.0\n      1 systemd          0.0\n 381574 python3          0.0\n   1103 docker-desktop-  0.0\n    103 systemd-udevd    0.0\n    211 1panel-core      0.0\n      2 init-systemd(ar  0.0\n    490 systemd          0.0\ncpu0 busy_pct=2.0\ncpu1 busy_pct=1.0\ncpu2 busy_pct=4.0\ncpu3 busy_pct=0.0\ncpu4 busy_pct=0.0\ncpu5 busy_pct=2.0\ncpu6 busy_pct=0.0\ncpu7 busy_pct=0.0\ncpu8 busy_pct=0.0\ncpu9 busy_pct=0.0\ncpu10 busy_pct=0.0\ncpu11 busy_pct=0.0\ncpu12 busy_pct=0.0\ncpu13 busy_pct=0.0\ncpu14 busy_pct=0.0\ncpu15 busy_pct=0.0\n"
+  },
+  "passed": true
+}

@@ -1,0 +1,233 @@
+{
+  "task": "c99ref14",
+  "note": "old actual 646 = RGB59 + RGBA148 + I420 306+14 + YUVA119; new 646 = actual-derived raws, not native new-layout captures",
+  "totals": {
+    "old_actual_tested": 646,
+    "old_actual_expected": 646,
+    "new_derived_tested": 646,
+    "new_derived_expected": 646,
+    "missing_suites": [],
+    "suites_passed": true,
+    "flags": {
+      "accepted": {
+        "candidate": {
+          "0x00": [
+            0,
+            0
+          ],
+          "0x01": [
+            2,
+            0
+          ],
+          "0x15": [
+            3,
+            1
+          ],
+          "0x24": [
+            1,
+            0
+          ],
+          "0x41": [
+            4,
+            0
+          ],
+          "0x55": [
+            5,
+            1
+          ],
+          "0x81": [
+            6,
+            0
+          ],
+          "0x95": [
+            7,
+            1
+          ]
+        },
+        "c99ref12": {
+          "0x00": [
+            0,
+            0
+          ],
+          "0x01": [
+            2,
+            0
+          ],
+          "0x15": [
+            3,
+            1
+          ],
+          "0x24": [
+            1,
+            0
+          ]
+        },
+        "copy799": {
+          "0x00": [
+            0,
+            0
+          ],
+          "0x01": [
+            2,
+            0
+          ],
+          "0x15": [
+            3,
+            1
+          ],
+          "0x24": [
+            1,
+            0
+          ]
+        }
+      },
+      "candidate_exactly_8": true,
+      "c99ref12_exactly_4": true,
+      "copy799_exactly_4": true,
+      "cross_flag_rules_ok": true,
+      "failures": 0,
+      "passed": true
+    }
+  },
+  "suites": {
+    "rgb": {
+      "expected": 59,
+      "rows": 59,
+      "raw_available": 59,
+      "old_stream_meta_ok": 59,
+      "migrated_eq_candidate": 59,
+      "candidate_eq_c99ref12": 59,
+      "candidate_decode_candidate_ok": 59,
+      "candidate_decode_c12_ok": 59,
+      "c12_decode_candidate_ok": 59,
+      "tested": 59,
+      "total_qnc2_bytes": 373122995,
+      "total_qnr9_bytes": 373124116,
+      "total_payload_bits": 2984977607,
+      "expected_ok": true,
+      "failures": 0,
+      "passed": true
+    },
+    "rgba": {
+      "expected": 148,
+      "rows": 148,
+      "raw_available": 148,
+      "raw_sha_ok": 148,
+      "tested": 148,
+      "copy799_encode_equal": 148,
+      "candidate_sha_recorded_ok": 148,
+      "candidate_bytes_recorded_ok": 148,
+      "candidate_decode_candidate_ok": 148,
+      "candidate_decode_copy799_ok": 148,
+      "copy799_decode_candidate_ok": 148,
+      "total_bytes": 40251951,
+      "expected_ok": true,
+      "failures": 0,
+      "passed": true
+    },
+    "i420": {
+      "expected": 306,
+      "rows": 306,
+      "raw_available": 306,
+      "tested": 306,
+      "candidate_eq_c99ref12": 306,
+      "candidate_decode_candidate_ok": 306,
+      "candidate_decode_c12_ok": 306,
+      "c12_decode_candidate_ok": 306,
+      "total_bytes": 600714542,
+      "total_payload_bits": 0,
+      "expected_ok": true,
+      "failures": 0,
+      "passed": true
+    },
+    "video": {
+      "expected": 14,
+      "rows": 14,
+      "raw_available": 14,
+      "tested": 14,
+      "candidate_eq_c99ref12": 14,
+      "candidate_decode_candidate_ok": 14,
+      "candidate_decode_c12_ok": 14,
+      "c12_decode_candidate_ok": 14,
+      "total_bytes": 18207565,
+      "total_payload_bits": 145659020,
+      "expected_ok": true,
+      "failures": 0,
+      "passed": true
+    },
+    "yuva": {
+      "expected": 119,
+      "rows": 119,
+      "raw_available": 119,
+      "raw_sha_ok": 119,
+      "tested": 119,
+      "candidate_eq_c99ref12": 119,
+      "candidate_sha_recorded_ok": 119,
+      "candidate_bytes_recorded_ok": 119,
+      "candidate_decode_candidate_ok": 119,
+      "candidate_decode_c12_ok": 119,
+      "c12_decode_candidate_ok": 119,
+      "total_bytes": 21851087,
+      "total_payload_bits": 174796577,
+      "expected_ok": true,
+      "failures": 0,
+      "passed": true
+    },
+    "di444": {
+      "expected": 59,
+      "rows": 59,
+      "derived_raw_available": 59,
+      "tested": 59,
+      "roundtrip_ok": 59,
+      "header_ok": 59,
+      "total_raw_bytes": 1161307146,
+      "total_stream_bytes": 272189731,
+      "coverage": "actual-material-derived raw (deterministic transform), not native new-layout captures",
+      "expected_ok": true,
+      "failures": 0,
+      "passed": true
+    },
+    "dyuva444p": {
+      "expected": 148,
+      "rows": 148,
+      "derived_raw_available": 148,
+      "tested": 148,
+      "roundtrip_ok": 148,
+      "header_ok": 148,
+      "total_raw_bytes": 318129564,
+      "total_stream_bytes": 36848115,
+      "coverage": "actual-material-derived raw (deterministic transform), not native new-layout captures",
+      "expected_ok": true,
+      "failures": 0,
+      "passed": true
+    },
+    "di422": {
+      "expected": 320,
+      "rows": 320,
+      "derived_raw_available": 320,
+      "tested": 320,
+      "roundtrip_ok": 320,
+      "header_ok": 320,
+      "total_raw_bytes": 2771541956,
+      "total_stream_bytes": 618987563,
+      "coverage": "actual-material-derived raw (deterministic transform), not native new-layout captures",
+      "expected_ok": true,
+      "failures": 0,
+      "passed": true
+    },
+    "dyuva422p": {
+      "expected": 119,
+      "rows": 119,
+      "derived_raw_available": 119,
+      "tested": 119,
+      "roundtrip_ok": 119,
+      "header_ok": 119,
+      "total_raw_bytes": 225487518,
+      "total_stream_bytes": 21870704,
+      "coverage": "actual-material-derived raw (deterministic transform), not native new-layout captures",
+      "expected_ok": true,
+      "failures": 0,
+      "passed": true
+    }
+  }
+}

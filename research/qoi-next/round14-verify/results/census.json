@@ -1,0 +1,35 @@
+{
+  "candidate_sha256": "fb08f73331a53f7501de76fbb7b6da90c7cc20dab1a40450253e7e896ba7917f",
+  "candidate_bytes": 35892,
+  "candidate_census": {
+    "physical": 848,
+    "physical_wc_lines": 847,
+    "counted": 799,
+    "modules": {
+      "api_declarations": 35,
+      "bit_crc_buffers": 62,
+      "color_rgb_rgba": 274,
+      "planar_flags7_rowrun": 305,
+      "qnc2_container_api": 123
+    }
+  },
+  "review13_sha256": "c514d01a12b5ee269de2ab052b164ffe2bb46aa13ba9c403ba757b740a6692f5",
+  "review13_bytes": 35847,
+  "review13_census": {
+    "physical": 847,
+    "physical_wc_lines": 846,
+    "counted": 799,
+    "modules": {
+      "api_declarations": 35,
+      "bit_crc_buffers": 62,
+      "color_rgb_rgba": 274,
+      "planar_flags7_rowrun": 305,
+      "qnc2_container_api": 123
+    }
+  },
+  "code_lines_identical": true,
+  "candidate_code_lines_sha256": "152a5cad6ad4521909bc4457d24ca3c7c2630fa7dafe9c941a6c85d271aca210",
+  "source_code_lines_sha256": "152a5cad6ad4521909bc4457d24ca3c7c2630fa7dafe9c941a6c85d271aca210",
+  "candidate_code_line_count": 799,
+  "source_code_line_count": 799
+}

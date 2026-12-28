@@ -1,0 +1,58 @@
+{
+ "suite": {
+  "expected": 2,
+  "ok": 2,
+  "failed": 0,
+  "checks": {
+   "cand_decodes_cand": 2,
+   "cand_decodes_ref": 2,
+   "cand_eq_ref": 2,
+   "encode_cand": 2,
+   "encode_ref": 2,
+   "raw_size": 2,
+   "ref_decodes_cand": 2
+  }
+ },
+ "results": [
+  {
+   "layout": "i420",
+   "id": "auto_cam00_f00",
+   "w": 3840,
+   "h": 2160,
+   "fmt": 2,
+   "ok": true,
+   "error": null,
+   "checks": {
+    "raw_size": true,
+    "encode_cand": true,
+    "encode_ref": true,
+    "cand_eq_ref": true,
+    "cand_decodes_cand": true,
+    "cand_decodes_ref": true,
+    "ref_decodes_cand": true
+   },
+   "stream_bytes": 3685157,
+   "stream_sha256": "ecdc13dbe8719508cb4baf858763304082f4c0f01a31b6a2eb37e88471672680"
+  },
+  {
+   "layout": "i420",
+   "id": "auto_cam00_f01",
+   "w": 3840,
+   "h": 2160,
+   "fmt": 2,
+   "ok": true,
+   "error": null,
+   "checks": {
+    "raw_size": true,
+    "encode_cand": true,
+    "encode_ref": true,
+    "cand_eq_ref": true,
+    "cand_decodes_cand": true,
+    "cand_decodes_ref": true,
+    "ref_decodes_cand": true
+   },
+   "stream_bytes": 3676033,
+   "stream_sha256": "534a1b03be2d62815be3f8be96b8a5e1ff68f1f910b8ae62259ce0b4d1561f0b"
+  }
+ ]
+}

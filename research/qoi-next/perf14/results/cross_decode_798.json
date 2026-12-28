@@ -1,0 +1,131 @@
+{
+ "decoder": "qn798 (research/qoi-next/c99ref12/qoi_next.h public API)",
+ "groups": {
+  "rgba_full148": {
+   "items": 148,
+   "labels": {
+    "qn_base": {
+     "ok": 148,
+     "total": 148,
+     "bad": []
+    }
+   },
+   "raw_bytes": 318129564
+  },
+  "yuva_full119": {
+   "items": 119,
+   "labels": {
+    "qn_base": {
+     "ok": 119,
+     "total": 119,
+     "bad": []
+    },
+    "qn_nogap": {
+     "ok": 119,
+     "total": 119,
+     "bad": []
+    }
+   },
+   "raw_bytes": 187906340
+  },
+  "i420_full320": {
+   "items": 320,
+   "labels": {
+    "qn_base": {
+     "ok": 320,
+     "total": 320,
+     "bad": []
+    }
+   },
+   "raw_bytes": 2078679780
+  },
+  "rgb_full59": {
+   "items": 59,
+   "labels": {
+    "qn_base": {
+     "ok": 59,
+     "total": 59,
+     "bad": []
+    }
+   },
+   "raw_bytes": 1161307146
+  },
+  "new4_rgba": {
+   "items": 4,
+   "labels": {
+    "qn_base": {
+     "ok": 4,
+     "total": 4,
+     "bad": []
+    }
+   },
+   "raw_bytes": 4724304
+  },
+  "new4_i420": {
+   "items": 4,
+   "labels": {
+    "qn_base": {
+     "ok": 4,
+     "total": 4,
+     "bad": []
+    }
+   },
+   "raw_bytes": 1771814
+  },
+  "new4_yuva": {
+   "items": 4,
+   "labels": {
+    "qn_base": {
+     "ok": 4,
+     "total": 4,
+     "bad": []
+    },
+    "qn_nogap": {
+     "ok": 4,
+     "total": 4,
+     "bad": []
+    }
+   },
+   "raw_bytes": 2952890
+  },
+  "bear_rgba": {
+   "items": 1,
+   "labels": {
+    "qn_base": {
+     "ok": 1,
+     "total": 1,
+     "bad": []
+    }
+   },
+   "raw_bytes": 8388608
+  },
+  "bear_i420": {
+   "items": 1,
+   "labels": {
+    "qn_base": {
+     "ok": 1,
+     "total": 1,
+     "bad": []
+    }
+   },
+   "raw_bytes": 3145728
+  },
+  "bear_yuva": {
+   "items": 1,
+   "labels": {
+    "qn_base": {
+     "ok": 1,
+     "total": 1,
+     "bad": []
+    },
+    "qn_nogap": {
+     "ok": 1,
+     "total": 1,
+     "bad": []
+    }
+   },
+   "raw_bytes": 5242880
+  }
+ },
+ "failures": []
+}

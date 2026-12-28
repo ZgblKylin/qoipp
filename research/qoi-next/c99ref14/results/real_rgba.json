@@ -1,0 +1,17 @@
+{
+  "expected": 148,
+  "rows": 148,
+  "raw_available": 148,
+  "raw_sha_ok": 148,
+  "tested": 148,
+  "copy799_encode_equal": 148,
+  "candidate_sha_recorded_ok": 148,
+  "candidate_bytes_recorded_ok": 148,
+  "candidate_decode_candidate_ok": 148,
+  "candidate_decode_copy799_ok": 148,
+  "copy799_decode_candidate_ok": 148,
+  "total_bytes": 40251951,
+  "expected_ok": true,
+  "failures": 0,
+  "passed": true
+}

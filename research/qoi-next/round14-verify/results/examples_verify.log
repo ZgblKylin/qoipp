@@ -1,0 +1,16 @@
+OK RGB24_RUN1 bits=10
+OK I420_16x1_zero bits=12
+OK RGBA32_1x1_INDEX0 bits=9
+OK RGBA32_1x1_literal_0xFF bits=41
+OK RGBA32_3x1_REF17_REF17_INDEX2 bits=49
+OK YUVA420P_16x1_gap8_CONST bits=69
+OK YUVA420P_15x1_shorttail_gap8 bits=59
+OK RGBA_COPY_UP_1group bits=13
+OK RGBA_COPY_UP_2groups bits=16
+OK RGBA_COPY_UP_3groups bits=19
+OK RGBA_RUN_4groups bits=20
+OK I422_8x1_zero bits=12
+OK YUVA422P_8x1_zero bits=44
+OK I444_8x1_zero bits=12
+OK YUVA444P_8x1_zero bits=44
+examples ok 15/15

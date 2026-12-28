@@ -1,0 +1,64 @@
+{
+ "suite": {
+  "expected": 2,
+  "ok": 2,
+  "failed": 0,
+  "checks": {
+   "cand_decodes_cand": 2,
+   "cand_decodes_ref": 2,
+   "cand_eq_ref": 2,
+   "encode_cand": 2,
+   "encode_ref": 2,
+   "payload_bits_record": 2,
+   "raw_sha": 2,
+   "raw_size": 2,
+   "ref_decodes_cand": 2
+  }
+ },
+ "results": [
+  {
+   "layout": "video",
+   "id": "r9v00",
+   "w": 842,
+   "h": 1050,
+   "fmt": 2,
+   "ok": true,
+   "error": null,
+   "checks": {
+    "raw_size": true,
+    "raw_sha": true,
+    "encode_cand": true,
+    "encode_ref": true,
+    "cand_eq_ref": true,
+    "payload_bits_record": true,
+    "cand_decodes_cand": true,
+    "cand_decodes_ref": true,
+    "ref_decodes_cand": true
+   },
+   "stream_bytes": 109597,
+   "stream_sha256": "34f8f1734ad1dd4246dfc9a2897475cb41698e7f84313fdd582237ab0de816c3"
+  },
+  {
+   "layout": "video",
+   "id": "r9v01",
+   "w": 842,
+   "h": 1050,
+   "fmt": 2,
+   "ok": true,
+   "error": null,
+   "checks": {
+    "raw_size": true,
+    "raw_sha": true,
+    "encode_cand": true,
+    "encode_ref": true,
+    "cand_eq_ref": true,
+    "payload_bits_record": true,
+    "cand_decodes_cand": true,
+    "cand_decodes_ref": true,
+    "ref_decodes_cand": true
+   },
+   "stream_bytes": 119776,
+   "stream_sha256": "d3191081b989dcd177f4152217b7bf2b3c0da052e4840d4f1dda5fe18675eb66"
+  }
+ ]
+}

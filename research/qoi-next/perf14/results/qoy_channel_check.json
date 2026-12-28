@@ -1,0 +1,57 @@
+{
+ "expected": {
+  "i420": {
+   "channels": 3,
+   "native_bytes_per_2x2_block": 6
+  },
+  "yuva": {
+   "channels": 4,
+   "native_bytes_per_2x2_block": 10
+  }
+ },
+ "groups": {
+  "i420_strat": {
+   "verify_rows": 150,
+   "labels": {
+    "qoy_core": {
+     "items": 25,
+     "prepared_equals_native_block_formula": 25,
+     "prepared_equals_planar_raw": 0,
+     "own_public_and_prealloc_ok": 25,
+     "odd_dimension_padding_items": 5,
+     "max_native_extra_bytes": 2058
+    },
+    "qoy_e2e": {
+     "items": 25,
+     "prepared_equals_native_block_formula": 0,
+     "prepared_equals_planar_raw": 25,
+     "own_public_and_prealloc_ok": 25,
+     "odd_dimension_padding_items": 0,
+     "max_native_extra_bytes": 0
+    }
+   }
+  },
+  "yuva_strat": {
+   "verify_rows": 224,
+   "labels": {
+    "qoy_core": {
+     "items": 32,
+     "prepared_equals_native_block_formula": 32,
+     "prepared_equals_planar_raw": 0,
+     "own_public_and_prealloc_ok": 32,
+     "odd_dimension_padding_items": 0,
+     "max_native_extra_bytes": 0
+    },
+    "qoy_e2e": {
+     "items": 32,
+     "prepared_equals_native_block_formula": 0,
+     "prepared_equals_planar_raw": 32,
+     "own_public_and_prealloc_ok": 32,
+     "odd_dimension_padding_items": 0,
+     "max_native_extra_bytes": 0
+    }
+   }
+  }
+ },
+ "failures": []
+}

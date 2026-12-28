@@ -1,0 +1,520 @@
+{
+ "schema": "qoi-next-perf14-final-runs-v1",
+ "runs": {
+  "rgb_strat": {
+   "suite": "rgb_strat",
+   "manifest": "rgb_strat.tsv",
+   "format": "rgb",
+   "kind": "strat",
+   "plugins": [
+    "qn_base",
+    "qn_common",
+    "qn_pruned",
+    "qoi_c",
+    "lz4_fast"
+   ],
+   "modes": [
+    "public",
+    "prealloc"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 7,
+   "target_ms": 120,
+   "warmup_ms": 120,
+   "seed": 1411,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/rgb_strat.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/rgb_strat.csv",
+   "started": "2026-12-29T00:39:31+08:00",
+   "finished": "2026-12-29T00:43:32+08:00",
+   "elapsed_s": 241.28,
+   "loadavg_before": "0.59 1.03 1.23 1/715 378217",
+   "loadavg_after": "1.02 1.03 1.18 1/709 378722",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/rgb_strat.tsv --format rgb --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn_common.so:qn_common --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --plugin bin/qoi-next-research/build-perf14/plugins/qoi_c.so:qoi_c --plugin bin/qoi-next-research/build-perf14/plugins/lz4_fast.so:lz4_fast --modes public,prealloc --ops encode,decode --samples 7 --target-ms 120 --warmup-ms 120 --seed 1411 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/rgb_strat.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/rgb_strat.csv --meta-out bin/qoi-next-research/build-perf14/final/rgb_strat.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/rgb_strat.log"
+  },
+  "rgba_strat": {
+   "suite": "rgba_strat",
+   "manifest": "rgba_strat.tsv",
+   "format": "rgba",
+   "kind": "strat",
+   "plugins": [
+    "qn_base",
+    "qn_common",
+    "qn_pruned",
+    "qoi_c",
+    "lz4_fast"
+   ],
+   "modes": [
+    "public",
+    "prealloc"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 7,
+   "target_ms": 120,
+   "warmup_ms": 120,
+   "seed": 1412,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/rgba_strat.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/rgba_strat.csv",
+   "started": "2026-12-29T00:43:32+08:00",
+   "finished": "2026-12-29T00:44:05+08:00",
+   "elapsed_s": 33.19,
+   "loadavg_before": "1.02 1.03 1.18 1/709 378722",
+   "loadavg_after": "1.01 1.02 1.17 1/713 378800",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/rgba_strat.tsv --format rgba --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn_common.so:qn_common --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --plugin bin/qoi-next-research/build-perf14/plugins/qoi_c.so:qoi_c --plugin bin/qoi-next-research/build-perf14/plugins/lz4_fast.so:lz4_fast --modes public,prealloc --ops encode,decode --samples 7 --target-ms 120 --warmup-ms 120 --seed 1412 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/rgba_strat.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/rgba_strat.csv --meta-out bin/qoi-next-research/build-perf14/final/rgba_strat.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/rgba_strat.log"
+  },
+  "i420_strat": {
+   "suite": "i420_strat",
+   "manifest": "i420_strat.tsv",
+   "format": "i420",
+   "kind": "strat",
+   "plugins": [
+    "qn_base",
+    "qn_common",
+    "qn_pruned",
+    "qoy_core",
+    "qoy_e2e",
+    "lz4_fast"
+   ],
+   "modes": [
+    "public",
+    "prealloc"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 7,
+   "target_ms": 120,
+   "warmup_ms": 120,
+   "seed": 1413,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/i420_strat.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/i420_strat.csv",
+   "started": "2026-12-29T00:44:05+08:00",
+   "finished": "2026-12-29T00:47:09+08:00",
+   "elapsed_s": 183.74,
+   "loadavg_before": "1.01 1.02 1.17 1/713 378800",
+   "loadavg_after": "1.06 1.05 1.15 1/710 379157",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/i420_strat.tsv --format i420 --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn_common.so:qn_common --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --plugin bin/qoi-next-research/build-perf14/plugins/qoy_core.so:qoy_core --plugin bin/qoi-next-research/build-perf14/plugins/qoy_e2e.so:qoy_e2e --plugin bin/qoi-next-research/build-perf14/plugins/lz4_fast.so:lz4_fast --modes public,prealloc --ops encode,decode --samples 7 --target-ms 120 --warmup-ms 120 --seed 1413 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/i420_strat.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/i420_strat.csv --meta-out bin/qoi-next-research/build-perf14/final/i420_strat.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/i420_strat.log"
+  },
+  "yuva_strat": {
+   "suite": "yuva_strat",
+   "manifest": "yuva_strat.tsv",
+   "format": "yuva",
+   "kind": "strat",
+   "plugins": [
+    "qn_base",
+    "qn_common",
+    "qn_pruned",
+    "qn_nogap",
+    "qoy_core",
+    "qoy_e2e",
+    "lz4_fast"
+   ],
+   "modes": [
+    "public",
+    "prealloc"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 7,
+   "target_ms": 120,
+   "warmup_ms": 120,
+   "seed": 1414,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/yuva_strat.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/yuva_strat.csv",
+   "started": "2026-12-29T00:47:09+08:00",
+   "finished": "2026-12-29T00:48:03+08:00",
+   "elapsed_s": 54.27,
+   "loadavg_before": "1.06 1.05 1.15 1/710 379157",
+   "loadavg_after": "1.07 1.05 1.15 1/710 379268",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/yuva_strat.tsv --format yuva --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn_common.so:qn_common --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --plugin bin/qoi-next-research/build-perf14/plugins/qn_nogap.so:qn_nogap --plugin bin/qoi-next-research/build-perf14/plugins/qoy_core.so:qoy_core --plugin bin/qoi-next-research/build-perf14/plugins/qoy_e2e.so:qoy_e2e --plugin bin/qoi-next-research/build-perf14/plugins/lz4_fast.so:lz4_fast --modes public,prealloc --ops encode,decode --samples 7 --target-ms 120 --warmup-ms 120 --seed 1414 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/yuva_strat.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/yuva_strat.csv --meta-out bin/qoi-next-research/build-perf14/final/yuva_strat.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/yuva_strat.log"
+  },
+  "ref_rgb_strat": {
+   "suite": "ref_rgb_strat",
+   "manifest": "rgb_strat.tsv",
+   "format": "rgb",
+   "kind": "refstrat",
+   "plugins": [
+    "qn_base",
+    "qn798",
+    "qn_copy799_orig",
+    "qn_merged",
+    "qn_pruned"
+   ],
+   "modes": [
+    "public"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 7,
+   "target_ms": 120,
+   "warmup_ms": 120,
+   "seed": 1431,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/ref_rgb_strat.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/ref_rgb_strat.csv",
+   "started": "2026-12-29T00:48:03+08:00",
+   "finished": "2026-12-29T00:51:25+08:00",
+   "elapsed_s": 202.1,
+   "loadavg_before": "1.07 1.05 1.15 1/710 379268",
+   "loadavg_after": "1.02 1.03 1.11 1/709 379682",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/rgb_strat.tsv --format rgb --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn798.so:qn798 --plugin bin/qoi-next-research/build-perf14/plugins/qn_copy799_orig.so:qn_copy799_orig --plugin bin/qoi-next-research/build-perf14/plugins/qn_merged.so:qn_merged --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --modes public --ops encode,decode --samples 7 --target-ms 120 --warmup-ms 120 --seed 1431 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/ref_rgb_strat.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/ref_rgb_strat.csv --meta-out bin/qoi-next-research/build-perf14/final/ref_rgb_strat.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/ref_rgb_strat.log"
+  },
+  "ref_rgba_strat": {
+   "suite": "ref_rgba_strat",
+   "manifest": "rgba_strat.tsv",
+   "format": "rgba",
+   "kind": "refstrat",
+   "plugins": [
+    "qn_base",
+    "qn798",
+    "qn_copy799_orig",
+    "qn_merged",
+    "qn_pruned"
+   ],
+   "modes": [
+    "public"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 7,
+   "target_ms": 120,
+   "warmup_ms": 120,
+   "seed": 1432,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/ref_rgba_strat.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/ref_rgba_strat.csv",
+   "started": "2026-12-29T00:51:25+08:00",
+   "finished": "2026-12-29T00:51:47+08:00",
+   "elapsed_s": 21.53,
+   "loadavg_before": "1.02 1.03 1.11 1/709 379682",
+   "loadavg_after": "1.01 1.03 1.11 1/708 379750",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/rgba_strat.tsv --format rgba --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn798.so:qn798 --plugin bin/qoi-next-research/build-perf14/plugins/qn_copy799_orig.so:qn_copy799_orig --plugin bin/qoi-next-research/build-perf14/plugins/qn_merged.so:qn_merged --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --modes public --ops encode,decode --samples 7 --target-ms 120 --warmup-ms 120 --seed 1432 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/ref_rgba_strat.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/ref_rgba_strat.csv --meta-out bin/qoi-next-research/build-perf14/final/ref_rgba_strat.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/ref_rgba_strat.log"
+  },
+  "ref_i420_strat": {
+   "suite": "ref_i420_strat",
+   "manifest": "i420_strat.tsv",
+   "format": "i420",
+   "kind": "refstrat",
+   "plugins": [
+    "qn_base",
+    "qn798",
+    "qn_copy799_orig",
+    "qn_merged",
+    "qn_pruned"
+   ],
+   "modes": [
+    "public"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 7,
+   "target_ms": 120,
+   "warmup_ms": 120,
+   "seed": 1433,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/ref_i420_strat.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/ref_i420_strat.csv",
+   "started": "2026-12-29T00:51:47+08:00",
+   "finished": "2026-12-29T00:54:23+08:00",
+   "elapsed_s": 156.2,
+   "loadavg_before": "1.01 1.03 1.11 1/708 379750",
+   "loadavg_after": "1.03 1.03 1.09 1/713 380066",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/i420_strat.tsv --format i420 --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn798.so:qn798 --plugin bin/qoi-next-research/build-perf14/plugins/qn_copy799_orig.so:qn_copy799_orig --plugin bin/qoi-next-research/build-perf14/plugins/qn_merged.so:qn_merged --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --modes public --ops encode,decode --samples 7 --target-ms 120 --warmup-ms 120 --seed 1433 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/ref_i420_strat.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/ref_i420_strat.csv --meta-out bin/qoi-next-research/build-perf14/final/ref_i420_strat.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/ref_i420_strat.log"
+  },
+  "ref_yuva_strat": {
+   "suite": "ref_yuva_strat",
+   "manifest": "yuva_strat.tsv",
+   "format": "yuva",
+   "kind": "refstrat",
+   "plugins": [
+    "qn_base",
+    "qn798",
+    "qn_copy799_orig",
+    "qn_merged",
+    "qn_pruned"
+   ],
+   "modes": [
+    "public"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 7,
+   "target_ms": 120,
+   "warmup_ms": 120,
+   "seed": 1434,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/ref_yuva_strat.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/ref_yuva_strat.csv",
+   "started": "2026-12-29T00:54:23+08:00",
+   "finished": "2026-12-29T00:54:59+08:00",
+   "elapsed_s": 35.34,
+   "loadavg_before": "1.03 1.03 1.09 1/713 380066",
+   "loadavg_after": "1.02 1.02 1.08 1/709 380154",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/yuva_strat.tsv --format yuva --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn798.so:qn798 --plugin bin/qoi-next-research/build-perf14/plugins/qn_copy799_orig.so:qn_copy799_orig --plugin bin/qoi-next-research/build-perf14/plugins/qn_merged.so:qn_merged --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --modes public --ops encode,decode --samples 7 --target-ms 120 --warmup-ms 120 --seed 1434 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/ref_yuva_strat.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/ref_yuva_strat.csv --meta-out bin/qoi-next-research/build-perf14/final/ref_yuva_strat.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/ref_yuva_strat.log"
+  },
+  "rgba_full": {
+   "suite": "rgba_full",
+   "manifest": "rgba_full148.tsv",
+   "format": "rgba",
+   "kind": "full",
+   "plugins": [
+    "qn_base",
+    "qn_pruned",
+    "qoi_c",
+    "lz4_fast"
+   ],
+   "modes": [
+    "public",
+    "prealloc"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 5,
+   "target_ms": 1,
+   "warmup_ms": 0,
+   "seed": 1422,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/rgba_full.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/rgba_full.csv",
+   "started": "2026-12-29T01:01:37+08:00",
+   "finished": "2026-12-29T01:03:54+08:00",
+   "elapsed_s": 136.28,
+   "loadavg_before": "0.20 0.37 0.75 1/713 381663",
+   "loadavg_after": "0.98 0.62 0.79 1/709 381993",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/rgba_full148.tsv --format rgba --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --plugin bin/qoi-next-research/build-perf14/plugins/qoi_c.so:qoi_c --plugin bin/qoi-next-research/build-perf14/plugins/lz4_fast.so:lz4_fast --modes public,prealloc --ops encode,decode --samples 5 --target-ms 1 --warmup-ms 0 --seed 1422 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/rgba_full.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/rgba_full.csv --meta-out bin/qoi-next-research/build-perf14/final/rgba_full.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/rgba_full.log"
+  },
+  "yuva_full": {
+   "suite": "yuva_full",
+   "manifest": "yuva_full119.tsv",
+   "format": "yuva",
+   "kind": "full",
+   "plugins": [
+    "qn_base",
+    "qn_pruned",
+    "qn_nogap",
+    "qoy_e2e",
+    "lz4_fast"
+   ],
+   "modes": [
+    "public",
+    "prealloc"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 5,
+   "target_ms": 1,
+   "warmup_ms": 0,
+   "seed": 1424,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/yuva_full.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/yuva_full.csv",
+   "started": "2026-12-29T01:03:54+08:00",
+   "finished": "2026-12-29T01:06:11+08:00",
+   "elapsed_s": 137.01,
+   "loadavg_before": "0.98 0.62 0.79 1/709 381993",
+   "loadavg_after": "1.09 0.84 0.85 1/708 382278",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/yuva_full119.tsv --format yuva --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --plugin bin/qoi-next-research/build-perf14/plugins/qn_nogap.so:qn_nogap --plugin bin/qoi-next-research/build-perf14/plugins/qoy_e2e.so:qoy_e2e --plugin bin/qoi-next-research/build-perf14/plugins/lz4_fast.so:lz4_fast --modes public,prealloc --ops encode,decode --samples 5 --target-ms 1 --warmup-ms 0 --seed 1424 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/yuva_full.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/yuva_full.csv --meta-out bin/qoi-next-research/build-perf14/final/yuva_full.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/yuva_full.log"
+  },
+  "rgb_full": {
+   "suite": "rgb_full",
+   "manifest": "rgb_full59.tsv",
+   "format": "rgb",
+   "kind": "full",
+   "plugins": [
+    "qn_base",
+    "qn_pruned",
+    "qoi_c",
+    "lz4_fast"
+   ],
+   "modes": [
+    "public",
+    "prealloc"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 3,
+   "target_ms": 1,
+   "warmup_ms": 0,
+   "seed": 1421,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/rgb_full.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/rgb_full.csv",
+   "started": "2026-12-29T01:06:11+08:00",
+   "finished": "2026-12-29T01:16:01+08:00",
+   "elapsed_s": 590.36,
+   "loadavg_before": "1.09 0.84 0.85 1/708 382278",
+   "loadavg_after": "1.10 1.04 0.97 2/719 383462",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/rgb_full59.tsv --format rgb --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --plugin bin/qoi-next-research/build-perf14/plugins/qoi_c.so:qoi_c --plugin bin/qoi-next-research/build-perf14/plugins/lz4_fast.so:lz4_fast --modes public,prealloc --ops encode,decode --samples 3 --target-ms 1 --warmup-ms 0 --seed 1421 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/rgb_full.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/rgb_full.csv --meta-out bin/qoi-next-research/build-perf14/final/rgb_full.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/rgb_full.log"
+  },
+  "i420_full": {
+   "suite": "i420_full",
+   "manifest": "i420_full320.tsv",
+   "format": "i420",
+   "kind": "full",
+   "plugins": [
+    "qn_base",
+    "qn_pruned",
+    "qoy_e2e",
+    "lz4_fast"
+   ],
+   "modes": [
+    "public",
+    "prealloc"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 3,
+   "target_ms": 1,
+   "warmup_ms": 0,
+   "seed": 1423,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/i420_full.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/i420_full.csv",
+   "started": "2026-12-29T01:16:01+08:00",
+   "finished": "2026-12-29T01:41:19+08:00",
+   "elapsed_s": 1517.61,
+   "loadavg_before": "1.10 1.04 0.97 3/714 383462",
+   "loadavg_after": "1.18 1.12 1.03 1/708 386296",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/i420_full320.tsv --format i420 --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --plugin bin/qoi-next-research/build-perf14/plugins/qoy_e2e.so:qoy_e2e --plugin bin/qoi-next-research/build-perf14/plugins/lz4_fast.so:lz4_fast --modes public,prealloc --ops encode,decode --samples 3 --target-ms 1 --warmup-ms 0 --seed 1423 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/i420_full.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/i420_full.csv --meta-out bin/qoi-next-research/build-perf14/final/i420_full.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/i420_full.log"
+  },
+  "ref_rgba_full": {
+   "suite": "ref_rgba_full",
+   "manifest": "rgba_full148.tsv",
+   "format": "rgba",
+   "kind": "reffull",
+   "plugins": [
+    "qn_base",
+    "qn798",
+    "qn_copy799_orig",
+    "qn_merged",
+    "qn_pruned"
+   ],
+   "modes": [
+    "public"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 5,
+   "target_ms": 1,
+   "warmup_ms": 0,
+   "seed": 1442,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/ref_rgba_full.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/ref_rgba_full.csv",
+   "started": "2026-12-29T01:41:19+08:00",
+   "finished": "2026-12-29T01:43:29+08:00",
+   "elapsed_s": 130.01,
+   "loadavg_before": "1.18 1.12 1.03 1/708 386296",
+   "loadavg_after": "1.02 1.07 1.02 1/708 386538",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/rgba_full148.tsv --format rgba --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn798.so:qn798 --plugin bin/qoi-next-research/build-perf14/plugins/qn_copy799_orig.so:qn_copy799_orig --plugin bin/qoi-next-research/build-perf14/plugins/qn_merged.so:qn_merged --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --modes public --ops encode,decode --samples 5 --target-ms 1 --warmup-ms 0 --seed 1442 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/ref_rgba_full.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/ref_rgba_full.csv --meta-out bin/qoi-next-research/build-perf14/final/ref_rgba_full.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/ref_rgba_full.log"
+  },
+  "ref_yuva_full": {
+   "suite": "ref_yuva_full",
+   "manifest": "yuva_full119.tsv",
+   "format": "yuva",
+   "kind": "reffull",
+   "plugins": [
+    "qn_base",
+    "qn798",
+    "qn_copy799_orig",
+    "qn_merged",
+    "qn_pruned"
+   ],
+   "modes": [
+    "public"
+   ],
+   "ops": [
+    "encode",
+    "decode"
+   ],
+   "samples": 5,
+   "target_ms": 1,
+   "warmup_ms": 0,
+   "seed": 1444,
+   "cpu": 6,
+   "hw_counters_requested": true,
+   "raw_csv": "research/qoi-next/perf14/results/raw_samples/ref_yuva_full.csv",
+   "sizes_csv": "research/qoi-next/perf14/results/stream_sizes/ref_yuva_full.csv",
+   "started": "2026-12-29T01:43:29+08:00",
+   "finished": "2026-12-29T01:45:35+08:00",
+   "elapsed_s": 126.05,
+   "loadavg_before": "1.02 1.07 1.02 1/708 386538",
+   "loadavg_after": "1.10 1.10 1.03 1/709 386761",
+   "command": "bin/qoi-next-research/build-perf14/perf_driver --manifest research/qoi-next/perf14/manifests/yuva_full119.tsv --format yuva --plugin bin/qoi-next-research/build-perf14/plugins/qn_base.so:qn_base --plugin bin/qoi-next-research/build-perf14/plugins/qn798.so:qn798 --plugin bin/qoi-next-research/build-perf14/plugins/qn_copy799_orig.so:qn_copy799_orig --plugin bin/qoi-next-research/build-perf14/plugins/qn_merged.so:qn_merged --plugin bin/qoi-next-research/build-perf14/plugins/qn_pruned.so:qn_pruned --modes public --ops encode,decode --samples 5 --target-ms 1 --warmup-ms 0 --seed 1444 --cpu 6 --hw-counters --no-verify --out research/qoi-next/perf14/results/raw_samples/ref_yuva_full.csv --sizes-out research/qoi-next/perf14/results/stream_sizes/ref_yuva_full.csv --meta-out bin/qoi-next-research/build-perf14/final/ref_yuva_full.tsv",
+   "log": "bin/qoi-next-research/build-perf14/final/ref_yuva_full.log"
+  }
+ },
+ "environment": {
+  "captured": "2026-12-29T01:01:36+08:00",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "machine": "x86_64",
+  "gcc": "gcc (GCC) 16.2.1 20260810",
+  "g++": "g++ (GCC) 16.2.1 20260810",
+  "python": "3.14.10",
+  "liblz4_version": "1.11.1",
+  "loadavg": "0.20 0.37 0.75 1/714 381621",
+  "memory": "total        used        free      shared  buff/cache   available\nMem:     16724652032  2247864320 13572427776   375099392  1493528576 14476787712",
+  "perf_event_paranoid": "2",
+  "lscpu": "Architecture:                            x86_64\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-15\nModel name:                              Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz\nThread(s) per core:                      2\nCore(s) per socket:                      8\nSocket(s):                               1\nVirtualization:                          VT-x\nVirtualization type:                     full\nL1d cache:                               256 KiB (8 instances)\nL2 cache:                                2 MiB (8 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node0 CPU(s):                       0-15",
+  "online_cpus": "16",
+  "cpu6_freq_khz": "",
+  "cflags": "driver: g++ -O2 -std=c++14; plugins: gcc -O2 -std=c99; no -march=native, no SIMD flags",
+  "pinning": "sched_setaffinity logical CPU 6 (taskset -c 6 wrapper not required)"
+ }
+}

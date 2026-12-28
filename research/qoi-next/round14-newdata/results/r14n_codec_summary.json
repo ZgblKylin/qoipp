@@ -1,0 +1,21 @@
+{
+ "schema": "qoi-next-round14-newdata-codec-summary-v1",
+ "items": 8,
+ "rgba24_total_bytes": 30057193,
+ "qoi_total_bytes": 34642328,
+ "yuva15_total_bytes": 13168203,
+ "qoy4_total_bytes": 14929378,
+ "qoy3_total_bytes": 14498448,
+ "rgba_wins": 8,
+ "rgba_ties": 0,
+ "rgba_losses": 0,
+ "yuva_wins": 8,
+ "yuva_ties": 0,
+ "yuva_losses": 0,
+ "rgba_saves_pct_aggregate": 13.2356,
+ "yuva_saves_pct_aggregate": 11.7967,
+ "strict_failures": {
+  "rgba": [],
+  "yuva": []
+ }
+}

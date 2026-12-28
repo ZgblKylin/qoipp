@@ -1,0 +1,69 @@
+{
+  "rgba_full148_copy": {
+    "items": 148,
+    "798_bytes": 40385214,
+    "copy799_bytes": 40251951,
+    "delta": 133263,
+    "saved_pct": 0.329979680186912
+  },
+  "rgba_full144_copy": {
+    "items": 144,
+    "798_bytes": 38929148,
+    "copy799_bytes": 38796880,
+    "delta": 132268,
+    "saved_pct": 0.339765976897311
+  },
+  "rgba_main7_copy": {
+    "items": 7,
+    "798_bytes": 329255,
+    "copy799_bytes": 325177,
+    "delta": 4078,
+    "saved_pct": 1.238553704575481
+  },
+  "yuva_full119_copy": {
+    "items": 119,
+    "798_bytes": 21851087,
+    "copy799_bytes": 21851087,
+    "delta": 0,
+    "saved_pct": 0.0
+  },
+  "yuva_main7_copy": {
+    "items": 7,
+    "798_bytes": 367118,
+    "copy799_bytes": 367118,
+    "delta": 0,
+    "saved_pct": 0.0
+  },
+  "i420_full320_copy": {
+    "items": 320,
+    "798_bytes": 618922107,
+    "copy799_bytes": 618922107,
+    "delta": 0,
+    "saved_pct": 0.0
+  },
+  "rgb_full59_copy": {
+    "items": 59,
+    "798_bytes": 373122995,
+    "copy799_bytes": 373122995,
+    "delta": 0,
+    "saved_pct": 0.0
+  },
+  "rgba_main7_ids": [
+    "r10a00",
+    "r10a29",
+    "r10u00",
+    "r11a03",
+    "r9a04",
+    "r9a13",
+    "real_icon_answer"
+  ],
+  "yuva_main7_ids": [
+    "r10a00",
+    "r10a29",
+    "r10u00",
+    "r10u05",
+    "r9a04",
+    "r9a13",
+    "real_icon_answer"
+  ]
+}

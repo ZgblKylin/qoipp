@@ -1,0 +1,3 @@
+layout,id,w,h,fmt,ok,stream_bytes,stream_sha256,error,cand_decodes_cand,cand_decodes_ref,cand_eq_ref,encode_cand,encode_ref,old_meta,old_payload_migrates,payload_bits_record,raw_size,ref_decodes_cand
+rgb,r8win00,1282,721,0,True,1076600,bb396e656253ad4117b2e7e01bd2ad2c2cf1b33d5739dc138dcd1de9e8385582,,True,True,True,True,True,True,True,True,True,True
+rgb,r8win01,2058,833,0,True,242624,bf5d5df743dbeeba9e51c902cbc9a485ebbf67a95e56c134cef6442818e6333f,,True,True,True,True,True,True,True,True,True,True

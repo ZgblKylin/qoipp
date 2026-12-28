@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "tool_hashes": true,
+    "merged_header_expected": true,
+    "summary_raw_totals": true,
+    "summary_hidden_totals": true,
+    "summary_licenses_selected": true,
+    "summary_binary_alpha": true,
+    "summary_selection": true,
+    "summary_codecs": true,
+    "report_key_numbers_present": true,
+    "tracked_anonymous_no_leaks": true,
+    "commons_titles_count": true,
+    "commons_category_counts": true,
+    "commons_filtered_rows": true
+  },
+  "findings": [],
+  "result": {
+    "checks": 13,
+    "failed": [],
+    "findings": [],
+    "hidden": {
+      "hidden_transparent_pixels": 20720861,
+      "hidden_nonzero_rgb_pixels": 20685573,
+      "hidden_unique_rgb_sum_not_global": 49398,
+      "total_pixels": 40861702,
+      "total_source_png_bytes": 34698691
+    },
+    "raw": {
+      "rgba32_bytes": 163446808,
+      "i420_bytes": 61300356,
+      "alpha_bytes": 40861702,
+      "yuva420p_bytes": 102162058
+    },
+    "licenses": {
+      "CC BY-SA 3.0": 2,
+      "CC BY-SA 4.0": 3,
+      "CC BY-SA 3.0 it": 1,
+      "Public domain": 1,
+      "CC BY 4.0": 1
+    }
+  }
+}

@@ -1,0 +1,30 @@
+2026-12-29T01:45:35+08:00
+1.10 1.10 1.03 1/711 386764
+    PID COMMAND         %CPU
+     60 systemd-journal  0.0
+    221 systemd          0.0
+     15 init             0.0
+    210 1panel-agent     0.0
+      1 systemd          0.0
+ 381574 python3          0.0
+   1103 docker-desktop-  0.0
+    103 systemd-udevd    0.0
+    211 1panel-core      0.0
+      2 init-systemd(ar  0.0
+    490 systemd          0.0
+cpu0 busy_pct=2.0
+cpu1 busy_pct=1.0
+cpu2 busy_pct=4.0
+cpu3 busy_pct=0.0
+cpu4 busy_pct=0.0
+cpu5 busy_pct=2.0
+cpu6 busy_pct=0.0
+cpu7 busy_pct=0.0
+cpu8 busy_pct=0.0
+cpu9 busy_pct=0.0
+cpu10 busy_pct=0.0
+cpu11 busy_pct=0.0
+cpu12 busy_pct=0.0
+cpu13 busy_pct=0.0
+cpu14 busy_pct=0.0
+cpu15 busy_pct=0.0

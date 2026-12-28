@@ -1,0 +1,67 @@
+{
+  "task": "c99ref14",
+  "sources": {
+    "review_rate13_proto_qoi_next_h": {
+      "sha256": "c514d01a12b5ee269de2ab052b164ffe2bb46aa13ba9c403ba757b740a6692f5",
+      "bytes": 35847
+    },
+    "copy799_qoi_next_h": {
+      "sha256": "5dbf37e764cabbc61ae3daf6fbc4b8bef6e7a7feec2b59ed6e230be3fe61eb94"
+    },
+    "geom13_proto_qoi_next_h": {
+      "sha256": "865ce9547e0f3b318c4252536ae83674a49c2b30afecc78db43f3a906555fab9"
+    },
+    "c99ref12_qoi_next_h": {
+      "sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0"
+    }
+  },
+  "candidate": {
+    "sha256": "fb08f73331a53f7501de76fbb7b6da90c7cc20dab1a40450253e7e896ba7917f",
+    "bytes": 35892,
+    "source_relative": "bin/qoi-next-research/review-rate13/proto/qoi_next.h",
+    "patch": "results/candidate_from_review13_proto.patch",
+    "patch_sha256": "3446b48af298881dd4272c5644df4d7e7ab9ca20e1c0c9cd9db01fbcbecbe8c0",
+    "patch_apply_verified": true,
+    "patch_command": "patch -p1 --batch < candidate_from_review13_proto.patch"
+  },
+  "candidate_census": {
+    "file": "research/qoi-next/c99ref14/qoi_next.h",
+    "counted": 799,
+    "physical": 848,
+    "modules": {
+      "api_declarations": 35,
+      "bit_crc_buffers": 62,
+      "color_rgb_rgba": 274,
+      "planar_flags7_rowrun": 305,
+      "qnc2_container_api": 123
+    },
+    "budget": 800,
+    "margin": 1
+  },
+  "source_census": {
+    "file": "bin/qoi-next-research/review-rate13/proto/qoi_next.h",
+    "counted": 799,
+    "physical": 847,
+    "modules": {
+      "api_declarations": 35,
+      "bit_crc_buffers": 62,
+      "color_rgb_rgba": 274,
+      "planar_flags7_rowrun": 305,
+      "qnc2_container_api": 123
+    },
+    "budget": 800,
+    "margin": 1
+  },
+  "comment_stripped_code_identical": true,
+  "comment_stripped_code_sha256": "d219f1605abc7c5a2151b24bc10757a3703715e988760851ff52378dd2c664c7",
+  "candidate_change": "header comment only; no code-line change (counted 799 in both)",
+  "qnref": {
+    "sha256": "a58a88290d76ec9f2ef533fb6d69c0e6710a1e7b8bb6ca5f859ae8c217aac8a3",
+    "bytes": 6267,
+    "counted_in_budget": false
+  },
+  "build": {
+    "compiler_flags": "gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror",
+    "compile_log": "results/compile_candidate_qnref.txt"
+  }
+}

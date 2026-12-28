@@ -1,0 +1,18 @@
+{
+  "expected": 119,
+  "rows": 119,
+  "raw_available": 119,
+  "raw_sha_ok": 119,
+  "tested": 119,
+  "candidate_eq_c99ref12": 119,
+  "candidate_sha_recorded_ok": 119,
+  "candidate_bytes_recorded_ok": 119,
+  "candidate_decode_candidate_ok": 119,
+  "candidate_decode_c12_ok": 119,
+  "c12_decode_candidate_ok": 119,
+  "total_bytes": 21851087,
+  "total_payload_bits": 174796577,
+  "expected_ok": true,
+  "failures": 0,
+  "passed": true
+}

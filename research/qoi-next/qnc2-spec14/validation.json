@@ -1,0 +1,129 @@
+{
+  "task": "qnc2-spec14",
+  "md_sha256": "13bb1a9bab486f51b7c2eefc40045b04fe24a52b67d788d159fec26f45598e41",
+  "html_sha256": "8894b3d760714e96bc7b488e46f6fa2f6d28ca8a6dc35491bde4572ea599a0df",
+  "pdf_sha256": "ce2e0cd9ab247dbeb8a6bcbe98b55da91fe961e8e5c09306d0cd65c80adae650",
+  "pdf_bytes": 873194,
+  "pages": 2,
+  "page_sizes": [
+    {
+      "page": 1,
+      "width_pt": 594.96,
+      "height_pt": 841.92
+    },
+    {
+      "page": 2,
+      "width_pt": 594.96,
+      "height_pt": 841.92
+    }
+  ],
+  "formulas_mupdf": {
+    "u=(q<<k)|low": true,
+    "u>255": true,
+    "slot=(b0&31)|(hi<<5)": true,
+    "v=(color[slot].RGB, A)": true,
+    "idx=(b0&15)|(hi<<4)": true,
+    "idx==bucket(v)": true,
+    "all_up": true,
+    "COPY_UP": true,
+    "cw=ceil(W/sx)": true,
+    "2WH+2cwH": true,
+    "WH+2cwH": true,
+    "799 计行": true,
+    "L+P+4": true
+  },
+  "formulas_pypdf": {
+    "u=(q<<k)|low": true,
+    "u>255": true,
+    "slot=(b0&31)|(hi<<5)": true,
+    "v=(color[slot].RGB, A)": true,
+    "idx=(b0&15)|(hi<<4)": true,
+    "idx==bucket(v)": true,
+    "all_up": true,
+    "COPY_UP": true,
+    "cw=ceil(W/sx)": true,
+    "2WH+2cwH": true,
+    "WH+2cwH": true,
+    "799 计行": true,
+    "L+P+4": true
+  },
+  "formulas_xpdf": {
+    "u=(q<<k)|low": true,
+    "u>255": true,
+    "slot=(b0&31)|(hi<<5)": true,
+    "v=(color[slot].RGB, A)": true,
+    "idx=(b0&15)|(hi<<4)": true,
+    "idx==bucket(v)": true,
+    "all_up": true,
+    "COPY_UP": true,
+    "cw=ceil(W/sx)": true,
+    "2WH+2cwH": true,
+    "WH+2cwH": true,
+    "799 计行": true,
+    "L+P+4": true
+  },
+  "page_char_counts_mupdf": [
+    8599,
+    8169
+  ],
+  "renders_150dpi": [
+    {
+      "page": 1,
+      "width": 1240,
+      "height": 1754,
+      "bytes": 877901,
+      "sha256": "0db02977d3947fcab12543f05d5f5882cd660e14585ca10788e270fa5933eb1d"
+    },
+    {
+      "page": 2,
+      "width": 1240,
+      "height": 1754,
+      "bytes": 843432,
+      "sha256": "5395ccd735337a8851dce0ee0ccc9229c835dcfbb33abbe2bdc86b67bdb3135b"
+    }
+  ],
+  "checks": {
+    "pypdf_pages": 2,
+    "mupdf_pages": 2,
+    "pdf_pages_raw_count": 2,
+    "pages_all_two": true,
+    "a4_pages": true,
+    "build_info_hashes_match": true,
+    "all_formulas_mupdf": true,
+    "all_formulas_pypdf": true,
+    "all_formulas_xpdf": true,
+    "code_spans_total": 460,
+    "code_spans_missing": [],
+    "code_spans_all_present": true,
+    "examples_total": 15,
+    "examples_ok": 15,
+    "examples_all_ok": true,
+    "examples_md_total": 11,
+    "examples_md_ok": 11,
+    "examples_md_fail": [],
+    "examples_md_all_present": true,
+    "examples_md_all_ok": true,
+    "examples_required_new_present": true,
+    "crosscheck_errors": 0,
+    "crosscheck_cases": 896,
+    "crosscheck_ok": 896,
+    "crosscheck_targeted_count": 12,
+    "crosscheck_targeted_ok": 12,
+    "crosscheck_examples_count": 15,
+    "crosscheck_examples_ok": 15,
+    "passed": true
+  },
+  "build_info": {
+    "markdown_bytes": 29398,
+    "visible_nonspace_chars": 14693,
+    "cjk_chars": 4004,
+    "ascii_tokens": 2583,
+    "word_equiv_cjk_plus_ascii_tokens": 6587,
+    "html_sha256": "8894b3d760714e96bc7b488e46f6fa2f6d28ca8a6dc35491bde4572ea599a0df",
+    "md_sha256": "13bb1a9bab486f51b7c2eefc40045b04fe24a52b67d788d159fec26f45598e41",
+    "pdf_pages": 2,
+    "pdf_page_count_method": "Pages /Count",
+    "pdf_bytes": 873194,
+    "pdf_sha256": "ce2e0cd9ab247dbeb8a6bcbe98b55da91fe961e8e5c09306d0cd65c80adae650"
+  }
+}

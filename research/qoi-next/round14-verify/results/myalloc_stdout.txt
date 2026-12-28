@@ -1,0 +1,2 @@
+base reallocs=6 stream_bytes=9513 mallocs=1
+checks=11 fails=0

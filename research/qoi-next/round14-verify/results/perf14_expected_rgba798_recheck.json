@@ -1,0 +1,7 @@
+{
+  "checked": 148,
+  "fails": [],
+  "n_fail": 0,
+  "elapsed_s": 4.0,
+  "method": "independent myref_c12 encode vs perf14 expected_full 798 entries, all 148 RGBA full148 items"
+}
