@@ -1,0 +1,6 @@
+decoder_need_more=2 decoder_unsupported=2 decoder_flags=252
+header_classification_differences=0
+encoder_plan_differences=0
+encoder_begin_differences=0
+rgb_decoder_classification_differences=0
+rgb_encoder_plan_differences=0

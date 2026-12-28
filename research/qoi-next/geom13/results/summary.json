@@ -1,0 +1,108 @@
+{
+  "task": "geom13",
+  "baseline": "research/qoi-next/c99ref12/qoi_next.h",
+  "tree": "tree-0d5c83f0c4888f01",
+  "lines": {
+    "baseline": {
+      "counted": 798,
+      "physical": 852,
+      "api_declarations": 29,
+      "bit_crc_buffers": 66,
+      "color_rgb_rgba": 270,
+      "planar_flags7_rowrun": 303,
+      "qnc2_container_api": 130
+    },
+    "prototype": {
+      "counted": 799,
+      "physical": 846,
+      "api_declarations": 35,
+      "bit_crc_buffers": 66,
+      "color_rgb_rgba": 270,
+      "planar_flags7_rowrun": 305,
+      "qnc2_container_api": 123
+    },
+    "delta_counted": 1,
+    "delta_physical": -6
+  },
+  "geom_test": {
+    "returncode": 0,
+    "stdout": "SUMMARY checks=10592 failures=0"
+  },
+  "flags": {
+    "geom_accepted": {
+      "0x00": [
+        0,
+        0
+      ],
+      "0x01": [
+        2,
+        0
+      ],
+      "0x15": [
+        3,
+        1
+      ],
+      "0x24": [
+        1,
+        0
+      ],
+      "0x41": [
+        4,
+        0
+      ],
+      "0x55": [
+        5,
+        1
+      ],
+      "0x81": [
+        6,
+        0
+      ],
+      "0x95": [
+        7,
+        1
+      ]
+    },
+    "baseline_accepted": {
+      "0x00": [
+        0,
+        0
+      ],
+      "0x01": [
+        2,
+        0
+      ],
+      "0x15": [
+        3,
+        1
+      ],
+      "0x24": [
+        1,
+        0
+      ]
+    },
+    "geom_exact": true,
+    "baseline_exact": true,
+    "new_flags_rejected_by_baseline": true
+  },
+  "cross_old": {
+    "cases": 64,
+    "encode_equal": 64,
+    "base_decodes_geom": 64,
+    "geom_decodes_base": 64,
+    "errors": []
+  },
+  "new_profiles": {
+    "cases": 64,
+    "roundtrip_ok": 64,
+    "baseline_reject_flags": 64,
+    "errors": [],
+    "bytes_by_format": {
+      "I422": 1200,
+      "YUVA422P": 1676,
+      "I444": 1633,
+      "YUVA444P": 2104
+    }
+  },
+  "passed": true
+}

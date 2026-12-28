@@ -1,0 +1,7 @@
+label,layoutflags,tab2,index2,ref17,items,total_bytes,delta_vs_v11_formal_bytes,delta_pct_vs_v11_formal,aggregate_sha256,note
+v11_formal,0x24,1,1,1,144,38929148,0,0.0,80dc81a4cb5f8759acae85f009c44a5c42fa78aa0bfe71524d071f492e999773,formal 798: REF17 and INDEX2 both enabled
+v11_noref,0x24,1,1,0,144,39108167,179019,0.459859,058863010d491d67da11b0852e90b887cedf9cd387326927fdd86064ea0f981a,REF17 encoder branch disabled
+v11_noindex2,0x24,1,0,1,144,41073500,2144352,5.508346,7646e009283cce7579877c711f58e1a4f70c44a14268d54c1e0a117865ca75fc,"second table maintained, INDEX2 encoder emission disabled"
+v11_notab2,0x24,0,0,1,144,41073500,2144352,5.508346,7646e009283cce7579877c711f58e1a4f70c44a14268d54c1e0a117865ca75fc,"second table removed, 0x24 layout kept, no INDEX2 emitted"
+v10_rgba10,0x04,0,0,1,144,41073500,2144352,5.508346,50cc33a2582270c8607583d2151eb482a057946e40e05a4dcda38528a3f1dc93,"historical RGBA10: 0x04, REF17 enabled, no second table"
+v10_noref,0x04,0,0,0,144,41316621,2387473,6.132867,dd6101e2e6cbaa79be5492f197511d3c467f4eeb967a02d69560bca79be9f941,historical 0x04 with REF17 encoder branch disabled

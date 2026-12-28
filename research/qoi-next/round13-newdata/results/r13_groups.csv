@@ -1,0 +1,4 @@
+group_type,group,items,pixels,qoi_bytes,rgba11_0x24_bytes,rgba_delta_bytes,rgba_savings_pct,rgba_win,rgba_tie,rgba_loss,qoy4_bytes,yuva11_0x15_bytes,yuva_delta_bytes,yuva_savings_pct,yuva_win,yuva_tie,yuva_loss
+category,original_character_artwork,1,2097152,287187,245266,-41921,14.597109200625377,1,0,0,228958,262061,33103,-14.458110221088583,0,0,1
+family,qt_bear_character_illustration_sheet,1,2097152,287187,245266,-41921,14.597109200625377,1,0,0,228958,262061,33103,-14.458110221088583,0,0,1
+overall,all,1,2097152,287187,245266,-41921,14.597109200625377,1,0,0,228958,262061,33103,-14.458110221088583,0,0,1

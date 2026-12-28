@@ -1,0 +1,2 @@
+id	layout	stratum	category	width	height	raw_path	raw_bytes	raw_sha256
+auto_cam00_f00	i420	auto	auto_3840x2160	3840	2160	bin/qoi-next-research/data/round6/raw/auto/cam00_f00_i420.raw	12441600	a1b25923a284e2e6a14ffdaa5b9aee60f6e2250d96ec5061fab8027fdd251d7d

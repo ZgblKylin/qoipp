@@ -1,0 +1,4 @@
+label,items,total_bytes,delta_vs_qn798_bytes,aggregate_sha256,note
+qn798,144,38929148,0,80dc81a4cb5f8759acae85f009c44a5c42fa78aa0bfe71524d071f492e999773,formal 798 base encoder
+earlycmp,144,38929148,0,80dc81a4cb5f8759acae85f009c44a5c42fa78aa0bfe71524d071f492e999773,798 + unconditional per-group prev-row memcmp probe; output preserved
+copy799,144,38796880,-132268,e3238bb7a4aebb2dccaa470bb04b4dfbe6576479763da9cb7f1247f617c45dac,copy799 short-RUN to COPY_UP candidate

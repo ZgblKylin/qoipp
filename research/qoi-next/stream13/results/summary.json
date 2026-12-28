@@ -1,0 +1,683 @@
+{
+  "task": "stream13 / task-71",
+  "tree": "tree-0d5c83f0c4888f01",
+  "branch": "feat-qoi-next",
+  "coverage_note": "design/regression sets only; not a new holdout. Run times are records, not performance conclusions.",
+  "actual_yuva": {
+    "rows": 119,
+    "raw_bytes_total": 187906340,
+    "ref_bytes_total": 21851087,
+    "enc_equal_staged_tested_rows": 119,
+    "enc_equal_staged_passed_rows": 119,
+    "enc_equal_replay_tested_rows": 119,
+    "enc_equal_replay_passed_rows": 119,
+    "dec_whole_patterns_ok_tested_rows": 119,
+    "dec_whole_patterns_ok_passed_rows": 119,
+    "dec_rowsink_patterns_ok_tested_rows": 119,
+    "dec_rowsink_patterns_ok_passed_rows": 119,
+    "neg_crc_flips_ok_tested_rows": 119,
+    "neg_crc_flips_ok_passed_rows": 119,
+    "neg_trailing_ok_tested_rows": 119,
+    "neg_trailing_ok_passed_rows": 119,
+    "neg_truncated_ok_tested_rows": 119,
+    "neg_truncated_ok_passed_rows": 119,
+    "neg_padding_ok_tested_rows": 119,
+    "neg_padding_ok_passed_rows": 119,
+    "cap_whole_ok_tested_rows": 119,
+    "cap_whole_ok_passed_rows": 119,
+    "cap_row_ok_tested_rows": 119,
+    "cap_row_ok_passed_rows": 119,
+    "cap_history_ok_tested_rows": 119,
+    "cap_history_ok_passed_rows": 119,
+    "cap_scratch_ok_tested_rows": 119,
+    "cap_scratch_ok_passed_rows": 119,
+    "enc_new_calls_staged_max": 0,
+    "enc_new_calls_staged_sum": 0,
+    "enc_new_calls_replay_max": 0,
+    "enc_new_calls_replay_sum": 0,
+    "dec_new_calls_max_max": 0,
+    "dec_new_calls_max_sum": 0,
+    "external_reads_equal_raw_all": true,
+    "stage_bytes_peak_max": 48,
+    "stage_data_peak_max": 64,
+    "padding_eligible": 104,
+    "relabel_0d_rejected": 119,
+    "relabel_0d_ok": 0,
+    "patterns_per_mode_max": 9,
+    "crc_flips_tested_max": 4,
+    "trailing_variants_max": 2,
+    "truncations_max": 3,
+    "decode_tested_rows": 119,
+    "neg_tested_rows": 119,
+    "tally": {
+      "checks": 2905,
+      "failed": 0,
+      "categories": {
+        "actual_manifest": {
+          "checks": 357,
+          "failed": 0
+        },
+        "actual_encode": {
+          "checks": 1071,
+          "failed": 0
+        },
+        "actual_output_stage": {
+          "checks": 64,
+          "failed": 0
+        },
+        "actual_decode": {
+          "checks": 357,
+          "failed": 0
+        },
+        "actual_negative": {
+          "checks": 461,
+          "failed": 0
+        },
+        "actual_capacity": {
+          "checks": 476,
+          "failed": 0
+        },
+        "actual_relabel": {
+          "checks": 119,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "actual_i420_full": {
+    "rows": 320,
+    "raw_bytes_total": 2078679780,
+    "ref_bytes_total": 618922107,
+    "enc_equal_staged_tested_rows": 320,
+    "enc_equal_staged_passed_rows": 320,
+    "enc_equal_replay_tested_rows": 320,
+    "enc_equal_replay_passed_rows": 320,
+    "dec_whole_patterns_ok_tested_rows": 320,
+    "dec_whole_patterns_ok_passed_rows": 320,
+    "dec_rowsink_patterns_ok_tested_rows": 320,
+    "dec_rowsink_patterns_ok_passed_rows": 320,
+    "neg_crc_flips_ok_tested_rows": 320,
+    "neg_crc_flips_ok_passed_rows": 320,
+    "neg_trailing_ok_tested_rows": 320,
+    "neg_trailing_ok_passed_rows": 320,
+    "neg_truncated_ok_tested_rows": 320,
+    "neg_truncated_ok_passed_rows": 320,
+    "neg_padding_ok_tested_rows": 320,
+    "neg_padding_ok_passed_rows": 320,
+    "cap_whole_ok_tested_rows": 320,
+    "cap_whole_ok_passed_rows": 320,
+    "cap_row_ok_tested_rows": 320,
+    "cap_row_ok_passed_rows": 320,
+    "cap_history_ok_tested_rows": 320,
+    "cap_history_ok_passed_rows": 320,
+    "cap_scratch_ok_tested_rows": 320,
+    "cap_scratch_ok_passed_rows": 320,
+    "enc_new_calls_staged_max": 0,
+    "enc_new_calls_staged_sum": 0,
+    "enc_new_calls_replay_max": 0,
+    "enc_new_calls_replay_sum": 0,
+    "dec_new_calls_max_max": 0,
+    "dec_new_calls_max_sum": 0,
+    "external_reads_equal_raw_all": true,
+    "stage_bytes_peak_max": 229,
+    "stage_data_peak_max": 245,
+    "padding_eligible": 259,
+    "relabel_0d_rejected": 0,
+    "relabel_0d_ok": 0,
+    "patterns_per_mode_max": 9,
+    "crc_flips_tested_max": 4,
+    "trailing_variants_max": 2,
+    "truncations_max": 3,
+    "decode_tested_rows": 320,
+    "neg_tested_rows": 320,
+    "tally": {
+      "checks": 7363,
+      "failed": 0,
+      "categories": {
+        "actual_manifest": {
+          "checks": 960,
+          "failed": 0
+        },
+        "actual_encode": {
+          "checks": 2880,
+          "failed": 0
+        },
+        "actual_output_stage": {
+          "checks": 64,
+          "failed": 0
+        },
+        "actual_decode": {
+          "checks": 960,
+          "failed": 0
+        },
+        "actual_negative": {
+          "checks": 1219,
+          "failed": 0
+        },
+        "actual_capacity": {
+          "checks": 1280,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "actual_rgb": {
+    "rows": 59,
+    "raw_bytes_total": 1161307146,
+    "ref_bytes_total": 373122995,
+    "enc_equal_tested_rows": 59,
+    "enc_equal_passed_rows": 59,
+    "dec_whole_patterns_ok_tested_rows": 59,
+    "dec_whole_patterns_ok_passed_rows": 59,
+    "dec_rowsink_patterns_ok_tested_rows": 59,
+    "dec_rowsink_patterns_ok_passed_rows": 59,
+    "neg_crc_flips_ok_tested_rows": 59,
+    "neg_crc_flips_ok_passed_rows": 59,
+    "neg_trailing_ok_tested_rows": 59,
+    "neg_trailing_ok_passed_rows": 59,
+    "neg_truncated_ok_tested_rows": 59,
+    "neg_truncated_ok_passed_rows": 59,
+    "neg_padding_ok_tested_rows": 59,
+    "neg_padding_ok_passed_rows": 59,
+    "cap_whole_ok_tested_rows": 59,
+    "cap_whole_ok_passed_rows": 59,
+    "cap_row_ok_tested_rows": 59,
+    "cap_row_ok_passed_rows": 59,
+    "cap_history_ok_tested_rows": 59,
+    "cap_history_ok_passed_rows": 59,
+    "cap_scratch_ok_tested_rows": 59,
+    "cap_scratch_ok_passed_rows": 59,
+    "enc_new_calls_max": 0,
+    "enc_new_calls_sum": 0,
+    "dec_new_calls_max_max": 0,
+    "dec_new_calls_max_sum": 0,
+    "external_reads_equal_raw_all": true,
+    "copy_groups_sum": 1058866,
+    "gw_groups_sum": 30304173,
+    "mask_groups_sum": 8323221,
+    "run_groups_sum": 8691974,
+    "tail_pixels_sum": 76510,
+    "padding_eligible": 54,
+    "patterns_per_mode_max": 9,
+    "decode_tested_rows": 59,
+    "neg_tested_rows": 59,
+    "tally": {
+      "checks": 1121,
+      "failed": 0,
+      "categories": {
+        "actual_rgb_manifest": {
+          "checks": 177,
+          "failed": 0
+        },
+        "actual_rgb_encode": {
+          "checks": 236,
+          "failed": 0
+        },
+        "actual_rgb_output_stage": {
+          "checks": 64,
+          "failed": 0
+        },
+        "actual_rgb_decode": {
+          "checks": 177,
+          "failed": 0
+        },
+        "actual_rgb_negative": {
+          "checks": 231,
+          "failed": 0
+        },
+        "actual_rgb_capacity": {
+          "checks": 236,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "actual_rgba": {
+    "rows": 119,
+    "raw_bytes_total": 300647760,
+    "ref_bytes_total": 38428022,
+    "enc_equal_tested_rows": 119,
+    "enc_equal_passed_rows": 119,
+    "dec_whole_patterns_ok_tested_rows": 119,
+    "dec_whole_patterns_ok_passed_rows": 119,
+    "dec_rowsink_patterns_ok_tested_rows": 119,
+    "dec_rowsink_patterns_ok_passed_rows": 119,
+    "neg_crc_flips_ok_tested_rows": 119,
+    "neg_crc_flips_ok_passed_rows": 119,
+    "neg_trailing_ok_tested_rows": 119,
+    "neg_trailing_ok_passed_rows": 119,
+    "neg_truncated_ok_tested_rows": 119,
+    "neg_truncated_ok_passed_rows": 119,
+    "neg_padding_ok_tested_rows": 119,
+    "neg_padding_ok_passed_rows": 119,
+    "cap_whole_ok_tested_rows": 119,
+    "cap_whole_ok_passed_rows": 119,
+    "cap_row_ok_tested_rows": 119,
+    "cap_row_ok_passed_rows": 119,
+    "cap_history_ok_tested_rows": 119,
+    "cap_history_ok_passed_rows": 119,
+    "cap_scratch_ok_tested_rows": 119,
+    "cap_scratch_ok_passed_rows": 119,
+    "enc_new_calls_max": 0,
+    "enc_new_calls_sum": 0,
+    "dec_new_calls_max_max": 0,
+    "dec_new_calls_max_sum": 0,
+    "external_reads_equal_raw_all": true,
+    "copy_groups_sum": 239773,
+    "gw_groups_sum": 1754610,
+    "mask_groups_sum": 2457363,
+    "run_groups_sum": 4940632,
+    "tail_pixels_sum": 22916,
+    "padding_eligible": 105,
+    "patterns_per_mode_max": 9,
+    "decode_tested_rows": 119,
+    "neg_tested_rows": 119,
+    "tally": {
+      "checks": 2188,
+      "failed": 0,
+      "categories": {
+        "actual_rgb_manifest": {
+          "checks": 357,
+          "failed": 0
+        },
+        "actual_rgb_encode": {
+          "checks": 476,
+          "failed": 0
+        },
+        "actual_rgb_output_stage": {
+          "checks": 60,
+          "failed": 0
+        },
+        "actual_rgb_decode": {
+          "checks": 357,
+          "failed": 0
+        },
+        "actual_rgb_negative": {
+          "checks": 462,
+          "failed": 0
+        },
+        "actual_rgb_capacity": {
+          "checks": 476,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "actual_rgba25": {
+    "rows": 25,
+    "raw_bytes_total": 12757500,
+    "ref_bytes_total": 501126,
+    "enc_equal_tested_rows": 25,
+    "enc_equal_passed_rows": 25,
+    "dec_whole_patterns_ok_tested_rows": 25,
+    "dec_whole_patterns_ok_passed_rows": 25,
+    "dec_rowsink_patterns_ok_tested_rows": 25,
+    "dec_rowsink_patterns_ok_passed_rows": 25,
+    "neg_crc_flips_ok_tested_rows": 25,
+    "neg_crc_flips_ok_passed_rows": 25,
+    "neg_trailing_ok_tested_rows": 25,
+    "neg_trailing_ok_passed_rows": 25,
+    "neg_truncated_ok_tested_rows": 25,
+    "neg_truncated_ok_passed_rows": 25,
+    "neg_padding_ok_tested_rows": 25,
+    "neg_padding_ok_passed_rows": 25,
+    "cap_whole_ok_tested_rows": 25,
+    "cap_whole_ok_passed_rows": 25,
+    "cap_row_ok_tested_rows": 25,
+    "cap_row_ok_passed_rows": 25,
+    "cap_history_ok_tested_rows": 25,
+    "cap_history_ok_passed_rows": 25,
+    "cap_scratch_ok_tested_rows": 25,
+    "cap_scratch_ok_passed_rows": 25,
+    "enc_new_calls_max": 0,
+    "enc_new_calls_sum": 0,
+    "dec_new_calls_max_max": 0,
+    "dec_new_calls_max_sum": 0,
+    "external_reads_equal_raw_all": true,
+    "copy_groups_sum": 16629,
+    "gw_groups_sum": 14355,
+    "mask_groups_sum": 43308,
+    "run_groups_sum": 323006,
+    "tail_pixels_sum": 10991,
+    "padding_eligible": 22,
+    "patterns_per_mode_max": 9,
+    "decode_tested_rows": 25,
+    "neg_tested_rows": 25,
+    "tally": {
+      "checks": 455,
+      "failed": 0,
+      "categories": {
+        "actual_rgb_manifest": {
+          "checks": 75,
+          "failed": 0
+        },
+        "actual_rgb_encode": {
+          "checks": 100,
+          "failed": 0
+        },
+        "actual_rgb_output_stage": {
+          "checks": 8,
+          "failed": 0
+        },
+        "actual_rgb_decode": {
+          "checks": 75,
+          "failed": 0
+        },
+        "actual_rgb_negative": {
+          "checks": 97,
+          "failed": 0
+        },
+        "actual_rgb_capacity": {
+          "checks": 100,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "actual_rgba4": {
+    "rows": 4,
+    "raw_bytes_total": 4724304,
+    "ref_bytes_total": 1456066,
+    "enc_equal_tested_rows": 4,
+    "enc_equal_passed_rows": 4,
+    "dec_whole_patterns_ok_tested_rows": 4,
+    "dec_whole_patterns_ok_passed_rows": 4,
+    "dec_rowsink_patterns_ok_tested_rows": 4,
+    "dec_rowsink_patterns_ok_passed_rows": 4,
+    "neg_crc_flips_ok_tested_rows": 4,
+    "neg_crc_flips_ok_passed_rows": 4,
+    "neg_trailing_ok_tested_rows": 4,
+    "neg_trailing_ok_passed_rows": 4,
+    "neg_truncated_ok_tested_rows": 4,
+    "neg_truncated_ok_passed_rows": 4,
+    "neg_padding_ok_tested_rows": 4,
+    "neg_padding_ok_passed_rows": 4,
+    "cap_whole_ok_tested_rows": 4,
+    "cap_whole_ok_passed_rows": 4,
+    "cap_row_ok_tested_rows": 4,
+    "cap_row_ok_passed_rows": 4,
+    "cap_history_ok_tested_rows": 4,
+    "cap_history_ok_passed_rows": 4,
+    "cap_scratch_ok_tested_rows": 4,
+    "cap_scratch_ok_passed_rows": 4,
+    "enc_new_calls_max": 0,
+    "enc_new_calls_sum": 0,
+    "dec_new_calls_max_max": 0,
+    "dec_new_calls_max_sum": 0,
+    "external_reads_equal_raw_all": true,
+    "copy_groups_sum": 13509,
+    "gw_groups_sum": 82746,
+    "mask_groups_sum": 18438,
+    "run_groups_sum": 32859,
+    "tail_pixels_sum": 660,
+    "padding_eligible": 3,
+    "patterns_per_mode_max": 9,
+    "decode_tested_rows": 4,
+    "neg_tested_rows": 4,
+    "tally": {
+      "checks": 79,
+      "failed": 0,
+      "categories": {
+        "actual_rgb_manifest": {
+          "checks": 12,
+          "failed": 0
+        },
+        "actual_rgb_encode": {
+          "checks": 16,
+          "failed": 0
+        },
+        "actual_rgb_output_stage": {
+          "checks": 8,
+          "failed": 0
+        },
+        "actual_rgb_decode": {
+          "checks": 12,
+          "failed": 0
+        },
+        "actual_rgb_negative": {
+          "checks": 15,
+          "failed": 0
+        },
+        "actual_rgb_capacity": {
+          "checks": 16,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "unit": {
+    "checks": 5157,
+    "failed": 0,
+    "categories": {
+      "workspace": {
+        "checks": 22,
+        "failed": 0
+      },
+      "encoder_roundtrip": {
+        "checks": 648,
+        "failed": 0
+      },
+      "encoder_replay": {
+        "checks": 540,
+        "failed": 0
+      },
+      "decoder_chunks": {
+        "checks": 1080,
+        "failed": 0
+      },
+      "decoder_rowsink": {
+        "checks": 216,
+        "failed": 0
+      },
+      "synthetic_example": {
+        "checks": 4,
+        "failed": 0
+      },
+      "stage_boundary": {
+        "checks": 24,
+        "failed": 0
+      },
+      "output_stage": {
+        "checks": 8,
+        "failed": 0
+      },
+      "row_poison": {
+        "checks": 2,
+        "failed": 0
+      },
+      "negative": {
+        "checks": 16,
+        "failed": 0
+      },
+      "decoder_tentative": {
+        "checks": 2,
+        "failed": 0
+      },
+      "decoder_sticky": {
+        "checks": 4,
+        "failed": 0
+      },
+      "header_errors": {
+        "checks": 12,
+        "failed": 0
+      },
+      "grammar_errors": {
+        "checks": 9,
+        "failed": 0
+      },
+      "decoder_capacity": {
+        "checks": 7,
+        "failed": 0
+      },
+      "flags_classification": {
+        "checks": 4,
+        "failed": 0
+      },
+      "rgb_workspace": {
+        "checks": 23,
+        "failed": 0
+      },
+      "rgb_encoder": {
+        "checks": 1152,
+        "failed": 0
+      },
+      "rgb_chunks": {
+        "checks": 960,
+        "failed": 0
+      },
+      "rgb_rowsink": {
+        "checks": 384,
+        "failed": 0
+      },
+      "rgb_stage": {
+        "checks": 8,
+        "failed": 0
+      },
+      "rgb_poison": {
+        "checks": 2,
+        "failed": 0
+      },
+      "rgb_negative": {
+        "checks": 16,
+        "failed": 0
+      },
+      "rgb_capacity": {
+        "checks": 4,
+        "failed": 0
+      },
+      "rgb_grammar": {
+        "checks": 10,
+        "failed": 0
+      }
+    }
+  },
+  "controls_unit": {
+    "checks": 2594,
+    "failed": 0,
+    "categories": {
+      "workspace": {
+        "checks": 22,
+        "failed": 0
+      },
+      "encoder_roundtrip": {
+        "checks": 648,
+        "failed": 0
+      },
+      "encoder_replay": {
+        "checks": 540,
+        "failed": 0
+      },
+      "decoder_chunks": {
+        "checks": 1080,
+        "failed": 0
+      },
+      "decoder_rowsink": {
+        "checks": 216,
+        "failed": 0
+      },
+      "synthetic_example": {
+        "checks": 4,
+        "failed": 0
+      },
+      "stage_boundary": {
+        "checks": 24,
+        "failed": 0
+      },
+      "output_stage": {
+        "checks": 8,
+        "failed": 0
+      },
+      "row_poison": {
+        "checks": 2,
+        "failed": 0
+      },
+      "negative": {
+        "checks": 16,
+        "failed": 0
+      },
+      "decoder_tentative": {
+        "checks": 2,
+        "failed": 0
+      },
+      "decoder_sticky": {
+        "checks": 4,
+        "failed": 0
+      },
+      "header_errors": {
+        "checks": 12,
+        "failed": 0
+      },
+      "grammar_errors": {
+        "checks": 9,
+        "failed": 0
+      },
+      "decoder_capacity": {
+        "checks": 7,
+        "failed": 0
+      }
+    }
+  },
+  "reference_generation": {
+    "note": "references regenerated from restored raw with c99ref12 qnref (798-line baseline); all sets are design/regression sets, not a new holdout.",
+    "reference": "research/qoi-next/c99ref12/qnref.c + qoi_next.h",
+    "rgb59_0x00": {
+      "items": 59,
+      "raw_bytes": 1161307146,
+      "ref_bytes": 373122995,
+      "qnc2_bytes_match_c99ref12": 59,
+      "payload_bits_match_recorded_old_and_c99ref12": 59,
+      "qnc2_sha_recorded": "none (old QNRG payload SHA is not comparable to QNC2 container)",
+      "elapsed_s": 28.9
+    },
+    "rgba119_0x24": {
+      "items": 119,
+      "raw_bytes": 300647760,
+      "ref_bytes": 38428022,
+      "sha_matches_recorded": 119,
+      "bytes_match_recorded": 119,
+      "elapsed_s": 13.4
+    },
+    "rgba25_0x24": {
+      "items": 25,
+      "raw_bytes": 12757500,
+      "ref_bytes": 501126,
+      "sha_matches_recorded": 25,
+      "bytes_match_recorded": 25,
+      "elapsed_s": 1.5
+    },
+    "rgba4_0x24_round12": {
+      "items": 4,
+      "raw_bytes": 4724304,
+      "ref_bytes": 1456066,
+      "sha_matches_recorded": 4,
+      "bytes_match_recorded": 4,
+      "elapsed_s": 0.5
+    },
+    "yuva119_0x15": {
+      "items": 119,
+      "raw_bytes": 187906340,
+      "ref_bytes": 21851087,
+      "sha_matches_recorded": 119,
+      "bytes_match_recorded": 119,
+      "payload_bits_consistent": 119,
+      "elapsed_s": 9.3
+    },
+    "i420_320_0x01": {
+      "items": 320,
+      "raw_bytes": 2078679780,
+      "ref_bytes": 618922107,
+      "bytes_match_recorded": 320,
+      "payload_bits_consistent": 320,
+      "elapsed_s": 50.3
+    }
+  },
+  "flags256_output": [
+    "decoder_need_more=2 decoder_unsupported=2 decoder_flags=252",
+    "header_classification_differences=0",
+    "encoder_plan_differences=0",
+    "encoder_begin_differences=0",
+    "rgb_decoder_classification_differences=0",
+    "rgb_encoder_plan_differences=0"
+  ],
+  "workspace_csv_rows": 15
+}

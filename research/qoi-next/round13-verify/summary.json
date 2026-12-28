@@ -1,0 +1,345 @@
+{
+  "task": "verify13 / task-76",
+  "tree": "tree-0d5c83f0c4888f01",
+  "branch": "feat-qoi-next",
+  "baseline_commit": "20f0cec",
+  "scope": [
+    "research/qoi-next/round13-verify",
+    "bin/qoi-next-research/round13-verify (ignored)"
+  ],
+  "note": "All datasets are old design/regression sets, not a new holdout. verify13 did not retime performance; perf13 owns final timing conclusions.",
+  "spec13": {
+    "pdf_sha256": "5833859eda65aa8ddbd1144f3ac639ff42f04b27c37654ddaff5485e83ff6bec",
+    "pdf_bytes": 758662,
+    "md_sha256": "fc2eb26801a86f54061649e08143aeb600311f454d830c11fce626190aecbf54",
+    "html_sha256": "be2a5fa77926bf0f698d8676c138c61e4c5a1886fadcc159d1355c253ff546b0",
+    "pages": 2,
+    "page_sizes_pt": [
+      [
+        594.95996,
+        841.91998
+      ],
+      [
+        594.95996,
+        841.91998
+      ]
+    ],
+    "key_formula_checks_all_true": true,
+    "markdown_inline_code_spans_in_pdf": "198/198",
+    "render": "LibreOffice document_render 120dpi both pages; no missing glyphs/truncation observed; PyPDF extraction 7327/7142 chars",
+    "examples_798_decode": "7/7",
+    "self_written_spec_rgb_rgba_decoder": {
+      "examples": "5/5 raw + payload_bits",
+      "actual_rgba": "15/15 raw",
+      "negatives_rejected": 3
+    },
+    "rules_vs_798": "Rice/tag14/GH; I420/YUVA row envelope + gap8; RGB/RGBA group/QOI tags; container/CRC/error order; §3.4 E priority — all matched c99ref12/qoi_next.h; no mismatch found"
+  },
+  "copy799": {
+    "baseline_header_sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0",
+    "candidate_header_sha256": "5dbf37e764cabbc61ae3daf6fbc4b8bef6e7a7feec2b59ed6e230be3fe61eb94",
+    "independent_counted_lines": 799,
+    "baseline_counted_lines": 798,
+    "old144": {
+      "n": 144,
+      "base": 38929148,
+      "copy": 38796880,
+      "saved": 132268,
+      "copy_vs_base": {
+        "smaller": 137,
+        "equal": 7,
+        "larger": 0
+      },
+      "vs_qoi": {
+        "win": 143,
+        "tie": 0,
+        "loss": 1
+      },
+      "qoi": 52225429
+    },
+    "new4": {
+      "n": 4,
+      "base": 1456066,
+      "copy": 1455071,
+      "saved": 995,
+      "copy_vs_base": {
+        "smaller": 4,
+        "equal": 0,
+        "larger": 0
+      },
+      "vs_qoi": {
+        "win": 4,
+        "tie": 0,
+        "loss": 0
+      },
+      "qoi": 2343840
+    },
+    "total148": {
+      "n": 148,
+      "base": 40385214,
+      "copy": 40251951,
+      "saved": 133263,
+      "vs_qoi": {
+        "win": 147,
+        "tie": 0,
+        "loss": 1
+      }
+    },
+    "r11a10": {
+      "qoi": 1588,
+      "base": 1672,
+      "copy": 1625,
+      "saved": 47,
+      "delta_vs_qoi": 37
+    },
+    "r11a23": {
+      "qoi": 701,
+      "base": 798,
+      "copy": 690,
+      "saved": 108,
+      "delta_vs_qoi": -11
+    },
+    "baseline_sha_and_bytes_match": "148/148",
+    "original_798_decode_candidate": "148/148 byte-exact raw",
+    "qoi_independent_reencode_sizes_match": "148/148",
+    "implementer_actual_148_core_fields_match": "148/148",
+    "edges": {
+      "cases": 694,
+      "decode_failures": 0,
+      "rgba_larger_than_base": 0,
+      "rgb_identical_cases": 136,
+      "other_layout_identical_cases": 24,
+      "rgba_smaller_cases": 39,
+      "rgba_equal_cases": 519
+    },
+    "negatives": {
+      "cases": 457,
+      "status_mismatch_vs_798": 0,
+      "expected_success_only": 2
+    },
+    "strict_c99_compile": "baseline/candidate/helper -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror clean",
+    "diff_scope": "only qn_run_put/qn_rgb_put RGBA encoding policy + equivalent cost/table refactor; decoder functions untouched; no new opcodes"
+  },
+  "stream13": {
+    "header_sha256_at_compile": "f2687165732d09776fce5476f88b1dc44e7156cf93d60c00b88b90d27863fbe6",
+    "flags": {
+      "formal": {
+        "NEED_MORE": 2,
+        "ERR_UNSUPPORTED": 2,
+        "ERR_FLAGS": 252,
+        "differences": 0
+      },
+      "formal_special": {
+        "0x01": "NEED_MORE",
+        "0x15": "NEED_MORE",
+        "0x00": "ERR_UNSUPPORTED",
+        "0x24": "ERR_UNSUPPORTED",
+        "0x04": "ERR_FLAGS",
+        "0x05": "ERR_FLAGS",
+        "0x0D": "ERR_FLAGS"
+      },
+      "controls": {
+        "NEED_MORE": 4,
+        "ERR_UNSUPPORTED": 2,
+        "ERR_FLAGS": 250,
+        "differences": 0,
+        "extra_accepted": [
+          "0x05",
+          "0x0D"
+        ],
+        "0x04_still": "ERR_FLAGS"
+      },
+      "plan_begin": "OK only 0x01/0x15, all others ERR_ARG"
+    },
+    "independent_matrices": {
+      "rgba32_0x24_full": {
+        "items_done": 148,
+        "items_total": 148,
+        "patterns_per_mode": 9,
+        "modes": 2,
+        "decode_runs": 2664,
+        "negative_runs": 592,
+        "failures": 0,
+        "encode_eq_our798_ref_both_stages": "148/148",
+        "external_reads_eq_raw": "148/148"
+      },
+      "rgb24_0x00_partial": {
+        "items_done": 18,
+        "items_total": 59,
+        "patterns_per_mode": 9,
+        "modes": 2,
+        "decode_runs": 324,
+        "negative_runs": 72,
+        "failures": 0,
+        "note": "stopped for priority; remaining 41 audited only via implementer full CSV"
+      },
+      "i420_0x01_partial": {
+        "items_done": 89,
+        "items_total": 320,
+        "patterns_per_mode": 9,
+        "modes": 2,
+        "decode_runs": 1602,
+        "negative_runs": 426,
+        "failures": 0,
+        "note": "stopped at perf13 GO; 90th row truncated by kill and not counted; remaining audited only via implementer full CSV"
+      }
+    },
+    "implementer_full_csv_audit": {
+      "rgb59": {
+        "rows": 59,
+        "checks": 1121,
+        "failed": 0
+      },
+      "rgba119": {
+        "rows": 119,
+        "checks": 2188,
+        "failed": 0
+      },
+      "rgba25": {
+        "rows": 25,
+        "checks": 455,
+        "failed": 0
+      },
+      "rgba4": {
+        "rows": 4,
+        "checks": 79,
+        "failed": 0
+      },
+      "yuva119": {
+        "rows": 119,
+        "checks": 2905,
+        "failed": 0
+      },
+      "i420_320": {
+        "rows": 320,
+        "checks": 7363,
+        "failed": 0
+      },
+      "all_sets_patterns_per_mode": 9,
+      "all_sets_decode_and_neg_tested_rows_equal_items": true,
+      "core_flags_all_one": true,
+      "units": {
+        "formal": "5157/0",
+        "controls": "2594/0"
+      }
+    }
+  },
+  "perf13": {
+    "report_path": "research/qoi-next/perf13/REPORT.md",
+    "timing_window_asia_shanghai": "2026-12-28 04:56:01.59–05:06:10.56",
+    "runs": 24,
+    "raw_samples": 1304,
+    "timing_groups": 120,
+    "configs": {
+      "main_and_ablation": "12 samples x 400ms, warmup 400ms",
+      "chunk": "10 samples x 300ms, warmup 300ms",
+      "frames": "9 samples x 300ms, warmup 300ms"
+    },
+    "cpu_pin": 6,
+    "all_samples_cpu6": true,
+    "all_groups_sample_count_matches_config": true,
+    "loadavg_start_end": [
+      0.88,
+      1.15
+    ],
+    "loadavg_run_boundary_range": [
+      0.88,
+      1.21
+    ],
+    "quiet_start_end_cpu6_cpu14_util_pct": "0.0 / 0.0",
+    "final_verify_rows": 480,
+    "final_verify_own_decode_ok_all_1": true,
+    "final_verify_cross_runs_with_cross_decoder": 13,
+    "final_verify_cross_all_ok": true,
+    "independent_output_dump_audit": "57/57 pass",
+    "independent_dump_copy799_sha_match": "144/144",
+    "independent_dump_base_sha_match": "144/144",
+    "report_numbers_recomputed_from_raw_match": true,
+    "q1_i420_873_over_798": {
+      "encode_median": 0.8249,
+      "encode_ci95": [
+        0.761,
+        0.8563
+      ],
+      "decode_median": 0.904,
+      "decode_ci95": [
+        0.8576,
+        0.938
+      ]
+    },
+    "q2_formal024_over_v10rgba10": {
+      "ratio_median": 0.9568,
+      "ci95": [
+        0.9138,
+        0.9935
+      ]
+    },
+    "q3_gap8_est_only_over_noest": {
+      "ratio_median": 0.88,
+      "ci95": [
+        0.8426,
+        0.9149
+      ]
+    },
+    "q3_v15_over_noest": {
+      "ratio_median": 0.8251,
+      "ci95": [
+        0.7595,
+        0.8447
+      ]
+    },
+    "q4_i420_replay_over_staged": {
+      "ratio_median": 1.0365,
+      "ci95": [
+        1.0121,
+        1.0644
+      ]
+    },
+    "q5_copy799_over_798": {
+      "ratio_median": 0.9761,
+      "p10_p90": [
+        0.9492,
+        1.057
+      ],
+      "ci95": [
+        0.9602,
+        1.0035
+      ]
+    },
+    "q5_earlycmp_over_798": {
+      "ratio_median": 1.0018,
+      "ci95": [
+        0.9788,
+        1.0297
+      ]
+    },
+    "max_cv_pct": 26.6696,
+    "max_cv_group": "frame_rgb_photo/lz4_fast/encode",
+    "independent_retime": false,
+    "audit_findings_csv": "research/qoi-next/round13-verify/perf13_audit_findings.csv",
+    "minor_doc_nits_original": [
+      "pairwise_contrasts.md header third count column labeled b slower but is tie_rounds",
+      "REPORT §0 Q2 'formal 码流小 5.51%' denominator wording (delta is v10 +5.5083% vs formal; formal ~5.22% smaller vs v10); tables correct"
+    ],
+    "minor_doc_nits_status": "fixed by perf13 and verified by verify13 on 2026-12-28: header now 持平轮数; REPORT §0/§5 and PROGRESS now state 相对 0x04 少 2,144,352 B (5.22% vs 0x04), table keeps +5.51% vs formal",
+    "blocking_issues": []
+  },
+  "deliverables": {
+    "report": "research/qoi-next/round13-verify/REPORT.md",
+    "progress": "research/qoi-next/round13-verify/PROGRESS.md",
+    "csv": [
+      "copy799_independent_148.csv",
+      "copy799_neg_cases.csv",
+      "flags256_formal.csv",
+      "flags256_controls.csv",
+      "stream13_matrix_summary.csv",
+      "perf13_audit_findings.csv"
+    ],
+    "json": [
+      "summary.json",
+      "copy799_edges_summary.json",
+      "spec13_checks.json"
+    ],
+    "ignored_evidence": "bin/qoi-next-research/round13-verify/"
+  }
+}

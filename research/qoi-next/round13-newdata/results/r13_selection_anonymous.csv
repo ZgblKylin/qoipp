@@ -1,0 +1,2 @@
+id,category,family,form,width,height,pixels,K_rgba,K_rgb,source_mode,alpha_min,alpha_max,alpha_unique,alpha_zero_pct,alpha_full_pct,alpha_partial_pct,source_bytes,source_sha256,hidden_transparent_pixels,hidden_nonzero_rgb_pixels,hidden_unique_rgb,hidden_rgb_sha256,copies
+r13n00,original_character_artwork,qt_bear_character_illustration_sheet,character_sheet,1024,2048,2097152,12048,6941,RGBA,0,255,256,88.2607,10.6548,1.0845,406337,7023f32ce5b5b224578a1be7c668dbfe83d0096e861afd0fbf1c39d4bcaf8553,1850961,0,1,93546e8211678c60055eb9f0b011bd455d49dd36c8a964cbceaa2d2e7efed23c,4

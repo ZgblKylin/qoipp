@@ -1,0 +1,90 @@
+--- research/qoi-next/c99ref12/qoi_next.h
++++ research/qoi-next/geom13/proto/qoi_next_natural803.h
+@@ -1,18 +1,10 @@
+-/* qoi_next.h - experimental simplification of the round-11 C99 reference.
+- * Formal container QNC2: magic "QNC2", 1-byte layoutflags, ULEB128 width and
+- * height (1..65536), LSB-first payload, 4-byte CRC-32/ISO-HDLC tail over
+- * [0,total-4). layoutflags: bits0..1 base layout (0 packed RGB, 1 planar
+- * I420), bit2 ALPHA, bits3..5 SYNTAX (0 = this baseline), bits6..7 zero.
+- *   RGB24    -> 0x00   RGBA32 -> 0x24   I420 -> 0x01   YUVA420P -> 0x15
+- * YUVA420P has one form, SYNTAX=2 ROWRUN+gap8 (layoutflags 0x15), selected by
+- * desc.flags=QOI_NEXT_ROW_RUN: Y,U,V,A planes; row envelope 0=CODED_ROW,
+- * 10=REPEAT_RUN+gamma(n), 11=CONST_RUN+value+gamma(n); gap8 block extension.
+- * I420 keeps flags7: y>0 COPY_ROW bit, shared GH/Rice blocks, zero RUN, LEFT/UP;
+- * no ROW RUN/gap8. Old 0x04/0x05/0x0D are not formal entries (ERR_FLAGS).
+- * Payloads: RGB24 = RGB8 four-mode groups; RGBA32 = RGBA10 plus a zeroed
+- * 256-slot secondary table (12-bit direct reference, first byte 0xE0..0xEF);
+- * its 64-entry color table, 64-byte hint and 17-bit single-probe references
+- * are kept; A full resolution after V.
+- * Experimental QNRG/QNY9/QNA9/QNC1 streams are rejected (tool layer migrates).
+- * Whole-image in-memory API only: no streaming feed, fixed history or heap-free mode.
+- * No performance/SIMD/CUDA claims; formal core accepts only the four flags above. */
++/* qoi_next.h - geom13 geometry-extension prototype (not a formal profile).
++ * Base: c99ref12 four-layout C99 reference. Only chroma geometry and the
++ * layoutflags table change; payload syntax and the four old profiles are
++ * unchanged. layoutflags: bits0..1 base layout, bit2 ALPHA, bits3..5 SYNTAX,
++ * bits6..7 sampling (0=4:2:0, 1=4:2:2, 2=4:4:4, 3=reserved).
++ *   old: RGB24 0x00  RGBA32 0x24  I420 0x01  YUVA420P 0x15
++ *   new: I422 0x41  YUVA422P 0x55  I444 0x81  YUVA444P 0x95
++ * No-alpha YUV keeps flags7 (row-copy bit y>0); alpha YUV keeps ROW RUN+gap8.
++ * Every YUV alpha plane is full-resolution and last. Old 0x04/0x05/0x0D and
++ * 0x1C/0x2C stay ERR_FLAGS. Whole-image addressable API only. */
+@@ -29 +21,2 @@
+-enum { QOI_NEXT_RGB = 0, QOI_NEXT_RGBA = 1, QOI_NEXT_I420 = 2, QOI_NEXT_YUVA420P = 3 };
++enum { QOI_NEXT_RGB = 0, QOI_NEXT_RGBA = 1, QOI_NEXT_I420 = 2, QOI_NEXT_YUVA420P = 3,
++       QOI_NEXT_I422 = 4, QOI_NEXT_YUVA422P = 5, QOI_NEXT_I444 = 6, QOI_NEXT_YUVA444P = 7 };
+@@ -38 +31 @@
+-#define QOI_NEXT_ROW_RUN 1u  /* desc.flags: encode YUVA420P as QNC2 0x15 */
++#define QOI_NEXT_ROW_RUN 1u  /* desc.flags: encode an alpha YUV profile's syntax2 */
+@@ -58,0 +52,6 @@
++typedef struct { uint8_t flags, sx, sy, alpha, rowrun; } QnFmt;
++static const QnFmt qn_fmts[8] = {
++    {0x00, 1, 1, 0, 0}, {0x24, 1, 1, 1, 0}, {0x01, 2, 2, 0, 0}, {0x15, 2, 2, 1, 1},
++    {0x41, 2, 1, 0, 0}, {0x55, 2, 1, 1, 1}, {0x81, 1, 1, 0, 0}, {0x95, 1, 1, 1, 1}
++};
++
+@@ -647,2 +646,3 @@
+-static int qn_yuv_put(QnBW *w, const uint8_t *px, uint32_t width, uint32_t height, int np, int rowrun) {
+-    uint32_t cw = (width + 1u) / 2u, chh = (height + 1u) / 2u;
++static int qn_yuv_put(QnBW *w, const uint8_t *px, uint32_t width, uint32_t height, const QnFmt *f) {
++    int np = f->alpha ? 4 : 3, rowrun = f->rowrun;
++    uint32_t cw = (width + f->sx - 1u) / f->sx, chh = (height + f->sy - 1u) / f->sy;
+@@ -678,2 +678,3 @@
+-static int qn_yuv_get(QnBR *br, uint8_t *out, uint32_t width, uint32_t height, int np, int rowrun) {
+-    uint32_t cw = (width + 1u) / 2u, chh = (height + 1u) / 2u;
++static int qn_yuv_get(QnBR *br, uint8_t *out, uint32_t width, uint32_t height, const QnFmt *f) {
++    int np = f->alpha ? 4 : 3, rowrun = f->rowrun;
++    uint32_t cw = (width + f->sx - 1u) / f->sx, chh = (height + f->sy - 1u) / f->sy;
+@@ -723,4 +723,0 @@
+-static int qn_fmt_flags(uint32_t fmt) {
+-    static const uint8_t lf[4] = {0x00, 0x24, 0x01, 0x15};
+-    return fmt < 4u ? (int)lf[fmt] : -1;
+-}
+@@ -728 +725 @@
+-    for (uint32_t i = 0; i < 4; i++) if (qn_fmt_flags(i) == (int)lf) return i;
++    for (uint32_t i = 0; i < 8u; i++) if (qn_fmts[i].flags == lf) return i;
+@@ -732,3 +729,4 @@
+-    uint64_t cw = ((uint64_t)w + 1u) / 2u, chh = ((uint64_t)h + 1u) / 2u, raw;
+-    if (fmt == QOI_NEXT_RGB || fmt == QOI_NEXT_RGBA) raw = (uint64_t)w * h * (fmt == QOI_NEXT_RGBA ? 4u : 3u);
+-    else raw = (uint64_t)w * h + 2u * cw * chh + (fmt == QOI_NEXT_YUVA420P ? (uint64_t)w * h : 0u);
++    const QnFmt *f = &qn_fmts[fmt];
++    uint64_t cw = ((uint64_t)w + f->sx - 1u) / f->sx, chh = ((uint64_t)h + f->sy - 1u) / f->sy, raw;
++    if (fmt < 2u) raw = (uint64_t)w * h * (f->alpha ? 4u : 3u);
++    else raw = (uint64_t)w * h + 2u * cw * chh + (f->alpha ? (uint64_t)w * h : 0u);
+@@ -783 +781 @@
+-    h->width = w; h->height = hh; h->format = fmt; h->flags = stream[4] == 0x15u ? QOI_NEXT_ROW_RUN : 0u; h->header_size = pos;
++    h->width = w; h->height = hh; h->format = fmt; h->flags = qn_fmts[fmt].rowrun ? QOI_NEXT_ROW_RUN : 0u; h->header_size = pos;
+@@ -794,2 +792,2 @@
+-    if (qn_fmt_flags(d->format) < 0) return QOI_NEXT_ERR_FLAGS;
+-    if (d->flags > QOI_NEXT_ROW_RUN || (d->flags == QOI_NEXT_ROW_RUN) != (d->format == QOI_NEXT_YUVA420P)) return QOI_NEXT_ERR_FLAGS;
++    if (d->format >= 8u) return QOI_NEXT_ERR_FLAGS;
++    if (d->flags != (qn_fmts[d->format].rowrun ? QOI_NEXT_ROW_RUN : 0u)) return QOI_NEXT_ERR_FLAGS;
+@@ -797 +795 @@
+-    lf = (uint8_t)qn_fmt_flags(d->format);
++    lf = qn_fmts[d->format].flags;
+@@ -807 +805 @@
+-        ok = qn_yuv_put(&w, (const uint8_t *)pixels, d->width, d->height, d->format == QOI_NEXT_YUVA420P ? 4 : 3, d->flags == QOI_NEXT_ROW_RUN);
++        ok = qn_yuv_put(&w, (const uint8_t *)pixels, d->width, d->height, &qn_fmts[d->format]);
+@@ -839 +837 @@
+-        ok = qn_yuv_get(&br, out, h.width, h.height, h.format == QOI_NEXT_YUVA420P ? 4 : 3, h.flags == QOI_NEXT_ROW_RUN);
++        ok = qn_yuv_get(&br, out, h.width, h.height, &qn_fmts[h.format]);

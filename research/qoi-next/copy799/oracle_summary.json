@@ -1,0 +1,59 @@
+{
+  "totals": {
+    "items": 148,
+    "copy_policy": 287126,
+    "copy_policy_items": 143,
+    "policy_bad": 0,
+    "fallback_short": 64013,
+    "base_items": 148,
+    "base_bad": 0,
+    "candidate_bad": 0
+  },
+  "oracle_decode_ok": true,
+  "policy_ok": true,
+  "negative": {
+    "copy_first_row": {
+      "status": [
+        0,
+        0,
+        0,
+        0,
+        14,
+        14,
+        14,
+        14
+      ],
+      "expect_decode": 14
+    },
+    "copy_row_over_hist": {
+      "status": [
+        0,
+        0,
+        0,
+        0,
+        14,
+        14,
+        14,
+        14
+      ],
+      "row_bytes": 49156,
+      "row0_bits": 134453,
+      "expect_decode": 14
+    },
+    "bad_padding": {
+      "item": "real_icon_answer",
+      "pad_bits": 4,
+      "status": [
+        0,
+        0,
+        0,
+        0,
+        11,
+        11,
+        11,
+        11
+      ],
+      "expect_decode": 11
+    }
+  }
+}

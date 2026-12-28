@@ -1,0 +1,32 @@
+{
+  "baseline_c99ref12": {
+    "output": "qoi_next.h: 798 counted lines (non-blank, non-comment), 852 physical lines\n  module api_declarations         29\n  module bit_crc_buffers          66\n  module color_rgb_rgba          270\n  module planar_flags7_rowrun    303\n  module qnc2_container_api      130\n  total counted 798; physical minus counted = 54 blank/comment lines\nqnref.c: 117 counted lines, 120 physical lines (optional CLI, NOT counted in the core budget)\n",
+    "counted": 798,
+    "physical": 852,
+    "api_declarations": 29,
+    "bit_crc_buffers": 66,
+    "color_rgb_rgba": 270,
+    "planar_flags7_rowrun": 303,
+    "qnc2_container_api": 130
+  },
+  "prototype_final": {
+    "output": "qoi_next.h: 799 counted lines (non-blank, non-comment), 846 physical lines\n  module api_declarations         35\n  module bit_crc_buffers          66\n  module color_rgb_rgba          270\n  module planar_flags7_rowrun    305\n  module qnc2_container_api      123\n  total counted 799; physical minus counted = 47 blank/comment lines\n",
+    "counted": 799,
+    "physical": 846,
+    "api_declarations": 35,
+    "bit_crc_buffers": 66,
+    "color_rgb_rgba": 270,
+    "planar_flags7_rowrun": 305,
+    "qnc2_container_api": 123
+  },
+  "prototype_natural803": {
+    "output": "qoi_next.h: 803 counted lines (non-blank, non-comment), 850 physical lines\n  module api_declarations         35\n  module bit_crc_buffers          66\n  module color_rgb_rgba          270\n  module planar_flags7_rowrun    305\n  module qnc2_container_api      127\n  total counted 803; physical minus counted = 47 blank/comment lines\n",
+    "counted": 803,
+    "physical": 850,
+    "api_declarations": 35,
+    "bit_crc_buffers": 66,
+    "color_rgb_rgba": 270,
+    "planar_flags7_rowrun": 305,
+    "qnc2_container_api": 127
+  }
+}

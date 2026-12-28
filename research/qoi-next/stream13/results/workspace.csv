@@ -1,0 +1,16 @@
+object,bytes,align,notes
+sizeof(RowEncoder),456,8,encoder object including CRC/bit writer/stage state/group[16]/stats
+sizeof(StreamDecoder),408,8,decoder object including header/CRC/bit cursor state
+sizeof(EncoderBitWriter),88,8,inside RowEncoder
+sizeof(RowBitStage),48,8,inside RowEncoder; data bytes are external prefixStage
+sizeof(EncodeStats),192,8,inside RowEncoder
+sizeof(DecodeInfo),120,8,inside StreamDecoder
+EncodePlan_yuva15_staged0_ostage4096,70088,8,total=70088 stateOff=0 state=456 histOff=456 hist=65536 stageOff=65992 stage=0 outOff=65992 out=4096
+EncodePlan_yuva15_staged1_ostage4096,74696,8,total=74696 stateOff=0 state=456 histOff=456 hist=65536 stageOff=65992 stage=4608 outOff=70600 out=4096
+DecodePlan_wholeRaw_65536,1432,8,total=1432 stateOff=0 state=408 scratchOff=408 scratch=1024 row=0 history=0
+DecodePlan_rowSink_maxW65536,132504,8,total=132504 stateOff=0 state=408 scratchOff=408 scratch=1024 rowOff=1432 row=65536 histOff=66968 hist=65536
+sizeof(RgbRowEncoder),1696,8,encoder object incl. QOI color/prev/hint/tab2 state and stats; no heap
+sizeof(RgbStreamDecoder),1664,8,decoder object incl. QOI state and header/CRC/cursor state
+RgbEncodePlan_rgba24_maxW65536_ostage4096,54944,8,total=54944 state=1696 histOff=1696 hist=49152 outOff=50848 out=4096
+RgbDecodePlan_wholeRaw_rgba24,2688,8,total=2688 state=1664 scratch=1024 row=0 history=0
+RgbDecodePlan_rowSink_rgba24_maxW65536,313984,8,total=313984 state=1664 scratch=1024 row=262144 history=49152

@@ -1,0 +1,4 @@
+kind,items_done,items_total,patterns_per_mode,modes,decode_runs,negative_runs,failures,status
+RGBA32_0x24_full,148,148,9,2,2664,592,0,complete_independent
+RGB24_0x00_partial,18,59,9,2,324,72,0,stopped_for_priority_remaining_audited_via_implementer_csv
+I420_0x01_partial,89,320,9,2,1602,426,0,stopped_at_GO_remaining_audited_via_implementer_csv

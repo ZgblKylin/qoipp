@@ -1,0 +1,6 @@
+label,layoutflags,gap8,est_only,items,total_bytes,delta_vs_0x15_bytes,delta_vs_0x15_pct,delta_vs_0x0D_bytes,aggregate_sha256,note
+v15,0x15,1,0,119,21851087,0,0.0,-473912,bb83c7ec95ee3ce87c71912282c374eda2c89265299270edea5d0db7dc3bccfa,formal 798: ROW RUN + gap8 estimate/emission
+v0d_noest,0x0D,0,0,119,22324999,473912,2.168826,0,6a13976f65e971c5185495ab2edc4d932c735ae55f43d8a98076da100a39dc9a,"ROW RUN only: no gap estimates, no gap emission"
+v0d_est,0x0D,0,1,119,22324999,473912,2.168826,0,6a13976f65e971c5185495ab2edc4d932c735ae55f43d8a98076da100a39dc9a,"ROW RUN only: formal gap estimates computed into observable sink, no gap emission"
+qn798,0x15,1,0,119,21851087,0,0.0,-473912,bb83c7ec95ee3ce87c71912282c374eda2c89265299270edea5d0db7dc3bccfa,formal reference stream
+qn10ref,0x0D,0,0,119,22324999,473912,2.168826,0,6a13976f65e971c5185495ab2edc4d932c735ae55f43d8a98076da100a39dc9a,historical c99ref10 reference stream

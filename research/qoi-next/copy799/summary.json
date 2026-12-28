@@ -1,0 +1,168 @@
+{
+  "rows": 148,
+  "issues": [],
+  "groups": {
+    "old45": {
+      "n": 45,
+      "qoi": 41229854,
+      "base": 30582983,
+      "copy": 30540088,
+      "saved": 42895,
+      "smaller": 42,
+      "equal": 3,
+      "larger": 0,
+      "base_win_qoi": 45,
+      "copy_win_qoi": 45
+    },
+    "primary61": {
+      "n": 61,
+      "qoi": 9683346,
+      "base": 7640489,
+      "copy": 7560182,
+      "saved": 80307,
+      "smaller": 60,
+      "equal": 1,
+      "larger": 0,
+      "base_win_qoi": 61,
+      "copy_win_qoi": 61
+    },
+    "supplement13": {
+      "n": 13,
+      "qoi": 502107,
+      "base": 204550,
+      "copy": 201280,
+      "saved": 3270,
+      "smaller": 11,
+      "equal": 2,
+      "larger": 0,
+      "base_win_qoi": 13,
+      "copy_win_qoi": 13
+    },
+    "new25": {
+      "n": 25,
+      "qoi": 810122,
+      "base": 501126,
+      "copy": 495330,
+      "saved": 5796,
+      "smaller": 24,
+      "equal": 1,
+      "larger": 0,
+      "base_win_qoi": 23,
+      "copy_win_qoi": 24
+    },
+    "new4": {
+      "n": 4,
+      "qoi": 2343840,
+      "base": 1456066,
+      "copy": 1455071,
+      "saved": 995,
+      "smaller": 4,
+      "equal": 0,
+      "larger": 0,
+      "base_win_qoi": 4,
+      "copy_win_qoi": 4
+    }
+  },
+  "design144": {
+    "qoi": 52225429,
+    "base": 38929148,
+    "copy": 38796880,
+    "saved": 132268,
+    "smaller": 137,
+    "equal": 7,
+    "larger": 0,
+    "base_win_qoi": 142,
+    "copy_win_qoi": 143
+  },
+  "named": {
+    "r11a10": {
+      "qoi": 1588,
+      "base": 1672,
+      "copy": 1625,
+      "saved": 47,
+      "delta_vs_qoi": 37
+    },
+    "r11a23": {
+      "qoi": 701,
+      "base": 798,
+      "copy": 690,
+      "saved": 108,
+      "delta_vs_qoi": -11
+    }
+  },
+  "new4": {
+    "qoi": 2343840,
+    "base": 1456066,
+    "copy": 1455071,
+    "saved": 995,
+    "rows": [
+      {
+        "item": "r12n00",
+        "category": "natural_cutout",
+        "width": 110,
+        "height": 110,
+        "qoi": 27386,
+        "base": 21686,
+        "copy": 21580,
+        "saved": 106,
+        "delta_vs_qoi": -5806
+      },
+      {
+        "item": "r12n01",
+        "category": "natural_cutout",
+        "width": 400,
+        "height": 301,
+        "qoi": 219724,
+        "base": 125203,
+        "copy": 125076,
+        "saved": 127,
+        "delta_vs_qoi": -94648
+      },
+      {
+        "item": "r12n02",
+        "category": "texture_material",
+        "width": 1024,
+        "height": 512,
+        "qoi": 1231682,
+        "base": 658561,
+        "copy": 658151,
+        "saved": 410,
+        "delta_vs_qoi": -573531
+      },
+      {
+        "item": "r12n03",
+        "category": "texture_material",
+        "width": 1024,
+        "height": 512,
+        "qoi": 865048,
+        "base": 650616,
+        "copy": 650264,
+        "saved": 352,
+        "delta_vs_qoi": -214784
+      }
+    ]
+  },
+  "checks": {
+    "raw_148_valid": true,
+    "base_144_sha_reconciled": true,
+    "issues_empty": true,
+    "design144_base": true,
+    "design144_copy": true,
+    "design144_saved": true,
+    "design144_smaller137": true,
+    "design144_equal7": true,
+    "design144_larger0": true,
+    "design144_qoi_total": true,
+    "design144_copy_wins143": true,
+    "group_old45_saved42895": true,
+    "group_primary61_saved80307": true,
+    "group_supplement13_saved3270": true,
+    "group_new25_saved5796": true,
+    "r11a10_1625": true,
+    "r11a23_690": true,
+    "review_actual_144_identical": true,
+    "indep_all_144_and_4_match": true,
+    "all_decodes_ok": true,
+    "all_indep_decodes_ok": true
+  }
+}

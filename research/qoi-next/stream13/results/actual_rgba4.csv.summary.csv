@@ -1,0 +1,7 @@
+category,checks,failed
+actual_rgb_manifest,12,0
+actual_rgb_encode,16,0
+actual_rgb_output_stage,8,0
+actual_rgb_decode,12,0
+actual_rgb_negative,15,0
+actual_rgb_capacity,16,0

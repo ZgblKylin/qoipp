@@ -1,0 +1,7 @@
+category,checks,failed
+actual_manifest,960,0
+actual_encode,2880,0
+actual_output_stage,64,0
+actual_decode,960,0
+actual_negative,1219,0
+actual_capacity,1280,0

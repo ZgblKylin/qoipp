@@ -1,0 +1,39 @@
+{
+ "c99ref12_qoi_next_h": {
+  "sha256": "d8d2a97724bed62775ba1f0eaef21d774ea16f4607e8b00cb4cd72905bab84f0",
+  "bytes": 36425
+ },
+ "c99ref12_qnref_c": {
+  "sha256": "ab639c4770c3eb0496421e9b60de687a11174836d405ff3da62814a1fc69b044",
+  "bytes": 5335
+ },
+ "qnref_binary": {
+  "sha256": "e916c9e9fed0df8169e8157fd4c82fd9144574ddc8dda669636b7d1a44497505",
+  "bytes": 38360
+ },
+ "alpha_baseline_binary": {
+  "sha256": "f1be0e5c7d05749ba61a25ef0698b3974f3031f639826de95d454b911f16d268",
+  "bytes": 88440
+ },
+ "upstream_qoi_h": {
+  "sha256": "34e75142624c233469a08a2b30e5549cce07f03c6b44bb0d4b74f06fcacf12ac",
+  "bytes": 18975
+ },
+ "upstream_qoi_ref": {
+  "sha256": "96d4be43562b2eac020a84110c95afd58c0c79e387dca949ae484cff3b986135",
+  "bytes": 593
+ },
+ "upstream_qoy_ref": {
+  "sha256": "90ceea0d0f49b2418defa0f56d909cf26a59208235554e4b33ae5fc968e6705b",
+  "bytes": 1600
+ },
+ "upstream_qoypp_bench_image": {
+  "sha256": "554cf29728d38de06afb2aa176d251a9cd23b09dd20fd23fe62bb556fcb400c4",
+  "bytes": 20880
+ },
+ "upstream_baseline_alpha": {
+  "sha256": "8c1fd4b6a8f73bd905beb530692befaa2d08262389964818b86a692e82e1f090",
+  "bytes": 8191
+ },
+ "note": "RGBA11 0x24 and YUVA11 0x15 encoded/decoded with read-only c99ref12 C99 reference qoi_next.h (798 counted lines, SHA d8d2a977...) + qnref.c CLI, compiled gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror. Upstream QOI RGBA32/QOY4 from round9-newdata/baseline_alpha.cpp compiled g++ -O2 -std=c++14 with benchmark/qoi_ref.cpp, qoy_ref.c, qoypp_bench_image.cpp. No source modified."
+}

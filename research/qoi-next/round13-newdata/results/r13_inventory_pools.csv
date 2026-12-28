@@ -1,0 +1,12 @@
+pool,listed_images,png_files,png_valid_signature,png_bad_signature,alpha_capable_png_before_filters,header_old_family_excluded,header_category_excluded,header_size_rejected,header_passed_to_pillow,png_alpha_constant,errors,alpha_varying_size_ok_records,size_qualified_unique_source_sha,selected_items,same_family_excluded_unique_assets,excluded_unique_or_unselected,exclusion_reason
+qt_5_6_rescan,42238,37982,37918,64,27285,205,0,15199,11881,1866,4,10011,3791,1,16,3774,excluded_software_ui_icons_docs_screenshots_tests_example_media_and_rendered_illustrations; selected 1 original character illustration sheet
+matlab_rescan,134796,121360,121318,42,72967,0,0,64822,8145,3232,0,4913,941,0,0,941,excluded_software_ui_icons_docs_screenshots_and_rendered_simulation_visuals
+office_rescan,1065,951,924,27,830,0,0,336,494,115,0,379,282,0,0,282,excluded_product_logos_icons_and_promo_onboarding_ui_illustrations
+wsl_usr_share_rescan,2247,2201,2201,0,2140,0,0,2081,59,8,0,51,48,0,0,48,excluded_software_icons_docs_diagrams
+msys2_rescan,34,34,34,0,20,0,0,18,2,0,0,2,2,0,0,2,excluded_mintty_icons
+windows_web_rescan,36,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,no_png_only_opaque_jpeg_wallpapers
+openttd_rescan,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,no_png_only_bmp
+wsl_software_new,1228,1219,1210,9,1150,0,0,636,514,33,0,481,321,0,0,321,excluded_qt6_qml_icons_ruby_rdoc_icons_1panel_app_icons
+windows_apps_new,15209,14581,14557,24,13920,0,0,3780,10140,199,0,9941,7459,0,0,7459,excluded_retroarch_menu_icons_overlays_bezel_shaders_device_frames_ides_icons_templates
+appdata_program_resources,293,123,123,0,103,0,13,42,48,6,0,42,34,0,0,34,excluded_software_icons_docs_screenshots_rendered_icon
+public_repos_tracked,6,6,6,0,6,0,0,3,3,2,0,1,1,0,0,1,excluded_project_logos

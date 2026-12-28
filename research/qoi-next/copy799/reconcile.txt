@@ -1,0 +1,3 @@
+review actual.csv rows: 144; independently produced rows: 144; fields compared: item,group,qoi,base,copy,saved,delta,copySHA,roundtrip
+mismatches: 0
+all 144 rows match

@@ -1,4 +1,6 @@
-# QOI Next 第十一轮正式 C99 参考核心 FORMAT（c99ref11）
+# QOI Next 正式 C99 参考核心 FORMAT（c99ref12 / 798 计行基线）
+
+> 第十三轮文档同步：文件名保留 `c99ref12`，但本文件对应已由用户采纳为当前四布局正式 C99 参考基线的 798 计行头文件（SHA-256 `D8D2A977…84F0`）。其码流语义与旧 `c99ref11` 873 行基线经对拍一致；本文所列为现行四布局正式规则。
 
 本文件描述 [qoi_next.h](qoi_next.h) 实际实现与接受的最终 QNC2 码流。正式核心只接受以下 layoutflags：`0x00` RGB24、`0x01` I420（flags7）、`0x24` RGBA32（RGBA10 + 第二表 b=8）、`0x15` YUVA420P（ROW RUN + gap8）。旧 `0x04/0x05/0x0D` 与候选 `0x1C/0x2C` 不是正式入口，统一 `ERR_FLAGS`；旧目录/旧工具保留历史语义。所有多 bit 整数在 payload 中 **LSB-first** 先写低位；显式写出的字段位序在下面逐项说明。
 
@@ -107,6 +109,6 @@ int qoi_next_decode(const uint8_t *stream, size_t size, qoi_next_desc *d, uint32
 
 ## 7. 行数归属与未实现范围
 
-- 正式核心=头文件 `QOI_NEXT_IMPLEMENTATION` 全部（容器必要校验、RGB/RGBA 码字/表、I420 flags7、YUVA ROWRUN+gap8、全部边界检查），873 非空非纯注释/923 物理行。可选 CLI、测试、只读参考工具、工具层变体/重封不计。
-- **固定历史/原位行编解码 API 未集成**：本核心只提供整图 malloc 接口，无流式 feed/finish、无固定历史/原位接口；不在 873 行内，也未在 C99 实测。历史接口的 C++ 原型数据见 [REPORT.md](REPORT.md) §5，不能当作已满足或 C99 净增。
+- 正式核心=头文件 `QOI_NEXT_IMPLEMENTATION` 全部（容器必要校验、RGB/RGBA 码字/表、I420 flags7、YUVA ROWRUN+gap8、全部边界检查），**798 非空非纯注释/852 物理行（800 预算余 2；模块 29/66/270/303/130）**。旧 873/923 行为 `c99ref11` 历史基线。可选 CLI、测试、只读参考工具、工具层变体/重封不计。
+- **固定历史/原位行编解码 API 未集成**：本核心只提供整图 malloc 接口，无流式 feed/finish、无固定历史/原位接口；不在 798 行内，也未在 C99 实测。C++14 工程原型独立于本 800 行预算，见 stream12/stream13 报告；不能当作已集成或 C99 净增。
 - 可选 b6/b10 工具层适配不属正式格式；正式核心不接受 0x1C/0x2C。

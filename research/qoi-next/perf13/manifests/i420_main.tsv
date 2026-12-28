@@ -1,0 +1,9 @@
+id	layout	stratum	category	width	height	raw_path	raw_bytes	raw_sha256
+photo06	i420	photo	photo_g2014a	1024	768	bin/qoi-next-research/data/round6/raw/photos/photo06_i420.raw	1179648	194144c6952c762d2bee40c9e756be63d55c5bd84d4c6550a35276927581655d
+hphoto01	i420	photo	photo_root	1920	1200	bin/qoi-next-research/data/round7/raw/photos/hphoto01_i420.raw	3456000	0bbb321223d0a2902db6e2ed9b1afacdf6f879c1c66400fd16481f8ab66084c1
+win02	i420	window	window_cua	800	548	bin/qoi-next-research/data/round6/raw/windows/win02_i420.raw	657600	4d09a77cb6e79265f3b84b8e72fa827a3487f369266900aca5ffad376a2224d8
+win08	i420	window	window_cua	1118	698	bin/qoi-next-research/data/round6/raw/windows/win08_i420.raw	1170546	4f18a2bd14cec9d5bbb16fb5dc66c7138db61470318a9c320580af4078f21ca4
+hgame11	i420	game	game2	1152	1440	bin/qoi-next-research/data/round7/raw/games/hgame11_i420.raw	2488320	404c172916b0135e31b4ddc7e6a47522fbb1dd5cd9635752a3c2f1f2751afb53
+r8screen07	i420	ui_screen	screen_snip8	1294	1082	bin/qoi-next-research/data/round8/raw/screens/r8screen07_i420.raw	2100162	aebd8d949d035328f6dc8dd05f0b6fed0b403c1811cbaa762fbe221fc9cf3677
+uic000	i420	ui_control	ui_control_settings	1280	800	bin/qoi-next-research/data/round8/ui_control/raw/uic000_i420.raw	1536000	cb2750edc98dfd84e17e789169bfb2eac3317dbd3c4e886c1c1d6d4ef62a2fa1
+auto_cam02_f00	i420	auto	auto_1920x1536	1920	1536	bin/qoi-next-research/data/round6/raw/auto/cam02_f00_i420.raw	4423680	dc1153f814ce0131abd50d1bfbe8ee8514aa3ee0234651ce61ec12a43e4d9ab9

@@ -5,9 +5,9 @@
 ## 1. 容器、位序与校验
 
 ```
-偏移  0..3   4      5..H-1                  H..H+P-1       H+P..H+P+3
+偏移  0..3   4      5..L-1                  L..L+P-1       L+P..L+P+3
       QNC2   flags  ULEB128 W | ULEB128 H    载荷 p bit      CRC32 u32LE
-H = 5 + len(LEB W) + len(LEB H) ∈ [7,11]；P = ceil(p/8)；合法总长 = H+P+4。
+头长 L = 5 + len(LEB W) + len(LEB H) ∈ [7,11]；P = ceil(p/8)；合法总长 = L+P+4。
 ```
 
 **正式 profile（只按完整 flags 查表；不拆位猜解）。** `cw=ceil(W/2)`，`ch=ceil(H/2)`；raw 为行主序连续字节，无行/平面填充；颜色不做转换，straight alpha 不预乘、透明像素隐藏 RGB 保留。
@@ -31,17 +31,17 @@ flags 位义仅作历史定位：bits0..1=LAYOUT（0 packed，1 planar），bit2
 ```
 
 
-**ULEB128 宽高。** 每字节低 7 位数据（小端 7-bit 组），最高位=续位；最多 3 字节；必须最短：多字节编码的末字节不得为 `0x00`。例 `1→01, 127→7F, 128→80 01, 256→80 02, 65536→80 80 04`。`W` 后紧接纳 `H`。字节不足→`ERR_TRUNCATED`；多字节末零→`ERR_GRAMMAR`；`W==0||H==0`→`ERR_DIMENSIONS`；值>65536、或 3 字节后仍续、或需第 4 字节→`ERR_LIMIT`。宽高用 64-bit 算 raw 字节数（§上表），`>0xFFFFFFFF` 或超 `size_t`→`ERR_LIMIT`；实现可另设更小资源上限（`ERR_LIMIT`/`ERR_CAPACITY`）。`H` 不另存长度/版本/位长/头 CRC。
+**ULEB128 宽高。** 每字节低 7 位数据（小端 7-bit 组），最高位=续位；最多 3 字节；必须最短：多字节编码的末字节不得为 `0x00`。例 `1→01, 127→7F, 128→80 01, 256→80 02, 65536→80 80 04`。`W` 后紧接 `H`。字节不足→`ERR_TRUNCATED`；多字节末零→`ERR_GRAMMAR`；`W==0||H==0`→`ERR_DIMENSIONS`；值>65536、或 3 字节后仍续、或需第 4 字节→`ERR_LIMIT`。宽高用 64-bit 算 raw 字节数（§上表），`>0xFFFFFFFF` 或超 `size_t`→`ERR_LIMIT`；实现可另设更小资源上限（`ERR_LIMIT`/`ERR_CAPACITY`）。头内不另存长度/版本/位长/头 CRC。
 
-**CRC 与尾。** 尾只有末 4 B：`CRC-32/ISO-HDLC(stream[0..H+P))` 的 u32LE（反射多项式 `0xEDB88320`，初值/终异或 `0xFFFFFFFF`，等于 zlib.crc32）。覆盖头全部字节+全部载荷整字节（含末字节零补位）；CRC 自身不参与。无 `payload_bits`、`total_length` 或尾 CRC 之外的字段；载荷长度只能由语法推出。
+**CRC 与尾。** 尾只有末 4 B：`CRC-32/ISO-HDLC(stream[0..L+P))` 的 u32LE（反射多项式 `0xEDB88320`，初值/终异或 `0xFFFFFFFF`，等于 zlib.crc32）。覆盖头全部字节+全部载荷整字节（含末字节零补位）；CRC 自身不参与。无 `payload_bits`、`total_length` 或尾 CRC 之外的字段；载荷长度只能由语法推出。
 
 **一次性解码校验顺序与错误（`D`）：**
 1. `stream`、`d`、`out_pixels` 任一 NULL→`ERR_ARG`（不写 `d`/`*out_pixels`）；三者均非空后立即 `d` 清零、`*out_pixels=NULL`，其后任何失败均保持清零。`len<4`→`ERR_TRUNCATED`；magic 属上述旧表→`ERR_LEGACY`；否则≠`QNC2`→`ERR_MAGIC`。
 2. `len<5`→`ERR_TRUNCATED`；flags 不在四值→`ERR_FLAGS`（见上）。
 3. 依次读 W、H ULEB：依次可能 `ERR_TRUNCATED/GRAMMAR/LIMIT/DIMENSIONS`；算 raw；超限 `ERR_LIMIT`。
-4. API 包装：`out_format` 须为 `KEEP=0xFFFFFFFF` 或流原生 format，否则 `ERR_ARG`（在头错误之后、长度检查之前）。再 `len<H+4`→`ERR_TRUNCATED`；`len==H+4`（零载荷；任何合法帧至少 1 bit）→参考 C99 返回 `ERR_LIMIT`；`payload_bytes>0x1FFFFFFFFFFFFFFF`（2^61−1）→`ERR_LIMIT`（参考实现防 `payload_bytes*8` 溢出）。分配输出失败→`ERR_CAPACITY`。
-5. 从 `H` 以可用位 `8*(len−H−4)` 为上限按 profile 解析载荷。任何位读取越过上限→`ERR_TRUNCATED`；语法类错误按各 profile（`ERR_GRAMMAR/ERR_BITS/ERR_PREFIX/ERR_RUN`）。完成后得消耗位数 `p`。
-6. `P=ceil(p/8)`。若 `P<len−H−4`→`ERR_TRAILING`；若 `P>len−H−4`→`ERR_TRUNCATED`（通常已在读位时报错）；再验末字节未用高位→`ERR_PADDING`；再验尾 CRC→`ERR_CRC`。
+4. API 包装：`out_format` 须为 `KEEP=0xFFFFFFFF` 或流原生 format，否则 `ERR_ARG`（在头错误之后、长度检查之前）。再 `len<L+4`→`ERR_TRUNCATED`；`len==L+4`（零载荷；任何合法帧至少 1 bit）→参考 C99 返回 `ERR_LIMIT`；`payload_bytes>0x1FFFFFFFFFFFFFFF`（2^61−1）→`ERR_LIMIT`（参考实现防 `payload_bytes*8` 溢出）。分配输出失败→`ERR_CAPACITY`。
+5. 从偏移 `L` 以可用位 `8*(len−L−4)` 为上限按 profile 解析载荷。任何位读取越过上限→`ERR_TRUNCATED`；语法类错误按各 profile（`ERR_GRAMMAR/ERR_BITS/ERR_PREFIX/ERR_RUN`）。完成后得消耗位数 `p`。
+6. `P=ceil(p/8)`。若 `P<len−L−4`→`ERR_TRAILING`；若 `P>len−L−4`→`ERR_TRUNCATED`（通常已在读位时报错）；再验末字节未用高位→`ERR_PADDING`；再验尾 CRC→`ERR_CRC`。
 7. 全通过才返回 `OK` 并建立 committed 视图；成功时填写 `d->width,height,format`、`flags`（0x15→1，其余0）、`colorspace=0`。此前写入调用方缓冲/输出的字节均为 tentative；一次性 C99 失败时释放并返回空输出；流式实现必须到 CRC 通过才可提交。多错并存时按上述顺序的第一个适用检查报告。
 
 ## 2. 共用基本量：ZigZag、GH 块、gamma
@@ -53,12 +53,12 @@ flags 位义仅作历史定位：bits0..1=LAYOUT（0 packed，1 planar），bit2
 | tag | 模式 | 每样本读取（LSB-first） |
 |---:|---|---|
 | 0..7 | 定宽 `w=WT[tag]` | 读 `w` bit 得 u（w=0 → u=0，无位） |
-| 8..13 | Rice `k=tag−8`（0..5） | 读一元 `q`=首个 1 之前的 0 个数（`q>255`→`ERR_BITS`）；读 `k` bit 低余数 low；`u=(q<<k)|low`，`u>255`→`ERR_BITS` |
+| 8..13 | Rice `k=tag−8`（0..5） | 读一元 `q`=首个 1 之前的 0 个数（`q>255`→`ERR_BITS`）；读 `k` bit 低余数 low；`u=(q<<k)\|low`，`u>255`→`ERR_BITS` |
 | 14 | 截断 Rice | 先读至多 4 bit：其中首个 1 之前有 z 个 0（z=0..3）→`u=z`；若前 4 bit 全 0，再读 8 bit 得 u，**u<4→`ERR_GRAMMAR`**；否则 u∈4..255 |
 
-`tag=15` 不是 GH 体标签（只作外层扩展）。每个样本的重建：UP 时 `pred=above[x+i]`（同平面上一已解码行，y 必须>0）；LEFT 时块首 `prev=(x==0?0:cur[x−1])`，块内 `prev`=本块前一重建样本；算出 `cur[x+i]=(pred+unzz(u))&255`，LEFT 再令 `prev=cur[x+i]`。位流不足→`ERR_TRUNCATED`。**解码器不要求最短宽度/Rice**（任何合法 tag/位长均接受）；只有标签 14 的转义 u<4 与 Rice 越界是上述结构错误。
+`tag=15` 不是 GH 体标签（只作外层扩展）。每个样本的重建：UP 时 `pred=above[x+i]`（同平面上一已解码行，y 必须>0）；LEFT 时 pred=prev，块首 `prev=(x==0?0:cur[x−1])`，块内 `prev`=本块前一重建样本；算出 `cur[x+i]=(pred+unzz(u))&255`，LEFT 再令 `prev=cur[x+i]`。位流不足→`ERR_TRUNCATED`。**解码器不要求最短宽度/Rice**（任何合法 tag/位长均接受）；只有标签 14 的转义 u<4 与 Rice 越界是上述结构错误。
 
-**Elias gamma（正整数 n，非 n−1；§5 行 run 与 gap8 计数）。** `k=floor(log2 n)`；传输：k 个 0 bit，随后 n 的 k+1 位二进制，**最高位先**（首个为 1，再 k 个低位由高到低），共 2k+1 bit：`1→1`，`2→010`，`3→011`，`4→00100`，`15→0001111`（=第一个示例的收尾），`256→8 个 0 + 1 00000000`。解码：数连续 0 到首个 1 得 k；**k>16→`ERR_RUN`**；再读 k bit，先读者为高位：`r=(r<<1)|bit`；`n=(1<<k)|r`（恒≥1）。读到 EOF 仍未结束→`ERR_TRUNCATED`。逻辑 MSB-first 仅指这些逻辑位顺序，字节仍 LSB-first。
+**Elias gamma（正整数 n，非 n−1；§5 行 run 与 gap8 计数）。** `k=floor(log2 n)`；传输：k 个 0 bit，随后 n 的 k+1 位二进制，**最高位先**（首个为 1，再 k 个低位由高到低），共 2k+1 bit：`1→1`，`2→010`，`3→011`，`4→00100`，`15→0001111`，`256→8 个 0 + 1 00000000`。解码：数连续 0 到首个 1 得 k；**k>16→`ERR_RUN`**；再读 k bit，先读者为高位：`r=(r<<1)|bit`；`n=(1<<k)|r`（恒≥1）。读到 EOF 仍未结束→`ERR_TRUNCATED`。逻辑 MSB-first 仅指这些逻辑位顺序，字节仍 LSB-first。
 
 ## 3. RGB24 `0x00` 与 RGBA32 `0x24`：8 像素组、QOI 码字
 
@@ -77,8 +77,8 @@ RGB：`v=(R<<16)|(G<<8)|B`，`row_bytes=3W`。RGBA：`v=(R<<24)|(G<<16)|(B<<8)|A
 前缀按传输顺序逐位读：首 bit `0`→GW8；否则第二 bit `0`→RUN；否则第三 bit `0`→MASK、`1`→COPY_UP（即位串 `0` / `10` / `110` / `111`）。逐组解码如下：
 
 - **GW8**：读 `nc` 个 3-bit 宽度码（RGB `nc=3` 顺序 R−G,G,B−G；RGBA `nc=4` 顺序 R−G,G,B−G,A），位宽 `w`：`q==0→0`，`q=1..7→q+1`；随后 8 像素**像素交织**：k=0..7，依次对每个通道 j 读 `w_j` bit 的 u（`w_j=0` 则无位、u=0），域值 `tv[j]=(left[j]+unzz(u[j]))&255`，更新 `left[j]=tv[j]`。输出（域值非最终 RGB）：RGB `R=(tv[0]+tv[1])&255,G=tv[1],B=(tv[2]+tv[1])&255`；RGBA 同式且 `A=tv[3]`。每像素输出后做普通更新。总位数 RGB `10+8Σw`，RGBA `13+8Σw`。
-- **RUN**：读 8-bit `cm1`，`n=cm1+1`（1..256 组）；必须 `n ≤ floor(W/8)−x/8`（当前行剩余完整组数），否则 `ERR_RUN`。输出 `n×8` 个当前 `prev`；不改任何状态；只覆盖完整组，不进入短尾/不跨行；首组/行首也可用（`prev` 为初值或上行保留值）。
-- **MASK**：读 8-bit `mask`（bit k 对应组内第 k 像素，k=0 最左）。k=0..7：bit=0 → 输出当前 `prev`，不改状态；bit=1 → 读一个 §3.3 码字得 v，输出 v 并执行显式码字更新。后一像素看到更新后的 prev/表。
+- **RUN**：读 8-bit `cm1`，`n=cm1+1`（1..256 组）；必须 `n ≤ floor(W/8)−x/8`（当前行剩余完整组数），否则 `ERR_RUN`。输出 `n×8` 个当前 `prev`；不改 prev 和颜色表，组末照常更新 left；只覆盖完整组，不进入短尾/不跨行；首组/行首也可用（`prev` 为初值或上行保留值）。
+- **MASK**：读 8-bit `mask`（bit k 对应组内第 k 像素，k=0 最左）。k=0..7：bit=0 → 输出当前 `prev`，不改 prev 和颜色表；bit=1 → 读一个 §3.3 码字得 v，输出 v 并执行显式码字更新。后一像素看到更新后的 prev/表。
 - **COPY_UP**：仅 `y>0` 且 `row_bytes≤49152`（RGB `3W≤49152`，即 W≤16384；RGBA `4W≤49152`，即 W≤12288）；否则 `ERR_PREFIX`。把上一行同 x 的 8 个像素原样复制到输出（RGB 24 B / RGBA 32 B），再按 k=0..7 对每个像素做普通更新；组末 `left=最后复制的像素域值`。
 
 **短尾**（每行所有完整组之后，`r=W%8` 个像素，x=W−r..W−1；无组前缀/掩码）：RGB 每像素依次读 R,G,B 三个 8-bit 字段并普通更新；RGBA 每像素读 1-bit `same`：`1`→输出当前 prev 且不改状态，`0`→读一个 §3.3 码字并显式更新。短尾前不读/不写 RUN；短尾不更新 `left`。
@@ -92,8 +92,8 @@ RGB：`v=(R<<16)|(G<<8)|B`，`row_bytes=3W`。RGBA：`v=(R<<24)|(G<<16)|(B<<8)|A
 | `0x00..0x3F` | 8 | **INDEX**：`s=b0&63`，`v=color[s]`。RGB：`v==EMPTY`→`ERR_GRAMMAR`；否则 R,G,B 取 v。RGBA：`color` 初值 0 合法（INDEX 0 可得 (0,0,0,0)）；R,G,B,A 取 v。 |
 | `0x40..0x7F` | 8 | **DIFF**：`dr=((b0>>4)&3)−2, dg=((b0>>2)&3)−2, db=(b0&3)−2`；RGB=prev.RGB+(dr,dg,db) mod256；RGBA 同且 A=prev.A。 |
 | `0x80..0xBF` | 16 | **LUMA**：再读 8-bit b1；`dg=(b0&63)−32, dr=dg+((b1>>4)&15)−8, db=dg+(b1&15)−8`；RGB 按 prev RGB 加；RGBA 同且 A=prev.A。 |
-| `0xC0..0xDF` | 17 | **仅 RGBA — REF17**：读 1-bit hi，再读 8-bit 新 A；`slot=(b0&31)|(hi<<5)`；`v=(color[slot].RGB, A)`（R,G,B 取 color[slot]，A 用新值；从未写过的零初始化槽 RGB=0 也合法）。RGB 下非法。 |
-| `0xE0..0xEF` | 12 | **仅 RGBA（0x24）— INDEX2**：读 4-bit hi；`idx=(b0&15)|(hi<<4)`；`v=tab2[idx]`；必须 `idx==bucket(v)`，否则 `ERR_GRAMMAR`；然后 R,G,B,A 取 v。未写过的非 0 槽读 0→bucket(0)=0≠idx 被拒；仅槽 0/v=0 合法。RGB 下非法。 |
+| `0xC0..0xDF` | 17 | **仅 RGBA — REF17**：读 1-bit hi，再读 8-bit 新 A；`slot=(b0&31)\|(hi<<5)`；`v=(color[slot].RGB, A)`（R,G,B 取 color[slot]，A 用新值；从未写过的零初始化槽 RGB=0 也合法）。RGB 下非法。 |
+| `0xE0..0xEF` | 12 | **仅 RGBA（0x24）— INDEX2**：读 4-bit hi；`idx=(b0&15)\|(hi<<4)`；`v=tab2[idx]`；必须 `idx==bucket(v)`，否则 `ERR_GRAMMAR`；然后 R,G,B,A 取 v。未写过的非 0 槽读 0→bucket(0)=0≠idx 被拒；仅槽 0/v=0 合法。RGB 下非法。 |
 | `0xF0..0xFD` | — | 两种 profile 均 `ERR_GRAMMAR` |
 | `0xFE` | 32 | **RGB literal**：再依次读 R,G,B 各 8-bit（字段低位先）；RGB 得 (R,G,B)；RGBA 得 (R,G,B,prev.A)。 |
 | `0xFF` | 40 | **RGBA literal**：再依次读 R,G,B,A 各 8-bit；RGB 下非法→`ERR_GRAMMAR`。 |
@@ -149,7 +149,7 @@ run 不跨平面；平面开始时无上一行，各记录清零。CODED_ROW 的
 
 ## 6. 示例、边界与冻结声明
 
-五条完整最小流（A–E）及逐 bit 手算、位序图、载荷结构与 CRC 尾见 [WORKED_EXAMPLES.md](WORKED_EXAMPLES.md)；`check_examples.py` 按本文规则独立解码并生成 `examples.json`。A=RGB24 RUN，B=RGBA32 短尾 INDEX0，C=I420 全零 GH，D=RGBA32 REF17→REF17→INDEX2，E=YUVA gap8+CONST_RUN。
+RGB24 8×1 全黑完整流为 `51 4E 43 32 00 08 01 01 00 9F 2B 0B 5E`。五条示例流（A–E）及逐 bit 手算、位序图、载荷结构与 CRC 尾见 [WORKED_EXAMPLES.md](WORKED_EXAMPLES.md)；`check_examples.py` 按本文规则独立解码并生成 `examples.json`。A=RGB24 RUN，B=RGBA32 短尾 INDEX0，C=I420 全零 GH，D=RGBA32 REF17→REF17→INDEX2，E=YUVA gap8+CONST_RUN。
 
 **边界摘要（D）：** 非法首字节、INDEX(EMPTY)、INDEX2 校验失败、tag14 u<4、Rice 越界、越行 RUN、首行 UP、gap8 零段越界或 u==0、截断/补零/尾随/CRC 错、旧 magic、非正式 flags 一律非 OK；完整枚举见 §1–§5 与附录。合法非最短码字/宽度/Rice/UP/gap8/行包络必须接受；0x15 首行合法 LEFT gap8 不得误拒。
 

@@ -1,0 +1,5 @@
+id,profile,w,h,raw_bytes,ref_bytes,enc_equal,enc_payload_bits,enc_bytes,enc_external_reads,enc_new_calls,copy_groups,gw_groups,mask_groups,run_groups,tail_pixels,dec_whole_patterns_ok,dec_rowsink_patterns_ok,dec_new_calls_max,neg_crc_flips_ok,neg_trailing_ok,neg_truncated_ok,neg_padding_eligible,neg_padding_ok,cap_whole_ok,cap_row_ok,cap_history_ok,cap_scratch_ok,crc_flips_tested,trailing_variants_tested,truncations_tested,patterns_per_mode,decode_tested,neg_tested
+r12n00,24,110,110,48400,21686,1,173396,21686,48400,0,87,718,395,230,660,1,1,0,1,1,1,1,1,1,1,1,1,4,2,3,9,1,1
+r12n01,24,400,301,481600,125203,1,1001518,125203,481600,0,3720,6843,1505,2982,0,1,1,0,1,1,1,1,1,1,1,1,1,4,2,3,9,1,1
+r12n02,24,1024,512,2097152,658561,1,5268384,658561,2097152,0,6213,39503,6386,13434,0,1,1,0,1,1,1,0,1,1,1,1,1,4,2,3,9,1,1
+r12n03,24,1024,512,2097152,650616,1,5204818,650616,2097152,0,3489,35682,10152,16213,0,1,1,0,1,1,1,1,1,1,1,1,1,4,2,3,9,1,1

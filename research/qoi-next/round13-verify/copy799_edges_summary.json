@@ -1,0 +1,360 @@
+{
+  "cases": 694,
+  "min_saved": 0,
+  "max_saved": 7,
+  "any_rgba_larger": [],
+  "any_decode_fail": [],
+  "rgb_nonidentical": [],
+  "rgb_cases": 136,
+  "format_cases": [
+    {
+      "w": 1,
+      "h": 1,
+      "fmt": "i420",
+      "base": 16,
+      "copy": 16,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 1,
+      "h": 1,
+      "fmt": "yuva",
+      "base": 17,
+      "copy": 17,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 2,
+      "h": 2,
+      "fmt": "i420",
+      "base": 17,
+      "copy": 17,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 2,
+      "h": 2,
+      "fmt": "yuva",
+      "base": 17,
+      "copy": 17,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 3,
+      "h": 3,
+      "fmt": "i420",
+      "base": 18,
+      "copy": 18,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 3,
+      "h": 3,
+      "fmt": "yuva",
+      "base": 18,
+      "copy": 18,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 7,
+      "h": 5,
+      "fmt": "i420",
+      "base": 20,
+      "copy": 20,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 7,
+      "h": 5,
+      "fmt": "yuva",
+      "base": 18,
+      "copy": 18,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 8,
+      "h": 2,
+      "fmt": "i420",
+      "base": 19,
+      "copy": 19,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 8,
+      "h": 2,
+      "fmt": "yuva",
+      "base": 17,
+      "copy": 17,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 15,
+      "h": 4,
+      "fmt": "i420",
+      "base": 22,
+      "copy": 22,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 15,
+      "h": 4,
+      "fmt": "yuva",
+      "base": 18,
+      "copy": 18,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 16,
+      "h": 1,
+      "fmt": "i420",
+      "base": 21,
+      "copy": 21,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 16,
+      "h": 1,
+      "fmt": "yuva",
+      "base": 17,
+      "copy": 17,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 63,
+      "h": 3,
+      "fmt": "i420",
+      "base": 26,
+      "copy": 26,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 63,
+      "h": 3,
+      "fmt": "yuva",
+      "base": 18,
+      "copy": 18,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 64,
+      "h": 2,
+      "fmt": "i420",
+      "base": 26,
+      "copy": 26,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 64,
+      "h": 2,
+      "fmt": "yuva",
+      "base": 17,
+      "copy": 17,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 255,
+      "h": 1,
+      "fmt": "i420",
+      "base": 29,
+      "copy": 29,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 255,
+      "h": 1,
+      "fmt": "yuva",
+      "base": 18,
+      "copy": 18,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 256,
+      "h": 2,
+      "fmt": "i420",
+      "base": 29,
+      "copy": 29,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 256,
+      "h": 2,
+      "fmt": "yuva",
+      "base": 18,
+      "copy": 18,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 257,
+      "h": 3,
+      "fmt": "i420",
+      "base": 31,
+      "copy": 31,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    },
+    {
+      "w": 257,
+      "h": 3,
+      "fmt": "yuva",
+      "base": 19,
+      "copy": 19,
+      "identical": 1,
+      "dec1": 1,
+      "dec2": 1
+    }
+  ],
+  "neg_total": 457,
+  "neg_too": [
+    {
+      "name": "flags24",
+      "len": 61,
+      "base_status": 0,
+      "cand_status": 0,
+      "equal": 1,
+      "both_fail": 0
+    },
+    {
+      "name": "want_rgba",
+      "len": 61,
+      "base_status": 0,
+      "cand_status": 0,
+      "equal": 1,
+      "both_fail": 0
+    }
+  ],
+  "neg_status_mismatch": [],
+  "flags_success": [
+    [
+      36,
+      0,
+      0
+    ]
+  ],
+  "copy_smaller_count": 39,
+  "copy_equal_count": 519,
+  "width_limit_checks": [
+    {
+      "tag": "a0219",
+      "w": 12287,
+      "h": 2,
+      "ch": 4,
+      "pattern": "const_rows",
+      "base": 36,
+      "copy": 36,
+      "saved": 0,
+      "decode_cand_by_798": 1,
+      "decode_base_by_799": 1,
+      "rgb_identical": null
+    },
+    {
+      "tag": "a0225",
+      "w": 12288,
+      "h": 2,
+      "ch": 4,
+      "pattern": "const_rows",
+      "base": 34,
+      "copy": 34,
+      "saved": 0,
+      "decode_cand_by_798": 1,
+      "decode_base_by_799": 1,
+      "rgb_identical": null
+    },
+    {
+      "tag": "a0231",
+      "w": 12289,
+      "h": 2,
+      "ch": 4,
+      "pattern": "const_rows",
+      "base": 34,
+      "copy": 34,
+      "saved": 0,
+      "decode_cand_by_798": 1,
+      "decode_base_by_799": 1,
+      "rgb_identical": null
+    },
+    {
+      "tag": "a0237",
+      "w": 12296,
+      "h": 2,
+      "ch": 4,
+      "pattern": "const_rows",
+      "base": 35,
+      "copy": 35,
+      "saved": 0,
+      "decode_cand_by_798": 1,
+      "decode_base_by_799": 1,
+      "rgb_identical": null
+    },
+    {
+      "tag": "c0499",
+      "w": 12288,
+      "h": 2,
+      "ch": 3,
+      "pattern": "const_rows",
+      "base": 33,
+      "copy": 33,
+      "saved": 0,
+      "decode_cand_by_798": 1,
+      "decode_base_by_799": 1,
+      "rgb_identical": 1
+    },
+    {
+      "tag": "c0507",
+      "w": 12296,
+      "h": 2,
+      "ch": 3,
+      "pattern": "const_rows",
+      "base": 34,
+      "copy": 34,
+      "saved": 0,
+      "decode_cand_by_798": 1,
+      "decode_base_by_799": 1,
+      "rgb_identical": 1
+    }
+  ]
+}

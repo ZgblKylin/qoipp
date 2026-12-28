@@ -1,0 +1,8 @@
+$ gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror research/qoi-next/geom13/tests/geom13_test.c -o bin/qoi-next-research/build-geom13/geom13_test
+rc=0
+
+$ gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror -I research/qoi-next/geom13/proto research/qoi-next/geom13/tests/cli.c -o bin/qoi-next-research/build-geom13/cli_geom
+rc=0
+
+$ gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror -I research/qoi-next/c99ref12 research/qoi-next/geom13/tests/cli.c -o bin/qoi-next-research/build-geom13/cli_base
+rc=0

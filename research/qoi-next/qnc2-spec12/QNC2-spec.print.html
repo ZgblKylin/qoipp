@@ -38,9 +38,9 @@ hr { border: 0; border-top: 0.5pt solid #9db1c4; margin: 3pt 0; }
 <h1>QNC2 v1 规范：四个正式 profile（第十二轮收口草案）</h1>
 <p><strong>状态与范围。</strong> 本规范定义 QNC2 外封与当前正式核心接受的四种载荷：RGB24 <code>0x00</code>、I420 <code>0x01</code>、RGBA32 <code>0x24</code>、YUVA420P <code>0x15</code>。QNC2 外壳与本文字节语义按第十一轮正式 C99 及 <code>review-rate11</code> 简化 C99 冻结；<strong>最终 Alpha 载荷尚未作产品冻结</strong>。4:4:4、4:2:2、NV12、packed/hybrid 未实现，不在本规范内；不声称任何性能结论。<code>D</code> 表示解码器必须遵守，<code>E</code> 表示当前 C99 规范编码器的选择规则（只约束编码输出；解码器须接受所有语法合法流，包括非最短编码，除明示的非规范检查外不做最小性判定）。位串一律按<strong>传输先后</strong>书写；数值字段 LSB-first：n-bit 值 v 的 bit j（<code>(v&gt;&gt;j)&amp;1</code>）先发，j=0..n−1。</p>
 <h2>1. 容器、位序与校验</h2>
-<pre><code>偏移  0..3   4      5..H-1                  H..H+P-1       H+P..H+P+3
+<pre><code>偏移  0..3   4      5..L-1                  L..L+P-1       L+P..L+P+3
       QNC2   flags  ULEB128 W | ULEB128 H    载荷 p bit      CRC32 u32LE
-H = 5 + len(LEB W) + len(LEB H) ∈ [7,11]；P = ceil(p/8)；合法总长 = H+P+4。
+头长 L = 5 + len(LEB W) + len(LEB H) ∈ [7,11]；P = ceil(p/8)；合法总长 = L+P+4。
 </code></pre>
 <p><strong>正式 profile（只按完整 flags 查表；不拆位猜解）。</strong> <code>cw=ceil(W/2)</code>，<code>ch=ceil(H/2)</code>；raw 为行主序连续字节，无行/平面填充；颜色不做转换，straight alpha 不预乘、透明像素隐藏 RGB 保留。</p>
 <table>
@@ -91,16 +91,16 @@ H = 5 + len(LEB W) + len(LEB H) ∈ [7,11]；P = ceil(p/8)；合法总长 = H+P+
 含义:       先发字段最低位 → 下一字段；不按字节/行/平面补齐；仅整帧末补零
 位串写法:   “10” = 先发 1 再发 0；“1111” = 四个 1；“10”作 2-bit 数值时值为 1
 </code></pre>
-<p><strong>ULEB128 宽高。</strong> 每字节低 7 位数据（小端 7-bit 组），最高位=续位；最多 3 字节；必须最短：多字节编码的末字节不得为 <code>0x00</code>。例 <code>1→01, 127→7F, 128→80 01, 256→80 02, 65536→80 80 04</code>。<code>W</code> 后紧接纳 <code>H</code>。字节不足→<code>ERR_TRUNCATED</code>；多字节末零→<code>ERR_GRAMMAR</code>；<code>W==0||H==0</code>→<code>ERR_DIMENSIONS</code>；值&gt;65536、或 3 字节后仍续、或需第 4 字节→<code>ERR_LIMIT</code>。宽高用 64-bit 算 raw 字节数（§上表），<code>&gt;0xFFFFFFFF</code> 或超 <code>size_t</code>→<code>ERR_LIMIT</code>；实现可另设更小资源上限（<code>ERR_LIMIT</code>/<code>ERR_CAPACITY</code>）。<code>H</code> 不另存长度/版本/位长/头 CRC。</p>
-<p><strong>CRC 与尾。</strong> 尾只有末 4 B：<code>CRC-32/ISO-HDLC(stream[0..H+P))</code> 的 u32LE（反射多项式 <code>0xEDB88320</code>，初值/终异或 <code>0xFFFFFFFF</code>，等于 zlib.crc32）。覆盖头全部字节+全部载荷整字节（含末字节零补位）；CRC 自身不参与。无 <code>payload_bits</code>、<code>total_length</code> 或尾 CRC 之外的字段；载荷长度只能由语法推出。</p>
+<p><strong>ULEB128 宽高。</strong> 每字节低 7 位数据（小端 7-bit 组），最高位=续位；最多 3 字节；必须最短：多字节编码的末字节不得为 <code>0x00</code>。例 <code>1→01, 127→7F, 128→80 01, 256→80 02, 65536→80 80 04</code>。<code>W</code> 后紧接 <code>H</code>。字节不足→<code>ERR_TRUNCATED</code>；多字节末零→<code>ERR_GRAMMAR</code>；<code>W==0||H==0</code>→<code>ERR_DIMENSIONS</code>；值&gt;65536、或 3 字节后仍续、或需第 4 字节→<code>ERR_LIMIT</code>。宽高用 64-bit 算 raw 字节数（§上表），<code>&gt;0xFFFFFFFF</code> 或超 <code>size_t</code>→<code>ERR_LIMIT</code>；实现可另设更小资源上限（<code>ERR_LIMIT</code>/<code>ERR_CAPACITY</code>）。头内不另存长度/版本/位长/头 CRC。</p>
+<p><strong>CRC 与尾。</strong> 尾只有末 4 B：<code>CRC-32/ISO-HDLC(stream[0..L+P))</code> 的 u32LE（反射多项式 <code>0xEDB88320</code>，初值/终异或 <code>0xFFFFFFFF</code>，等于 zlib.crc32）。覆盖头全部字节+全部载荷整字节（含末字节零补位）；CRC 自身不参与。无 <code>payload_bits</code>、<code>total_length</code> 或尾 CRC 之外的字段；载荷长度只能由语法推出。</p>
 <p><strong>一次性解码校验顺序与错误（<code>D</code>）：</strong></p>
 <ol>
 <li><code>stream</code>、<code>d</code>、<code>out_pixels</code> 任一 NULL→<code>ERR_ARG</code>（不写 <code>d</code>/<code>*out_pixels</code>）；三者均非空后立即 <code>d</code> 清零、<code>*out_pixels=NULL</code>，其后任何失败均保持清零。<code>len&lt;4</code>→<code>ERR_TRUNCATED</code>；magic 属上述旧表→<code>ERR_LEGACY</code>；否则≠<code>QNC2</code>→<code>ERR_MAGIC</code>。</li>
 <li><code>len&lt;5</code>→<code>ERR_TRUNCATED</code>；flags 不在四值→<code>ERR_FLAGS</code>（见上）。</li>
 <li>依次读 W、H ULEB：依次可能 <code>ERR_TRUNCATED/GRAMMAR/LIMIT/DIMENSIONS</code>；算 raw；超限 <code>ERR_LIMIT</code>。</li>
-<li>API 包装：<code>out_format</code> 须为 <code>KEEP=0xFFFFFFFF</code> 或流原生 format，否则 <code>ERR_ARG</code>（在头错误之后、长度检查之前）。再 <code>len&lt;H+4</code>→<code>ERR_TRUNCATED</code>；<code>len==H+4</code>（零载荷；任何合法帧至少 1 bit）→参考 C99 返回 <code>ERR_LIMIT</code>；<code>payload_bytes&gt;0x1FFFFFFFFFFFFFFF</code>（2^61−1）→<code>ERR_LIMIT</code>（参考实现防 <code>payload_bytes*8</code> 溢出）。分配输出失败→<code>ERR_CAPACITY</code>。</li>
-<li>从 <code>H</code> 以可用位 <code>8*(len−H−4)</code> 为上限按 profile 解析载荷。任何位读取越过上限→<code>ERR_TRUNCATED</code>；语法类错误按各 profile（<code>ERR_GRAMMAR/ERR_BITS/ERR_PREFIX/ERR_RUN</code>）。完成后得消耗位数 <code>p</code>。</li>
-<li><code>P=ceil(p/8)</code>。若 <code>P&lt;len−H−4</code>→<code>ERR_TRAILING</code>；若 <code>P&gt;len−H−4</code>→<code>ERR_TRUNCATED</code>（通常已在读位时报错）；再验末字节未用高位→<code>ERR_PADDING</code>；再验尾 CRC→<code>ERR_CRC</code>。</li>
+<li>API 包装：<code>out_format</code> 须为 <code>KEEP=0xFFFFFFFF</code> 或流原生 format，否则 <code>ERR_ARG</code>（在头错误之后、长度检查之前）。再 <code>len&lt;L+4</code>→<code>ERR_TRUNCATED</code>；<code>len==L+4</code>（零载荷；任何合法帧至少 1 bit）→参考 C99 返回 <code>ERR_LIMIT</code>；<code>payload_bytes&gt;0x1FFFFFFFFFFFFFFF</code>（2^61−1）→<code>ERR_LIMIT</code>（参考实现防 <code>payload_bytes*8</code> 溢出）。分配输出失败→<code>ERR_CAPACITY</code>。</li>
+<li>从偏移 <code>L</code> 以可用位 <code>8*(len−L−4)</code> 为上限按 profile 解析载荷。任何位读取越过上限→<code>ERR_TRUNCATED</code>；语法类错误按各 profile（<code>ERR_GRAMMAR/ERR_BITS/ERR_PREFIX/ERR_RUN</code>）。完成后得消耗位数 <code>p</code>。</li>
+<li><code>P=ceil(p/8)</code>。若 <code>P&lt;len−L−4</code>→<code>ERR_TRAILING</code>；若 <code>P&gt;len−L−4</code>→<code>ERR_TRUNCATED</code>（通常已在读位时报错）；再验末字节未用高位→<code>ERR_PADDING</code>；再验尾 CRC→<code>ERR_CRC</code>。</li>
 <li>全通过才返回 <code>OK</code> 并建立 committed 视图；成功时填写 <code>d-&gt;width,height,format</code>、<code>flags</code>（0x15→1，其余0）、<code>colorspace=0</code>。此前写入调用方缓冲/输出的字节均为 tentative；一次性 C99 失败时释放并返回空输出；流式实现必须到 CRC 通过才可提交。多错并存时按上述顺序的第一个适用检查报告。</li>
 </ol>
 <h2>2. 共用基本量：ZigZag、GH 块、gamma</h2>
@@ -123,7 +123,7 @@ H = 5 + len(LEB W) + len(LEB H) ∈ [7,11]；P = ceil(p/8)；合法总长 = H+P+
 <tr>
 <td style="text-align:right">8..13</td>
 <td>Rice <code>k=tag−8</code>（0..5）</td>
-<td>读一元 <code>q</code>=首个 1 之前的 0 个数（<code>q&gt;255</code>→<code>ERR_BITS</code>）；读 <code>k</code> bit 低余数 low；`u=(q&lt;&lt;k)</td>
+<td>读一元 <code>q</code>=首个 1 之前的 0 个数（<code>q&gt;255</code>→<code>ERR_BITS</code>）；读 <code>k</code> bit 低余数 low；<code>u=(q&lt;&lt;k)|low</code>，<code>u&gt;255</code>→<code>ERR_BITS</code></td>
 </tr>
 <tr>
 <td style="text-align:right">14</td>
@@ -132,8 +132,8 @@ H = 5 + len(LEB W) + len(LEB H) ∈ [7,11]；P = ceil(p/8)；合法总长 = H+P+
 </tr>
 </tbody>
 </table>
-<p><code>tag=15</code> 不是 GH 体标签（只作外层扩展）。每个样本的重建：UP 时 <code>pred=above[x+i]</code>（同平面上一已解码行，y 必须&gt;0）；LEFT 时块首 <code>prev=(x==0?0:cur[x−1])</code>，块内 <code>prev</code>=本块前一重建样本；算出 <code>cur[x+i]=(pred+unzz(u))&amp;255</code>，LEFT 再令 <code>prev=cur[x+i]</code>。位流不足→<code>ERR_TRUNCATED</code>。<strong>解码器不要求最短宽度/Rice</strong>（任何合法 tag/位长均接受）；只有标签 14 的转义 u&lt;4 与 Rice 越界是上述结构错误。</p>
-<p><strong>Elias gamma（正整数 n，非 n−1；§5 行 run 与 gap8 计数）。</strong> <code>k=floor(log2 n)</code>；传输：k 个 0 bit，随后 n 的 k+1 位二进制，<strong>最高位先</strong>（首个为 1，再 k 个低位由高到低），共 2k+1 bit：<code>1→1</code>，<code>2→010</code>，<code>3→011</code>，<code>4→00100</code>，<code>15→0001111</code>（=第一个示例的收尾），<code>256→8 个 0 + 1 00000000</code>。解码：数连续 0 到首个 1 得 k；<strong>k&gt;16→<code>ERR_RUN</code></strong>；再读 k bit，先读者为高位：<code>r=(r&lt;&lt;1)|bit</code>；<code>n=(1&lt;&lt;k)|r</code>（恒≥1）。读到 EOF 仍未结束→<code>ERR_TRUNCATED</code>。逻辑 MSB-first 仅指这些逻辑位顺序，字节仍 LSB-first。</p>
+<p><code>tag=15</code> 不是 GH 体标签（只作外层扩展）。每个样本的重建：UP 时 <code>pred=above[x+i]</code>（同平面上一已解码行，y 必须&gt;0）；LEFT 时 pred=prev，块首 <code>prev=(x==0?0:cur[x−1])</code>，块内 <code>prev</code>=本块前一重建样本；算出 <code>cur[x+i]=(pred+unzz(u))&amp;255</code>，LEFT 再令 <code>prev=cur[x+i]</code>。位流不足→<code>ERR_TRUNCATED</code>。<strong>解码器不要求最短宽度/Rice</strong>（任何合法 tag/位长均接受）；只有标签 14 的转义 u&lt;4 与 Rice 越界是上述结构错误。</p>
+<p><strong>Elias gamma（正整数 n，非 n−1；§5 行 run 与 gap8 计数）。</strong> <code>k=floor(log2 n)</code>；传输：k 个 0 bit，随后 n 的 k+1 位二进制，<strong>最高位先</strong>（首个为 1，再 k 个低位由高到低），共 2k+1 bit：<code>1→1</code>，<code>2→010</code>，<code>3→011</code>，<code>4→00100</code>，<code>15→0001111</code>，<code>256→8 个 0 + 1 00000000</code>。解码：数连续 0 到首个 1 得 k；<strong>k&gt;16→<code>ERR_RUN</code></strong>；再读 k bit，先读者为高位：<code>r=(r&lt;&lt;1)|bit</code>；<code>n=(1&lt;&lt;k)|r</code>（恒≥1）。读到 EOF 仍未结束→<code>ERR_TRUNCATED</code>。逻辑 MSB-first 仅指这些逻辑位顺序，字节仍 LSB-first。</p>
 <h2>3. RGB24 <code>0x00</code> 与 RGBA32 <code>0x24</code>：8 像素组、QOI 码字</h2>
 <h3>3.1 状态与更新</h3>
 <p>RGB：<code>v=(R&lt;&lt;16)|(G&lt;&lt;8)|B</code>，<code>row_bytes=3W</code>。RGBA：<code>v=(R&lt;&lt;24)|(G&lt;&lt;16)|(B&lt;&lt;8)|A</code>，<code>row_bytes=4W</code>。<code>color[64]</code> 初值 RGB 为 <code>EMPTY=0xFFFFFFFF</code>（RGB 有效值只有 24-bit，<code>0xFFFFFF</code> 是白色不是 EMPTY）；RGBA 为全 0。<code>prev</code> 初值 RGB=<code>0x000000</code>，RGBA=<code>0x000000FF</code>。RGBA 另有 <code>tab2[256]</code>（全 0）与<strong>仅编码器</strong>的 <code>hint[64]</code>（全 0）；解码器无 hint。RGB 无 hint/tab2。</p>
@@ -148,8 +148,8 @@ H = 5 + len(LEB W) + len(LEB H) ∈ [7,11]；P = ceil(p/8)；合法总长 = H+P+
 <p>前缀按传输顺序逐位读：首 bit <code>0</code>→GW8；否则第二 bit <code>0</code>→RUN；否则第三 bit <code>0</code>→MASK、<code>1</code>→COPY_UP（即位串 <code>0</code> / <code>10</code> / <code>110</code> / <code>111</code>）。逐组解码如下：</p>
 <ul>
 <li><strong>GW8</strong>：读 <code>nc</code> 个 3-bit 宽度码（RGB <code>nc=3</code> 顺序 R−G,G,B−G；RGBA <code>nc=4</code> 顺序 R−G,G,B−G,A），位宽 <code>w</code>：<code>q==0→0</code>，<code>q=1..7→q+1</code>；随后 8 像素<strong>像素交织</strong>：k=0..7，依次对每个通道 j 读 <code>w_j</code> bit 的 u（<code>w_j=0</code> 则无位、u=0），域值 <code>tv[j]=(left[j]+unzz(u[j]))&amp;255</code>，更新 <code>left[j]=tv[j]</code>。输出（域值非最终 RGB）：RGB <code>R=(tv[0]+tv[1])&amp;255,G=tv[1],B=(tv[2]+tv[1])&amp;255</code>；RGBA 同式且 <code>A=tv[3]</code>。每像素输出后做普通更新。总位数 RGB <code>10+8Σw</code>，RGBA <code>13+8Σw</code>。</li>
-<li><strong>RUN</strong>：读 8-bit <code>cm1</code>，<code>n=cm1+1</code>（1..256 组）；必须 <code>n ≤ floor(W/8)−x/8</code>（当前行剩余完整组数），否则 <code>ERR_RUN</code>。输出 <code>n×8</code> 个当前 <code>prev</code>；不改任何状态；只覆盖完整组，不进入短尾/不跨行；首组/行首也可用（<code>prev</code> 为初值或上行保留值）。</li>
-<li><strong>MASK</strong>：读 8-bit <code>mask</code>（bit k 对应组内第 k 像素，k=0 最左）。k=0..7：bit=0 → 输出当前 <code>prev</code>，不改状态；bit=1 → 读一个 §3.3 码字得 v，输出 v 并执行显式码字更新。后一像素看到更新后的 prev/表。</li>
+<li><strong>RUN</strong>：读 8-bit <code>cm1</code>，<code>n=cm1+1</code>（1..256 组）；必须 <code>n ≤ floor(W/8)−x/8</code>（当前行剩余完整组数），否则 <code>ERR_RUN</code>。输出 <code>n×8</code> 个当前 <code>prev</code>；不改 prev 和颜色表，组末照常更新 left；只覆盖完整组，不进入短尾/不跨行；首组/行首也可用（<code>prev</code> 为初值或上行保留值）。</li>
+<li><strong>MASK</strong>：读 8-bit <code>mask</code>（bit k 对应组内第 k 像素，k=0 最左）。k=0..7：bit=0 → 输出当前 <code>prev</code>，不改 prev 和颜色表；bit=1 → 读一个 §3.3 码字得 v，输出 v 并执行显式码字更新。后一像素看到更新后的 prev/表。</li>
 <li><strong>COPY_UP</strong>：仅 <code>y&gt;0</code> 且 <code>row_bytes≤49152</code>（RGB <code>3W≤49152</code>，即 W≤16384；RGBA <code>4W≤49152</code>，即 W≤12288）；否则 <code>ERR_PREFIX</code>。把上一行同 x 的 8 个像素原样复制到输出（RGB 24 B / RGBA 32 B），再按 k=0..7 对每个像素做普通更新；组末 <code>left=最后复制的像素域值</code>。</li>
 </ul>
 <p><strong>短尾</strong>（每行所有完整组之后，<code>r=W%8</code> 个像素，x=W−r..W−1；无组前缀/掩码）：RGB 每像素依次读 R,G,B 三个 8-bit 字段并普通更新；RGBA 每像素读 1-bit <code>same</code>：<code>1</code>→输出当前 prev 且不改状态，<code>0</code>→读一个 §3.3 码字并显式更新。短尾前不读/不写 RUN；短尾不更新 <code>left</code>。</p>
@@ -182,12 +182,12 @@ H = 5 + len(LEB W) + len(LEB H) ∈ [7,11]；P = ceil(p/8)；合法总长 = H+P+
 <tr>
 <td style="text-align:right"><code>0xC0..0xDF</code></td>
 <td style="text-align:right">17</td>
-<td><strong>仅 RGBA — REF17</strong>：读 1-bit hi，再读 8-bit 新 A；`slot=(b0&amp;31)</td>
+<td><strong>仅 RGBA — REF17</strong>：读 1-bit hi，再读 8-bit 新 A；<code>slot=(b0&amp;31)|(hi&lt;&lt;5)</code>；<code>v=(color[slot].RGB, A)</code>（R,G,B 取 color[slot]，A 用新值；从未写过的零初始化槽 RGB=0 也合法）。RGB 下非法。</td>
 </tr>
 <tr>
 <td style="text-align:right"><code>0xE0..0xEF</code></td>
 <td style="text-align:right">12</td>
-<td><strong>仅 RGBA（0x24）— INDEX2</strong>：读 4-bit hi；`idx=(b0&amp;15)</td>
+<td><strong>仅 RGBA（0x24）— INDEX2</strong>：读 4-bit hi；<code>idx=(b0&amp;15)|(hi&lt;&lt;4)</code>；<code>v=tab2[idx]</code>；必须 <code>idx==bucket(v)</code>，否则 <code>ERR_GRAMMAR</code>；然后 R,G,B,A 取 v。未写过的非 0 槽读 0→bucket(0)=0≠idx 被拒；仅槽 0/v=0 合法。RGB 下非法。</td>
 </tr>
 <tr>
 <td style="text-align:right"><code>0xF0..0xFD</code></td>
@@ -278,7 +278,7 @@ H = 5 + len(LEB W) + len(LEB H) ∈ [7,11]；P = ceil(p/8)；合法总长 = H+P+
 <p><code>g=0</code> 合法（先读 gamma(1)=单个 <code>1</code>，再读非零 8-bit u）；如果块以非零残差结束，写完该 8 bit 即结束、<strong>没有终止符</strong>。解码器接受合法但非最短的 gap8（例如完整全零 LEFT 块用 <code>gamma(n+1)</code> 的 gap8 也可解），只做结构/范围/值检查。<code>tag14</code>、Rice 错误同 §2。</p>
 <p><strong>E（规范编码器）：</strong> 行包络按整行单遍：若整行 pw 个样本全等→CONST_RUN（即使 y&gt;0 且该行也等于上行，<strong>常量优先于 REPEAT</strong>）；否则若 y&gt;0 且整行==上一行→REPEAT_RUN；否则写 <code>0</code>+CODED_ROW。相邻行同类合并：CONST 须 v 相同；REPEAT 只要求同类；遇到不同类/CODED/平面末先 flush 旧 run；编码器只保存 kind/value/count，不预扫描整图。块：先按 §4 的完整块规则处理 LEFT 全零完整块的 zero-RUN（flush 规则/代价完全同 §4；短尾左全零不并入 RUN）。对其余每个块（非全零完整块、所有短尾 n=1..15）：<code>H_old=min(H_LEFT, y&gt;0 ? H_UP : ∞)</code>，其中 <code>H_LEFT=H_n(uL)</code>，<code>H_UP=5+H_n(uU)</code>（§4 的 GH 最优候选及平手规则）；<code>G_LEFT=10+Σ gammaBits(g+1)+8·nz(uL)</code>，<code>G_UP</code> 同式（仅 y&gt;0）；<code>gammaBits(m)=2⌊log2 m⌋+1</code>，g 为各零残差段长度，nz=非零残差个数；<code>G=min(G_LEFT,G_UP)</code>（y=0 时只 <code>G_LEFT</code>）。<strong>仅当 <code>G&lt;H_old</code> 严格更短</strong>才选 gap8，pred 取 LEFT 当 <code>G_LEFT≤G_UP</code>（平手 LEFT）否则 UP；否则选旧模式：UP 仅当 <code>H_UP&lt;H_LEFT</code> 严格（平手 LEFT），否则 LEFT。y=0 时 pred 恒 0、只比较 gap8 LEFT。每个平面的最后 flush 行 run 与零残差 run；四平面连续、整帧末只补一次零。</p>
 <h2>6. 示例、边界与冻结声明</h2>
-<p>五条完整最小流（A–E）及逐 bit 手算、位序图、载荷结构与 CRC 尾见 <a href="WORKED_EXAMPLES.md">WORKED_EXAMPLES.md</a>；<code>check_examples.py</code> 按本文规则独立解码并生成 <code>examples.json</code>。A=RGB24 RUN，B=RGBA32 短尾 INDEX0，C=I420 全零 GH，D=RGBA32 REF17→REF17→INDEX2，E=YUVA gap8+CONST_RUN。</p>
+<p>RGB24 8×1 全黑完整流为 <code>51 4E 43 32 00 08 01 01 00 9F 2B 0B 5E</code>。五条示例流（A–E）及逐 bit 手算、位序图、载荷结构与 CRC 尾见 <a href="WORKED_EXAMPLES.md">WORKED_EXAMPLES.md</a>；<code>check_examples.py</code> 按本文规则独立解码并生成 <code>examples.json</code>。A=RGB24 RUN，B=RGBA32 短尾 INDEX0，C=I420 全零 GH，D=RGBA32 REF17→REF17→INDEX2，E=YUVA gap8+CONST_RUN。</p>
 <p><strong>边界摘要（D）：</strong> 非法首字节、INDEX(EMPTY)、INDEX2 校验失败、tag14 u&lt;4、Rice 越界、越行 RUN、首行 UP、gap8 零段越界或 u==0、截断/补零/尾随/CRC 错、旧 magic、非正式 flags 一律非 OK；完整枚举见 §1–§5 与附录。合法非最短码字/宽度/Rice/UP/gap8/行包络必须接受；0x15 首行合法 LEFT gap8 不得误拒。</p>
 <p><strong>未冻结/不做：</strong> 最终 Alpha 载荷未冻结；4:4:4/4:2:2/NV12 未定义；packed/hybrid 无码流；不作性能结论。编码器的 <code>hint/tab2</code> 与 cost 平手规则只约束编码一致性；解码器只执行上述语法与结构检查。</p>
 

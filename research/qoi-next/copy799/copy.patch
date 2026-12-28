@@ -1,0 +1,79 @@
+--- a/research/qoi-next/c99ref12/qoi_next.h
++++ b/research/qoi-next/c99ref12/qoi_next.h
+@@ -276,2 +276,5 @@
+-static void qn_run_put(QnBW *w, int *run) {
+-    if (*run) { qn_put(w, 1, 2); qn_put(w, (uint32_t)(*run - 1), 8); *run = 0; }
++/* Alternative encoder policy. Decoder and wire format unchanged. */
++static void qn_run_put(QnBW *w, int *run, int copy) {
++    if (copy && *run <= 3) qn_put(w, 0x1FFu, 3 * *run);
++    else if (*run) qn_put(w, 1u | ((uint32_t)(*run - 1) << 2), 10);
++    *run = 0;
+@@ -288 +291 @@
+-        int run = 0;
++        int run = 0, copy = 0;
+@@ -292,2 +295 @@
+-            uint32_t pxbits = 0;
+-            int changes = 0;
++            uint32_t maskCost = 11;
+@@ -305 +307 @@
+-                mask |= 1u << k; changes++;
++                mask |= 1u << k;
+@@ -307 +309 @@
+-                pxbits += qb[k];
++                maskCost += qb[k];
+@@ -309,17 +311,20 @@
+-            if (changes == 0) { if (run == 256) qn_run_put(w, &run); run++; continue; }
+-            qn_run_put(w, &run);
+-            {
+-                int up = y > 0 && hist && memcmp(r + (size_t)x * (size_t)ch,
+-                           px + (size_t)(y - 1) * row + (size_t)x * (size_t)ch, (size_t)8 * (size_t)ch) == 0;
+-                unsigned cg = ch == 4 ? 13u : 10u;
+-                int ww[4];
+-                for (int j = 0; j < nc; j++) { ww[j] = (int)qn_width_val(a[j]); cg += 8u * (unsigned)ww[j]; }
+-                if (up) qn_put(w, 7, 3);
+-                else if (cg <= 11u + pxbits) {
+-                    qn_put(w, 0, 1);
+-                    for (int j = 0; j < nc; j++) qn_put(w, (uint32_t)(ww[j] ? ww[j] - 1 : 0), 3);
+-                    for (int k = 0; k < 8; k++) for (int j = 0; j < nc; j++) if (ww[j]) qn_put(w, z[j][k], ww[j]);
+-                } else {
+-                    qn_put(w, 3, 3); qn_put(w, mask, 8);
+-                    for (int k = 0; k < 8; k++) if ((mask >> k) & 1u) qn_put(w, qc[k], (int)qb[k]);
+-                }
++            const uint8_t *group = r + (size_t)x * ch;
++            int up = y && hist && !memcmp(group, group - row, 8u * ch);
++            if (!mask) {
++                if (run == 256) qn_run_put(w, &run, copy);
++                copy = ch == 4 && up && (!run || copy);
++                run++;
++                continue;
++            }
++            qn_run_put(w, &run, copy);
++            unsigned cg = ch == 4 ? 13u : 10u;
++            int ww[4];
++            for (int j = 0; j < nc; j++) { ww[j] = (int)qn_width_val(a[j]); cg += 8u * (unsigned)ww[j]; }
++            if (up) qn_put(w, 7, 3);
++            else if (cg <= maskCost) {
++                qn_put(w, 0, 1);
++                for (int j = 0; j < nc; j++) qn_put(w, (uint32_t)(ww[j] ? ww[j] - 1 : 0), 3);
++                for (int k = 0; k < 8; k++) for (int j = 0; j < nc; j++) if (ww[j]) qn_put(w, z[j][k], ww[j]);
++            } else {
++                qn_put(w, 3, 3); qn_put(w, mask, 8);
++                for (int k = 0; k < 8; k++) if ((mask >> k) & 1u) qn_put(w, qc[k], (int)qb[k]);
+@@ -328 +333 @@
+-        qn_run_put(w, &run);
++        qn_run_put(w, &run, copy);
+@@ -723,4 +728 @@
+-static int qn_fmt_flags(uint32_t fmt) {
+-    static const uint8_t lf[4] = {0x00, 0x24, 0x01, 0x15};
+-    return fmt < 4u ? (int)lf[fmt] : -1;
+-}
++static const uint8_t qn_layout_flags[4] = {0x00, 0x24, 0x01, 0x15};
+@@ -728 +730 @@
+-    for (uint32_t i = 0; i < 4; i++) if (qn_fmt_flags(i) == (int)lf) return i;
++    for (uint32_t i = 0; i < 4; i++) if (qn_layout_flags[i] == lf) return i;
+@@ -794 +796 @@
+-    if (qn_fmt_flags(d->format) < 0) return QOI_NEXT_ERR_FLAGS;
++    if (d->format >= 4u) return QOI_NEXT_ERR_FLAGS;
+@@ -797 +799 @@
+-    lf = (uint8_t)qn_fmt_flags(d->format);
++    lf = qn_layout_flags[d->format];

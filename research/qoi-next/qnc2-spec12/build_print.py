@@ -46,6 +46,14 @@ hr { border: 0; border-top: 0.5pt solid #9db1c4; margin: 3pt 0; }
 def visible_stats(md_text):
     md = MarkdownIt('commonmark').enable('table')
     rendered = md.render(md_text)
+    # Unescaped pipes can silently drop the last half of a code span in a table.
+    for row in re.findall(r'<tr>(.*?)</tr>', rendered, re.S):
+        if chr(96) in row:
+            raise ValueError('Broken table code span: ' + row)
+    plain = html.unescape(re.sub(r'<[^>]+>', '', rendered))
+    for formula in ('u=(q<<k)|low', 'slot=(b0&31)|(hi<<5)', 'idx=(b0&15)|(hi<<4)', 'idx==bucket(v)'):
+        if formula not in plain:
+            raise ValueError('Missing formula: ' + formula)
     text = re.sub(r'<[^>]+>', '', rendered)
     text = html.unescape(text)
     nonspace = re.sub(r'\s+', '', text)

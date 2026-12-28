@@ -1,0 +1,54 @@
+{
+  "note": "references regenerated from restored raw with c99ref12 qnref (798-line baseline); all sets are design/regression sets, not a new holdout.",
+  "reference": "research/qoi-next/c99ref12/qnref.c + qoi_next.h",
+  "rgb59_0x00": {
+    "items": 59,
+    "raw_bytes": 1161307146,
+    "ref_bytes": 373122995,
+    "qnc2_bytes_match_c99ref12": 59,
+    "payload_bits_match_recorded_old_and_c99ref12": 59,
+    "qnc2_sha_recorded": "none (old QNRG payload SHA is not comparable to QNC2 container)",
+    "elapsed_s": 28.9
+  },
+  "rgba119_0x24": {
+    "items": 119,
+    "raw_bytes": 300647760,
+    "ref_bytes": 38428022,
+    "sha_matches_recorded": 119,
+    "bytes_match_recorded": 119,
+    "elapsed_s": 13.4
+  },
+  "rgba25_0x24": {
+    "items": 25,
+    "raw_bytes": 12757500,
+    "ref_bytes": 501126,
+    "sha_matches_recorded": 25,
+    "bytes_match_recorded": 25,
+    "elapsed_s": 1.5
+  },
+  "rgba4_0x24_round12": {
+    "items": 4,
+    "raw_bytes": 4724304,
+    "ref_bytes": 1456066,
+    "sha_matches_recorded": 4,
+    "bytes_match_recorded": 4,
+    "elapsed_s": 0.5
+  },
+  "yuva119_0x15": {
+    "items": 119,
+    "raw_bytes": 187906340,
+    "ref_bytes": 21851087,
+    "sha_matches_recorded": 119,
+    "bytes_match_recorded": 119,
+    "payload_bits_consistent": 119,
+    "elapsed_s": 9.3
+  },
+  "i420_320_0x01": {
+    "items": 320,
+    "raw_bytes": 2078679780,
+    "ref_bytes": 618922107,
+    "bytes_match_recorded": 320,
+    "payload_bits_consistent": 320,
+    "elapsed_s": 50.3
+  }
+}
