@@ -1,6 +1,8 @@
 # QOI Next 对比方法
 
-在仓库根目录运行。需要 POSIX 时钟、C99 编译器、Python 3 和 CMake。合成数据生成器复用仓库的 C++14 测试代码，编解码均由 C 编译器编译。WSL 下建议把 CMake 构建目录放在 Linux 文件系统，避免挂载盘不支持更改文件权限。
+[第三轮 C99 结果](results/r3.md)包含 Windows 和 Linux 的同场对比、独立样本及压缩率与速度之间的取舍。
+
+在仓库根目录运行。需要 C99 编译器、Python 3 和 CMake。合成数据生成器复用仓库的 C++14 测试代码，编解码均由 C 编译器编译。POSIX 使用单调时钟，Windows 使用 QueryPerformanceCounter。WSL 下建议把 CMake 构建目录放在 Linux 文件系统，避免挂载盘不支持更改文件权限。
 
 ```sh
 b=$(mktemp -d)
@@ -38,6 +40,33 @@ bash benchmark/next/versions.sh "$previous" "$b/pair"
 taskset -c 6 "$b/pair" 5 < "$b/all.list" > "$b/pair.csv"
 python3 benchmark/next/report.py "$b/pair.csv" family layout all --check --tolerance 0
 ```
+
+需要同时对照 LZ4 Fast 时，可设置环境变量 `LZ4_DIR` 指向含 `lz4.c` 和 `lz4.h` 的源码目录。`versions.sh` 用相同的编译器和优化级别编译这份源码。对上游的比较始终使用默认 C99 实现，不定义 `QOI_NEXT_SIMD`。
+
+### Windows 单核运行
+
+下面的命令使用 PowerShell 7、Git Bash 和 MinGW Clang。将 `12` 换成空闲物理核上的一个逻辑处理器编号，同时观察同核的另一个硬件线程。清单中的相对路径从运行基准时的工作目录解析。
+
+```powershell
+$env:CC = 'clang'
+bash benchmark/next/versions.sh b0bf867 bin/pair.exe
+python benchmark/next/corpus.py > bin/all.list
+./benchmark/next/pinned.ps1 -Program bin/pair.exe -List bin/all.list -Cpu 12 -Samples 5 > bin/pair.csv
+python benchmark/next/report.py bin/pair.csv family layout all --check --tolerance 0
+```
+
+`pinned.ps1` 在传入第一张图之前，将单线程基准进程绑定到指定逻辑处理器，并将该进程的优先级设为 High。脚本会读回两项设置，失败时停止。建议固定核和二进制，重复整批测量并反转一次输入顺序，记录各轮差异。不要同时运行多个基准。
+
+### 汇总重复测量
+
+每轮单独保存一份原始 CSV。以下例子合并三轮，先按图像和编解码器匹配，分别取编码和解码耗时的中位数，再汇总吞吐量。输入顺序可以不同，样本、布局、图像尺寸、原始字节数和码流长度必须一致。各轮应使用同一份可执行程序和相同的采样次数。
+
+```sh
+python3 benchmark/next/report.py pass1.csv layout family all \
+    --repeat pass2.csv --repeat pass3.csv --check --tolerance 0 --csv summary.csv
+```
+
+### 计量与验收
 
 - `compare.c` 编译仓库内未改动的 `third_party/qoi.h` 与 `third_party/qoy.h`，替换分配器以复用内存。QOY 使用原生 YCbCr420A 块序，奇数尺寸先复制边缘。重排在计时外完成，给上游最有利的条件。QOI Next 的布局处理全部计时。两边均不做 RGB/YUV 转换。
 - 初始编码、解码、逐字节核对后才开始计时，末尾再次核对。每张图轮换编解码器的执行顺序，分别取指定奇数次采样的编码、解码中位数。小图在每次采样中重复处理至少 256 KiB。各项分配、读盘和比对均不计时。
