@@ -1,0 +1,29 @@
+{
+ "tag": "crc",
+ "non_final": true,
+ "cpu": 13,
+ "samples": 3,
+ "target_ms": 40,
+ "warmup_ms": 15,
+ "seed": 1605,
+ "start": "2026-12-29T23:52:29+0800",
+ "loadavg_before": "0.41 0.35 0.22 1/725 484955",
+ "other_perf_driver": "",
+ "elapsed_s": 15.06,
+ "loadavg_after": "1.01 0.49 0.26 2/725 485005",
+ "end": "2026-12-29T23:52:44+0800"
+}
+NON-FINAL CPU13 short screening; label op MB/s instr/B cyc/B d_instr d_cyc vs_none_cyc_pct_of_total
+crc_orig   encode   297.11  25.478  13.347    2.797    2.468  18.49% cpus=[13] hw_ok=True
+crc_orig   decode   460.68  14.859   8.972    2.486    2.251  25.09% cpus=[13] hw_ok=True
+crc_none   encode   368.85  22.681  10.879    0.000    0.000   0.00% cpus=[13] hw_ok=True
+crc_none   decode   593.92  12.373   6.721    0.000    0.000   0.00% cpus=[13] hw_ok=True
+crc_serial encode   287.24  25.167  13.874    2.486    2.995  21.59% cpus=[13] hw_ok=True
+crc_serial decode   458.55  14.859   9.055    2.486    2.334  25.78% cpus=[13] hw_ok=True
+crc_slice4 encode   350.72  24.002  11.460    1.321    0.581   5.07% cpus=[13] hw_ok=True
+crc_slice4 decode   578.88  13.616   7.098    1.243    0.378   5.32% cpus=[13] hw_ok=True
+crc_slice8 encode   353.51  23.730  11.317    1.049    0.438   3.87% cpus=[13] hw_ok=True
+crc_slice8 decode   596.73  13.422   6.770    1.049    0.049   0.73% cpus=[13] hw_ok=True
+crc_swar   encode   383.84  22.875  10.481    0.194   -0.398  -3.80% cpus=[13] hw_ok=True
+crc_swar   decode   626.18  12.567   6.419    0.194   -0.301  -4.69% cpus=[13] hw_ok=True
+wrote research/qoi-next/exp16_port/results/timing_crc.json

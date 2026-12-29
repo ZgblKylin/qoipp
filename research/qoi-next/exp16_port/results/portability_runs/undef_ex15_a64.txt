@@ -1,0 +1,6 @@
+                 U free
+                 U malloc
+                 U memcmp
+                 U memcpy
+                 U memset
+                 U printf

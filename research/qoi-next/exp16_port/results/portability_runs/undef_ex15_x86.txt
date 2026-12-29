@@ -1,0 +1,7 @@
+                 U __stack_chk_fail
+                 U free
+                 U malloc
+                 U memcmp
+                 U memcpy
+                 U memset
+                 U printf

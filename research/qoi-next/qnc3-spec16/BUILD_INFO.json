@@ -1,0 +1,15 @@
+{
+  "markdown_bytes": 20913,
+  "visible_nonspace_chars": 10636,
+  "cjk_chars": 3047,
+  "ascii_tokens": 1889,
+  "word_equiv_cjk_plus_ascii_tokens": 4936,
+  "html_sha256": "51fbf5419573fef34e0960fa041215547a0b4b5e9b94a27ec463382e1df504ed",
+  "md_sha256": "aeddddac7f595792ab18370ff0b969df3370d6583e5b4fb9024c8ed1eac3558a",
+  "source_header": "research/qoi-next/c99ref16/qoi_next.h",
+  "source_header_sha256": "b4ceaba4b61ee0a9597be3b9fbe6c68e636883d757fcb3e546572a56ff01f88f",
+  "pdf_pages": 2,
+  "pdf_page_count_method": "Pages /Count",
+  "pdf_bytes": 515459,
+  "pdf_sha256": "5e0c58d7bd6728c248964f2acc6bf4d98b1b7e812b9315fc3e909be14962fd24"
+}

@@ -1,0 +1,7 @@
+bin/qoi-next-research/build-exp16-port/inc/crc_orig/ex15.h: 707 counted lines, 733 physical lines
+bin/qoi-next-research/build-exp16-port/inc/crc_none/ex15.h: 687 counted lines, 714 physical lines
+bin/qoi-next-research/build-exp16-port/inc/crc_serial/ex15.h: 691 counted lines, 718 physical lines
+bin/qoi-next-research/build-exp16-port/inc/crc_slice4/ex15.h: 691 counted lines, 718 physical lines
+bin/qoi-next-research/build-exp16-port/inc/crc_slice8/ex15.h: 691 counted lines, 718 physical lines
+bin/qoi-next-research/build-exp16-port/inc/crc_swar/ex15.h: 691 counted lines, 718 physical lines
+research/qoi-next/exp16_port/ex16_port_proto.h: 210 counted lines, 222 physical lines

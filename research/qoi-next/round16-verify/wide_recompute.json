@@ -1,0 +1,272 @@
+{
+ "layouts": {
+  "i420": {
+   "items": 400,
+   "ex16": 691785591,
+   "upstream": 808374815,
+   "wins": 396,
+   "ties": 0,
+   "losses": 4,
+   "raw": 2197916237,
+   "failures": 0,
+   "raw_result_rows": 800,
+   "sha256_raw_result": "5d5b87f365e6f68dee9273f57d355c16b1303c6aa069cf8579c269560fa41e8e"
+  },
+  "rgb24": {
+   "items": 292,
+   "ex16": 928527488,
+   "upstream": 1185624122,
+   "wins": 289,
+   "ties": 0,
+   "losses": 3,
+   "raw": 3313719636,
+   "failures": 0,
+   "raw_result_rows": 584,
+   "sha256_raw_result": "fde49478c1effd271cc45ca0bf6ba1d0d63de2b2145f2d6f3457b47bb25daca6"
+  },
+  "rgba32": {
+   "items": 157,
+   "ex16": 70221808,
+   "upstream": 89498784,
+   "wins": 157,
+   "ties": 0,
+   "losses": 0,
+   "raw": 489964980,
+   "failures": 0,
+   "raw_result_rows": 314,
+   "sha256_raw_result": "c05a5643a0e5adba55bb237c92e9c47974a67251910ad441c4f61b8f8e3673f9"
+  },
+  "yuva420p": {
+   "items": 157,
+   "ex16": 37858588,
+   "upstream": 44247267,
+   "wins": 149,
+   "ties": 0,
+   "losses": 8,
+   "raw": 306238072,
+   "failures": 0,
+   "raw_result_rows": 314,
+   "sha256_raw_result": "ea338e2e60221bdb9f081ee99c718aa236ccc4e00537c84da1da61f2601e0c07"
+  },
+  "nv12": {
+   "items": 118,
+   "ex16": 184093901,
+   "upstream": 221319434,
+   "wins": 116,
+   "ties": 0,
+   "losses": 2,
+   "raw": 647168588,
+   "failures": 0,
+   "raw_result_rows": 236,
+   "sha256_raw_result": "d22e09839a1a7c426786854520406c3a4af2f71ac7ee346fe7b78256aaba8fa4"
+  },
+  "nv12a": {
+   "items": 15,
+   "ex16": 803998,
+   "upstream": 1291191,
+   "wins": 14,
+   "ties": 0,
+   "losses": 1,
+   "raw": 17098740,
+   "failures": 0,
+   "raw_result_rows": 30,
+   "sha256_raw_result": "d012152bc108b32a01ab8119caeab0bbda089206610176d331bcd4906c78339a"
+  }
+ },
+ "issues": [],
+ "total": {
+  "items": 1139,
+  "ex16": 1913291374,
+  "upstream": 2350355613,
+  "delta": -437064239,
+  "pct": -18.595664272357922,
+  "wins": 1121,
+  "ties": 0,
+  "losses": 18,
+  "failures": 0,
+  "raw": 6972106253
+ },
+ "fixed": {
+  "i420_full320": {
+   "items": 320,
+   "ex16": 668814077,
+   "upstream": 782840259,
+   "wins": 320,
+   "ties": 0,
+   "losses": 0,
+   "proto_ex16": 668814077,
+   "proto_up": 782840259,
+   "proto_wins": 320,
+   "match": true
+  },
+  "i420_strat": {
+   "items": 25,
+   "ex16": 29234170,
+   "upstream": 33749197,
+   "wins": 25,
+   "ties": 0,
+   "losses": 0,
+   "proto_ex16": 29234170,
+   "proto_up": 33749197,
+   "proto_wins": 25,
+   "match": true
+  },
+  "bear_i420": {
+   "items": 1,
+   "ex16": 169201,
+   "upstream": 170480,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0,
+   "proto_ex16": 169201,
+   "proto_up": 170480,
+   "proto_wins": 1,
+   "match": true
+  },
+  "new4_i420": {
+   "items": 4,
+   "ex16": 545502,
+   "upstream": 644203,
+   "wins": 4,
+   "ties": 0,
+   "losses": 0,
+   "proto_ex16": 545502,
+   "proto_up": 644203,
+   "proto_wins": 4,
+   "match": true
+  },
+  "yuva_full119": {
+   "items": 119,
+   "ex16": 22226143,
+   "upstream": 27562904,
+   "wins": 111,
+   "ties": 0,
+   "losses": 8,
+   "proto_ex16": 22226143,
+   "proto_up": 27562904,
+   "proto_wins": 111,
+   "match": true
+  },
+  "yuva_strat": {
+   "items": 32,
+   "ex16": 3853634,
+   "upstream": 5573189,
+   "wins": 30,
+   "ties": 0,
+   "losses": 2,
+   "proto_ex16": 3853634,
+   "proto_up": 5573189,
+   "proto_wins": 30,
+   "match": true
+  },
+  "bear_yuva": {
+   "items": 1,
+   "ex16": 221549,
+   "upstream": 228958,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0,
+   "proto_ex16": 221549,
+   "proto_up": 228958,
+   "proto_wins": 1,
+   "match": true
+  },
+  "new4_yuva": {
+   "items": 4,
+   "ex16": 735236,
+   "upstream": 887706,
+   "wins": 4,
+   "ties": 0,
+   "losses": 0,
+   "proto_ex16": 735236,
+   "proto_up": 887706,
+   "proto_wins": 4,
+   "match": true
+  },
+  "rgb_full59": {
+   "items": 59,
+   "ex16": 347514651,
+   "upstream": 445288855,
+   "wins": 59,
+   "ties": 0,
+   "losses": 0,
+   "proto_ex16": 347514651,
+   "proto_up": 445288855,
+   "proto_wins": 59,
+   "match": true
+  },
+  "rgb_strat": {
+   "items": 12,
+   "ex16": 52871010,
+   "upstream": 67372146,
+   "wins": 12,
+   "ties": 0,
+   "losses": 0,
+   "proto_ex16": 52871010,
+   "proto_up": 67372146,
+   "proto_wins": 12,
+   "match": true
+  },
+  "rgba_full148": {
+   "items": 148,
+   "ex16": 41635965,
+   "upstream": 54569269,
+   "wins": 148,
+   "ties": 0,
+   "losses": 0,
+   "proto_ex16": 41635965,
+   "proto_up": 54569269,
+   "proto_wins": 148,
+   "match": true
+  },
+  "rgba_strat": {
+   "items": 32,
+   "ex16": 3598127,
+   "upstream": 5891328,
+   "wins": 32,
+   "ties": 0,
+   "losses": 0,
+   "proto_ex16": 3598127,
+   "proto_up": 5891328,
+   "proto_wins": 32,
+   "match": true
+  },
+  "bear_rgba": {
+   "items": 1,
+   "ex16": 264801,
+   "upstream": 287187,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0,
+   "proto_ex16": 264801,
+   "proto_up": 287187,
+   "proto_wins": 1,
+   "match": true
+  },
+  "new4_rgba": {
+   "items": 4,
+   "ex16": 1416604,
+   "upstream": 2343840,
+   "wins": 4,
+   "ties": 0,
+   "losses": 0,
+   "proto_ex16": 1416604,
+   "proto_up": 2343840,
+   "proto_wins": 4,
+   "match": true
+  }
+ },
+ "manifest_sample": {
+  "checked": 24,
+  "bad": 0
+ },
+ "raw_hashes": {
+  "verify_i420.tsv": "5d5b87f365e6f68dee9273f57d355c16b1303c6aa069cf8579c269560fa41e8e",
+  "verify_rgb24.tsv": "fde49478c1effd271cc45ca0bf6ba1d0d63de2b2145f2d6f3457b47bb25daca6",
+  "verify_rgba32.tsv": "c05a5643a0e5adba55bb237c92e9c47974a67251910ad441c4f61b8f8e3673f9",
+  "verify_yuva420p.tsv": "ea338e2e60221bdb9f081ee99c718aa236ccc4e00537c84da1da61f2601e0c07",
+  "verify_nv12.tsv": "d22e09839a1a7c426786854520406c3a4af2f71ac7ee346fe7b78256aaba8fa4",
+  "verify_nv12a.tsv": "d012152bc108b32a01ab8119caeab0bbda089206610176d331bcd4906c78339a"
+ },
+ "issues_count": 0
+}

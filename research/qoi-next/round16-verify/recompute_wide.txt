@@ -1,0 +1,23 @@
+i420     items= 400 ex16=   691785591 upstream=   808374815 pct=-14.423 wins=396 ties=0 losses=4 failures=0
+rgb24    items= 292 ex16=   928527488 upstream=  1185624122 pct=-21.684 wins=289 ties=0 losses=3 failures=0
+rgba32   items= 157 ex16=    70221808 upstream=    89498784 pct=-21.539 wins=157 ties=0 losses=0 failures=0
+yuva420p items= 157 ex16=    37858588 upstream=    44247267 pct=-14.439 wins=149 ties=0 losses=8 failures=0
+nv12     items= 118 ex16=   184093901 upstream=   221319434 pct=-16.820 wins=116 ties=0 losses=2 failures=0
+nv12a    items=  15 ex16=      803998 upstream=     1291191 pct=-37.732 wins=14 ties=0 losses=1 failures=0
+TOTAL items=1139 ex16=1913291374 upstream=2350355613 delta=-437064239 pct=-18.596 wins=1121 ties=0 losses=18 failures=0 raw=6972106253
+FIXED i420_full320   items=320 ex16=   668814077 up=   782840259 wins=320/320 proto_match=True
+FIXED i420_strat     items= 25 ex16=    29234170 up=    33749197 wins=25/25 proto_match=True
+FIXED bear_i420      items=  1 ex16=      169201 up=      170480 wins=1/1 proto_match=True
+FIXED new4_i420      items=  4 ex16=      545502 up=      644203 wins=4/4 proto_match=True
+FIXED yuva_full119   items=119 ex16=    22226143 up=    27562904 wins=111/119 proto_match=True
+FIXED yuva_strat     items= 32 ex16=     3853634 up=     5573189 wins=30/32 proto_match=True
+FIXED bear_yuva      items=  1 ex16=      221549 up=      228958 wins=1/1 proto_match=True
+FIXED new4_yuva      items=  4 ex16=      735236 up=      887706 wins=4/4 proto_match=True
+FIXED rgb_full59     items= 59 ex16=   347514651 up=   445288855 wins=59/59 proto_match=True
+FIXED rgb_strat      items= 12 ex16=    52871010 up=    67372146 wins=12/12 proto_match=True
+FIXED rgba_full148   items=148 ex16=    41635965 up=    54569269 wins=148/148 proto_match=True
+FIXED rgba_strat     items= 32 ex16=     3598127 up=     5891328 wins=32/32 proto_match=True
+FIXED bear_rgba      items=  1 ex16=      264801 up=      287187 wins=1/1 proto_match=True
+FIXED new4_rgba      items=  4 ex16=     1416604 up=     2343840 wins=4/4 proto_match=True
+wide manifest sample sha checks: checked=24 bad=0
+ISSUES: 0

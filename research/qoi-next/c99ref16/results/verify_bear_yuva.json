@@ -1,0 +1,36 @@
+{
+ "tag": "bear_yuva",
+ "manifest": "research/qoi-next/perf14/manifests/bear_yuva.tsv",
+ "format": "yuva",
+ "items": 1,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 221385,
+   "sha256_of_sizes": "e56800d577e42d0d17af5ada39854648692ed57b6a820215a7a205c20d6a57f4"
+  },
+  "qoy_e2e": {
+   "total_stream_bytes": 228958,
+   "sha256_of_sizes": "661551663cf2cb05f454b87ce308ce89fd5f2d03f7c394b3c3c93cc6c696f5ae"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoy_e2e",
+   "vs_base_total_delta": -7573,
+   "vs_base_total": 228958,
+   "vs_base_pct": -3.308,
+   "vs_base_strict_smaller": 1,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [],
+   "vs_base_not_smaller_count": 0
+  }
+ },
+ "note": "bytes via perf14 perf_driver public encode; qoy_e2e=third_party/qoy.h, qoi_c=third_party/qoi.h",
+ "per_item": {
+  "r13n00": {
+   "qnc3": 221385,
+   "qoy_e2e": 228958
+  }
+ }
+}

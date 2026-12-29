@@ -1,0 +1,48 @@
+{
+ "tag": "new4_i420",
+ "manifest": "research/qoi-next/perf14/manifests/new4_i420.tsv",
+ "format": "i420",
+ "items": 4,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 543596,
+   "sha256_of_sizes": "6b798eab36c0367691e960f9a1336dfa8c6fc9f1dad8d7987cc035cdb043c69c"
+  },
+  "qoy_e2e": {
+   "total_stream_bytes": 644203,
+   "sha256_of_sizes": "fce37704821bdb5e22edd8a95fc1a37cd5915ef3a4c97dc4e7ef798b264bb2e7"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoy_e2e",
+   "vs_base_total_delta": -100607,
+   "vs_base_total": 644203,
+   "vs_base_pct": -15.617,
+   "vs_base_strict_smaller": 4,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [],
+   "vs_base_not_smaller_count": 0
+  }
+ },
+ "note": "bytes via perf14 perf_driver public encode; qoy_e2e=third_party/qoy.h, qoi_c=third_party/qoi.h",
+ "per_item": {
+  "r12n00": {
+   "qnc3": 9923,
+   "qoy_e2e": 10260
+  },
+  "r12n01": {
+   "qnc3": 54417,
+   "qoy_e2e": 79200
+  },
+  "r12n02": {
+   "qnc3": 219264,
+   "qoy_e2e": 251935
+  },
+  "r12n03": {
+   "qnc3": 259992,
+   "qoy_e2e": 302808
+  }
+ }
+}

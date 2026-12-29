@@ -1,0 +1,132 @@
+{
+ "tag": "i420_strat",
+ "manifest": "research/qoi-next/perf14/manifests/i420_strat.tsv",
+ "format": "i420",
+ "items": 25,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 28923970,
+   "sha256_of_sizes": "921ffdb9a61777885baf024e379e019f2cf199dde061f10074d1669521ade1e4"
+  },
+  "qoy_e2e": {
+   "total_stream_bytes": 33749197,
+   "sha256_of_sizes": "f3d609eac3da71ec46ba446935650a10ca4cf331c6ea007f2edd0b14042eba8f"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoy_e2e",
+   "vs_base_total_delta": -4825227,
+   "vs_base_total": 33749197,
+   "vs_base_pct": -14.297,
+   "vs_base_strict_smaller": 25,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [],
+   "vs_base_not_smaller_count": 0
+  }
+ },
+ "note": "bytes via perf14 perf_driver public encode; qoy_e2e=third_party/qoy.h, qoi_c=third_party/qoi.h",
+ "per_item": {
+  "auto_cam02_f00": {
+   "qnc3": 1426863,
+   "qoy_e2e": 1807738
+  },
+  "auto_cam02_f05": {
+   "qnc3": 1114990,
+   "qoy_e2e": 1541582
+  },
+  "auto_cam03_f00": {
+   "qnc3": 2501661,
+   "qoy_e2e": 3006487
+  },
+  "game01": {
+   "qnc3": 1919630,
+   "qoy_e2e": 2309005
+  },
+  "game11": {
+   "qnc3": 1862559,
+   "qoy_e2e": 2130317
+  },
+  "hgame07": {
+   "qnc3": 676904,
+   "qoy_e2e": 871930
+  },
+  "hgame11": {
+   "qnc3": 1113094,
+   "qoy_e2e": 1141586
+  },
+  "hphoto01": {
+   "qnc3": 72354,
+   "qoy_e2e": 74142
+  },
+  "hscreen07": {
+   "qnc3": 147614,
+   "qoy_e2e": 205365
+  },
+  "photo06": {
+   "qnc3": 455986,
+   "qoy_e2e": 498333
+  },
+  "photo08": {
+   "qnc3": 5671271,
+   "qoy_e2e": 5925906
+  },
+  "r8photo08": {
+   "qnc3": 1263940,
+   "qoy_e2e": 1393843
+  },
+  "r8photo23": {
+   "qnc3": 2321032,
+   "qoy_e2e": 3549737
+  },
+  "r8screen05": {
+   "qnc3": 1715732,
+   "qoy_e2e": 1800473
+  },
+  "r8screen07": {
+   "qnc3": 870861,
+   "qoy_e2e": 949370
+  },
+  "r9v00": {
+   "qnc3": 87817,
+   "qoy_e2e": 135374
+  },
+  "r9v11": {
+   "qnc3": 4649810,
+   "qoy_e2e": 4924880
+  },
+  "uic000": {
+   "qnc3": 33106,
+   "qoy_e2e": 77957
+  },
+  "uic002": {
+   "qnc3": 40306,
+   "qoy_e2e": 116286
+  },
+  "uic024": {
+   "qnc3": 40965,
+   "qoy_e2e": 81840
+  },
+  "uic053": {
+   "qnc3": 170627,
+   "qoy_e2e": 292936
+  },
+  "win02": {
+   "qnc3": 55407,
+   "qoy_e2e": 76138
+  },
+  "win03": {
+   "qnc3": 557440,
+   "qoy_e2e": 609473
+  },
+  "win08": {
+   "qnc3": 26144,
+   "qoy_e2e": 51024
+  },
+  "win14": {
+   "qnc3": 127857,
+   "qoy_e2e": 177475
+  }
+ }
+}

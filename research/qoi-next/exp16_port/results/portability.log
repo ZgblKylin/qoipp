@@ -1,0 +1,478 @@
+
+===== 0. environment =====
+2026-12-29T15:58:24Z
+Linux Desktop-ZgblKylin 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+0.88 0.75 0.44 2/743 487518
+gcc (GCC) 16.2.1 20260810
+aarch64-linux-gnu-gcc (GCC) 16.2.0
+which: no qemu-aarch64 in (/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:/home/chongfei/.local/share/pnpm/bin)
+which: no qemu-aarch64-static in (/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:/home/chongfei/.local/share/pnpm/bin)
+ls: cannot access '/usr/bin/qemu-aarch64': No such file or directory
+enabled
+interpreter /usr/bin/qemu-aarch64
+flags: POCF
+offset 0
+magic 7f454c460201010000000000000000000200b700
+mask ffffffffffffff00fffffffffffffffffeffffff
+enabled
+
+===== 1. EX15 strict ISO C99 compile (expected FAIL: unsigned __int128) =====
+x86-64 rc=1
+aarch64 rc=1
+-- x86-64 first errors --
+research/qoi-next/exp15/ex15.h:86:54: error: ISO C does not support ‘__int128’ types [-Werror=pedantic]
+   86 | typedef struct { uint8_t *p; size_t n, cap; unsigned __int128 acc; unsigned have; int err; } ExBW;
+      |                                                      ^~~~~~~~
+research/qoi-next/exp15/ex15.h: In function ‘ex_bw_bits’:
+research/qoi-next/exp15/ex15.h:90:29: error: ISO C does not support ‘__int128’ types [-Werror=pedantic]
+   90 |         w->acc |= (unsigned __int128)v << w->have;
+      |                             ^~~~~~~~
+research/qoi-next/exp15/ex15.h:93:30: error: ISO C does not support ‘__int128’ types [-Werror=pedantic]
+   93 |         w->acc |= ((unsigned __int128)(v & ((1ull << bits) - 1u))) << w->have;
+      |                              ^~~~~~~~
+research/qoi-next/exp15/ex15.h: At top level:
+research/qoi-next/exp15/ex15.h:120:61: error: ISO C does not support ‘__int128’ types [-Werror=pedantic]
+-- aarch64 first errors --
+research/qoi-next/exp15/ex15.h:86:54: error: ISO C does not support '__int128' types [-Werror=pedantic]
+   86 | typedef struct { uint8_t *p; size_t n, cap; unsigned __int128 acc; unsigned have; int err; } ExBW;
+      |                                                      ^~~~~~~~
+research/qoi-next/exp15/ex15.h: In function 'ex_bw_bits':
+research/qoi-next/exp15/ex15.h:90:29: error: ISO C does not support '__int128' types [-Werror=pedantic]
+   90 |         w->acc |= (unsigned __int128)v << w->have;
+      |                             ^~~~~~~~
+research/qoi-next/exp15/ex15.h:93:30: error: ISO C does not support '__int128' types [-Werror=pedantic]
+   93 |         w->acc |= ((unsigned __int128)(v & ((1ull << bits) - 1u))) << w->have;
+      |                              ^~~~~~~~
+research/qoi-next/exp15/ex15.h: At top level:
+research/qoi-next/exp15/ex15.h:120:61: error: ISO C does not support '__int128' types [-Werror=pedantic]
+pedantic int128 errors: x86=6 a64=6
+
+===== 2. EX15 gnu99 object symbols + aarch64 tests under QEMU =====
+gnu99 x86-64 object rc=0
+gnu99 aarch64 object rc=0
+-- undefined x86-64 --
+                 U __stack_chk_fail
+                 U free
+                 U malloc
+                 U memcmp
+                 U memcpy
+                 U memset
+                 U printf
+-- undefined aarch64 --
+                 U free
+                 U malloc
+                 U memcmp
+                 U memcpy
+                 U memset
+                 U printf
+no libgcc helper in EX15 objects
+aarch64 tests_ex15 static build rc=0
+QEMU tests_ex15 run rc=0
+synthetic cases=192 failures=0
+aarch64 real_check static build rc=0
+QEMU real_check(3 items) run rc=0
+real items=3 failures=0 stream_bytes=559879
+
+===== 3. prototype strict C99 compile x86-64 + aarch64 =====
+x86-64 strict C99 rc=0 stderr_bytes=0
+aarch64 strict C99 rc=0 stderr_bytes=0
+
+===== 4. prototype runs (native x86-64, QEMU aarch64, ASan/UBSan) =====
+x86-64 run rc=0
+real bin/qoi-next-research/data/round6/raw/photos/photo06_i420.raw 1024x768 PASS
+real bin/qoi-next-research/data/round7/raw/photos/hphoto01_i420.raw 1920x1200 PASS
+proto cases=160 real_probes=2 failures=0
+QEMU aarch64 run rc=0
+real bin/qoi-next-research/data/round6/raw/photos/photo06_i420.raw 1024x768 PASS
+real bin/qoi-next-research/data/round7/raw/photos/hphoto01_i420.raw 1920x1200 PASS
+proto cases=160 real_probes=2 failures=0
+asan build rc=0
+asan/ubsan run rc=0
+proto cases=160 real_probes=2 failures=0
+0 bin/qoi-next-research/build-exp16-port/portability/proto_test_asan.err
+
+===== 5. prototype probe object: undefined symbols + disassembly =====
+x86 probe compile rc=0
+a64 probe compile rc=0
+-- undefined probe x86-64 --
+-- undefined probe aarch64 --
+-- undefined proto_test x86-64 --
+                 U __stack_chk_fail
+                 U fclose
+                 U fopen
+                 U fread
+                 U free
+                 U malloc
+                 U memcmp
+                 U memcpy
+                 U printf
+-- undefined proto_test aarch64 --
+                 U fclose
+                 U fopen
+                 U fread
+                 U free
+                 U malloc
+                 U memcmp
+                 U memcpy
+                 U printf
+no libgcc helper in prototype objects
+-- x86-64 probe_rd64_off1 --
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_x86.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000010 <probe_rd64_off1>:
+  10:	mov    0x1(%rdi),%rax
+  14:	ret
+-- aarch64 probe_rd64_off1 --
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_a64.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000008 <probe_rd64_off1>:
+   8:	ldur	x0, [x0, #1]
+   c:	ret
+-- x86-64 probe_wr64_off1 --
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_x86.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000030 <probe_wr64_off1>:
+  30:	mov    %rsi,0x1(%rdi)
+  34:	ret
+-- aarch64 probe_wr64_off1 --
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_a64.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000020 <probe_wr64_off1>:
+  20:	stur	x1, [x0, #1]
+  24:	ret
+-- x86-64 probe_line8 --
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_x86.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000170 <probe_line8>:
+ 170:	movabs $0x101010101010101,%rax
+ 17a:	imul   %rax,%rsi
+ 17e:	cmp    $0x5,%edx
+ 181:	jbe    228 <probe_line8+0xb8>
+ 187:	lea    0x0(%rip),%rcx        # 18e <probe_line8+0x1e>
+ 18e:	mov    %edx,%edx
+ 190:	movabs $0x8080808080808080,%r8
+ 19a:	movzbl (%rcx,%rdx,1),%edx
+ 19e:	imul   %rax,%rdx
+ 1a2:	add    %rdi,%rdx
+ 1a5:	movabs $0x7f7f7f7f7f7f7f7f,%rdi
+ 1af:	mov    %rdx,%rax
+ 1b2:	and    %rdi,%rdx
+ 1b5:	xor    %r8,%rax
+ 1b8:	mov    %rax,%rcx
+ 1bb:	shl    $0x8,%rcx
+ 1bf:	mov    %rcx,%r9
+ 1c2:	xor    %rcx,%rax
+ 1c5:	and    %rdi,%r9
+ 1c8:	and    %r8,%rax
+ 1cb:	add    %r9,%rdx
+ 1ce:	xor    %rax,%rdx
+ 1d1:	mov    %rdx,%rax
+ 1d4:	mov    %rdx,%rcx
+ 1d7:	shl    $0x10,%rax
+ 1db:	and    %rdi,%rcx
+ 1de:	mov    %rax,%r9
+ 1e1:	xor    %rax,%rdx
+ 1e4:	and    %rdi,%r9
+ 1e7:	and    %r8,%rdx
+ 1ea:	add    %r9,%rcx
+ 1ed:	xor    %rcx,%rdx
+ 1f0:	mov    %rdx,%rcx
+ 1f3:	mov    %rdx,%rax
+ 1f6:	shl    $0x20,%rcx
+ 1fa:	and    %rdi,%rax
+ 1fd:	mov    %rcx,%r9
+ 200:	xor    %rcx,%rdx
+ 203:	and    %rdi,%r9
+ 206:	and    %r8,%rdx
+ 209:	add    %r9,%rax
+ 20c:	xor    %rax,%rdx
+ 20f:	mov    %rdx,%rax
+ 212:	and    %rdi,%rax
+ 215:	and    %rsi,%rdi
+ 218:	xor    %rdx,%rsi
+ 21b:	add    %rdi,%rax
+ 21e:	and    %r8,%rsi
+ 221:	xor    %rsi,%rax
+ 224:	ret
+ 225:	nopl   (%rax)
+ 228:	movabs $0x8080808080808080,%r9
+ 232:	lea    -0x1(%rdx),%ecx
+ 235:	movabs $0x807060504030201,%rdx
+ 23f:	movabs $0x7f7f7f7f7f7f7f7f,%r8
+ 249:	shl    %cl,%rdx
+ 24c:	imul   %rax,%rdi
+ 250:	mov    %rdx,%rcx
+ 253:	mov    %rsi,%rdx
+ 256:	mov    %rcx,%r10
+ 259:	xor    %rsi,%rcx
+ 25c:	or     %r9,%rdx
+ 25f:	and    %r8,%r10
+ 262:	not    %rcx
+ 265:	mov    %rdi,%rax
+ 268:	sub    %r10,%rdx
+ 26b:	and    %r9,%rcx
+ 26e:	and    %r8,%rax
+ 271:	xor    %rcx,%rdx
+ 274:	and    %rdx,%r8
+ 277:	xor    %rdi,%rdx
+ 27a:	add    %r8,%rax
+ 27d:	and    %r9,%rdx
+ 280:	xor    %rdx,%rax
+ 283:	ret
+-- aarch64 probe_line8 --
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_a64.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000100 <probe_line8>:
+ 100:	mov	x3, #0x101010101010101     	// #72340172838076673
+ 104:	mul	x1, x1, x3
+ 108:	cmp	w2, #0x5
+ 10c:	b.ls	194 <probe_line8+0x94>  // b.plast
+ 110:	adrp	x4, 0 <probe_rd64>
+ 114:	add	x4, x4, #0x0
+ 118:	ldrb	w2, [x4, w2, uxtw]
+ 11c:	madd	x0, x2, x3, x0
+ 120:	eor	x3, x0, #0x8080808080808080
+ 124:	and	x2, x0, #0x7f7f7f7f7f7f7f7f
+ 128:	lsl	x4, x3, #8
+ 12c:	and	x0, x4, #0x7f7f7f7f7f7f7f7f
+ 130:	eor	x3, x3, x4
+ 134:	add	x2, x2, x0
+ 138:	and	x3, x3, #0x8080808080808080
+ 13c:	eor	x2, x2, x3
+ 140:	and	x0, x2, #0x7f7f7f7f7f7f7f7f
+ 144:	lsl	x3, x2, #16
+ 148:	and	x4, x3, #0x7f7f7f7f7f7f7f7f
+ 14c:	eor	x2, x2, x3
+ 150:	add	x0, x0, x4
+ 154:	and	x2, x2, #0x8080808080808080
+ 158:	eor	x2, x0, x2
+ 15c:	and	x0, x2, #0x7f7f7f7f7f7f7f7f
+ 160:	lsl	x3, x2, #32
+ 164:	and	x4, x3, #0x7f7f7f7f7f7f7f7f
+ 168:	eor	x2, x2, x3
+ 16c:	add	x0, x0, x4
+ 170:	and	x2, x2, #0x8080808080808080
+ 174:	eor	x2, x0, x2
+ 178:	and	x3, x1, #0x7f7f7f7f7f7f7f7f
+ 17c:	and	x0, x0, #0x7f7f7f7f7f7f7f7f
+ 180:	eor	x1, x1, x2
+ 184:	add	x0, x0, x3
+ 188:	and	x1, x1, #0x8080808080808080
+ 18c:	eor	x0, x0, x1
+ 190:	ret
+ 194:	mul	x3, x0, x3
+ 198:	mov	x0, #0x201                 	// #513
+ 19c:	movk	x0, #0x403, lsl #16
+ 1a0:	sub	w2, w2, #0x1
+ 1a4:	movk	x0, #0x605, lsl #32
+ 1a8:	movk	x0, #0x807, lsl #48
+ 1ac:	lsl	x0, x0, x2
+ 1b0:	orr	x2, x1, #0x8080808080808080
+ 1b4:	and	x4, x0, #0x7f7f7f7f7f7f7f7f
+ 1b8:	eon	x1, x1, x0
+ 1bc:	sub	x2, x2, x4
+ 1c0:	and	x1, x1, #0x8080808080808080
+ 1c4:	eor	x1, x2, x1
+ 1c8:	and	x0, x3, #0x7f7f7f7f7f7f7f7f
+ 1cc:	and	x2, x2, #0x7f7f7f7f7f7f7f7f
+ 1d0:	eor	x3, x3, x1
+ 1d4:	add	x0, x0, x2
+ 1d8:	and	x3, x3, #0x8080808080808080
+ 1dc:	eor	x0, x0, x3
+ 1e0:	ret
+-- call/branch audit in probe functions --
+-- proto_decode calls (expected libc malloc/memcpy/memset/free) --
+     a06:	call   a0b <proto_decode.part.0+0xbb>
+     a21:	call   a26 <proto_decode.part.0+0xd6>
+     a34:	call   a39 <proto_decode.part.0+0xe9>
+     adb:	call   3e0 <proto_dec_block.part.0>
+     b50:	call   b55 <proto_decode.part.0+0x205>
+     b58:	call   b5d <proto_decode.part.0+0x20d>
+     be3:	call   3e0 <proto_dec_block.part.0>
+     d66:	call   d6b <proto_decode.part.0+0x41b>
+     e1f:	call   e24 <proto_decode.part.0+0x4d4>
+     e6e:	call   e73 <proto_decode.part.0+0x523>
+ 6a4:	bl	0 <malloc>
+ 6b8:	bl	0 <memcpy>
+ 6c8:	bl	0 <malloc>
+ 758:	bl	28c <proto_dec_block.part.0>
+ 79c:	bl	0 <free>
+ 7a4:	bl	0 <free>
+ 7ec:	bl	0 <memcpy>
+ 810:	bl	28c <proto_dec_block.part.0>
+ 82c:	bl	0 <memcpy>
+ 83c:	bl	0 <free>
+ 88c:	bl	0 <free>
+-- multiply/shift instructions used --
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_x86.o:     file format elf64-x86-64
+ 17a:	imul   %rax,%rsi
+ 19e:	imul   %rax,%rdx
+ 1b2:	and    %rdi,%rdx
+ 1b5:	xor    %r8,%rax
+ 1bb:	shl    $0x8,%rcx
+ 1c2:	xor    %rcx,%rax
+ 1c5:	and    %rdi,%r9
+ 1c8:	and    %r8,%rax
+ 1ce:	xor    %rax,%rdx
+ 1d7:	shl    $0x10,%rax
+ 1db:	and    %rdi,%rcx
+ 104:	mul	x1, x1, x3
+ 120:	eor	x3, x0, #0x8080808080808080
+ 124:	and	x2, x0, #0x7f7f7f7f7f7f7f7f
+ 128:	lsl	x4, x3, #8
+ 12c:	and	x0, x4, #0x7f7f7f7f7f7f7f7f
+ 130:	eor	x3, x3, x4
+ 138:	and	x3, x3, #0x8080808080808080
+ 13c:	eor	x2, x2, x3
+ 140:	and	x0, x2, #0x7f7f7f7f7f7f7f7f
+ 144:	lsl	x3, x2, #16
+ 148:	and	x4, x3, #0x7f7f7f7f7f7f7f7f
+ 14c:	eor	x2, x2, x3
+-- table symbols --
+0000000000000010 0000000000000010 r proto_bl4
+0000000000000000 0000000000000009 r proto_cbias
+0000000000000010 0000000000000010 r proto_bl4
+0000000000000000 0000000000000009 r proto_cbias
+     3: 0000000000000000     9 OBJECT  LOCAL  DEFAULT    5 proto_cbias
+     4: 0000000000000010    16 OBJECT  LOCAL  DEFAULT    5 proto_bl4
+
+===== 6. line counts (c99ref15 strip_comments rule) =====
+research/qoi-next/exp15/ex15.h: 707 counted lines, 733 physical lines
+  ex_init_tables                 29  (lines 45-72)
+  ex_crc32                        5  (lines 74-77)
+  ex_wr32                         3  (lines 79-80)
+  ex_rd32                         4  (lines 82-85)
+  ex_bw_bits                     18  (lines 87-103)
+  ex_bw_wide                      5  (lines 105-108)
+  ex_bw_finish                   10  (lines 110-119)
+  ex_br_more                     16  (lines 121-135)
+  ex_br_bits                     14  (lines 137-150)
+  ex_badd                         3  (lines 152-153)
+  ex_unzz64                       3  (lines 155-156)
+  ex_prefix8                      6  (lines 158-163)
+  ex_bsub8                        3  (lines 165-166)
+  ex_zz8                          3  (lines 168-169)
+  ex_fold_or                      4  (lines 171-173)
+  ex_ge8                          5  (lines 175-178)
+  ex_pack8                       10  (lines 180-188)
+  ex_unpack8                      8  (lines 190-196)
+  ex_put_byte                     4  (lines 198-201)
+  ex_bw_pack                     17  (lines 203-218)
+  ex_br_unpack                   20  (lines 220-239)
+  ex_recon_left                  23  (lines 241-262)
+  ex_recon_up                    16  (lines 264-278)
+  ex_recon_zero                   7  (lines 280-286)
+  ex_flush_zeros                 22  (lines 288-309)
+  ex_put_block                  106  (lines 311-416)
+  ex_put_row                     81  (lines 418-498)
+  ex_get_block                   99  (lines 500-598)
+  ex_put_plane                   23  (lines 600-622)
+  ex_get_plane                   32  (lines 624-655)
+  ex15_encode                    34  (lines 657-690)
+  ex15_decode                    41  (lines 692-732)
+research/qoi-next/c99ref15/qoi_next.h: 800 counted lines, 850 physical lines
+  qn_rd32                         3  (lines 62-63)
+  qn_wr32                         3  (lines 65-66)
+  qn_crc32                       18  (lines 68-86)
+  qn_grow                        14  (lines 88-101)
+  qn_put                         11  (lines 103-112)
+  qn_get                         15  (lines 114-129)
+  qn_width_val                    4  (lines 131-133)
+  qn_zz                           1  (lines 135-134)
+  qn_unzz                         2  (lines 136-137)
+  qn_pack                         3  (lines 139-140)
+  qn_hash                         3  (lines 142-143)
+  qn_slot                         4  (lines 145-147)
+  qn_init                         6  (lines 149-153)
+  qn_note                         9  (lines 155-163)
+  qn_code                        49  (lines 165-213)
+  qn_gpix                        59  (lines 215-276)
+  qn_run_put                      5  (lines 278-281)
+  qn_rgb_put                     68  (lines 283-350)
+  qn_rgb_get                     62  (lines 352-415)
+  qn_plan                        22  (lines 417-437)
+  qn_gh_put                      21  (lines 439-458)
+  qn_gh_get                      31  (lines 460-492)
+  qn_gamma_k                      5  (lines 494-498)
+  qn_gamma_put                    5  (lines 500-503)
+  qn_gamma_get                   15  (lines 505-519)
+  qn_gap                         15  (lines 521-534)
+  qn_gap_get                     23  (lines 536-557)
+  qn_zero_run                     9  (lines 559-566)
+  qn_block                       24  (lines 568-590)
+  qn_row_put                     18  (lines 592-608)
+  qn_row_get                     36  (lines 610-645)
+  qn_rowrun_flush                 6  (lines 647-651)
+  qn_yuv_put                     32  (lines 653-683)
+  qn_yuv_get                     43  (lines 685-729)
+  qn_raw_size                     9  (lines 731-738)
+  qn_leb_put                      6  (lines 740-744)
+  qn_leb_get                     17  (lines 746-761)
+  qoi_next_parse_header          22  (lines 763-783)
+  qoi_next_encode                31  (lines 785-814)
+  qoi_next_decode                34  (lines 816-849)
+research/qoi-next/exp16_port/ex16_port_proto.h: 210 counted lines, 222 physical lines
+  proto_rd64                      1  (lines 26-25)
+  proto_wr64                      1  (lines 27-26)
+  proto_rd32                      1  (lines 28-27)
+  proto_wr32                      1  (lines 29-29)
+  proto_badd                      3  (lines 31-32)
+  proto_bsub8                     3  (lines 34-35)
+  proto_mag64                     3  (lines 37-38)
+  proto_bias64                    3  (lines 40-41)
+  proto_unbias64                  3  (lines 43-44)
+  proto_width_d                   8  (lines 46-52)
+  proto_pack8                     8  (lines 54-60)
+  proto_unpack8                   8  (lines 62-68)
+  proto_put16                     8  (lines 70-76)
+  proto_get16                    11  (lines 78-87)
+  proto_prefix8                   6  (lines 89-93)
+  proto_line8                     7  (lines 95-100)
+  proto_enc_block                18  (lines 102-118)
+  proto_dec_block                26  (lines 120-144)
+  proto_encode                   32  (lines 146-176)
+  proto_decode                   44  (lines 178-221)
+research/qoi-next/exp16_port/proto_probe.c: 12 counted lines, 13 physical lines
+  probe_rd64                      1  (lines 3-2)
+  probe_rd64_off1                 1  (lines 4-3)
+  probe_wr64                      1  (lines 5-4)
+  probe_wr64_off1                 1  (lines 6-5)
+  probe_pack8                     1  (lines 7-6)
+  probe_unpack8                   1  (lines 8-7)
+  probe_line8                     1  (lines 9-8)
+  probe_put16                     1  (lines 10-9)
+  probe_get16                     1  (lines 11-10)
+  probe_bsub8                     1  (lines 12-11)
+  probe_width                     1  (lines 13-12)
+research/qoi-next/exp16_port/proto_test.c: 74 counted lines, 80 physical lines
+  rnd                             1  (lines 6-6)
+  roundtrip                      19  (lines 8-26)
+  real_plane                     14  (lines 28-41)
+  main                           37  (lines 43-79)
+
+===== 7. summary =====
+RESULT: PASS

@@ -1,0 +1,251 @@
+{
+ "tag": "screen2",
+ "manifests": {
+  "rgb_strat": {
+   "rows": 30,
+   "labels": {
+    "qoi_c": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 366.992018,
+      "instr_per_B_median": 18.31122652193822,
+      "cycles_per_B_median": 11.070674538720656,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ]
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 529.761669,
+      "instr_per_B_median": 12.770700258494667,
+      "cycles_per_B_median": 7.935306130353313,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ]
+     }
+    },
+    "ex16rgb": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 285.345297,
+      "instr_per_B_median": 33.60491857788809,
+      "cycles_per_B_median": 14.512684080769567,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.7775245318823256
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 567.797941,
+      "instr_per_B_median": 16.277798119522224,
+      "cycles_per_B_median": 7.232361156876357,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 1.128783900039729
+     }
+    },
+    "ex16rgb_b2": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 171.750646,
+      "instr_per_B_median": 44.529165122028296,
+      "cycles_per_B_median": 23.860365431909536,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.46722650320088255
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 587.477125,
+      "instr_per_B_median": 16.227989025837342,
+      "cycles_per_B_median": 7.105572108545863,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 1.1043881312314812
+     }
+    },
+    "ex16rgb_b2r_g0": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 127.410614,
+      "instr_per_B_median": 61.196285124605666,
+      "cycles_per_B_median": 32.61457117464053,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.34660490097893093
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 410.95743,
+      "instr_per_B_median": 23.784020628245678,
+      "cycles_per_B_median": 10.229811120305364,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.7725517961799657
+     }
+    },
+    "ex16rgb_b2r": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 136.620627,
+      "instr_per_B_median": 58.3289814017888,
+      "cycles_per_B_median": 30.50661024778138,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.3722713854773812
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 444.129475,
+      "instr_per_B_median": 23.782482994458608,
+      "cycles_per_B_median": 9.310799605278921,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.8467998513862426
+     }
+    }
+   }
+  },
+  "rgba_strat": {
+   "rows": 30,
+   "labels": {
+    "qoi_c": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 814.831199,
+      "instr_per_B_median": 9.475880107311198,
+      "cycles_per_B_median": 5.010497832057959,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ]
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 1326.811344,
+      "instr_per_B_median": 5.292052196377545,
+      "cycles_per_B_median": 3.082696804683316,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ]
+     }
+    },
+    "ex16rgb": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 765.813845,
+      "instr_per_B_median": 10.87811169440752,
+      "cycles_per_B_median": 5.403739005955564,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.9398435478904632
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 1239.078731,
+      "instr_per_B_median": 5.920046524531053,
+      "cycles_per_B_median": 3.279965271641395,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.9691415717197573
+     }
+    },
+    "ex16rgb_b2": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 633.697225,
+      "instr_per_B_median": 12.769137522909995,
+      "cycles_per_B_median": 6.66124587768482,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.7459485383306285
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 1214.772793,
+      "instr_per_B_median": 5.687504996420278,
+      "cycles_per_B_median": 3.3353216124960343,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.9155580395761224
+     }
+    },
+    "ex16rgb_b2r_g0": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 411.475721,
+      "instr_per_B_median": 19.71034945643503,
+      "cycles_per_B_median": 9.915664102642397,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.46420896434035536
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 1036.406504,
+      "instr_per_B_median": 9.500169510594597,
+      "cycles_per_B_median": 4.098721247008623,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.7811257483490434
+     }
+    },
+    "ex16rgb_b2r": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 387.624796,
+      "instr_per_B_median": 18.601547239238794,
+      "cycles_per_B_median": 10.624719435789189,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.4867415311913116
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 977.412909,
+      "instr_per_B_median": 9.49518196054807,
+      "cycles_per_B_median": 4.3354436286260345,
+      "all_hw_ok": true,
+      "cpus": [
+       "11"
+      ],
+      "ratio_vs_qoi_mbps_median_paired": 0.7366630632304875
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "tag": "yuva_strat",
+ "manifest": "research/qoi-next/perf14/manifests/yuva_strat.tsv",
+ "format": "yuva",
+ "items": 32,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 3703203,
+   "sha256_of_sizes": "35f52fb0c9f682207439551fb123cd1d82d40d681ada2ddc6764e1d5244ffbb2"
+  },
+  "qoy_e2e": {
+   "total_stream_bytes": 5573189,
+   "sha256_of_sizes": "bb4df90077154ab7f0918b350ed982eb8dbc99fa97968110dcf3b8341075f42f"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoy_e2e",
+   "vs_base_total_delta": -1869986,
+   "vs_base_total": 5573189,
+   "vs_base_pct": -33.553,
+   "vs_base_strict_smaller": 30,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [
+    {
+     "item": "real_icon_family",
+     "qnc3": 16031,
+     "base": 15913,
+     "delta": 118
+    },
+    {
+     "item": "r10a42",
+     "qnc3": 13349,
+     "base": 13244,
+     "delta": 105
+    }
+   ],
+   "vs_base_not_smaller_count": 2
+  }
+ },
+ "note": "bytes via perf14 perf_driver public encode; qoy_e2e=third_party/qoy.h, qoi_c=third_party/qoi.h",
+ "per_item": {
+  "r10a00": {
+   "qnc3": 230700,
+   "qoy_e2e": 251240
+  },
+  "r10a14": {
+   "qnc3": 231701,
+   "qoy_e2e": 253185
+  },
+  "r10a15": {
+   "qnc3": 229783,
+   "qoy_e2e": 249672
+  },
+  "r10a26": {
+   "qnc3": 224066,
+   "qoy_e2e": 243695
+  },
+  "r10a28": {
+   "qnc3": 214326,
+   "qoy_e2e": 230532
+  },
+  "r10a29": {
+   "qnc3": 11485,
+   "qoy_e2e": 11724
+  },
+  "r10a34": {
+   "qnc3": 12585,
+   "qoy_e2e": 13109
+  },
+  "r10a42": {
+   "qnc3": 13349,
+   "qoy_e2e": 13244
+  },
+  "r10a54": {
+   "qnc3": 5974,
+   "qoy_e2e": 6345
+  },
+  "r10a59": {
+   "qnc3": 1250,
+   "qoy_e2e": 2666
+  },
+  "r10a60": {
+   "qnc3": 28963,
+   "qoy_e2e": 36779
+  },
+  "r10u00": {
+   "qnc3": 28621,
+   "qoy_e2e": 43459
+  },
+  "r10u03": {
+   "qnc3": 290,
+   "qoy_e2e": 6730
+  },
+  "r10u05": {
+   "qnc3": 47825,
+   "qoy_e2e": 95557
+  },
+  "r10u07": {
+   "qnc3": 4315,
+   "qoy_e2e": 5992
+  },
+  "r10u12": {
+   "qnc3": 7259,
+   "qoy_e2e": 9982
+  },
+  "r8game09": {
+   "qnc3": 1782677,
+   "qoy_e2e": 2963170
+  },
+  "r9a04": {
+   "qnc3": 694,
+   "qoy_e2e": 922
+  },
+  "r9a08": {
+   "qnc3": 705,
+   "qoy_e2e": 922
+  },
+  "r9a12": {
+   "qnc3": 8017,
+   "qoy_e2e": 10433
+  },
+  "r9a13": {
+   "qnc3": 7124,
+   "qoy_e2e": 8775
+  },
+  "r9a18": {
+   "qnc3": 270,
+   "qoy_e2e": 524
+  },
+  "real_icon_answer": {
+   "qnc3": 3854,
+   "qoy_e2e": 4712
+  },
+  "real_icon_family": {
+   "qnc3": 16031,
+   "qoy_e2e": 15913
+  },
+  "real_icon_icecream": {
+   "qnc3": 160872,
+   "qoy_e2e": 198239
+  },
+  "syn_alpha_radial": {
+   "qnc3": 169487,
+   "qoy_e2e": 339462
+  },
+  "syn_alpha_ramp": {
+   "qnc3": 114528,
+   "qoy_e2e": 329364
+  },
+  "syn_flat_semitransparent": {
+   "qnc3": 32,
+   "qoy_e2e": 34
+  },
+  "syn_flat_transparent": {
+   "qnc3": 30,
+   "qoy_e2e": 34
+  },
+  "syn_icon_antialiased": {
+   "qnc3": 28352,
+   "qoy_e2e": 29639
+  },
+  "syn_sprite_flat": {
+   "qnc3": 22937,
+   "qoy_e2e": 49430
+  },
+  "syn_text_strip_aa": {
+   "qnc3": 95101,
+   "qoy_e2e": 147705
+  }
+ }
+}

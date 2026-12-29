@@ -1,0 +1,6 @@
+streams=25 total_stream_bytes=29708818 total_raw_bytes=95595682 cpu=13 target_ms=300
+perf_event_open: instructions_fd=3 cycles_fd=4 available=1
+crc_serial passes=5 stream_bytes=29708818 raw_bytes=95595682 seconds=0.3117 digest=4f9ce2f1 ns_per_streamB=2.0982 MBps_stream=476.6 instr_per_streamB=8.0000 cycles_per_streamB=8.3082 instr_per_rawB=2.4862 cycles_per_rawB=2.5820
+crc_slice4 passes=15 stream_bytes=29708818 raw_bytes=95595682 seconds=0.3134 digest=4f9ce2f1 ns_per_streamB=0.7033 MBps_stream=1421.8 instr_per_streamB=4.0000 cycles_per_streamB=2.7184 instr_per_rawB=1.2431 cycles_per_rawB=0.8448
+crc_slice8 passes=22 stream_bytes=29708818 raw_bytes=95595682 seconds=0.3004 digest=00000000 ns_per_streamB=0.4595 MBps_stream=2176.1 instr_per_streamB=3.3750 cycles_per_streamB=1.8282 instr_per_rawB=1.0489 cycles_per_rawB=0.5682
+swar4 passes=98 stream_bytes=29708818 raw_bytes=95595682 seconds=0.3010 digest=00000000 ns_per_streamB=0.1034 MBps_stream=9671.3 instr_per_streamB=0.6876 cycles_per_streamB=0.4063 instr_per_rawB=0.2137 cycles_per_rawB=0.1263

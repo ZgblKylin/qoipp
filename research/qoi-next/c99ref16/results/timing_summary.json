@@ -1,0 +1,181 @@
+{
+ "note": "short screening, non-final, CPU7, 3 rounds x 80 ms, public",
+ "rows": [
+  {
+   "suite": "i420_strat",
+   "label": "qnc3",
+   "op": "encode",
+   "rounds": 3,
+   "mbps_median": 273.404549,
+   "instr_per_B_median": 31.47138813236355,
+   "cycles_per_B_median": 14.783698964562019,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "i420_strat",
+   "label": "qnc3",
+   "op": "decode",
+   "rounds": 3,
+   "mbps_median": 550.979947,
+   "instr_per_B_median": 16.270348706754348,
+   "cycles_per_B_median": 7.313880505606937,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "i420_strat",
+   "label": "qoy_e2e",
+   "op": "encode",
+   "rounds": 3,
+   "mbps_median": 373.865474,
+   "instr_per_B_median": 19.330686097307197,
+   "cycles_per_B_median": 10.83833700773221,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "i420_strat",
+   "label": "qoy_e2e",
+   "op": "decode",
+   "rounds": 3,
+   "mbps_median": 484.387093,
+   "instr_per_B_median": 17.000877874379306,
+   "cycles_per_B_median": 8.278431383543035,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "yuva_strat",
+   "label": "qnc3",
+   "op": "encode",
+   "rounds": 3,
+   "mbps_median": 675.931471,
+   "instr_per_B_median": 12.124293044873376,
+   "cycles_per_B_median": 5.871972456744723,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "yuva_strat",
+   "label": "qnc3",
+   "op": "decode",
+   "rounds": 3,
+   "mbps_median": 1214.837629,
+   "instr_per_B_median": 6.810943845500548,
+   "cycles_per_B_median": 3.203388519474251,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "yuva_strat",
+   "label": "qoy_e2e",
+   "op": "encode",
+   "rounds": 3,
+   "mbps_median": 724.252506,
+   "instr_per_B_median": 12.251251428989098,
+   "cycles_per_B_median": 5.51794529257083,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "yuva_strat",
+   "label": "qoy_e2e",
+   "op": "decode",
+   "rounds": 3,
+   "mbps_median": 793.076293,
+   "instr_per_B_median": 9.503919847308474,
+   "cycles_per_B_median": 5.181239970218323,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "rgb_strat",
+   "label": "qnc3",
+   "op": "encode",
+   "rounds": 3,
+   "mbps_median": 153.13979,
+   "instr_per_B_median": 55.40746525736,
+   "cycles_per_B_median": 26.215343695919263,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "rgb_strat",
+   "label": "qnc3",
+   "op": "decode",
+   "rounds": 3,
+   "mbps_median": 477.786176,
+   "instr_per_B_median": 21.21829927241401,
+   "cycles_per_B_median": 8.434331065731607,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "rgb_strat",
+   "label": "qoi_c",
+   "op": "encode",
+   "rounds": 3,
+   "mbps_median": 370.983769,
+   "instr_per_B_median": 18.31122555561952,
+   "cycles_per_B_median": 10.361599465038118,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "rgb_strat",
+   "label": "qoi_c",
+   "op": "decode",
+   "rounds": 3,
+   "mbps_median": 535.18856,
+   "instr_per_B_median": 12.7707004056498,
+   "cycles_per_B_median": 7.597280436792534,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "rgba_strat",
+   "label": "qnc3",
+   "op": "encode",
+   "rounds": 3,
+   "mbps_median": 455.198289,
+   "instr_per_B_median": 18.435655276403338,
+   "cycles_per_B_median": 8.648189289481508,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "rgba_strat",
+   "label": "qnc3",
+   "op": "decode",
+   "rounds": 3,
+   "mbps_median": 1276.536454,
+   "instr_per_B_median": 7.7933442761933405,
+   "cycles_per_B_median": 3.1816617292728053,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "rgba_strat",
+   "label": "qoi_c",
+   "op": "encode",
+   "rounds": 3,
+   "mbps_median": 865.989768,
+   "instr_per_B_median": 9.47587653448836,
+   "cycles_per_B_median": 4.536957747992367,
+   "all_hw_ok": true,
+   "cpu": "7"
+  },
+  {
+   "suite": "rgba_strat",
+   "label": "qoi_c",
+   "op": "decode",
+   "rounds": 3,
+   "mbps_median": 1463.00929,
+   "instr_per_B_median": 5.292050849247623,
+   "cycles_per_B_median": 2.6646536315511935,
+   "all_hw_ok": true,
+   "cpu": "7"
+  }
+ ]
+}

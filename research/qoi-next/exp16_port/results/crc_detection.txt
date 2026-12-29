@@ -1,0 +1,8 @@
+vector crc_serial: cbf43926 (expect cbf43926) PASS
+vector crc_slice4: cbf43926 (expect cbf43926) PASS
+vector crc_slice8: cbf43926 (expect cbf43926) PASS
+crc cross-check lengths=27: PASS
+single-bit errors len=512 bits=4096 crc_serial=0 crc_slice4=0 crc_slice8=0 swar4=0
+double-bit errors len=256 pairs=2096128 crc_serial=0 crc_slice4=0 crc_slice8=0 swar4=0
+burst errors len=1024 bits=2..24 tests=188140 crc_serial=0 crc_slice4=0 crc_slice8=0 swar4=0
+random 2..8 bit errors len=4096 trials=20000 crc_serial=0 crc_slice4=0 crc_slice8=0 swar4=0

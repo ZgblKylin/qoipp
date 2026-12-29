@@ -1,0 +1,75 @@
+{
+ "rule": "c99ref15/count_lines.py strip_comments + count non-blank non-comment physical lines",
+ "ex15": {
+  "counted": 707,
+  "physical": 733,
+  "crc_removed_variant_counted": 687,
+  "crc_removed_variant_physical": 714,
+  "crc_line_delta_counted": 20,
+  "crc_line_delta_physical": 19
+ },
+ "c99ref15": {
+  "counted": 800,
+  "physical": 850,
+  "qn_crc32_counted": 18,
+  "qn_rd32_counted": 3,
+  "crc_est_delta_counted": 24
+ },
+ "ex15_u128_bitio": {
+  "functions_counted": {
+   "ex_bw_bits": 18,
+   "ex_bw_wide": 5,
+   "ex_bw_finish": 10,
+   "ex_br_more": 16,
+   "ex_br_bits": 14,
+   "ex_bw_pack": 17,
+   "ex_br_unpack": 20
+  },
+  "typedef_fields_counted": 2,
+  "total_counted": 102,
+  "replacement_proto_helpers": [
+   "proto_rd64 (1)",
+   "proto_wr64 (1)",
+   "proto_put16 (8)",
+   "proto_get16 (11)"
+  ],
+  "replacement_counted": 21,
+  "net_saving_counted": 81
+ },
+ "ex15_zigzag": {
+  "ex_zz_table_counted": 18,
+  "ex_zz8": 3,
+  "ex_unzz64": 3,
+  "ex_fold_or": 4
+ },
+ "prototype": {
+  "counted": 210,
+  "physical": 222,
+  "functions": {
+   "proto_rd64": 1,
+   "proto_wr64": 1,
+   "proto_rd32": 1,
+   "proto_wr32": 1,
+   "proto_badd": 3,
+   "proto_bsub8": 3,
+   "proto_mag64": 3,
+   "proto_bias64": 3,
+   "proto_unbias64": 3,
+   "proto_width_d": 8,
+   "proto_pack8": 8,
+   "proto_unpack8": 8,
+   "proto_put16": 8,
+   "proto_get16": 11,
+   "proto_prefix8": 6,
+   "proto_line8": 7,
+   "proto_enc_block": 18,
+   "proto_dec_block": 26,
+   "proto_encode": 32,
+   "proto_decode": 44
+  },
+  "shared_helper_functions_counted": 75,
+  "shared_helpers_plus_tables_est": 77,
+  "block_enc_dec_counted": 44,
+  "container_api_counted": 76
+ }
+}

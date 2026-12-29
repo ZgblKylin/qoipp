@@ -1,0 +1,298 @@
+=== object undefined symbols ===
+                 U __stack_chk_fail
+                 U free
+                 U malloc
+                 U memcmp
+                 U memcpy
+                 U memset
+                 U printf
+---
+                 U free
+                 U malloc
+                 U memcmp
+                 U memcpy
+                 U memset
+                 U printf
+---
+---
+---
+                 U __stack_chk_fail
+                 U fclose
+                 U fopen
+                 U fread
+                 U free
+                 U malloc
+                 U memcmp
+                 U memcpy
+                 U printf
+---
+                 U fclose
+                 U fopen
+                 U fread
+                 U free
+                 U malloc
+                 U memcmp
+                 U memcpy
+                 U printf
+
+=== x86-64 probe_rd64_off1 ===
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_x86.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000010 <probe_rd64_off1>:
+  10:	mov    0x1(%rdi),%rax
+  14:	ret
+=== aarch64 probe_rd64_off1 ===
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_a64.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000008 <probe_rd64_off1>:
+   8:	ldur	x0, [x0, #1]
+   c:	ret
+=== x86-64 probe_wr64_off1 ===
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_x86.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000030 <probe_wr64_off1>:
+  30:	mov    %rsi,0x1(%rdi)
+  34:	ret
+=== aarch64 probe_wr64_off1 ===
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_a64.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000020 <probe_wr64_off1>:
+  20:	stur	x1, [x0, #1]
+  24:	ret
+=== x86-64 probe_width ===
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_x86.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000005a0 <probe_width>:
+ 5a0:	mov    %rdi,%rdx
+ 5a3:	mov    %rdi,%rcx
+ 5a6:	movabs $0x101010101010101,%rdi
+ 5b0:	shr    $0x7,%rdx
+ 5b4:	and    %rdi,%rdx
+ 5b7:	mov    %rdx,%rax
+ 5ba:	shl    $0x8,%rax
+ 5be:	sub    %rdx,%rax
+ 5c1:	xor    %rcx,%rax
+ 5c4:	mov    %rsi,%rcx
+ 5c7:	shr    $0x7,%rcx
+ 5cb:	and    %rdi,%rcx
+ 5ce:	mov    %rcx,%rdx
+ 5d1:	shl    $0x8,%rdx
+ 5d5:	sub    %rcx,%rdx
+ 5d8:	xor    %rsi,%rdx
+ 5db:	or     %rdx,%rax
+ 5de:	mov    %rax,%rdx
+ 5e1:	shr    $0x20,%rdx
+ 5e5:	or     %rdx,%rax
+ 5e8:	mov    %rax,%rdx
+ 5eb:	shr    $0x10,%rdx
+ 5ef:	or     %rdx,%rax
+ 5f2:	mov    %rax,%rdx
+ 5f5:	shr    $0x8,%rdx
+ 5f9:	or     %rdx,%rax
+ 5fc:	movzbl %al,%edx
+ 5ff:	test   $0xf0,%al
+ 601:	jne    618 <probe_width+0x78>
+ 603:	lea    0x0(%rip),%rax        # 60a <probe_width+0x6a>
+ 60a:	movzbl (%rax,%rdx,1),%eax
+ 60e:	add    $0x1,%eax
+ 611:	ret
+ 612:	nopw   0x0(%rax,%rax,1)
+ 618:	shr    $0x4,%edx
+ 61b:	lea    0x0(%rip),%rax        # 622 <probe_width+0x82>
+ 622:	movzbl (%rax,%rdx,1),%eax
+ 626:	add    $0x4,%eax
+ 629:	add    $0x1,%eax
+ 62c:	ret
+=== aarch64 probe_width ===
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_a64.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+00000000000003e0 <probe_width>:
+ 3e0:	lsr	x3, x0, #7
+ 3e4:	and	x3, x3, #0x101010101010101
+ 3e8:	lsl	x2, x3, #8
+ 3ec:	sub	x2, x2, x3
+ 3f0:	lsr	x3, x1, #7
+ 3f4:	and	x3, x3, #0x101010101010101
+ 3f8:	eor	x0, x2, x0
+ 3fc:	lsl	x2, x3, #8
+ 400:	sub	x2, x2, x3
+ 404:	eor	x2, x2, x1
+ 408:	orr	x0, x0, x2
+ 40c:	orr	x0, x0, x0, lsr #32
+ 410:	orr	x0, x0, x0, lsr #16
+ 414:	orr	x0, x0, x0, lsr #8
+ 418:	and	w1, w0, #0xff
+ 41c:	tst	x0, #0xf0
+ 420:	b.ne	43c <probe_width+0x5c>  // b.any
+ 424:	adrp	x0, 0 <probe_rd64>
+ 428:	add	x0, x0, #0x0
+ 42c:	add	x1, x0, w1, uxtw
+ 430:	ldrb	w0, [x1, #16]
+ 434:	add	w0, w0, #0x1
+ 438:	ret
+ 43c:	ubfx	x1, x1, #4, #4
+ 440:	adrp	x0, 0 <probe_rd64>
+ 444:	add	x0, x0, #0x0
+ 448:	add	x0, x0, x1
+ 44c:	ldrb	w0, [x0, #16]
+ 450:	add	w0, w0, #0x4
+ 454:	add	w0, w0, #0x1
+ 458:	ret
+=== x86-64 probe_line8 (first 40 lines) ===
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_x86.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000170 <probe_line8>:
+ 170:	movabs $0x101010101010101,%rax
+ 17a:	imul   %rax,%rsi
+ 17e:	cmp    $0x5,%edx
+ 181:	jbe    228 <probe_line8+0xb8>
+ 187:	lea    0x0(%rip),%rcx        # 18e <probe_line8+0x1e>
+ 18e:	mov    %edx,%edx
+ 190:	movabs $0x8080808080808080,%r8
+ 19a:	movzbl (%rcx,%rdx,1),%edx
+ 19e:	imul   %rax,%rdx
+ 1a2:	add    %rdi,%rdx
+ 1a5:	movabs $0x7f7f7f7f7f7f7f7f,%rdi
+ 1af:	mov    %rdx,%rax
+ 1b2:	and    %rdi,%rdx
+ 1b5:	xor    %r8,%rax
+ 1b8:	mov    %rax,%rcx
+ 1bb:	shl    $0x8,%rcx
+ 1bf:	mov    %rcx,%r9
+ 1c2:	xor    %rcx,%rax
+ 1c5:	and    %rdi,%r9
+ 1c8:	and    %r8,%rax
+ 1cb:	add    %r9,%rdx
+ 1ce:	xor    %rax,%rdx
+ 1d1:	mov    %rdx,%rax
+ 1d4:	mov    %rdx,%rcx
+ 1d7:	shl    $0x10,%rax
+ 1db:	and    %rdi,%rcx
+ 1de:	mov    %rax,%r9
+ 1e1:	xor    %rax,%rdx
+ 1e4:	and    %rdi,%r9
+ 1e7:	and    %r8,%rdx
+ 1ea:	add    %r9,%rcx
+ 1ed:	xor    %rcx,%rdx
+ 1f0:	mov    %rdx,%rcx
+ 1f3:	mov    %rdx,%rax
+ 1f6:	shl    $0x20,%rcx
+ 1fa:	and    %rdi,%rax
+ 1fd:	mov    %rcx,%r9
+ 200:	xor    %rcx,%rdx
+=== aarch64 probe_line8 (first 40 lines) ===
+
+bin/qoi-next-research/build-exp16-port/portability/proto_probe_a64.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000100 <probe_line8>:
+ 100:	mov	x3, #0x101010101010101     	// #72340172838076673
+ 104:	mul	x1, x1, x3
+ 108:	cmp	w2, #0x5
+ 10c:	b.ls	194 <probe_line8+0x94>  // b.plast
+ 110:	adrp	x4, 0 <probe_rd64>
+ 114:	add	x4, x4, #0x0
+ 118:	ldrb	w2, [x4, w2, uxtw]
+ 11c:	madd	x0, x2, x3, x0
+ 120:	eor	x3, x0, #0x8080808080808080
+ 124:	and	x2, x0, #0x7f7f7f7f7f7f7f7f
+ 128:	lsl	x4, x3, #8
+ 12c:	and	x0, x4, #0x7f7f7f7f7f7f7f7f
+ 130:	eor	x3, x3, x4
+ 134:	add	x2, x2, x0
+ 138:	and	x3, x3, #0x8080808080808080
+ 13c:	eor	x2, x2, x3
+ 140:	and	x0, x2, #0x7f7f7f7f7f7f7f7f
+ 144:	lsl	x3, x2, #16
+ 148:	and	x4, x3, #0x7f7f7f7f7f7f7f7f
+ 14c:	eor	x2, x2, x3
+ 150:	add	x0, x0, x4
+ 154:	and	x2, x2, #0x8080808080808080
+ 158:	eor	x2, x0, x2
+ 15c:	and	x0, x2, #0x7f7f7f7f7f7f7f7f
+ 160:	lsl	x3, x2, #32
+ 164:	and	x4, x3, #0x7f7f7f7f7f7f7f7f
+ 168:	eor	x2, x2, x3
+ 16c:	add	x0, x0, x4
+ 170:	and	x2, x2, #0x8080808080808080
+ 174:	eor	x2, x0, x2
+ 178:	and	x3, x1, #0x7f7f7f7f7f7f7f7f
+ 17c:	and	x0, x0, #0x7f7f7f7f7f7f7f7f
+ 180:	eor	x1, x1, x2
+ 184:	add	x0, x0, x3
+ 188:	and	x1, x1, #0x8080808080808080
+ 18c:	eor	x0, x0, x1
+ 190:	ret
+ 194:	mul	x3, x0, x3
+=== probe_put16/probe_get16 call audit ===
+bin/qoi-next-research/build-exp16-port/portability/disasm_x86_probe_put16.txt:0
+bin/qoi-next-research/build-exp16-port/portability/disasm_a64_probe_put16.txt:0
+bin/qoi-next-research/build-exp16-port/portability/disasm_x86_probe_get16.txt:0
+bin/qoi-next-research/build-exp16-port/portability/disasm_a64_probe_get16.txt:0
+bin/qoi-next-research/build-exp16-port/portability/disasm_x86_probe_pack8.txt:0
+bin/qoi-next-research/build-exp16-port/portability/disasm_a64_probe_pack8.txt:0
+bin/qoi-next-research/build-exp16-port/portability/disasm_x86_probe_unpack8.txt:0
+bin/qoi-next-research/build-exp16-port/portability/disasm_a64_probe_unpack8.txt:0
+=== block codec call audit (count of call/bl) ===
+bin/qoi-next-research/build-exp16-port/portability/disasm_x86_proto_enc_block.txt:0
+bin/qoi-next-research/build-exp16-port/portability/disasm_a64_proto_enc_block.txt:0
+bin/qoi-next-research/build-exp16-port/portability/disasm_x86_proto_dec_block.part.0.txt:0
+bin/qoi-next-research/build-exp16-port/portability/disasm_a64_proto_dec_block.part.0.txt:0
+=== table symbols ===
+0000000000000010 0000000000000010 r proto_bl4
+0000000000000000 0000000000000009 r proto_cbias
+0000000000000010 0000000000000010 r proto_bl4
+0000000000000000 0000000000000009 r proto_cbias
+=== strict compile rc positions ===
+x86-64 rc=1
+aarch64 rc=1
+pedantic int128 errors: x86=6 a64=6
+gnu99 x86-64 object rc=0
+gnu99 aarch64 object rc=0
+aarch64 tests_ex15 static build rc=0
+QEMU tests_ex15 run rc=0
+synthetic cases=192 failures=0
+aarch64 real_check static build rc=0
+QEMU real_check(3 items) run rc=0
+real items=3 failures=0 stream_bytes=559879
+x86-64 strict C99 rc=0 stderr_bytes=0
+aarch64 strict C99 rc=0 stderr_bytes=0
+x86-64 run rc=0
+proto cases=160 real_probes=2 failures=0
+QEMU aarch64 run rc=0
+proto cases=160 real_probes=2 failures=0
+asan build rc=0
+asan/ubsan run rc=0
+proto cases=160 real_probes=2 failures=0
+x86 probe compile rc=0
+a64 probe compile rc=0

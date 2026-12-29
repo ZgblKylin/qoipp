@@ -1,0 +1,16 @@
+id	layout	stratum	category	width	height	raw_path	raw_bytes	raw_sha256	group	provenance
+r10a29	rgba32	prov/round10-newdata	new_reaction_small	120	120	bin/data/raw/r10a29/rgba32.raw	57600	c0cbad8f654c8872ee1afb8c6663e041e12ff2adad222c38e56f22fe21b7daca	primary_st_default	round10-newdata
+r10u07	rgba32	prov/round10-newdata	new_sysui_fresh	2480	1200	bin/data/raw/r10u07/rgba32.raw	11904000	618ec086016132f6e570000efbb485e9dd59fea41f3514df09be45866bfb4d5e	supplementary_sysui_fresh	round10-newdata
+r11a14	rgba32	prov/round11-newdata	open_source_traffic_sign_assets	1702	738	bin/data/raw/r11a14/rgba32.raw	5024304	c8329e533daaeca83cb8f366118dcbcd70b8a60ee3af56bf66927bee5e25e7e1	c256	round11-newdata
+r11a18	rgba32	prov/round11-newdata	software_ui_graphics	64	64	bin/data/raw/r11a18/rgba32.raw	16384	b1cff323ed947e3fddaea69690d177ca8e2ee14ab87f507608560216749d5e74	lt64	round11-newdata
+r12n00	rgba32	prov/round12-newdata	natural_cutout	110	110	bin/data/raw/r12n00/rgba32.raw	48400	4d0f0db36f5860860f1001faa6579cf3ddffd4f6e3cfd79c1ca84ddb5bff5528	qt_leaf_photo_cutouts	round12-newdata
+r12n03	rgba32	prov/round12-newdata	texture_material	1024	512	bin/data/raw/r12n03/rgba32.raw	2097152	f52c6d1f564bb105912d9c996fbef8ff8b77500e4c55616c5b2345d9550ee0be	qt3d_nasa_uranus_ring	round12-newdata
+r13n00	rgba32	prov/round13-newdata	original_character_artwork	1024	2048	bin/data/raw/r13n00/rgba32.raw	8388608	7f9f19c60c41811376b3bd0b6fe36e4fc72c119cd57d2c25c5d51391164efded	qt_bear_character_illustration_sheet	round13-newdata
+r14n02	rgba32	prov/round14-newdata	natural_cutout	1811	1334	bin/data/raw/r14n02/rgba32.raw	9663496	f14c1e15889f455dd66a116bb69cad853ae7bede6a373f6fef05b893fbd1fc9e	commons_photo_cutout_food_eggplant	round14-newdata
+r14n03	rgba32	prov/round14-newdata	natural_cutout	3500	3500	bin/data/raw/r14n03/rgba32.raw	49000000	98306f303fdd788d9be2edffaddc73c7a9e308142e0afa27d2bb6d38230ac51a	commons_photo_cutout_object_lamp	round14-newdata
+r8game09	rgba32	prov/alpha9-round8	game	3840	1824	bin/data/raw/r8game09/rgba32.raw	28016640	655eb82600fe3367e0d31ceb1df3b3332422654ebb109c92ab3e254c9756a926	game2	alpha9-round8
+r8win00	rgba32	prov/alpha9-round8	window	1282	721	bin/data/raw/r8win00/rgba32.raw	3697288	f6c70b15e3253f0c409805c1cd110ad612a4d8d679e6a938d4ccc340ad234274	window_cua_r8	alpha9-round8
+r9a04	rgba32	prov/round9-alpha	alpha_new	30	30	bin/data/raw/r9a04/rgba32.raw	3600	3188c52293f92293970ee3f292f5d0980d6b5a4ec5e9c414afc0f9f767473840	new_sprite_small	round9-alpha
+r9a24	rgba32	prov/round9-alpha	alpha_new	2480	1200	bin/data/raw/r9a24/rgba32.raw	11904000	1ff5f1d6d6f6cdb9a1752bc0e9a882ca46ace1e964949f23a54c18d7c9ae8a41	new_sysapps_alpha	round9-alpha
+real_icon_answer	rgba32	prov/alpha9-round3	ui_icon_line	96	96	bin/data/raw/real_icon_answer/rgba32.raw	36864	4fd6a116944472db0db8a5a2bb7b9f7bc5e2e71b382f22744a79dfe92690b50d	real_system_asset	alpha9-round3
+real_icon_splash	rgba32	prov/alpha9-round3	ui_icon_sparse	2480	1200	bin/data/raw/real_icon_splash/rgba32.raw	11904000	fd4cc7157668a8477d38602469ddad62946a4c3c2eafe71224fcee13076577ed	real_system_asset	alpha9-round3

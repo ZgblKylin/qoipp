@@ -1,0 +1,8 @@
+manifest=research/qoi-next/perf14/manifests/i420_strat.tsv fmt=i420 items=25 raw_bytes=95595682 cpu=13 modes=public
+validated label=crc_orig plugin=crc_orig items=25 stream_bytes=29708818
+validated label=crc_none plugin=crc_none items=25 stream_bytes=29708818
+validated label=crc_serial plugin=crc_serial items=25 stream_bytes=29708818
+validated label=crc_slice4 plugin=crc_slice4 items=25 stream_bytes=29708818
+validated label=crc_slice8 plugin=crc_slice8 items=25 stream_bytes=29708818
+validated label=crc_swar plugin=crc_swar items=25 stream_bytes=29708818
+verification-only run (samples=0)

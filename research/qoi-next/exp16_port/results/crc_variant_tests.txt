@@ -1,0 +1,18 @@
+== orig compile_rc=0 ==
+synthetic cases=192 failures=0
+run_rc=0
+== none compile_rc=0 ==
+synthetic cases=192 failures=0
+run_rc=0
+== serial compile_rc=0 ==
+synthetic cases=192 failures=0
+run_rc=0
+== slice4 compile_rc=0 ==
+synthetic cases=192 failures=0
+run_rc=0
+== slice8 compile_rc=0 ==
+synthetic cases=192 failures=0
+run_rc=0
+== swar compile_rc=0 ==
+synthetic cases=192 failures=0
+run_rc=0

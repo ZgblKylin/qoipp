@@ -1,0 +1,160 @@
+{
+ "tag": "rgba_strat",
+ "manifest": "research/qoi-next/perf14/manifests/rgba_strat.tsv",
+ "format": "rgba32",
+ "items": 32,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 3585520,
+   "sha256_of_sizes": "580651e5d4e035e3d9507889bcbb7ee6603103fbb633b7672621f1738f6452ff"
+  },
+  "qoi_c": {
+   "total_stream_bytes": 5891328,
+   "sha256_of_sizes": "ab156b2569b0cf10753bab353fa12dd0c8a921e1cb2c69bae025e92be5e84534"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoi_c",
+   "vs_base_total_delta": -2305808,
+   "vs_base_total": 5891328,
+   "vs_base_pct": -39.139,
+   "vs_base_strict_smaller": 32,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [],
+   "vs_base_not_smaller_count": 0
+  }
+ },
+ "note": "bytes via perf14 perf_driver public encode; qoy_e2e=third_party/qoy.h, qoi_c=third_party/qoi.h",
+ "per_item": {
+  "r10a00": {
+   "qnc3": 303000,
+   "qoi_c": 308599
+  },
+  "r10a06": {
+   "qnc3": 292410,
+   "qoi_c": 297287
+  },
+  "r10a12": {
+   "qnc3": 292824,
+   "qoi_c": 298088
+  },
+  "r10a28": {
+   "qnc3": 439367,
+   "qoi_c": 520119
+  },
+  "r10a29": {
+   "qnc3": 21578,
+   "qoi_c": 23487
+  },
+  "r10u00": {
+   "qnc3": 27049,
+   "qoi_c": 40106
+  },
+  "r10u07": {
+   "qnc3": 5600,
+   "qoi_c": 52527
+  },
+  "r11a00": {
+   "qnc3": 59092,
+   "qoi_c": 79221
+  },
+  "r11a01": {
+   "qnc3": 5498,
+   "qoi_c": 6267
+  },
+  "r11a02": {
+   "qnc3": 27860,
+   "qoi_c": 31594
+  },
+  "r11a03": {
+   "qnc3": 30706,
+   "qoi_c": 131663
+  },
+  "r11a09": {
+   "qnc3": 104312,
+   "qoi_c": 105674
+  },
+  "r11a14": {
+   "qnc3": 41408,
+   "qoi_c": 58839
+  },
+  "r11a19": {
+   "qnc3": 238,
+   "qoi_c": 3011
+  },
+  "r11a22": {
+   "qnc3": 1289,
+   "qoi_c": 5947
+  },
+  "r11a24": {
+   "qnc3": 1595,
+   "qoi_c": 1616
+  },
+  "r12n00": {
+   "qnc3": 21464,
+   "qoi_c": 27386
+  },
+  "r12n01": {
+   "qnc3": 119227,
+   "qoi_c": 219724
+  },
+  "r12n02": {
+   "qnc3": 663683,
+   "qoi_c": 1231682
+  },
+  "r9a04": {
+   "qnc3": 962,
+   "qoi_c": 1054
+  },
+  "r9a05": {
+   "qnc3": 609,
+   "qoi_c": 721
+  },
+  "r9a12": {
+   "qnc3": 11998,
+   "qoi_c": 17496
+  },
+  "r9a13": {
+   "qnc3": 7119,
+   "qoi_c": 7571
+  },
+  "real_icon_answer": {
+   "qnc3": 2411,
+   "qoi_c": 2994
+  },
+  "real_icon_icecream": {
+   "qnc3": 314941,
+   "qoi_c": 379861
+  },
+  "syn_alpha_radial": {
+   "qnc3": 289167,
+   "qoi_c": 978682
+  },
+  "syn_alpha_ramp": {
+   "qnc3": 376100,
+   "qoi_c": 891522
+  },
+  "syn_flat_semitransparent": {
+   "qnc3": 48,
+   "qoi_c": 1085
+  },
+  "syn_flat_transparent": {
+   "qnc3": 44,
+   "qoi_c": 1081
+  },
+  "syn_icon_antialiased": {
+   "qnc3": 33076,
+   "qoi_c": 41286
+  },
+  "syn_sprite_flat": {
+   "qnc3": 11364,
+   "qoi_c": 21201
+  },
+  "syn_text_strip_aa": {
+   "qnc3": 79481,
+   "qoi_c": 103937
+  }
+ }
+}

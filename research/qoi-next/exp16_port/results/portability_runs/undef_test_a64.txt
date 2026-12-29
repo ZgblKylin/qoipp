@@ -1,0 +1,8 @@
+                 U fclose
+                 U fopen
+                 U fread
+                 U free
+                 U malloc
+                 U memcmp
+                 U memcpy
+                 U printf

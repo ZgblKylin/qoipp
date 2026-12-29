@@ -1,0 +1,15 @@
+id	layout	stratum	category	width	height	raw_path	raw_bytes	raw_sha256	group	provenance
+hphoto06	rgb24	prov/round7	photo	1024	768	bin/data/raw/hphoto06/rgb24.raw	2359296	b6854095778ef809a2de2a25f4cdbaa7a6aa10752022f019a1faa8269276a69e	photo_g2014a	round7
+hphoto17	rgb24	prov/round7	photo	4000	2664	bin/data/raw/hphoto17/rgb24.raw	31968000	b2687dfd7a2515e513dee07e8deaf8553dddf22487998df2724bb71364abb13e	photo_newA	round7
+photo14	rgb24	prov/round6	photo	3648	2736	bin/data/raw/photo14/rgb24.raw	29942784	6f907de31e731d5a5d74d08a6d2e51c44b4aad38945f2e4eb2e69cb2bca3df9d	photo_gamp	round6
+r8photo22	rgb24	prov/round8	photo	5152	3888	bin/data/raw/r8photo22/rgb24.raw	60092928	3828a008d64f4f1b3a6a720351b4fb72a37551c2b0ade7e6edaa6524b83d0bb8	photo_camroll8	round8
+r8screen03	rgb24	prov/round8	screen	675	673	bin/data/raw/r8screen03/rgb24.raw	1362825	486bf1ec52118612ebde01819ab460e677da974c23f70b285f92d7b643f14d03	screen_snip8	round8
+r9a04	rgb24	prov/round9-alpha	alpha_new	30	30	bin/data/raw/r9a04/rgb24.raw	2700	83c24887ed7d4343d88ede75c4a8d942b3cc15a5d95e73a092d42d2b5c35ab49	new_sprite_small	round9-alpha
+r9a24	rgb24	prov/round9-alpha	alpha_new	2480	1200	bin/data/raw/r9a24/rgb24.raw	8928000	233908ab522eec6a36e8c33b4fe45f4ea12f79d71d67a3f1321dd741cdff0e43	new_sysapps_alpha	round9-alpha
+r9v00	rgb24	prov/round9-video	video_frame	842	1050	bin/data/raw/r9v00/rgb24.raw	2652300	2b6d7c0a22a945c3c964e225b0fd3152a7a8102ba995617344d073646992963c	new_screen_video_frame	round9-video
+r9v13	rgb24	prov/round9-video	video_frame	3840	2160	bin/data/raw/r9v13/rgb24.raw	24883200	11cbe38cd6aada0904fd0b872d1cc636dcedfdcbc23f677b06fe330028e3e8f2	new_4k_video_frame	round9-video
+real_icon_answer	rgb24	prov/alpha9-round3	ui_icon_line	96	96	bin/data/raw/real_icon_answer/rgb24.raw	27648	ce7d926e87e3a8145755f94f5e4f6c94df27b310f0eaed5683860ee712444918	real_system_asset	alpha9-round3
+real_icon_splash	rgb24	prov/alpha9-round3	ui_icon_sparse	2480	1200	bin/data/raw/real_icon_splash/rgb24.raw	8928000	483e0c86250eae2b18a6c94b906d31e81dea2606157311b93263fd5d90cd7dd0	real_system_asset	alpha9-round3
+uic000	rgb24	prov/round8-ui-control	ui_control	1280	800	bin/data/raw/uic000/rgb24.raw	3072000	c8b3040ef0a4e91f2851ac6ec21e000584877a2c594b106c1f34b541725e29b4	settings	round8-ui-control
+uic071	rgb24	prov/round8-ui-control	ui_control	1280	800	bin/data/raw/uic071/rgb24.raw	3072000	af7fd4674d0cc78da51b3c45a5c3178eb4c72ab48c5a244b1fa3cbd53b018d94	dashboard	round8-ui-control
+win02	rgb24	prov/round6	window	800	548	bin/data/raw/win02/rgb24.raw	1315200	111721ae91bb6284bbcf5b077a2d604f20bbfc59501c4a4fbdacf40bf2944fae	window_cua	round6

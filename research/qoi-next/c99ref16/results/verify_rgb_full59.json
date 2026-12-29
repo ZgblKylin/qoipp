@@ -1,0 +1,268 @@
+{
+ "tag": "rgb_full59",
+ "manifest": "research/qoi-next/perf14/manifests/rgb_full59.tsv",
+ "format": "rgb24",
+ "items": 59,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 346103237,
+   "sha256_of_sizes": "9db795946fd1bb27f66560bbcaed19a33253287c3a0453bf9b7e46a0203391bf"
+  },
+  "qoi_c": {
+   "total_stream_bytes": 445288855,
+   "sha256_of_sizes": "3a330049584d69d3bca25418ba5e4e436f33e00106648d74257a807bf6488e36"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoi_c",
+   "vs_base_total_delta": -99185618,
+   "vs_base_total": 445288855,
+   "vs_base_pct": -22.274,
+   "vs_base_strict_smaller": 59,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [],
+   "vs_base_not_smaller_count": 0
+  }
+ },
+ "note": "bytes via perf14 perf_driver public encode; qoy_e2e=third_party/qoy.h, qoi_c=third_party/qoi.h",
+ "per_item": {
+  "r8game00": {
+   "qnc3": 7110440,
+   "qoi_c": 7912860
+  },
+  "r8game01": {
+   "qnc3": 3607211,
+   "qoi_c": 4047352
+  },
+  "r8game02": {
+   "qnc3": 8782417,
+   "qoi_c": 9347762
+  },
+  "r8game03": {
+   "qnc3": 4778883,
+   "qoi_c": 5244401
+  },
+  "r8game04": {
+   "qnc3": 3240074,
+   "qoi_c": 3896222
+  },
+  "r8game05": {
+   "qnc3": 5042942,
+   "qoi_c": 5789161
+  },
+  "r8game06": {
+   "qnc3": 8078339,
+   "qoi_c": 10701610
+  },
+  "r8game07": {
+   "qnc3": 3549892,
+   "qoi_c": 4040399
+  },
+  "r8game08": {
+   "qnc3": 5440658,
+   "qoi_c": 6424490
+  },
+  "r8game09": {
+   "qnc3": 3892405,
+   "qoi_c": 4694532
+  },
+  "r8game10": {
+   "qnc3": 4244934,
+   "qoi_c": 5166170
+  },
+  "r8game11": {
+   "qnc3": 4950479,
+   "qoi_c": 5766417
+  },
+  "r8game12": {
+   "qnc3": 10019271,
+   "qoi_c": 10706827
+  },
+  "r8game13": {
+   "qnc3": 10030431,
+   "qoi_c": 10710162
+  },
+  "r8game14": {
+   "qnc3": 10088261,
+   "qoi_c": 10652454
+  },
+  "r8game15": {
+   "qnc3": 9910878,
+   "qoi_c": 10550408
+  },
+  "r8photo00": {
+   "qnc3": 5702672,
+   "qoi_c": 10504981
+  },
+  "r8photo01": {
+   "qnc3": 16519059,
+   "qoi_c": 20958687
+  },
+  "r8photo02": {
+   "qnc3": 11090715,
+   "qoi_c": 15541582
+  },
+  "r8photo03": {
+   "qnc3": 1215659,
+   "qoi_c": 1595190
+  },
+  "r8photo04": {
+   "qnc3": 999341,
+   "qoi_c": 1463297
+  },
+  "r8photo05": {
+   "qnc3": 7764472,
+   "qoi_c": 9926955
+  },
+  "r8photo06": {
+   "qnc3": 11229122,
+   "qoi_c": 13971354
+  },
+  "r8photo07": {
+   "qnc3": 9746156,
+   "qoi_c": 13812178
+  },
+  "r8photo08": {
+   "qnc3": 2485827,
+   "qoi_c": 3439717
+  },
+  "r8photo09": {
+   "qnc3": 1858399,
+   "qoi_c": 2267485
+  },
+  "r8photo10": {
+   "qnc3": 13309721,
+   "qoi_c": 17887428
+  },
+  "r8photo11": {
+   "qnc3": 4093444,
+   "qoi_c": 5938846
+  },
+  "r8photo12": {
+   "qnc3": 12894026,
+   "qoi_c": 16953115
+  },
+  "r8photo13": {
+   "qnc3": 9701556,
+   "qoi_c": 14116961
+  },
+  "r8photo14": {
+   "qnc3": 5143254,
+   "qoi_c": 6147293
+  },
+  "r8photo15": {
+   "qnc3": 10232452,
+   "qoi_c": 14386614
+  },
+  "r8photo16": {
+   "qnc3": 14903055,
+   "qoi_c": 19183295
+  },
+  "r8photo17": {
+   "qnc3": 10169215,
+   "qoi_c": 13883135
+  },
+  "r8photo18": {
+   "qnc3": 3108019,
+   "qoi_c": 4566352
+  },
+  "r8photo19": {
+   "qnc3": 20130574,
+   "qoi_c": 28573189
+  },
+  "r8photo20": {
+   "qnc3": 6229352,
+   "qoi_c": 8680878
+  },
+  "r8photo21": {
+   "qnc3": 2884609,
+   "qoi_c": 4360897
+  },
+  "r8photo22": {
+   "qnc3": 17253864,
+   "qoi_c": 26341434
+  },
+  "r8photo23": {
+   "qnc3": 3520939,
+   "qoi_c": 5841980
+  },
+  "r8screen00": {
+   "qnc3": 3830196,
+   "qoi_c": 4442135
+  },
+  "r8screen01": {
+   "qnc3": 6993516,
+   "qoi_c": 7948751
+  },
+  "r8screen02": {
+   "qnc3": 3093487,
+   "qoi_c": 3319080
+  },
+  "r8screen03": {
+   "qnc3": 135471,
+   "qoi_c": 164025
+  },
+  "r8screen04": {
+   "qnc3": 1068864,
+   "qoi_c": 1161028
+  },
+  "r8screen05": {
+   "qnc3": 3838868,
+   "qoi_c": 4195711
+  },
+  "r8screen06": {
+   "qnc3": 761352,
+   "qoi_c": 829126
+  },
+  "r8screen07": {
+   "qnc3": 1989391,
+   "qoi_c": 2192897
+  },
+  "r8screen08": {
+   "qnc3": 885750,
+   "qoi_c": 1085359
+  },
+  "r8screen09": {
+   "qnc3": 1347411,
+   "qoi_c": 1669749
+  },
+  "r8screen10": {
+   "qnc3": 1319089,
+   "qoi_c": 1630953
+  },
+  "r8screen11": {
+   "qnc3": 1333848,
+   "qoi_c": 1647739
+  },
+  "r8screen12": {
+   "qnc3": 4485259,
+   "qoi_c": 5836154
+  },
+  "r8screen13": {
+   "qnc3": 1575110,
+   "qoi_c": 1949130
+  },
+  "r8screen14": {
+   "qnc3": 4484554,
+   "qoi_c": 5866405
+  },
+  "r8screen15": {
+   "qnc3": 1375334,
+   "qoi_c": 1701704
+  },
+  "r8win00": {
+   "qnc3": 1073281,
+   "qoi_c": 1213996
+  },
+  "r8win01": {
+   "qnc3": 227962,
+   "qoi_c": 393276
+  },
+  "r8win02": {
+   "qnc3": 1331477,
+   "qoi_c": 2047567
+  }
+ }
+}

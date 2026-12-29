@@ -1,0 +1,16 @@
+id	layout	stratum	category	width	height	raw_path	raw_bytes	raw_sha256	group	provenance
+r10a29	yuva420p	prov/round10-newdata	new_reaction_small	120	120	bin/data/raw/r10a29/yuva420p.raw	36000	add34b6686703497ad3a6f3e72dff097d5949aff61538c9eea559821e7899437	primary_st_default	round10-newdata
+r10u07	yuva420p	prov/round10-newdata	new_sysui_fresh	2480	1200	bin/data/raw/r10u07/yuva420p.raw	7440000	d7a2735168942704a10dcebeffb76c5e2f4feac5caae75f1899d9f64d8155862	supplementary_sysui_fresh	round10-newdata
+r11a14	yuva420p	prov/round11-newdata	open_source_traffic_sign_assets	1702	738	bin/data/raw/r11a14/yuva420p.raw	3140190	198925b7e5239cc88244a01a5420c950823f2459de91cb8bedee3d2cca226433	c256	round11-newdata
+r11a18	yuva420p	prov/round11-newdata	software_ui_graphics	64	64	bin/data/raw/r11a18/yuva420p.raw	10240	170720a81ecfe706c752c8af75727fb5e460cc6adf181a0bc5e4e7f6f25a0dff	lt64	round11-newdata
+r12n00	yuva420p	prov/round12-newdata	natural_cutout	110	110	bin/data/raw/r12n00/yuva420p.raw	30250	68ca4d94dcbf3458dacb1258f9786c79f8a602015608d914591518bf767f9364	qt_leaf_photo_cutouts	round12-newdata
+r12n03	yuva420p	prov/round12-newdata	texture_material	1024	512	bin/data/raw/r12n03/yuva420p.raw	1310720	e1cda80dffa3a21bb7f3239a3385869387ee6f8e9f56a3194109c7389f795890	qt3d_nasa_uranus_ring	round12-newdata
+r13n00	yuva420p	prov/round13-newdata	original_character_artwork	1024	2048	bin/data/raw/r13n00/yuva420p.raw	5242880	acb7a7321c95414e52e6cd66f0675904c1bcfb4f69efa926afe251b4dc2c6d7b	qt_bear_character_illustration_sheet	round13-newdata
+r14n02	yuva420p	prov/round14-newdata	natural_cutout	1811	1334	bin/data/raw/r14n02/yuva420p.raw	6040352	89fe48647dca37774f555a895e13d3c9823294883d6287d8c1142b881352c791	commons_photo_cutout_food_eggplant	round14-newdata
+r14n03	yuva420p	prov/round14-newdata	natural_cutout	3500	3500	bin/data/raw/r14n03/yuva420p.raw	30625000	20536965a41611fc1dd79ca1e64c0326ba875e0cba19752939693c758e935818	commons_photo_cutout_object_lamp	round14-newdata
+r8game09	yuva420p	prov/alpha9-round8	game	3840	1824	bin/data/raw/r8game09/yuva420p.raw	17510400	f58b031d822f79480821ba4e8f36cca675a0fe0656a1d5a77bc0a02758b03dcf	game2	alpha9-round8
+r8win00	yuva420p	prov/alpha9-round8	window	1282	721	bin/data/raw/r8win00/yuva420p.raw	2311446	850cfe528069c844a11a861d0e11aca82e0995adb68224da45d84de75c4413b5	window_cua_r8	alpha9-round8
+r9a04	yuva420p	prov/round9-alpha	alpha_new	30	30	bin/data/raw/r9a04/yuva420p.raw	2250	327dbf52760f58914af781f4ce40f89619593149479cd27cf008884863cc04e3	new_sprite_small	round9-alpha
+r9a24	yuva420p	prov/round9-alpha	alpha_new	2480	1200	bin/data/raw/r9a24/yuva420p.raw	7440000	35c2df5824aa07621902d728ab6798277b65ac1d5ebb426b912292477bb61177	new_sysapps_alpha	round9-alpha
+real_icon_answer	yuva420p	prov/alpha9-round3	ui_icon_line	96	96	bin/data/raw/real_icon_answer/yuva420p.raw	23040	4845f2a7bf9388608af8bc7ef63ec04ecbc24aa1702b14ad27766b3140e623d1	real_system_asset	alpha9-round3
+real_icon_splash	yuva420p	prov/alpha9-round3	ui_icon_sparse	2480	1200	bin/data/raw/real_icon_splash/yuva420p.raw	7440000	0ae0f70e94df4b9f5395514e240f11d1fa0a077cd37dccaa33f6a6106508da3d	real_system_asset	alpha9-round3

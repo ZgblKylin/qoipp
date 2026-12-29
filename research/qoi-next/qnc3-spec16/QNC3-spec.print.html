@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QNC3 v1 规范：四布局统一 16 样本残差块</title>
+<style>
+@page { size: A4; margin: 5mm 6mm 5mm 6mm; }
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 8.0pt; }
+body { font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif; color: #10151b;
+       font-size: 8.0pt; line-height: 1.14; margin: 0; text-align: justify; }
+h1 { font-size: 14.6pt; line-height: 1.12; margin: 0 0 2pt; color: #123b5c; letter-spacing: .1pt; }
+h2 { font-size: 9.5pt; line-height: 1.14; margin: 3.4pt 0 1.1pt; padding: 0 0 0.7pt; color: #123b5c;
+     border-bottom: 0.55pt solid #86a3bd; break-after: avoid; }
+p { margin: 0.8pt 0; }
+ul, ol { margin: 1pt 0; padding-left: 12pt; }
+li { margin: 0.45pt 0; }
+strong { font-weight: 700; color: #0b1420; }
+code { font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+       font-size: 0.875em; background: #f0f3f6; padding: 0 0.7pt; border-radius: 1.1pt;
+       overflow-wrap: anywhere; word-break: break-word; }
+pre { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 0.80em;
+      line-height: 1.18; background: #f5f7f9; border-left: 1.8pt solid #7d9ab5;
+      padding: 1.6pt 3.2pt; margin: 1.7pt 0 2pt; white-space: pre-wrap;
+      overflow-wrap: anywhere; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; font-size: 7.0pt; line-height: 1.13;
+        margin: 1.5pt 0 2.1pt; table-layout: auto; }
+th, td { border: 0.34pt solid #a3b3c2; padding: 0.6pt 1.3pt; vertical-align: top;
+         text-align: left; overflow-wrap: anywhere; word-break: break-word; }
+th { background: #e8eef4; font-weight: 700; }
+tbody tr:nth-child(even) { background: #fafbfd; }
+tr { break-inside: avoid; }
+@media screen { body { width: 192mm; margin: 9mm auto; padding: 4mm; background: #fff; box-shadow: 0 0 8px #bbb; } }
+</style></head><body>
+<h1>QNC3 v1 规范：四布局统一 16 样本残差块（第十六轮参考）</h1>
+<p><strong>范围与标记。</strong> 本规范定义 QNC3 外封与四个正式 profile：RGB24 <code>0x00</code>、RGBA32 <code>0x24</code>、I420 <code>0x01</code>、YUVA420P <code>0x15</code>。内容与 <code>c99ref16/qoi_next.h</code>（SHA-256 <code>b4ceaba4b61ee0a9597be3b9fbe6c68e636883d757fcb3e546572a56ff01f88f</code>；<code>count_lines.py</code> 口径 724 计行）的实际编解码行为一致；注释与代码不一致处以本文（代码行为）为准。未标 E 的规则均为 <code>D</code>：解码器必须遵守，并须接受所有语法合法流（含非最短表示），不得按编码代价、预测选择或最小性拒绝。<strong>§6 全部为 <code>E</code></strong>，只约束参考编码器。所有多字节整数为小端；所有位字段 LSB-first（值 v 的 bit j 先读/先写，样本 i 的字段位于位偏移 i·w）；算术均模 256。无 CRC、无长度字段、无颜色空间语义、无 alpha 预乘；<code>A=0</code> 像素的隐藏 RGB 或 YUV 样本必须原样保留。</p>
+<h2>1 容器、raw 布局与错误（D）</h2>
+<table>
+<thead>
+<tr>
+<th>偏移</th>
+<th>0..3</th>
+<th>4</th>
+<th>5</th>
+<th>6..9</th>
+<th>10..13</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字段</td>
+<td><code>QNC3</code></td>
+<td>fmt flag</td>
+<td>hflags=0</td>
+<td>W u32le</td>
+<td>H u32le</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>fmt flag</th>
+<th>profile</th>
+<th>raw 布局（行主序连续，无行/平面填充）</th>
+<th>raw 字节数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00</code></td>
+<td>RGB24</td>
+<td>每像素 R,G,B</td>
+<td>3WH</td>
+</tr>
+<tr>
+<td><code>0x24</code></td>
+<td>RGBA32</td>
+<td>每像素 R,G,B,A（straight alpha）</td>
+<td>4WH</td>
+</tr>
+<tr>
+<td><code>0x01</code></td>
+<td>I420</td>
+<td>平面 Y=<code>W×H</code>，U、V=<code>cw×ch</code></td>
+<td>WH+2cwch</td>
+</tr>
+<tr>
+<td><code>0x15</code></td>
+<td>YUVA420P</td>
+<td>平面 Y=<code>W×H</code>，U、V=<code>cw×ch</code>，A=<code>W×H</code>（全分辨率，最后平面）</td>
+<td>2WH+2cwch</td>
+</tr>
+</tbody>
+</table>
+<p><code>cw=ceil(W/2)=(W+1)/2</code>，<code>ch=ceil(H/2)=(H+1)/2</code>。头固定 14 B；载荷自偏移 14 起至流末，长度只能由语法推出。<strong>必须恰好消费全部载荷字节</strong>：剩字节→<code>ERR_TRAILING</code>；载荷中任何截断/非法语法→<code>ERR_GRAMMAR</code>（不是 TRUNCATED）。头检查按固定先报先得顺序：<code>size&lt;4</code>→<code>ERR_TRUNCATED</code>；<code>size≥4</code> 时<strong>先验 magic</strong>，<code>magic≠QNC3</code>→<code>ERR_MAGIC</code>（4≤size≤13 时亦然，不再看长度）；magic 正确后才 <code>size&lt;14</code>→<code>ERR_TRUNCATED</code>；随后 byte5≠0 或 fmt 不在四值→<code>ERR_FLAGS</code>；<code>W==0‖H==0</code>→<code>ERR_DIMENSIONS</code>；<code>W&gt;65535‖H&gt;65535</code>→<code>ERR_LIMIT</code>；raw+32 超 <code>SIZE_MAX</code>→<code>ERR_LIMIT</code>；分配失败→<code>ERR_CAPACITY</code>。<code>qoi_next_decode</code> 在头错误后校验 <code>out_format</code> 为 <code>KEEP=0xFFFFFFFF</code> 或等于流 format，否则 <code>ERR_ARG</code>；参数非空并清零后任何失败均使 <code>d</code> 保持全零且 <code>*out_pixels=NULL</code>；成功时填 W、H、format、<code>colorspace=0</code>、<code>flags=0</code> 并返回 raw 缓冲。枚举中 LEGACY/UNSUPPORTED/PADDING/CRC/BITS/PREFIX/RUN 参考解码器从不返回。</p>
+<h2>2 共享残差块（D）</h2>
+<p>每个块 n（1..16）个样本，调用方给定预测器 LEFT 或 UP。残差 <code>d[i]=(s[i]-pred[i]) mod 256</code>；重建 <code>s[i]=(pred[i]+d[i]) mod 256</code>。LEFT：<code>pred[0]=blk_prev</code>，其后 <code>pred[i]=s[i-1]</code>（即逐样本前缀和）；UP：<code>pred[i]=up[i]</code> 逐样本点对点（<code>up</code> 必须存在）。块 tag 读自组头；解码器不要求 tag/宽度最短。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">tag</th>
+<th>语义</th>
+<th>载荷（D）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td>ZERO</td>
+<td>无字节；全部 d=0</td>
+</tr>
+<tr>
+<td style="text-align:right">1..8</td>
+<td>FIXED，w=tag</td>
+<td>每样本 w bit 有符号二进制补码码 c，<code>d=(c-2^(w-1)) mod 256</code>；LSB-first 紧排；共 <code>ceil(n*w/8)</code> B；末字节高位未用比特忽略。n=16 时恰 2w B（前 8 样本 w B + 后 8 样本 w B，等价于顺序位打包）</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>SPARSE1</td>
+<td>1 B：低 nibble=pos，高 nibble=4-bit 有符号补码 d（bit3 为符号，值域 -8..7，按 mod 256 还原）。要求 <code>pos&lt;n</code>；其余 d=0</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>SPARSE-SMALL</td>
+<td>位图 <code>B=ceil(n/8)</code> B（LSB-first：样本 i 在字节 i&gt;&gt;3 的 bit i&amp;7；<strong>bit=1 表示非零</strong>）+ 对置位样本按索引升序的 c 个 4-bit 有符号补码残差，每字节两个（低 nibble 在前，高 nibble 在后）；c 为奇数时末字节高 nibble 忽略。位图必须非零且 bits n..8B-1 全 0</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>SPARSE8</td>
+<td>与 tag10 相同的 B 字节位图及同样的非零/越界检查；随后按索引升序每置位样本 1 个原始 8-bit 残差字节（无符号字节即 mod 256 差值）</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>SPARSE2</td>
+<td>3 B：byte0 低 nibble=p0、高 nibble=p1，byte1=d[p0]，byte2=d[p1]。必须 <code>p1&gt;p0</code> 且 <code>p1&lt;n</code>；其余 d=0</td>
+</tr>
+<tr>
+<td style="text-align:right">13/14/15（YUV）</td>
+<td>ESCAPE2/4/3</td>
+<td>k=2/4/3；<code>bias=2^(k-1)</code>，<code>esc=2^k-1</code>。先 <code>ceil(n*k/8)</code> B 的 k-bit 码（样本 i 在位偏移 i·k，LSB-first），再按索引升序每异常位置 1 个原始 8-bit 残差字节。码 c≠esc：<code>d=(c-bias) mod 256</code>；c=esc：d=下一个异常字节。末字节高位未用比特忽略；n=16 时打包段恰 2k B（两半各 k B）</td>
+</tr>
+<tr>
+<td style="text-align:right">13（RGB/RGBA）</td>
+<td>CONST</td>
+<td>1 B v；全部 n 个残差 d=v</td>
+</tr>
+<tr>
+<td style="text-align:right">14/15（RGB/RGBA）</td>
+<td>非法</td>
+<td>任何 n→<code>ERR_GRAMMAR</code></td>
+</tr>
+</tbody>
+</table>
+<p>RGB/RGBA 中 tag 0..12 与 YUV 含义相同，tag13 是 CONST 而非 ESCAPE2。位图（tag10/11）高位越界比特必须为 0（严格）；固定宽/ESCAPE/SPARSE-SMALL 末字节未用高位与奇数个残差的末高 nibble 必须接受任意值（宽松）。n=0 的槽只在 YUV 出现：不读任何块载荷，其组头字段整 5-bit 忽略（不检查 pred/tag）。</p>
+<h2>3 YUV 宏组：I420 与 YUVA420P（D）</h2>
+<pre><code>cw=(W+1)/2, ch=(H+1)/2, ngx=(W+31)/32, ngy=(H+1)/2
+for gy=0..ngy-1, for gx=0..ngx-1:
+  y0=2*gy, rows=(y0+1&lt;H)?2:1, x0=32*gx, pw=min(32,W-x0)
+  n0=min(pw,16), n1=max(pw-16,0), xc=16*gx, nc=min(16,cw-xc)
+</code></pre>
+<p>每组覆盖：Y 行 y0 的 (x0,n0) 与（若 n1&gt;0）(x0+16,n1)；rows==2 时 Y 行 y0+1 同样两块；U、V 各一块在色度行 gy、列 xc 起 nc 样本；YUVA 的 A 在行 y0（及 y0+1）与 Y 同宽。块顺序 <code>Y0,Y1,Y2,Y3,U,V</code>（Y1 需 n1&gt;0，Y2/Y3 需 rows==2，Y3 还需 n1&gt;0；n=0 槽无载荷且字段忽略）。U/V 的 nc 恒 ≥1。</p>
+<p><strong>块首 LEFT/UP 基值。</strong> Y 行 y0 的 Y0：LEFT=<code>(gx&gt;0‖y0&gt;0)?Y[y0·W+x0-1]:0</code>，UP=上一行 y0-1 的 x0 起；Y1：LEFT=Y0 块最后一样本（<code>Y[y0·W+x0+15]</code>，因 n1&gt;0 必有 n0=16），UP=上一行偏移 16。Y 行 y0+1 的 Y2：LEFT=<code>gx&gt;0?Y[(y0+1)·W+x0-1]:0</code>（gx=0 时恒 0，不继承上行末像素），UP=本组已解码行 y0 的 x0 起；Y3：LEFT=Y2 块最后一样本（<code>Y[(y0+1)·W+x0+15]</code>），UP=当前行 y0 偏移 16。Y 的 UP 仅 <code>gy&gt;0</code>（have_up）。U/V：LEFT=<code>(gx&gt;0‖gy&gt;0)?U[gy·cw+xc-1]:0</code>，UP=<code>gy&gt;0</code> 时上一色度行 <code>U[(gy-1)·cw+xc]</code>。A：LEFT 行 y0 为 <code>(gx&gt;0‖y0&gt;0)?A[y0·W+x0-1]:0</code>，行 y0+1 为 <code>gx&gt;0?A[(y0+1)·W+x0-1]:0</code>；半块（slot1/3）LEFT=行内前一样本（前一块最后样本）；UP 几何同 Y（行 y0 块的 UP 是上一组行 y0-1，行 y0+1 块的 UP 是当前已解码行 y0）。A 子头使用的行首 LEFT 值：<code>pa0=(gx&gt;0‖y0&gt;0)?A[y0·W+x0-1]:0</code>；<code>pa1=(rows==2&amp;&amp;gx&gt;0)?A[(y0+1)·W+x0-1]:0</code>（gx=0 时 pa1=0）。</p>
+<p><strong>组 token（首字节 bits1:0=kind）。</strong></p>
+<ul>
+<li><code>00</code>：正常 YUV 块（4 B 头，见下）。I420 到此结束；YUVA 忽略 A 载荷，A 行 y0 全填 <code>pa0</code>（pw 字节），rows==2 时行 y0+1 全填 <code>pa1</code>。</li>
+<li><code>11</code>：正常 YUV 块 + A 子头；仅 YUVA；I420→<code>ERR_GRAMMAR</code>。</li>
+<li><code>01</code> 零游程：<code>dir=(tok&gt;&gt;2)&amp;1</code>（0=LEFT，1=UP），<code>count5=tok&gt;&gt;3</code>；count5=0→GRAMMAR；count5=31 时读 1 扩展字节，<code>cnt=31+ext</code>（31..286），否则 cnt=count5。填充从当前组起 cnt 个连续宏组（含当前）。dir=UP 要求每个填充组 <code>gy&gt;0</code>（当前 gy=0 即失败）；计数越过图像末（剩 run&gt;0）→GRAMMAR。填充语义：LEFT 时每个宏组内 Y 行 y0 重复其行首 LEFT 值 pw 次，行 y0+1（rows==2）重复其行首 LEFT 值 pw 次，U/V 各重复其行首 LEFT 值 nc 次，YUVA 的 A 两行重复各自行首 LEFT 值（所有行首值按上段从已填数据现算，故沿光栅传播）；UP 时 Y 行 y0←上一行 y0-1 同 x0 的 pw 字节，rows==2 时行 y0+1←新行 y0（即两行都等于上一组行 y0-1），U/V←上一色度行，YUVA A 行 y0←上一行 y0-1、行 y0+1←新行 y0。</li>
+<li><code>10</code> 短组：<code>yconst=(tok&gt;&gt;2)&amp;1</code>，<code>achg=(tok&gt;&gt;3)&amp;1</code>，<code>yup=(tok&gt;&gt;4)&amp;1</code>；<code>tok&amp;0xE0</code> 必须为 0；achg 仅 YUVA；yup 要求 <code>gy&gt;0</code> 且 <code>yconst==0</code>；违反→GRAMMAR。载荷与语义：若 yconst，读 6 字节 q0..q5：Y 行 y0 前半=q0、前半第二块（n1&gt;0）=q1、行 y0+1 前半（rows==2）=q2、第二块（rows==2&amp;&amp;n1&gt;0）=q3，U=q4（nc 次），V=q5；缺失段的字节仍存在但忽略。否则若 yup：Y 行 y0←上一行 y0-1（pw），rows==2 时行 y0+1←新行 y0，U/V←上一色度行（nc）。否则（LEFT-zero）：Y 行 y0 全填其行首 LEFT 值（pw），行 y0+1 全填其行首 LEFT 值（pw，rows==2），U/V 各全填其行首 LEFT 值（nc）。YUVA 的 A：achg=1 时随后是 A 子头；achg=0 时 A 行 y0 全填 pa0（pw），rows==2 时行 y0+1 全填 pa1（注意即使 yup=1，A 也按 LEFT 填，不随 YUV 复制上行）。</li>
+</ul>
+<p><strong>正常组头（kind 00/11）。</strong> 首字节后还需 3 字节；<code>hdr=tok+b1·256+b2·65536+b3·16777216</code>。bits1:0=kind；六个 5-bit 字段从 bit2 起依次位于偏移 2,7,12,17,22,27：f0=Y0、f1=Y1、f2=Y2、f3=Y3、f4=U、f5=V。每字段 <code>pred=f&amp;1</code>，<code>tag=f&gt;&gt;1</code>（0..15）。按块顺序解码：n=0 槽忽略；n&gt;0 时 tag 按 §2（YUV 用 13/14/15 ESCAPE 语义）；pred=0 用上段 LEFT 基值，pred=1 用 UP 基值，但 <code>gy==0</code>（无上行）时任何 n&gt;0 的 pred=1→GRAMMAR。六个块之后：kind 11/YUVA 走 A 子头；kind 00/YUVA 填 A 为 pa0/pa1；I420 的 kind 00 结束。</p>
+<p><strong>A 子头（YUVA）。</strong> 读 a0，<code>am=a0&amp;3</code>：</p>
+<ul>
+<li><code>am=0</code>：要求 a0==0 且 gy&gt;0；A 行 y0←上一行 y0-1 的 pw 字节，rows==2 时行 y0+1←新行 y0。无更多字节。</li>
+<li><code>am=1</code>：要求 a0==1，再读 v；A 行 y0（及 rows==2 的行 y0+1）全填 v（各 pw 字节）。</li>
+<li><code>am=2</code>（A 块按 YUV tag 语义：13/14/15 为 ESCAPE 而非 CONST）：再读 2 字节；<code>ah=a0+b1·256+b2·65536</code>（共 3 B）；四槽字段在 bit2,7,12,17（共 bits2..21），<code>pred=f&amp;1</code>，<code>tag=f&gt;&gt;1</code>。槽 0=A 行 y0 前半 n0（LEFT=pa0，UP=上一组行 y0-1 偏移 0）；槽 1=A 行 y0 后半 n1（LEFT=槽0最后样本 A[y0·W+x0+15]，UP=上一行偏移 16）；槽 2=A 行 y0+1 前半 n0（需 rows==2；LEFT=pa1，UP=当前行 y0 偏移 0，需 gy&gt;0）；槽 3=A 行 y0+1 后半 n1（rows==2&amp;&amp;n1&gt;0；LEFT=槽2最后样本 A[(y0+1)·W+x0+15]，UP=当前行 y0 偏移 16，需 gy&gt;0）。槽 n=0 时无载荷且字段忽略；n&gt;0 时按 §2 解码，pred=1 无 UP 指针→GRAMMAR。ah 的 bits22..23 忽略。</li>
+<li><code>am=3</code>：令 <code>m6=a0&gt;&gt;2</code>（高 6 位），必须 <code>m6!=0</code> 且 <code>k=popcount(a0&amp;0x3C)&lt;=2</code>，否则 GRAMMAR；槽位掩码只有 bits2..5（<code>mask=a0&amp;0x3C</code>），bits6..7 是第一个 5-bit 字段的低两位。<strong>边界偏差</strong>：若 bits2..5 全 0 而 bits6..7 非零，k=0 仍被接受——不读任何字段、四槽全按 LEFT 填充，但仍须读入 b1（<code>ah=a0+b1·256</code>）并丢弃；参考编码器从不产生 k=0。再读 b1 后 <code>ah=a0+b1·256</code>；j 从 0 起，槽 0..3：mask 置位（bits2..5）则 <code>f=(ah&gt;&gt;(6+5j))&amp;31</code>、j++，按该字段 pred/tag 与该槽几何解码（n&gt;0；pred=1 需 UP）；未置位且 n&gt;0 则该槽全部样本填该槽 LEFT 起始值 pv（等价 tag0+LEFT）：槽 0 pv=pa0；槽 1 pv=n1?槽0最后样本（A[y0·W+x0+15]，n1&gt;0 时槽0 已解码/填充）:0；槽 2 pv=(rows==2&amp;&amp;gx&gt;0)?pa1:0；槽 3 pv=(rows==2&amp;&amp;n1)?槽2最后样本 A[(y0+1)·W+x0+15]:0。所有槽 n=0 不读载荷；即使 mask 对 n=0 槽置位也消耗其 5-bit 字段并 j++（字段忽略）。k=1 时 ah 未用高位忽略。</li>
+</ul>
+<h2>4 RGB/RGBA 宏组：RGB24 与 RGBA32（D）</h2>
+<p><strong>几何与状态。</strong> nch=3（RGB）或 4（RGBA）。宏组为 16×1，按 y=0..h-1 外层、x=0,16,32.. 内层遍历；每组 n=min(16,w-x) 个像素，起点 (x,y)。<code>prev[4]</code> 初值 <code>{0,0,0,255}</code>（RGB 恒有 prev[3]=255）；<code>cache[64][4]</code> 初值全零字节；槽 <code>h=(3R+5G+7B+11A)&amp;63</code>，写 cache[h]=该 4 字节像素（RGB 记入时 A=255；RGBA 用真实 A；初始槽的 A=0 是合法值）。cache 跨组、跨区域持续存在。颜色域：<code>R'=(R-G) mod 256</code>、<code>G'=G</code>、<code>B'=(B-G) mod 256</code>，A 原值。组内 LEFT 预测基值为 <code>pt=(prevR-prevG, prevG, prevB-prevG)</code>（各 mod 256），三通道块首残差 d=s'-base，块内前缀和；UP 预测逐样本用正上方像素的同域值。重建 <code>R=(R'+G') mod 256</code>、<code>G=G'</code>、<code>B=(B'+G') mod 256</code>，A 直接。alpha 块 LEFT 基值=prevA（前缀和），UP=正上方样本的 A。组末 <code>prev</code>=该组最后输出像素（全部 nch 字节；RGB 的 A=255）。</p>
+<p><strong>组 token（首字节 b0，kind=b0&amp;3）。</strong></p>
+<ul>
+<li><code>00</code> 正常组：再读 1 字节，<code>h16=b0+b1·256</code>；bit15 必须为 0 否则 GRAMMAR；<code>pred=(h16&gt;&gt;2)&amp;1</code>，<code>t0=(h16&gt;&gt;3)&amp;15</code>，<code>t1=(h16&gt;&gt;7)&amp;15</code>，<code>t2=(h16&gt;&gt;11)&amp;15</code>。按 t0,t1,t2 顺序解码三个颜色块（R',G',B' 各一块，n 样本，RGB tag 语义：0..13 有效，14/15→GRAMMAR）。只有 RGB 时无 alpha 载荷；RGBA 时 alpha 隐式取 <code>prevA</code>（该组全部 n 像素 A=组前 prevA，无 alpha 块/字节）。pred=1 要求 y&gt;0。组末 prev=最后像素（RGB A=255），并 <code>cache note(prev)</code> 一次。</li>
+<li><code>01</code> LEFT 零游程 / <code>10</code> UP 零游程：<code>count6=b0&gt;&gt;2</code>；count6=0→GRAMMAR；count6=63 时读 1 扩展字节，<code>cnt=63+ext</code>（63..318），否则 cnt=count6。cnt 为含当前组在内的连续宏组数，必须不超过从当前位置到图像末的剩余组数（当前行剩余组 + 余下行全部组），否则 GRAMMAR；kind=10 要求 y&gt;0，否则 GRAMMAR。LEFT：每个被填组的 n 个像素全等于游程前 prev（prev 不变）；UP：每组从上一行 y-1 同 x 复制 n 个像素，每复制一组后 prev=该组最后像素（4 字节，RGBA 含 A；RGB A=255）。整个游程结束后 <code>cache note(prev)</code> <strong>仅一次</strong>（中间组末像素不单独记入 cache）。</li>
+<li><code>11</code> 子类 <code>sub=b0&gt;&gt;2</code>：
+<ul>
+<li><code>sub=0</code> 仅 RGBA（RGB→GRAMMAR）：<code>0x03</code> 后读 3 字节，<code>h24=b1+b2·256+b3·65536</code>；bits18..23 必须为 0 否则 GRAMMAR。<code>pred=h24&amp;1</code>，<code>t0=(h24&gt;&gt;1)&amp;15</code>，<code>t1=(h24&gt;&gt;5)&amp;15</code>，<code>t2=(h24&gt;&gt;9)&amp;15</code>，<code>apred=(h24&gt;&gt;13)&amp;1</code>，<code>atag=(h24&gt;&gt;14)&amp;15</code>。若 pred 或 apred 为 1 要求 y&gt;0。依次解码颜色块 t0,t1,t2（pred 选 LEFT 基 pt 或 UP 基上方变换值）与 alpha 块 atag（apred 选 LEFT 基 prevA 或 UP 基上方 A；atag 0..13，14/15→GRAMMAR）。组末 prev=最后像素；先 <code>cache note(prev)</code>，再对组内 n 个像素按顺序逐个 <code>cache note(pixel)</code>（净效果：该组每个像素都更新 cache，最后一次为最后像素）。</li>
+<li><code>sub=4</code> B2R 区域：<code>0x13</code> 后读 1 字节 cntg；cntg=0→GRAMMAR；区域覆盖从当前组起的 cntg 个连续宏组（必须都在图像内，否则 GRAMMAR），<code>target</code>=这些组像素总数（按上面每组 n 求和）。<code>cur</code> 初始化为 <code>prev</code>（RGB 的 A=255）；按下列 op 字节流输出恰好 target 个像素（按行优先、越行回绕），done==target 结束。每 op 输出 1 像素（RUN 为 cnt 个）：</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>op 字节</th>
+<th>名称</th>
+<th>读取与作用（全部 mod 256；A 未提及则保持 curA 不变；RGB curA 恒 255）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00..3F</code></td>
+<td>INDEX</td>
+<td><code>cur=cache[code]</code>（4 字节）；RGB 随后 curA=255</td>
+</tr>
+<tr>
+<td><code>40..7F</code></td>
+<td>DIFF</td>
+<td><code>dr=((code&gt;&gt;4)&amp;3)-2</code>，<code>dg=((code&gt;&gt;2)&amp;3)-2</code>，<code>db=(code&amp;3)-2</code>；curR/G/B 各加对应差值</td>
+</tr>
+<tr>
+<td><code>80..BF</code></td>
+<td>LUMA</td>
+<td>再读 b2；<code>dg=(code&amp;63)-32</code>，<code>dr=dg-8+(b2&gt;&gt;4)</code>，<code>db=dg-8+(b2&amp;15)</code>；curR/G/B 各加对应差值</td>
+</tr>
+<tr>
+<td><code>C0..FB</code></td>
+<td>RUN</td>
+<td><code>cnt=(code&amp;63)+1</code>（1..60）；输出 cur 重复 cnt 次；要求 done+cnt≤target</td>
+</tr>
+<tr>
+<td><code>FC</code>,<code>FD</code></td>
+<td>非法</td>
+<td>GRAMMAR</td>
+</tr>
+<tr>
+<td><code>FE</code></td>
+<td>RGB</td>
+<td>再读 R,G,B 三字节，写 curR/G/B；curA 不变（RGB 恒 255）</td>
+</tr>
+<tr>
+<td><code>FF</code></td>
+<td>RGBA</td>
+<td>仅 RGBA（RGB→GRAMMAR）；再读 R,G,B,A 四字节写 cur 全部</td>
+</tr>
+</tbody>
+</table>
+<p>每个 op 先确定 cnt（INDEX/DIFF/LUMA/FE/FF 为 1，RUN 为 <code>(code&amp;63)+1</code>）；若 <code>done+cnt&gt;target</code>→GRAMMAR；否则 <code>cache note(cur)</code> 一次（含 RUN，只记一次、不按输出次数记）、输出 cnt 个像素、<code>done+=cnt</code>。读到流末仍不足 target 或 op 载荷截断→GRAMMAR。区域结束时 <code>prev=cur</code>（RGB A=255），x,y 前移 target 个像素（等价 cntg 个宏组），cache 保持 ops 的更新。区域内部不按组界做任何 cache/prev 额外操作。</p>
+<ul>
+<li>其它 sub 值（1,2,3,5..63）→GRAMMAR。</li>
+</ul>
+<p><strong>cache 更新汇总（D）。</strong> 初始 64×4 全零。RGB/RGBA 正常组或 alpha 隐式组：仅组末最后像素记一次。RGBA sub=0：组内逐像素（以及最后像素）各记一次。宏组零游程：整个 token 结束时用最终 prev 记一次（UP 游程中间组末像素不记）。B2R 区域：每个 op 记一次（RUN 一次）。YUVA/I420 不使用 cache。</p>
+<h2>5 校验汇总与宽松点（D）</h2>
+<p>严格失败→<code>ERR_GRAMMAR</code>（除已列容器码与 TRAILING）：容器/头按 §1；共享块越界与截断、RGB 的 tag14/15、YUV 的截断异常载荷；YUV kind2 保留位 bits5..7 非零、achg 非 YUVA、yup 与 yconst 同置或 gy=0、yconst 不足 6 B、kind11 非 YUVA、正常组头不足 3 额外字节、n&gt;0 且 pred=1 无上行、零游程 count=0/UP 在 gy=0/计数越过图像末、A 子头 am=0 非零或 gy=0、am=1 非 1 或缺 v、am=2 不足 2 B、am=3 <code>(a0&gt;&gt;2)==0</code> 或 <code>popcount(a0&amp;0x3C)&gt;2</code> 或缺 b1、槽块非法；RGB/RGBA kind0 bit15 非零、sub0 的 bits18..23 非零或非 RGBA、sub4 cntg=0/区域越界/FC/FD/FF 非 RGBA/done 超过 target/截断、零游程 count=0/UP 在 y=0/计数越过剩余组；全部组解完 <code>p!=end</code>→ERR_TRAILING。语义性的零游程/短组/UP 复制不校验数据是否真等于左/上；编码代价/预测/最小性全不校验。<strong>必须容忍</strong>：固定宽、ESCAPE、SPARSE-SMALL 末字节未用高位任意；tag10 奇数残差末高 nibble 任意；YUV n=0 槽字段任意；am=2 的 bits22..23 任意、am=3 未用高位任意、am=3 对 n=0 槽置位仍合法（其字段丢弃）、am=3 bits2..5 全 0 且 bits6..7 非零（k=0）仍合法（四槽全 LEFT，仍读第 2 字节）；yconst 缺失段字节任意；游程 count=1 合法；任何合法 tag 选择（RGB 可用 9..12 与 CONST13，RGBA 正常头即使 alpha 也本可用 sub0）；B2R 非最短 op 流；tag10/11 位图超出 n 的位必须为 0（属严格校验，不是容忍点）。</p>
+<h2>6 编码器选择（E，仅参考编码器）</h2>
+<p>容器：W/H 非零且 ≤65535（否则 DIMENSIONS/LIMIT）；format≥4→FLAGS；flags 仅 0 或 <code>format==YUVA420P</code> 且 <code>flags==QOI_NEXT_ROW_RUN(1)</code>（否则 FLAGS）；colorspace 忽略；输出 hflags 恒 0。预测与 tag 代价（qn_plan）：每块先查全等 prev→tag0/pred0，再查全等 up→tag0/pred1（仅 YUV 每块；RGB 组内对全组做游程判断）；否则比较 LEFT/UP 估计代价，UP 仅在严格更小时选（YUV 逐块；RGB 三色共用 pred，RGBA alpha 的 apred 独立估）。tag 候选按代价取最小（平手保留先出现者）：零；RGB/RGBA 常数非零残差→CONST13；固定宽 w=最小有符号位宽；c==1 且 w≤4→SPARSE1；w≤4→SPARSE-SMALL（位图+半字节）；c==2 且 3&lt;best→SPARSE2；SPARSE8；YUV（esc=1）仅在 <code>n≠16 || (w≤4 ? (w≥3 &amp;&amp; c&gt;6) : c≥4)</code> 时评估 ESCAPE 候选，按代价 <code>ceil(k·n/8)+#exception</code> 比较 ESCAPE2(k=2)、ESCAPE4(k=4，仅 w&gt;4)、ESCAPE3(k=3，仅 w≥4)。<code>width(d)</code> 为 sign-fold 后所需有符号位宽；tag 选择非规范。正常组判定：YUV 每块全等左→tag0；全等上→tag0/pred1；YUVA A 按行/槽变化决定 kind00（A≡left）、A 子头 am0（上行为同且 rows 规则）、am1（全等）、am3（仅 1..2 槽偏离 left）、否则 am2；YUVA/RGB 的游程只吸收整组等 prev（LEFT）或整组等上行（UP）的组（YUVA 还要求 A 同时等左/等上）；YUV 未被游程吸收且 YUV 全等左、全等上或全常数时走短组（left-zero 或 yup，yconst 仅在非 lz_yuv 且非 yup 时判定；A 是否等左决定 achg），其余走正常组。RGB/RGBA：整组等 prev→LEFT 游程，否则 y&gt;0 且整组等上→UP 游程，否则正常组（RGBA 全组 A==prevA→2 B 头隐式 A，否则 sub0 四块）；B2R 区域由编码器按代价 <code>region_bytes+2 &lt;= 正常组 base_cost+1</code> 开关，组数 ≤255，区域 RUN 每 op ≤60 像素，区域关闭时冲刷挂起 run；零游程 token 最大：RGB 318 组、YUV 286 组、跨行合并，遇变化/结束冲刷。编码器在所有忽略/保留位写 0（包括 h16 bit15、h24 bits18..23、ah 未用位、掩码空槽、n=0 字段、yconst 缺失段、填充高位、tag10 奇数高 nibble）。</p>
+<p><strong>计行口径。</strong> <code>c99ref16/count_lines.py</code>：去注释后非空白物理行，预处理/宏/typedef/表均计；本头文件 724 计行（<code>wc -l</code> 物理 771 行），模块 api/swar/rgb/yuv/container=33/162/265/213/51。头注释中“cache 更新由每组最后像素”在 RGB/RGBA 零游程处仅对 token 末 prev 记一次（中间组末像素不记），与代码实际行为不符；头注释 A 子头 <code>am=3</code> 写 k(1..2)，但实现还接受 bits2..5 全 0 且 bits6..7 非零的 k=0 情形（见 §3）；头注释“strict ... reserved fields fail”也未覆盖 am=2 bits22..23、am=3 未用位等被忽略的位（见 §5）。以上均以正文 D 规则为准。</p>
+
+</body></html>

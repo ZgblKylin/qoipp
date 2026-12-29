@@ -1,0 +1,478 @@
+{
+ "generated_at_utc": "2026-12-29T16:58:45Z",
+ "tool": "research/qoi-next/wide16/make_manifests.py",
+ "source_manifest": "bin/data/manifest.csv",
+ "source_manifest_sha256": "9bef1cc420b8ce6b880d567789abf6d21a5616f9a404aab4f9be3c0196a6f3f7",
+ "source_rows_total": 1311,
+ "source_raw_rows": 1204,
+ "source_raw_total_bytes": 7044752082,
+ "included_layouts": [
+  "i420",
+  "rgb24",
+  "rgba32",
+  "yuva420p",
+  "nv12",
+  "nv12a"
+ ],
+ "excluded_layouts": {
+  "alpha": 65
+ },
+ "included_raw_rows": 1139,
+ "included_raw_total_bytes": 6972106253,
+ "items": 474,
+ "layout_info": {
+  "i420": {
+   "manifest": "research/qoi-next/wide16/manifests/i420.tsv",
+   "items": 400,
+   "raw_bytes_total": 2197916237,
+   "width_height_min_max": {
+    "min_w": 30,
+    "max_w": 7641,
+    "min_h": 30,
+    "max_h": 9598
+   },
+   "by_provenance": {
+    "alpha9-round3": 15,
+    "round11-newdata": 25,
+    "round12-newdata": 4,
+    "round13-newdata": 1,
+    "round14-newdata": 8,
+    "round6": 118,
+    "round7": 57,
+    "round8": 59,
+    "round8-ui-control": 72,
+    "round9-alpha": 27,
+    "round9-video": 14
+   },
+   "by_era": {
+    "alpha9": 15,
+    "round11": 25,
+    "round12": 4,
+    "round13": 1,
+    "round14": 8,
+    "round6": 118,
+    "round7": 57,
+    "round8": 131,
+    "round9": 41
+   },
+   "by_category": {
+    "alpha_new": 27,
+    "alpha_radial": 1,
+    "alpha_ramp": 1,
+    "antialias_text_transparent": 1,
+    "antialiased_icon": 1,
+    "auto": 70,
+    "flat_color_sprites": 1,
+    "flat_semitransparent": 1,
+    "flat_transparent": 1,
+    "game": 48,
+    "illustration_alpha": 1,
+    "installed_runtime_sprite_atlas": 1,
+    "natural_cutout": 10,
+    "open_source_app_graphics": 8,
+    "open_source_traffic_sign_assets": 5,
+    "original_character_artwork": 1,
+    "photo": 64,
+    "screen": 32,
+    "software_ui_graphics": 11,
+    "texture_material": 2,
+    "ui_card_alpha": 1,
+    "ui_control": 72,
+    "ui_icon_color": 2,
+    "ui_icon_line": 2,
+    "ui_icon_ribbon": 1,
+    "ui_icon_sparse": 1,
+    "video_frame": 14,
+    "window": 20
+   },
+   "sha256_of_manifest": "f43bd625f018d8ff1e6f55a3498e1d849b3fbd88151e9423b24263dd8fb66f61"
+  },
+  "rgb24": {
+   "manifest": "research/qoi-next/wide16/manifests/rgb24.tsv",
+   "items": 292,
+   "raw_bytes_total": 3313719636,
+   "width_height_min_max": {
+    "min_w": 30,
+    "max_w": 7641,
+    "min_h": 30,
+    "max_h": 9598
+   },
+   "by_provenance": {
+    "alpha9-round3": 15,
+    "round6": 48,
+    "round7": 57,
+    "round8": 59,
+    "round8-ui-control": 72,
+    "round9-alpha": 27,
+    "round9-video": 14
+   },
+   "by_era": {
+    "alpha9": 15,
+    "round6": 48,
+    "round7": 57,
+    "round8": 131,
+    "round9": 41
+   },
+   "by_category": {
+    "alpha_new": 27,
+    "alpha_radial": 1,
+    "alpha_ramp": 1,
+    "antialias_text_transparent": 1,
+    "antialiased_icon": 1,
+    "flat_color_sprites": 1,
+    "flat_semitransparent": 1,
+    "flat_transparent": 1,
+    "game": 48,
+    "illustration_alpha": 1,
+    "photo": 64,
+    "screen": 32,
+    "ui_card_alpha": 1,
+    "ui_control": 72,
+    "ui_icon_color": 2,
+    "ui_icon_line": 2,
+    "ui_icon_ribbon": 1,
+    "ui_icon_sparse": 1,
+    "video_frame": 14,
+    "window": 20
+   },
+   "sha256_of_manifest": "9ab3ae6b175e6d27c75101eb5158b802488c3bfa52d18605db14cbe319ce66ce"
+  },
+  "rgba32": {
+   "manifest": "research/qoi-next/wide16/manifests/rgba32.tsv",
+   "items": 157,
+   "raw_bytes_total": 489964980,
+   "width_height_min_max": {
+    "min_w": 30,
+    "max_w": 3840,
+    "min_h": 30,
+    "max_h": 3500
+   },
+   "by_provenance": {
+    "alpha9-round3": 15,
+    "alpha9-round8": 3,
+    "round10-newdata": 74,
+    "round11-newdata": 25,
+    "round12-newdata": 4,
+    "round13-newdata": 1,
+    "round14-newdata": 8,
+    "round9-alpha": 27
+   },
+   "by_era": {
+    "alpha9": 18,
+    "round10": 74,
+    "round11": 25,
+    "round12": 4,
+    "round13": 1,
+    "round14": 8,
+    "round9": 27
+   },
+   "by_category": {
+    "alpha_new": 27,
+    "alpha_radial": 1,
+    "alpha_ramp": 1,
+    "antialias_text_transparent": 1,
+    "antialiased_icon": 1,
+    "flat_color_sprites": 1,
+    "flat_semitransparent": 1,
+    "flat_transparent": 1,
+    "game": 2,
+    "illustration_alpha": 1,
+    "installed_runtime_sprite_atlas": 1,
+    "natural_cutout": 10,
+    "new_char_card": 1,
+    "new_char_expressions": 28,
+    "new_reaction_small": 30,
+    "new_sysui_fresh": 13,
+    "new_ui_logo": 2,
+    "open_source_app_graphics": 8,
+    "open_source_traffic_sign_assets": 5,
+    "original_character_artwork": 1,
+    "software_ui_graphics": 11,
+    "texture_material": 2,
+    "ui_card_alpha": 1,
+    "ui_icon_color": 2,
+    "ui_icon_line": 2,
+    "ui_icon_ribbon": 1,
+    "ui_icon_sparse": 1,
+    "window": 1
+   },
+   "sha256_of_manifest": "61a87b5b729290f3f36d75d59194725a0fdd8451ee3edbe28d1e4a4fcf44403d"
+  },
+  "yuva420p": {
+   "manifest": "research/qoi-next/wide16/manifests/yuva420p.tsv",
+   "items": 157,
+   "raw_bytes_total": 306238072,
+   "width_height_min_max": {
+    "min_w": 30,
+    "max_w": 3840,
+    "min_h": 30,
+    "max_h": 3500
+   },
+   "by_provenance": {
+    "alpha9-round3": 15,
+    "alpha9-round8": 3,
+    "round10-newdata": 74,
+    "round11-newdata": 25,
+    "round12-newdata": 4,
+    "round13-newdata": 1,
+    "round14-newdata": 8,
+    "round9-alpha": 27
+   },
+   "by_era": {
+    "alpha9": 18,
+    "round10": 74,
+    "round11": 25,
+    "round12": 4,
+    "round13": 1,
+    "round14": 8,
+    "round9": 27
+   },
+   "by_category": {
+    "alpha_new": 27,
+    "alpha_radial": 1,
+    "alpha_ramp": 1,
+    "antialias_text_transparent": 1,
+    "antialiased_icon": 1,
+    "flat_color_sprites": 1,
+    "flat_semitransparent": 1,
+    "flat_transparent": 1,
+    "game": 2,
+    "illustration_alpha": 1,
+    "installed_runtime_sprite_atlas": 1,
+    "natural_cutout": 10,
+    "new_char_card": 1,
+    "new_char_expressions": 28,
+    "new_reaction_small": 30,
+    "new_sysui_fresh": 13,
+    "new_ui_logo": 2,
+    "open_source_app_graphics": 8,
+    "open_source_traffic_sign_assets": 5,
+    "original_character_artwork": 1,
+    "software_ui_graphics": 11,
+    "texture_material": 2,
+    "ui_card_alpha": 1,
+    "ui_icon_color": 2,
+    "ui_icon_line": 2,
+    "ui_icon_ribbon": 1,
+    "ui_icon_sparse": 1,
+    "window": 1
+   },
+   "sha256_of_manifest": "5dfa8711783aa145b0ffea764642a816fca37c620d7b5c20be493c9569541f11"
+  },
+  "nv12": {
+   "manifest": "research/qoi-next/wide16/manifests/nv12.tsv",
+   "items": 118,
+   "raw_bytes_total": 647168588,
+   "width_height_min_max": {
+    "min_w": 30,
+    "max_w": 3840,
+    "min_h": 30,
+    "max_h": 2925
+   },
+   "by_provenance": {
+    "alpha9-round3": 15,
+    "round6": 30,
+    "round7": 16,
+    "round8": 16,
+    "round9-alpha": 27,
+    "round9-video": 14
+   },
+   "by_era": {
+    "alpha9": 15,
+    "round6": 30,
+    "round7": 16,
+    "round8": 16,
+    "round9": 41
+   },
+   "by_category": {
+    "alpha_new": 27,
+    "alpha_radial": 1,
+    "alpha_ramp": 1,
+    "antialias_text_transparent": 1,
+    "antialiased_icon": 1,
+    "auto": 14,
+    "flat_color_sprites": 1,
+    "flat_semitransparent": 1,
+    "flat_transparent": 1,
+    "game": 48,
+    "illustration_alpha": 1,
+    "ui_card_alpha": 1,
+    "ui_icon_color": 2,
+    "ui_icon_line": 2,
+    "ui_icon_ribbon": 1,
+    "ui_icon_sparse": 1,
+    "video_frame": 14
+   },
+   "sha256_of_manifest": "34e7e1b1e1da209246d7e637cd40d72421f0f08d347647602585918079a46b43"
+  },
+  "nv12a": {
+   "manifest": "research/qoi-next/wide16/manifests/nv12a.tsv",
+   "items": 15,
+   "raw_bytes_total": 17098740,
+   "width_height_min_max": {
+    "min_w": 96,
+    "max_w": 2480,
+    "min_h": 96,
+    "max_h": 1200
+   },
+   "by_provenance": {
+    "alpha9-round3": 15
+   },
+   "by_era": {
+    "alpha9": 15
+   },
+   "by_category": {
+    "alpha_radial": 1,
+    "alpha_ramp": 1,
+    "antialias_text_transparent": 1,
+    "antialiased_icon": 1,
+    "flat_color_sprites": 1,
+    "flat_semitransparent": 1,
+    "flat_transparent": 1,
+    "illustration_alpha": 1,
+    "ui_card_alpha": 1,
+    "ui_icon_color": 2,
+    "ui_icon_line": 2,
+    "ui_icon_ribbon": 1,
+    "ui_icon_sparse": 1
+   },
+   "sha256_of_manifest": "25134ce9e838648d948b8ada22ff2f139eab5c79b06c0a0503bea041bf382c95"
+  }
+ },
+ "checks": {
+  "layout_counts_ok": {
+   "i420": true,
+   "rgb24": true,
+   "rgba32": true,
+   "yuva420p": true,
+   "nv12": true,
+   "nv12a": true
+  },
+  "raw_files_examined": 1139,
+  "file_check_counts": {
+   "missing": 0,
+   "not_regular": 0,
+   "symlink": 0,
+   "size_mismatch": 0,
+   "formula_mismatch": 0,
+   "sha_mismatch": 0,
+   "path_rule": 0
+  },
+  "metadata_mismatches": 0,
+  "duplicate_item_layout_conflicts": 0,
+  "duplicate_content_groups": 7,
+  "duplicate_content_groups_expected": 7,
+  "duplicate_content_groups_detail": [
+   {
+    "sha256": "12ec74116ea4bad2508cb99496c7b40b08b3bc0fd0752151fd503a0dfa2f8a8e",
+    "files": [
+     {
+      "id": "r9a17",
+      "layout": "i420",
+      "raw_bytes": 3750
+     },
+     {
+      "id": "r9a17",
+      "layout": "nv12",
+      "raw_bytes": 3750
+     }
+    ]
+   },
+   {
+    "sha256": "4caf321bad2f4d824373818806a7813aec92af30e8e14e9aec4ef5664981b5fd",
+    "files": [
+     {
+      "id": "r9a13",
+      "layout": "i420",
+      "raw_bytes": 98304
+     },
+     {
+      "id": "r9a13",
+      "layout": "nv12",
+      "raw_bytes": 98304
+     }
+    ]
+   },
+   {
+    "sha256": "657ee82a2697fb47fca667c754ecde84e72efb1edfc988d7d8f63aac3b134770",
+    "files": [
+     {
+      "id": "r9a14",
+      "layout": "i420",
+      "raw_bytes": 24576
+     },
+     {
+      "id": "r9a14",
+      "layout": "nv12",
+      "raw_bytes": 24576
+     }
+    ]
+   },
+   {
+    "sha256": "7ca40e34fe0dd650626fdd8269c2a71b9768cb596b8d3dffb8aec6486dd6c957",
+    "files": [
+     {
+      "id": "r9a19",
+      "layout": "i420",
+      "raw_bytes": 7776
+     },
+     {
+      "id": "r9a19",
+      "layout": "nv12",
+      "raw_bytes": 7776
+     }
+    ]
+   },
+   {
+    "sha256": "a2166571aaa6131cd3bb3b1eef38f44bfdd11e011e0549ffaead76382e575550",
+    "files": [
+     {
+      "id": "r9a15",
+      "layout": "i420",
+      "raw_bytes": 46464
+     },
+     {
+      "id": "r9a15",
+      "layout": "nv12",
+      "raw_bytes": 46464
+     }
+    ]
+   },
+   {
+    "sha256": "b05d30363cb52ebd33de9c18645148041b665065ea6f19e656c00f5375ba9d5a",
+    "files": [
+     {
+      "id": "r9a16",
+      "layout": "i420",
+      "raw_bytes": 46464
+     },
+     {
+      "id": "r9a16",
+      "layout": "nv12",
+      "raw_bytes": 46464
+     }
+    ]
+   },
+   {
+    "sha256": "fc78360fda28d617b7351c90e016282598965267aee760d6a4afd033e018e824",
+    "files": [
+     {
+      "id": "r9a18",
+      "layout": "i420",
+      "raw_bytes": 33750
+     },
+     {
+      "id": "r9a18",
+      "layout": "nv12",
+      "raw_bytes": 33750
+     }
+    ]
+   }
+  ],
+  "all_ok": true
+ },
+ "errors": [],
+ "warnings": [],
+ "perf14_overlap_file": "research/qoi-next/wide16/results/perf14_overlap.json",
+ "elapsed_s": 63.06
+}

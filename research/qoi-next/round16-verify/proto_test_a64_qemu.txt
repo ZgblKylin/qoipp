@@ -1,0 +1,4 @@
+real bin/qoi-next-research/data/round6/raw/photos/photo06_i420.raw 1024x768 PASS
+real bin/qoi-next-research/data/round7/raw/photos/hphoto01_i420.raw 1920x1200 PASS
+proto cases=160 real_probes=2 failures=0
+qemu_exit=0

@@ -1,0 +1,89 @@
+{
+ "tag": "i420_strat_screen16",
+ "rows": 12,
+ "labels": [
+  "ex16",
+  "qoy_e2e"
+ ],
+ "data": {
+  "ex16": {
+   "encode": {
+    "rounds": 3,
+    "mbps_median": 353.929356,
+    "instr_per_B_median": 24.105034597692395,
+    "cycles_per_B_median": 11.861366824078937,
+    "mbps_all": [
+     361.150543,
+     329.991553,
+     353.929356
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ],
+    "ratio_vs_qoy_e2e": {
+     "median": 0.9788902688618715,
+     "min": 0.9720847667360151,
+     "max": 1.0097964621074316,
+     "wins": 1,
+     "rounds": 3
+    }
+   },
+   "decode": {
+    "rounds": 3,
+    "mbps_median": 703.133809,
+    "instr_per_B_median": 10.739721287829717,
+    "cycles_per_B_median": 5.694222067477901,
+    "mbps_all": [
+     703.133809,
+     706.543972,
+     677.636572
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ],
+    "ratio_vs_qoy_e2e": {
+     "median": 1.4667758766962617,
+     "min": 1.4292546289158536,
+     "max": 1.6719359313133755,
+     "wins": 3,
+     "rounds": 3
+    }
+   }
+  },
+  "qoy_e2e": {
+   "encode": {
+    "rounds": 3,
+    "mbps_median": 357.646869,
+    "instr_per_B_median": 19.33068717476172,
+    "cycles_per_B_median": 11.325877993108517,
+    "mbps_all": [
+     357.646869,
+     339.467878,
+     361.561829
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   },
+   "decode": {
+    "rounds": 3,
+    "mbps_median": 461.990535,
+    "instr_per_B_median": 17.000878930912382,
+    "cycles_per_B_median": 9.077856863869647,
+    "mbps_all": [
+     491.958392,
+     422.590339,
+     461.990535
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   }
+  }
+ },
+ "note": "SHORT SCREENING, NOT FINAL ACCEPTANCE; CPU-pinned single-thread public API"
+}

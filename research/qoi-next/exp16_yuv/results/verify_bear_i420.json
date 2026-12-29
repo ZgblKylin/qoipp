@@ -1,0 +1,34 @@
+{
+ "tag": "bear_i420",
+ "manifest": "research/qoi-next/perf14/manifests/bear_i420.tsv",
+ "format": "i420",
+ "items": 1,
+ "failures": [],
+ "labels": {
+  "ex16": {
+   "total_stream_bytes": 169201,
+   "sha256_of_sizes": "9b08a1fa43343e8e31299f6fffacb0ba2839c64e7d0305ab4a70a8411760b66c"
+  },
+  "qoy_e2e": {
+   "total_stream_bytes": 170480,
+   "sha256_of_sizes": "f52647f7806f3d41bb29715644d71d4ef5da28d94ed0672edf45f0d2c07929c1"
+  }
+ },
+ "comparisons": {
+  "ex16": {
+   "vs_qoy_total_delta": -1279,
+   "vs_qoy_total_qoy": 170480,
+   "vs_qoy_pct": -0.75,
+   "vs_qoy_strict_smaller": 1,
+   "vs_qoy_ties": 0,
+   "vs_qoy_not_smaller": []
+  }
+ },
+ "note": "bytes measured with perf14 perf_driver public encode; qoy_e2e = third_party/qoy.h",
+ "per_item": {
+  "r13n00": {
+   "ex16": 169201,
+   "qoy_e2e": 170480
+  }
+ }
+}

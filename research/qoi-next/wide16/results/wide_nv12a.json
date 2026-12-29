@@ -1,0 +1,353 @@
+{
+ "layout": "nv12a",
+ "manifest": "research/qoi-next/wide16/manifests/nv12a.tsv",
+ "raw_result": "research/qoi-next/wide16/results/raw/verify_nv12a.tsv",
+ "ex16_label": "ex16",
+ "upstream_label": "qoy_e2e",
+ "expected_items": 15,
+ "items": 15,
+ "count_ok": true,
+ "items_with_both_labels": 15,
+ "raw_bytes_total": 17098740,
+ "ex16_total_stream_bytes": 803998,
+ "upstream_total_stream_bytes": 1291191,
+ "delta": -487193,
+ "pct_vs_upstream": -37.732063,
+ "wins": 14,
+ "ties": 0,
+ "losses": 1,
+ "win_rate": 0.933333,
+ "loss_items": [
+  {
+   "id": "real_icon_family",
+   "ex16": 16031,
+   "upstream": 15913,
+   "delta": 118
+  }
+ ],
+ "tie_items": [],
+ "failures": [],
+ "correctness": {
+  "items_checked": 15,
+  "all_roundtrip_ok": true,
+  "ex16_roundtrip_ok": true,
+  "upstream_roundtrip_ok": true
+ },
+ "sha256_of_sizes": {
+  "ex16": "379c4fd7176b8bcf73e79dccab781b3ae6ff1f49d9688b8408aab3928e07e5f9",
+  "upstream": "5f5913351eae707325d336821ca2b8bd60e78e695b579a2d632262063aa729e3"
+ },
+ "by_category": {
+  "alpha_radial": {
+   "items": 1,
+   "ex16_bytes": 206560,
+   "upstream_bytes": 339462,
+   "delta": -132902,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0
+  },
+  "alpha_ramp": {
+   "items": 1,
+   "ex16_bytes": 120994,
+   "upstream_bytes": 329364,
+   "delta": -208370,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0
+  },
+  "antialias_text_transparent": {
+   "items": 1,
+   "ex16_bytes": 95225,
+   "upstream_bytes": 147705,
+   "delta": -52480,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0
+  },
+  "antialiased_icon": {
+   "items": 1,
+   "ex16_bytes": 28407,
+   "upstream_bytes": 29639,
+   "delta": -1232,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0
+  },
+  "flat_color_sprites": {
+   "items": 1,
+   "ex16_bytes": 22971,
+   "upstream_bytes": 49430,
+   "delta": -26459,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0
+  },
+  "flat_semitransparent": {
+   "items": 1,
+   "ex16_bytes": 32,
+   "upstream_bytes": 34,
+   "delta": -2,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0
+  },
+  "flat_transparent": {
+   "items": 1,
+   "ex16_bytes": 30,
+   "upstream_bytes": 34,
+   "delta": -4,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0
+  },
+  "illustration_alpha": {
+   "items": 1,
+   "ex16_bytes": 168283,
+   "upstream_bytes": 198239,
+   "delta": -29956,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0
+  },
+  "ui_card_alpha": {
+   "items": 1,
+   "ex16_bytes": 50046,
+   "upstream_bytes": 54175,
+   "delta": -4129,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0
+  },
+  "ui_icon_color": {
+   "items": 2,
+   "ex16_bytes": 32924,
+   "upstream_bytes": 39249,
+   "delta": -6325,
+   "wins": 1,
+   "ties": 0,
+   "losses": 1
+  },
+  "ui_icon_line": {
+   "items": 2,
+   "ex16_bytes": 8392,
+   "upstream_bytes": 9419,
+   "delta": -1027,
+   "wins": 2,
+   "ties": 0,
+   "losses": 0
+  },
+  "ui_icon_ribbon": {
+   "items": 1,
+   "ex16_bytes": 12445,
+   "upstream_bytes": 14250,
+   "delta": -1805,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0
+  },
+  "ui_icon_sparse": {
+   "items": 1,
+   "ex16_bytes": 57689,
+   "upstream_bytes": 80191,
+   "delta": -22502,
+   "wins": 1,
+   "ties": 0,
+   "losses": 0
+  }
+ },
+ "by_provenance": {
+  "alpha9-round3": {
+   "items": 15,
+   "ex16_bytes": 803998,
+   "upstream_bytes": 1291191,
+   "delta": -487193,
+   "wins": 14,
+   "ties": 0,
+   "losses": 1
+  }
+ },
+ "per_item": {
+  "real_icon_answer": {
+   "category": "ui_icon_line",
+   "group": "real_system_asset",
+   "provenance": "alpha9-round3",
+   "width": 96,
+   "height": 96,
+   "raw_bytes": 23040,
+   "ex16_stream_bytes": 3867,
+   "upstream_stream_bytes": 4712,
+   "delta": -845,
+   "result": "win"
+  },
+  "real_icon_family": {
+   "category": "ui_icon_color",
+   "group": "real_system_asset",
+   "provenance": "alpha9-round3",
+   "width": 256,
+   "height": 256,
+   "raw_bytes": 163840,
+   "ex16_stream_bytes": 16031,
+   "upstream_stream_bytes": 15913,
+   "delta": 118,
+   "result": "loss"
+  },
+  "real_icon_icecream": {
+   "category": "illustration_alpha",
+   "group": "real_system_asset",
+   "provenance": "alpha9-round3",
+   "width": 1080,
+   "height": 1080,
+   "raw_bytes": 2916000,
+   "ex16_stream_bytes": 168283,
+   "upstream_stream_bytes": 198239,
+   "delta": -29956,
+   "result": "win"
+  },
+  "real_icon_ignore": {
+   "category": "ui_icon_line",
+   "group": "real_system_asset",
+   "provenance": "alpha9-round3",
+   "width": 96,
+   "height": 96,
+   "raw_bytes": 23040,
+   "ex16_stream_bytes": 4525,
+   "upstream_stream_bytes": 4707,
+   "delta": -182,
+   "result": "win"
+  },
+  "real_icon_ribbon": {
+   "category": "ui_icon_ribbon",
+   "group": "real_system_asset",
+   "provenance": "alpha9-round3",
+   "width": 256,
+   "height": 256,
+   "raw_bytes": 163840,
+   "ex16_stream_bytes": 12445,
+   "upstream_stream_bytes": 14250,
+   "delta": -1805,
+   "result": "win"
+  },
+  "real_icon_splash": {
+   "category": "ui_icon_sparse",
+   "group": "real_system_asset",
+   "provenance": "alpha9-round3",
+   "width": 2480,
+   "height": 1200,
+   "raw_bytes": 7440000,
+   "ex16_stream_bytes": 57689,
+   "upstream_stream_bytes": 80191,
+   "delta": -22502,
+   "result": "win"
+  },
+  "real_icon_tinytile": {
+   "category": "ui_icon_color",
+   "group": "real_system_asset",
+   "provenance": "alpha9-round3",
+   "width": 284,
+   "height": 284,
+   "raw_bytes": 201640,
+   "ex16_stream_bytes": 16893,
+   "upstream_stream_bytes": 23336,
+   "delta": -6443,
+   "result": "win"
+  },
+  "real_ui_card_paused": {
+   "category": "ui_card_alpha",
+   "group": "real_system_asset",
+   "provenance": "alpha9-round3",
+   "width": 414,
+   "height": 260,
+   "raw_bytes": 269100,
+   "ex16_stream_bytes": 50046,
+   "upstream_stream_bytes": 54175,
+   "delta": -4129,
+   "result": "win"
+  },
+  "syn_alpha_radial": {
+   "category": "alpha_radial",
+   "group": "synthetic",
+   "provenance": "alpha9-round3",
+   "width": 768,
+   "height": 768,
+   "raw_bytes": 1474560,
+   "ex16_stream_bytes": 206560,
+   "upstream_stream_bytes": 339462,
+   "delta": -132902,
+   "result": "win"
+  },
+  "syn_alpha_ramp": {
+   "category": "alpha_ramp",
+   "group": "synthetic",
+   "provenance": "alpha9-round3",
+   "width": 1024,
+   "height": 512,
+   "raw_bytes": 1310720,
+   "ex16_stream_bytes": 120994,
+   "upstream_stream_bytes": 329364,
+   "delta": -208370,
+   "result": "win"
+  },
+  "syn_flat_semitransparent": {
+   "category": "flat_semitransparent",
+   "group": "synthetic",
+   "provenance": "alpha9-round3",
+   "width": 256,
+   "height": 256,
+   "raw_bytes": 163840,
+   "ex16_stream_bytes": 32,
+   "upstream_stream_bytes": 34,
+   "delta": -2,
+   "result": "win"
+  },
+  "syn_flat_transparent": {
+   "category": "flat_transparent",
+   "group": "synthetic",
+   "provenance": "alpha9-round3",
+   "width": 256,
+   "height": 256,
+   "raw_bytes": 163840,
+   "ex16_stream_bytes": 30,
+   "upstream_stream_bytes": 34,
+   "delta": -4,
+   "result": "win"
+  },
+  "syn_icon_antialiased": {
+   "category": "antialiased_icon",
+   "group": "synthetic",
+   "provenance": "alpha9-round3",
+   "width": 512,
+   "height": 512,
+   "raw_bytes": 655360,
+   "ex16_stream_bytes": 28407,
+   "upstream_stream_bytes": 29639,
+   "delta": -1232,
+   "result": "win"
+  },
+  "syn_sprite_flat": {
+   "category": "flat_color_sprites",
+   "group": "synthetic",
+   "provenance": "alpha9-round3",
+   "width": 512,
+   "height": 512,
+   "raw_bytes": 655360,
+   "ex16_stream_bytes": 22971,
+   "upstream_stream_bytes": 49430,
+   "delta": -26459,
+   "result": "win"
+  },
+  "syn_text_strip_aa": {
+   "category": "antialias_text_transparent",
+   "group": "synthetic",
+   "provenance": "alpha9-round3",
+   "width": 1536,
+   "height": 384,
+   "raw_bytes": 1474560,
+   "ex16_stream_bytes": 95225,
+   "upstream_stream_bytes": 147705,
+   "delta": -52480,
+   "result": "win"
+  }
+ },
+ "layout_conversion_note": "nv12/nv12a semantic-roundtrip caveat: raw NV12/NV12A is losslessly converted to I420/YUVA420P before encode; decoded I420/YUVA420P is converted back and compared byte-for-byte with the original NV12/NV12A raw. Stream bytes are for the converted planar input and both EX16 and QOY see the same converted input; this is not a claim of native NV12/NV12A stream support."
+}

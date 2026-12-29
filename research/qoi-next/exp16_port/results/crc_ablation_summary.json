@@ -1,0 +1,224 @@
+{
+ "non_final": true,
+ "cpu": 13,
+ "manifest": "research/qoi-next/perf14/manifests/i420_strat.tsv",
+ "items": 25,
+ "raw_bytes": 95595682,
+ "stream_bytes": 29708818,
+ "compression_ratio": 0.31077573148126086,
+ "micro": {
+  "crc_serial": {
+   "instr_per_streamB": 8.0,
+   "cycles_per_streamB": 8.3082,
+   "instr_per_rawB": 2.486205851850087,
+   "cycles_per_rawB": 2.5819869322926112,
+   "MBps_stream": 476.6,
+   "ns_per_streamB": 2.0982,
+   "digest": "4f9ce2f1",
+   "passes": 5
+  },
+  "crc_slice4": {
+   "instr_per_streamB": 4.0,
+   "cycles_per_streamB": 2.7184,
+   "instr_per_rawB": 1.2431029259250435,
+   "cycles_per_rawB": 0.8448127484586595,
+   "MBps_stream": 1421.8,
+   "ns_per_streamB": 0.7033,
+   "digest": "4f9ce2f1",
+   "passes": 15
+  },
+  "crc_slice8": {
+   "instr_per_streamB": 3.375,
+   "cycles_per_streamB": 1.8282,
+   "instr_per_rawB": 1.0488680937492554,
+   "cycles_per_rawB": 0.5681601922940411,
+   "MBps_stream": 2176.1,
+   "ns_per_streamB": 0.4595,
+   "digest": "00000000",
+   "passes": 22
+  },
+  "swar4": {
+   "instr_per_streamB": 0.6876,
+   "cycles_per_streamB": 0.4063,
+   "instr_per_rawB": 0.21368939296651496,
+   "cycles_per_rawB": 0.12626817970083629,
+   "MBps_stream": 9671.3,
+   "ns_per_streamB": 0.1034,
+   "digest": "00000000",
+   "passes": 98
+  }
+ },
+ "end_to_end": {
+  "crc_orig": {
+   "encode": {
+    "mbps_median": 297.107706,
+    "instr_per_B_median": 25.477986014054483,
+    "cycles_per_B_median": 13.346835927170853,
+    "instr_delta_vs_none": 2.7969766249483925,
+    "cycles_delta_vs_none": 2.4678991881662604,
+    "cycles_delta_vs_orig": 0.0,
+    "cycles_pct_of_orig": 18.490518663994578,
+    "mbps_ratio_none_over_label_median": 1.2414552956765113,
+    "mbps_ratio_none_over_label_paired": 1.2414552956765113
+   },
+   "decode": {
+    "mbps_median": 460.683655,
+    "instr_per_B_median": 14.859139537285795,
+    "cycles_per_B_median": 8.971815024030061,
+    "instr_delta_vs_none": 2.4862031111405223,
+    "cycles_delta_vs_none": 2.251129167110289,
+    "cycles_delta_vs_orig": 0.0,
+    "cycles_pct_of_orig": 25.091123268601468,
+    "mbps_ratio_none_over_label_median": 1.2892213595031932,
+    "mbps_ratio_none_over_label_paired": 1.3217838453591326
+   }
+  },
+  "crc_none": {
+   "encode": {
+    "mbps_median": 368.845935,
+    "instr_per_B_median": 22.68100938910609,
+    "cycles_per_B_median": 10.878936739004592,
+    "instr_delta_vs_none": 0.0,
+    "cycles_delta_vs_none": 0.0,
+    "cycles_delta_vs_orig": -2.4678991881662604,
+    "cycles_pct_of_orig": 0.0,
+    "mbps_ratio_none_over_label_median": 1.0,
+    "mbps_ratio_none_over_label_paired": 1.0
+   },
+   "decode": {
+    "mbps_median": 593.923208,
+    "instr_per_B_median": 12.372936426145273,
+    "cycles_per_B_median": 6.720685856919772,
+    "instr_delta_vs_none": 0.0,
+    "cycles_delta_vs_none": 0.0,
+    "cycles_delta_vs_orig": -2.251129167110289,
+    "cycles_pct_of_orig": 0.0,
+    "mbps_ratio_none_over_label_median": 1.0,
+    "mbps_ratio_none_over_label_paired": 1.0
+   }
+  },
+  "crc_serial": {
+   "encode": {
+    "mbps_median": 287.242411,
+    "instr_per_B_median": 25.16720952940113,
+    "cycles_per_B_median": 13.874295054456539,
+    "instr_delta_vs_none": 2.4862001402950398,
+    "cycles_delta_vs_none": 2.9953583154519468,
+    "cycles_delta_vs_orig": 0.5274591272856863,
+    "cycles_pct_of_orig": 22.442460009223154,
+    "mbps_ratio_none_over_label_median": 1.284092880699292,
+    "mbps_ratio_none_over_label_paired": 1.274758261645204,
+    "kernel_expected_instr_per_B": 2.486205851850087,
+    "kernel_vs_measured_instr_ratio": 0.9999977027022751
+   },
+   "decode": {
+    "mbps_median": 458.5545,
+    "instr_per_B_median": 14.859138062323778,
+    "cycles_per_B_median": 9.054938621600085,
+    "instr_delta_vs_none": 2.486201636178505,
+    "cycles_delta_vs_none": 2.334252764680313,
+    "cycles_delta_vs_orig": 0.08312359757002419,
+    "cycles_pct_of_orig": 26.017620274473597,
+    "mbps_ratio_none_over_label_median": 1.2952074573469456,
+    "mbps_ratio_none_over_label_paired": 1.3008762906718188,
+    "kernel_expected_instr_per_B": 2.486205851850087,
+    "kernel_vs_measured_instr_ratio": 0.9999983043754889
+   }
+  },
+  "crc_slice4": {
+   "encode": {
+    "mbps_median": 350.720392,
+    "instr_per_B_median": 24.001807372429226,
+    "cycles_per_B_median": 11.459701160979217,
+    "instr_delta_vs_none": 1.3207979833231356,
+    "cycles_delta_vs_none": 0.5807644219746244,
+    "cycles_delta_vs_orig": -1.887134766191636,
+    "cycles_pct_of_orig": 4.351326600129488,
+    "mbps_ratio_none_over_label_median": 1.0516808928521042,
+    "mbps_ratio_none_over_label_paired": 1.0668061325615763,
+    "kernel_expected_instr_per_B": 1.2431029259250435,
+    "kernel_vs_measured_instr_ratio": 1.062500904613571
+   },
+   "decode": {
+    "mbps_median": 578.878004,
+    "instr_per_B_median": 13.616045419289962,
+    "cycles_per_B_median": 7.098194236430051,
+    "instr_delta_vs_none": 1.2431089931446895,
+    "cycles_delta_vs_none": 0.37750837951027894,
+    "cycles_delta_vs_orig": -1.87362078760001,
+    "cycles_pct_of_orig": 4.207714698744485,
+    "mbps_ratio_none_over_label_median": 1.025990284474516,
+    "mbps_ratio_none_over_label_paired": 1.0262959581917983,
+    "kernel_expected_instr_per_B": 1.2431029259250435,
+    "kernel_vs_measured_instr_ratio": 1.0000048807057884
+   }
+  },
+  "crc_slice8": {
+   "encode": {
+    "mbps_median": 353.508311,
+    "instr_per_B_median": 23.729884556919632,
+    "cycles_per_B_median": 11.316578273901534,
+    "instr_delta_vs_none": 1.0488751678135415,
+    "cycles_delta_vs_none": 0.437641534896942,
+    "cycles_delta_vs_orig": -2.0302576532693184,
+    "cycles_pct_of_orig": 3.2789908955575924,
+    "mbps_ratio_none_over_label_median": 1.043386883766928,
+    "mbps_ratio_none_over_label_paired": 1.043386883766928,
+    "kernel_expected_instr_per_B": 1.0488680937492554,
+    "kernel_vs_measured_instr_ratio": 1.0000067444746659
+   },
+   "decode": {
+    "mbps_median": 596.729339,
+    "instr_per_B_median": 13.421815412122903,
+    "cycles_per_B_median": 6.769995772403193,
+    "instr_delta_vs_none": 1.0488789859776304,
+    "cycles_delta_vs_none": 0.049309915483420674,
+    "cycles_delta_vs_orig": -2.201819251626868,
+    "cycles_pct_of_orig": 0.5496091409748113,
+    "mbps_ratio_none_over_label_median": 0.9952974810913395,
+    "mbps_ratio_none_over_label_paired": 0.9873058720854905,
+    "kernel_expected_instr_per_B": 1.0488680937492554,
+    "kernel_vs_measured_instr_ratio": 1.000010384745651
+   }
+  },
+  "crc_swar": {
+   "encode": {
+    "mbps_median": 383.839784,
+    "instr_per_B_median": 22.87526666737939,
+    "cycles_per_B_median": 10.481093633496961,
+    "instr_delta_vs_none": 0.19425727827329808,
+    "cycles_delta_vs_none": -0.397843105507631,
+    "cycles_delta_vs_orig": -2.8657422936738914,
+    "cycles_pct_of_orig": -2.9808046467232057,
+    "mbps_ratio_none_over_label_median": 0.9609372200980605,
+    "mbps_ratio_none_over_label_paired": 0.9592783218525905,
+    "kernel_expected_instr_per_B": 0.21368939296651496,
+    "kernel_vs_measured_instr_ratio": 0.9090637376827502
+   },
+   "decode": {
+    "mbps_median": 626.179015,
+    "instr_per_B_median": 12.567194645883692,
+    "cycles_per_B_median": 6.419345677140522,
+    "instr_delta_vs_none": 0.19425821973841906,
+    "cycles_delta_vs_none": -0.3013401797792499,
+    "cycles_delta_vs_orig": -2.5524693468895387,
+    "cycles_pct_of_orig": -3.3587426732733787,
+    "mbps_ratio_none_over_label_median": 0.9484878824947527,
+    "mbps_ratio_none_over_label_paired": 0.9724442985365773,
+    "kernel_expected_instr_per_B": 0.21368939296651496,
+    "kernel_vs_measured_instr_ratio": 0.9090681434471539
+   }
+  }
+ },
+ "claims": {
+  "decode_cycles_increase_pct_orig_vs_none": 25.091123268601468,
+  "encode_cycles_increase_pct_orig_vs_none": 18.490518663994578,
+  "decode_instr_delta_per_B_orig_vs_none": 2.4862031111405223,
+  "decode_instr_increase_pct_orig_vs_none": 16.7318107815189,
+  "encode_instr_delta_per_B_orig_vs_none": 2.7969766249483925,
+  "decode_throughput_gain_pct_none_vs_orig": 28.922135950319316,
+  "encode_throughput_gain_pct_none_vs_orig": 24.145529567651124,
+  "decode_cycles_orig_vs_none_ratio": 1.3349552731723764,
+  "encode_cycles_orig_vs_none_ratio": 1.2268511387990726
+ }
+}

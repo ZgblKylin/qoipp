@@ -1,0 +1,36 @@
+{
+ "source": "research/qoi-next/exp15/ex15.h",
+ "sha256": "bb4d6d2aac12e1d3291c048a752be3d28b2dbbb8c44516fb5a870bf169622db2",
+ "kernels_sha256": "72125de8a4cc9e8753fb42b37b1c1a49dec1f422f1dc32178cdcd5763c682402",
+ "variants": {
+  "none": {
+   "dir": "bin/qoi-next-research/build-exp16-port/inc/crc_none",
+   "sha256": "22fa21b361eed9ddc8bb0c34cc7f39696b2fd0591843a1886965b265f16e3dbd",
+   "physical_lines": 714
+  },
+  "serial": {
+   "dir": "bin/qoi-next-research/build-exp16-port/inc/crc_serial",
+   "sha256": "7a2f57100927ef6393c97bd6433c7998dff5aa26ca69c6465b6086b944418887",
+   "physical_lines": 718
+  },
+  "slice4": {
+   "dir": "bin/qoi-next-research/build-exp16-port/inc/crc_slice4",
+   "sha256": "5bd27c978873adcaaf8e5d0c3f97be12a8c83870a226eede396463162c8b0aa7",
+   "physical_lines": 718
+  },
+  "slice8": {
+   "dir": "bin/qoi-next-research/build-exp16-port/inc/crc_slice8",
+   "sha256": "f96e140c801c8a976b4938a260efef8794b0502e7736865f6bc056150947b363",
+   "physical_lines": 718
+  },
+  "swar": {
+   "dir": "bin/qoi-next-research/build-exp16-port/inc/crc_swar",
+   "sha256": "64616af8b374462f5864872467b038dfef8cdee4f446160e42ef337eee282a3d",
+   "physical_lines": 718
+  },
+  "orig": {
+   "dir": "bin/qoi-next-research/build-exp16-port/inc/crc_orig",
+   "sha256": "bb4d6d2aac12e1d3291c048a752be3d28b2dbbb8c44516fb5a870bf169622db2"
+  }
+ }
+}

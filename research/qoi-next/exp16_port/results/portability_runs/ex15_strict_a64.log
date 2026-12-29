@@ -1,0 +1,29 @@
+research/qoi-next/exp15/ex15.h:86:54: error: ISO C does not support '__int128' types [-Werror=pedantic]
+   86 | typedef struct { uint8_t *p; size_t n, cap; unsigned __int128 acc; unsigned have; int err; } ExBW;
+      |                                                      ^~~~~~~~
+research/qoi-next/exp15/ex15.h: In function 'ex_bw_bits':
+research/qoi-next/exp15/ex15.h:90:29: error: ISO C does not support '__int128' types [-Werror=pedantic]
+   90 |         w->acc |= (unsigned __int128)v << w->have;
+      |                             ^~~~~~~~
+research/qoi-next/exp15/ex15.h:93:30: error: ISO C does not support '__int128' types [-Werror=pedantic]
+   93 |         w->acc |= ((unsigned __int128)(v & ((1ull << bits) - 1u))) << w->have;
+      |                              ^~~~~~~~
+research/qoi-next/exp15/ex15.h: At top level:
+research/qoi-next/exp15/ex15.h:120:61: error: ISO C does not support '__int128' types [-Werror=pedantic]
+  120 | typedef struct { const uint8_t *d; size_t n, next; unsigned __int128 acc; unsigned avail; int err; } ExBR;
+      |                                                             ^~~~~~~~
+research/qoi-next/exp15/ex15.h: In function 'ex_br_more':
+research/qoi-next/exp15/ex15.h:125:29: error: ISO C does not support '__int128' types [-Werror=pedantic]
+  125 |         b->acc |= (unsigned __int128)v << b->avail;
+      |                             ^~~~~~~~
+research/qoi-next/exp15/ex15.h:131:29: error: ISO C does not support '__int128' types [-Werror=pedantic]
+  131 |         b->acc |= (unsigned __int128)b->d[b->next++] << b->avail;
+      |                             ^~~~~~~~
+research/qoi-next/exp15/ex15.h: At top level:
+research/qoi-next/exp15/ex15.h:692:12: error: 'ex15_decode' defined but not used [-Werror=unused-function]
+  692 | static int ex15_decode(const uint8_t *s, size_t n, uint32_t *out_w, uint32_t *out_h, uint8_t **out, size_t *out_size) {
+      |            ^~~~~~~~~~~
+research/qoi-next/exp15/ex15.h:657:12: error: 'ex15_encode' defined but not used [-Werror=unused-function]
+  657 | static int ex15_encode(const uint8_t *raw, uint32_t width, uint32_t height, uint8_t **out, size_t *out_size) {
+      |            ^~~~~~~~~~~
+cc1: all warnings being treated as errors

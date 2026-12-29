@@ -1,0 +1,30 @@
+kernel microbench (per compressed/stream byte and per raw byte; compression ratio 0.310776):
+  crc_serial instr/B=8.000 cyc/B=8.308 instr/rawB=2.486 cyc/rawB=2.582 MB/s=476.6
+  crc_slice4 instr/B=4.000 cyc/B=2.718 instr/rawB=1.243 cyc/rawB=0.845 MB/s=1421.8
+  crc_slice8 instr/B=3.375 cyc/B=1.828 instr/rawB=1.049 cyc/rawB=0.568 MB/s=2176.1
+  swar4      instr/B=0.688 cyc/B=0.406 instr/rawB=0.214 cyc/rawB=0.126 MB/s=9671.3
+end-to-end CPU13 short screening (public API, 3 rounds, target 40 ms, warmup 15 ms, non-final):
+  crc_orig   encode MB/s= 297.11 instr/B= 25.478 cyc/B=13.347 d_instr=  2.797 d_cyc=  2.468 pct_cyc_of_orig= 18.49%
+  crc_orig   decode MB/s= 460.68 instr/B= 14.859 cyc/B= 8.972 d_instr=  2.486 d_cyc=  2.251 pct_cyc_of_orig= 25.09%
+  crc_none   encode MB/s= 368.85 instr/B= 22.681 cyc/B=10.879 d_instr=  0.000 d_cyc=  0.000 pct_cyc_of_orig=  0.00%
+  crc_none   decode MB/s= 593.92 instr/B= 12.373 cyc/B= 6.721 d_instr=  0.000 d_cyc=  0.000 pct_cyc_of_orig=  0.00%
+  crc_serial encode MB/s= 287.24 instr/B= 25.167 cyc/B=13.874 d_instr=  2.486 d_cyc=  2.995 pct_cyc_of_orig= 22.44%
+  crc_serial decode MB/s= 458.55 instr/B= 14.859 cyc/B= 9.055 d_instr=  2.486 d_cyc=  2.334 pct_cyc_of_orig= 26.02%
+  crc_slice4 encode MB/s= 350.72 instr/B= 24.002 cyc/B=11.460 d_instr=  1.321 d_cyc=  0.581 pct_cyc_of_orig=  4.35%
+  crc_slice4 decode MB/s= 578.88 instr/B= 13.616 cyc/B= 7.098 d_instr=  1.243 d_cyc=  0.378 pct_cyc_of_orig=  4.21%
+  crc_slice8 encode MB/s= 353.51 instr/B= 23.730 cyc/B=11.317 d_instr=  1.049 d_cyc=  0.438 pct_cyc_of_orig=  3.28%
+  crc_slice8 decode MB/s= 596.73 instr/B= 13.422 cyc/B= 6.770 d_instr=  1.049 d_cyc=  0.049 pct_cyc_of_orig=  0.55%
+  crc_swar   encode MB/s= 383.84 instr/B= 22.875 cyc/B=10.481 d_instr=  0.194 d_cyc= -0.398 pct_cyc_of_orig= -2.98%
+  crc_swar   decode MB/s= 626.18 instr/B= 12.567 cyc/B= 6.419 d_instr=  0.194 d_cyc= -0.301 pct_cyc_of_orig= -3.36%
+claims: {
+ "decode_cycles_increase_pct_orig_vs_none": 25.091123268601468,
+ "encode_cycles_increase_pct_orig_vs_none": 18.490518663994578,
+ "decode_instr_delta_per_B_orig_vs_none": 2.4862031111405223,
+ "decode_instr_increase_pct_orig_vs_none": 16.7318107815189,
+ "encode_instr_delta_per_B_orig_vs_none": 2.7969766249483925,
+ "decode_throughput_gain_pct_none_vs_orig": 28.922135950319316,
+ "encode_throughput_gain_pct_none_vs_orig": 24.145529567651124,
+ "decode_cycles_orig_vs_none_ratio": 1.3349552731723764,
+ "encode_cycles_orig_vs_none_ratio": 1.2268511387990726
+}
+wrote /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_port/results/crc_ablation_summary.json

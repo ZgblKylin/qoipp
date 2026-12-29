@@ -1,0 +1,16 @@
+id,layout,category,group,provenance,width,height,raw_bytes,ex16_label,ex16_stream_bytes,upstream_label,upstream_stream_bytes,delta,result,ex16_roundtrip_ok,upstream_roundtrip_ok,conversion_ok
+real_icon_answer,nv12a,ui_icon_line,real_system_asset,alpha9-round3,96,96,23040,ex16,3867,qoy_e2e,4712,-845,win,1,1,1
+real_icon_family,nv12a,ui_icon_color,real_system_asset,alpha9-round3,256,256,163840,ex16,16031,qoy_e2e,15913,118,loss,1,1,1
+real_icon_icecream,nv12a,illustration_alpha,real_system_asset,alpha9-round3,1080,1080,2916000,ex16,168283,qoy_e2e,198239,-29956,win,1,1,1
+real_icon_ignore,nv12a,ui_icon_line,real_system_asset,alpha9-round3,96,96,23040,ex16,4525,qoy_e2e,4707,-182,win,1,1,1
+real_icon_ribbon,nv12a,ui_icon_ribbon,real_system_asset,alpha9-round3,256,256,163840,ex16,12445,qoy_e2e,14250,-1805,win,1,1,1
+real_icon_splash,nv12a,ui_icon_sparse,real_system_asset,alpha9-round3,2480,1200,7440000,ex16,57689,qoy_e2e,80191,-22502,win,1,1,1
+real_icon_tinytile,nv12a,ui_icon_color,real_system_asset,alpha9-round3,284,284,201640,ex16,16893,qoy_e2e,23336,-6443,win,1,1,1
+real_ui_card_paused,nv12a,ui_card_alpha,real_system_asset,alpha9-round3,414,260,269100,ex16,50046,qoy_e2e,54175,-4129,win,1,1,1
+syn_alpha_radial,nv12a,alpha_radial,synthetic,alpha9-round3,768,768,1474560,ex16,206560,qoy_e2e,339462,-132902,win,1,1,1
+syn_alpha_ramp,nv12a,alpha_ramp,synthetic,alpha9-round3,1024,512,1310720,ex16,120994,qoy_e2e,329364,-208370,win,1,1,1
+syn_flat_semitransparent,nv12a,flat_semitransparent,synthetic,alpha9-round3,256,256,163840,ex16,32,qoy_e2e,34,-2,win,1,1,1
+syn_flat_transparent,nv12a,flat_transparent,synthetic,alpha9-round3,256,256,163840,ex16,30,qoy_e2e,34,-4,win,1,1,1
+syn_icon_antialiased,nv12a,antialiased_icon,synthetic,alpha9-round3,512,512,655360,ex16,28407,qoy_e2e,29639,-1232,win,1,1,1
+syn_sprite_flat,nv12a,flat_color_sprites,synthetic,alpha9-round3,512,512,655360,ex16,22971,qoy_e2e,49430,-26459,win,1,1,1
+syn_text_strip_aa,nv12a,antialias_text_transparent,synthetic,alpha9-round3,1536,384,1474560,ex16,95225,qoy_e2e,147705,-52480,win,1,1,1

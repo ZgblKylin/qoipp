@@ -1,0 +1,82 @@
+file: research/qoi-next/c99ref16/qoi_next.h
+bytes: 65726
+sha256: b4ceaba4b61ee0a9597be3b9fbe6c68e636883d757fcb3e546572a56ff01f88f
+wc -l (newline count): 771
+splitlines count: 771
+counted (non-blank non-comment): 724
+physical split lines: 772
+module api_declarations   33  (raw lines 1..72)
+module swar_block_codec  162  (raw lines 73..236)
+module rgb_rgba          265  (raw lines 237..504)
+module yuv_planar        213  (raw lines 505..719)
+module container_api      51  (raw lines 720..772)
+fn qn_rd32le                 1  lines 74-74
+fn qn_wr32le                 1  lines 75-75
+fn qn_ld64                   1  lines 76-76
+fn qn_st64                   1  lines 77-77
+fn qn_st32                   1  lines 78-78
+fn qn_put_header             1  lines 79-79
+fn qn_add8                   1  lines 80-80
+fn qn_sub8                   1  lines 81-81
+fn qn_prefix8                1  lines 82-82
+fn qn_signfold               1  lines 83-83
+fn qn_width                  1  lines 84-84
+fn qn_pack8                  6  lines 85-90
+fn qn_unpack8                6  lines 91-96
+fn qn_nzmask                 1  lines 97-97
+fn qn_sum_msb                1  lines 98-98
+fn qn_compact_msb            1  lines 99-99
+fn qn_ge                     1  lines 100-100
+fn qn_ctz16                  1  lines 101-101
+fn qn_lomask                 1  lines 102-102
+fn qn_himask                 1  lines 103-103
+fn qn_byte                   1  lines 104-104
+fn qn_putb                   1  lines 105-105
+fn qn_load_n                 4  lines 106-109
+fn qn_store_n                4  lines 110-113
+fn qn_res_left               1  lines 114-114
+fn qn_res_up                 1  lines 115-115
+fn qn_recon_left             1  lines 116-116
+fn qn_recon_up               1  lines 117-117
+fn qn_pack_bits              5  lines 118-122
+fn qn_get_bits               2  lines 123-124
+fn qn_plan                  19  lines 125-143
+fn qn_emit                  34  lines 144-177
+fn qn_get_block             46  lines 178-223
+fn qn_enc_block             10  lines 224-233
+fn qn_alleq                  1  lines 234-234
+fn qn_eqn                    1  lines 235-237
+fn qn_tr4                    6  lines 238-243
+fn qn_ldpx                   1  lines 244-244
+fn qn_ext4_rgb               1  lines 245-245
+fn qn_ext4_rgba              1  lines 246-246
+fn qn_extract               25  lines 247-271
+fn qn_fwd                    1  lines 272-272
+fn qn_store_group           18  lines 273-290
+fn qn_eq_prev16              7  lines 291-297
+fn qn_eq_prev_n              1  lines 298-298
+fn qn_eq_up16                1  lines 299-299
+fn qn_eq_up_n                1  lines 300-300
+fn qn_emit_run               1  lines 301-301
+fn qn_adv                    1  lines 302-302
+fn qn_fill_prev             10  lines 303-312
+fn qn_cache_note             1  lines 313-313
+fn qn_cache_group            1  lines 314-314
+fn qn_est                    1  lines 315-315
+fn qn_region_build          25  lines 316-341
+fn qn_rgb_encode            71  lines 342-412
+fn qn_rgb_b1                 9  lines 413-421
+fn qn_put_px                 4  lines 422-425
+fn qn_rgb_decode            78  lines 426-505
+fn qn_flush_run              5  lines 506-510
+fn qn_enc_alpha             29  lines 511-539
+fn qn_yuv_encode            62  lines 540-601
+fn qn_fill_run              15  lines 602-616
+fn qn_dec_yuv_block          7  lines 617-623
+fn qn_dec_alpha             32  lines 624-655
+fn qn_yuv_decode            63  lines 656-720
+fn qn_raw_size               8  lines 721-728
+fn qoi_next_parse_header    15  lines 729-743
+fn qoi_next_encode          12  lines 744-755
+fn qoi_next_decode          16  lines 756-772
+fac count 69 fac code lines 691

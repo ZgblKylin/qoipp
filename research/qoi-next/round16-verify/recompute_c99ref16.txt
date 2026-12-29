@@ -1,0 +1,17 @@
+TOTALS: manifests=14 items=762 qnc3_bytes=1162703497 base_bytes=1427409521
+real_o2_small.txt rows=116 sum_bytes=92166874 summary=SUMMARY items=116 failures=0 stream_bytes=92166874 san_error_marker=False
+real_san.txt rows=116 sum_bytes=92166874 summary=SUMMARY items=116 failures=0 stream_bytes=92166874 san_error_marker=False
+ASan subset expected: items=116 bytes=92166874
+test_o2.txt -> synthetic cases=1296 failures=0 negative_failures=0
+test_san.txt -> synthetic cases=1296 failures=0 negative_failures=0
+test_san.txt -> synthetic cases=1296 failures=0 negative_failures=0
+DIRECTION i420_strat encode qnc3=273.40 MB/s qoy_e2e=373.87 ratio=0.731x instrB=31.47 vs 19.33
+DIRECTION i420_strat decode qnc3=550.98 MB/s qoy_e2e=484.39 ratio=1.137x instrB=16.27 vs 17.00
+DIRECTION yuva_strat encode qnc3=675.93 MB/s qoy_e2e=724.25 ratio=0.933x instrB=12.12 vs 12.25
+DIRECTION yuva_strat decode qnc3=1214.84 MB/s qoy_e2e=793.08 ratio=1.532x instrB=6.81 vs 9.50
+DIRECTION rgb_strat encode qnc3=153.14 MB/s qoi_c=370.98 ratio=0.413x instrB=55.41 vs 18.31
+DIRECTION rgb_strat decode qnc3=477.79 MB/s qoi_c=535.19 ratio=0.893x instrB=21.22 vs 12.77
+DIRECTION rgba_strat encode qnc3=455.20 MB/s qoi_c=865.99 ratio=0.526x instrB=18.44 vs 9.48
+DIRECTION rgba_strat decode qnc3=1276.54 MB/s qoi_c=1463.01 ratio=0.873x instrB=7.79 vs 5.29
+real_bytes.csv rows=762 sum=1162703497 summary=['SUMMARY items=762 failures=0 stream_bytes=1162703497']
+ISSUES: 0

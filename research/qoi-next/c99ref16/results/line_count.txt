@@ -1,0 +1,7 @@
+qoi_next.h: 724 counted lines (non-blank, non-comment), 772 physical lines
+  module api_declarations         33
+  module swar_block_codec        162
+  module rgb_rgba                265
+  module yuv_planar              213
+  module container_api            51
+  total counted 724; physical minus counted = 48 blank/comment lines

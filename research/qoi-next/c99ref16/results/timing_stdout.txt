@@ -1,0 +1,16 @@
+i420_strat   qnc3     encode   273.40   31.47  14.78 hw=True
+i420_strat   qnc3     decode   550.98   16.27   7.31 hw=True
+i420_strat   qoy_e2e  encode   373.87   19.33  10.84 hw=True
+i420_strat   qoy_e2e  decode   484.39   17.00   8.28 hw=True
+yuva_strat   qnc3     encode   675.93   12.12   5.87 hw=True
+yuva_strat   qnc3     decode  1214.84    6.81   3.20 hw=True
+yuva_strat   qoy_e2e  encode   724.25   12.25   5.52 hw=True
+yuva_strat   qoy_e2e  decode   793.08    9.50   5.18 hw=True
+rgb_strat    qnc3     encode   153.14   55.41  26.22 hw=True
+rgb_strat    qnc3     decode   477.79   21.22   8.43 hw=True
+rgb_strat    qoi_c    encode   370.98   18.31  10.36 hw=True
+rgb_strat    qoi_c    decode   535.19   12.77   7.60 hw=True
+rgba_strat   qnc3     encode   455.20   18.44   8.65 hw=True
+rgba_strat   qnc3     decode  1276.54    7.79   3.18 hw=True
+rgba_strat   qoi_c    encode   865.99    9.48   4.54 hw=True
+rgba_strat   qoi_c    decode  1463.01    5.29   2.66 hw=True

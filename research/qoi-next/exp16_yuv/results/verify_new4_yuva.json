@@ -1,0 +1,46 @@
+{
+ "tag": "new4_yuva",
+ "manifest": "research/qoi-next/perf14/manifests/new4_yuva.tsv",
+ "format": "yuva",
+ "items": 4,
+ "failures": [],
+ "labels": {
+  "ex16": {
+   "total_stream_bytes": 735236,
+   "sha256_of_sizes": "3af222e752724d7b3b6bc9d387144013094840f071013e32f311afcfd772cc30"
+  },
+  "qoy_e2e": {
+   "total_stream_bytes": 887706,
+   "sha256_of_sizes": "75ee74811949041ca478d22aa8941cc94aa55bdedb632669dc6e873d0e0b946a"
+  }
+ },
+ "comparisons": {
+  "ex16": {
+   "vs_qoy_total_delta": -152470,
+   "vs_qoy_total_qoy": 887706,
+   "vs_qoy_pct": -17.176,
+   "vs_qoy_strict_smaller": 4,
+   "vs_qoy_ties": 0,
+   "vs_qoy_not_smaller": []
+  }
+ },
+ "note": "bytes measured with perf14 perf_driver public encode; qoy_e2e = third_party/qoy.h",
+ "per_item": {
+  "r12n00": {
+   "ex16": 11534,
+   "qoy_e2e": 11849
+  },
+  "r12n01": {
+   "ex16": 59334,
+   "qoy_e2e": 84442
+  },
+  "r12n02": {
+   "ex16": 379200,
+   "qoy_e2e": 461000
+  },
+  "r12n03": {
+   "ex16": 285168,
+   "qoy_e2e": 330415
+  }
+ }
+}

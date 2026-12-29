@@ -1,0 +1,12 @@
+{
+ "source": "research/qoi-next/c99ref15/qoi_next.h",
+ "source_sha256": "18cbf01be6021396558c3ecb756147f65ef03cca50276882e0f1b57c9dbbc295",
+ "source_counted": 800,
+ "source_physical": 850,
+ "nocrc_copy": "bin/qoi-next-research/build-exp16-port/inc/ref15_nocrc/qoi_next.h",
+ "nocrc_sha256": "57e25dfa009cbdab3eb1216ea3d829d241fb9a21794e2a14e4fa297895962d20",
+ "nocrc_counted": 773,
+ "nocrc_physical": 821,
+ "crc_removal_counted_delta": 27,
+ "crc_removal_physical_delta": 29
+}

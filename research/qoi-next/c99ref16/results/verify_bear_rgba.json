@@ -1,0 +1,36 @@
+{
+ "tag": "bear_rgba",
+ "manifest": "research/qoi-next/perf14/manifests/bear_rgba.tsv",
+ "format": "rgba32",
+ "items": 1,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 265089,
+   "sha256_of_sizes": "802a6736913a0708114947d321cae6af3bf32104cf2d05e2bb64bd834cf881f2"
+  },
+  "qoi_c": {
+   "total_stream_bytes": 287187,
+   "sha256_of_sizes": "4ae222a32dd7f0dfb5943fc81046b051e3f8b182fa1fe9c5d3d688d7632fdccf"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoi_c",
+   "vs_base_total_delta": -22098,
+   "vs_base_total": 287187,
+   "vs_base_pct": -7.695,
+   "vs_base_strict_smaller": 1,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [],
+   "vs_base_not_smaller_count": 0
+  }
+ },
+ "note": "bytes via perf14 perf_driver public encode; qoy_e2e=third_party/qoy.h, qoi_c=third_party/qoi.h",
+ "per_item": {
+  "r13n00": {
+   "qnc3": 265089,
+   "qoi_c": 287187
+  }
+ }
+}

@@ -1,0 +1,2821 @@
+{
+ "tag": "b2r",
+ "manifests": {
+  "rgb_full59": {
+   "items": 59,
+   "raw_bytes": 1161307146,
+   "failures": [],
+   "labels": {
+    "ex16rgb_b2r_g0": {
+     "total": 344728537,
+     "vs_qoi_delta": -100560318,
+     "vs_qoi_pct": -22.583,
+     "wins": 59,
+     "ties": 0,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "game": {
+       "items": 16,
+       "wins": 16,
+       "ties": 0,
+       "worse": 0,
+       "delta": -12349674,
+       "a": 103301553,
+       "b": 115651227
+      },
+      "photo": {
+       "items": 24,
+       "wins": 24,
+       "ties": 0,
+       "worse": 0,
+       "delta": -79850789,
+       "a": 200492054,
+       "b": 280342843
+      },
+      "ui_screen": {
+       "items": 16,
+       "wins": 16,
+       "ties": 0,
+       "worse": 0,
+       "delta": -7315702,
+       "a": 38324244,
+       "b": 45639946
+      },
+      "window": {
+       "items": 3,
+       "wins": 3,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1044153,
+       "a": 2610686,
+       "b": 3654839
+      }
+     },
+     "sha256_sizes": "b2ff7d93f2773b58f55b000903d01b9efe386b1f25c2d383d619caf95adef70d"
+    },
+    "ex16rgb_b2r_mask_g0": {
+     "total": 342421111,
+     "vs_qoi_delta": -102867744,
+     "vs_qoi_pct": -23.101,
+     "wins": 59,
+     "ties": 0,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "game": {
+       "items": 16,
+       "wins": 16,
+       "ties": 0,
+       "worse": 0,
+       "delta": -13939634,
+       "a": 101711593,
+       "b": 115651227
+      },
+      "photo": {
+       "items": 24,
+       "wins": 24,
+       "ties": 0,
+       "worse": 0,
+       "delta": -80130793,
+       "a": 200212050,
+       "b": 280342843
+      },
+      "ui_screen": {
+       "items": 16,
+       "wins": 16,
+       "ties": 0,
+       "worse": 0,
+       "delta": -7735557,
+       "a": 37904389,
+       "b": 45639946
+      },
+      "window": {
+       "items": 3,
+       "wins": 3,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1061760,
+       "a": 2593079,
+       "b": 3654839
+      }
+     },
+     "sha256_sizes": "357d334db6a0ff86c6d6566dd9f7985c218dd6fdf1ab493b082cdb525c41e709"
+    },
+    "qoi_c": {
+     "total": 445288855,
+     "vs_qoi_delta": 0,
+     "vs_qoi_pct": 0.0,
+     "wins": 0,
+     "ties": 59,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "game": {
+       "items": 16,
+       "wins": 0,
+       "ties": 16,
+       "worse": 0,
+       "delta": 0,
+       "a": 115651227,
+       "b": 115651227
+      },
+      "photo": {
+       "items": 24,
+       "wins": 0,
+       "ties": 24,
+       "worse": 0,
+       "delta": 0,
+       "a": 280342843,
+       "b": 280342843
+      },
+      "ui_screen": {
+       "items": 16,
+       "wins": 0,
+       "ties": 16,
+       "worse": 0,
+       "delta": 0,
+       "a": 45639946,
+       "b": 45639946
+      },
+      "window": {
+       "items": 3,
+       "wins": 0,
+       "ties": 3,
+       "worse": 0,
+       "delta": 0,
+       "a": 3654839,
+       "b": 3654839
+      }
+     },
+     "sha256_sizes": "3a330049584d69d3bca25418ba5e4e436f33e00106648d74257a807bf6488e36"
+    }
+   }
+  },
+  "rgba_full148": {
+   "items": 148,
+   "raw_bytes": 318129564,
+   "failures": [],
+   "labels": {
+    "ex16rgb_b2r_g0": {
+     "total": 41543252,
+     "vs_qoi_delta": -13026017,
+     "vs_qoi_pct": -23.871,
+     "wins": 107,
+     "ties": 0,
+     "worse_count": 41,
+     "worse": [
+      {
+       "item": "r10a23",
+       "category": "new_char_expressions",
+       "bytes": 308327,
+       "qoi": 301812,
+       "delta": 6515,
+       "ratio": 1.0216,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a27",
+       "category": "new_char_expressions",
+       "bytes": 308217,
+       "qoi": 302043,
+       "delta": 6174,
+       "ratio": 1.0204,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a11",
+       "category": "new_char_expressions",
+       "bytes": 305556,
+       "qoi": 299791,
+       "delta": 5765,
+       "ratio": 1.0192,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a25",
+       "category": "new_char_expressions",
+       "bytes": 310606,
+       "qoi": 304889,
+       "delta": 5717,
+       "ratio": 1.0188,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a19",
+       "category": "new_char_expressions",
+       "bytes": 309154,
+       "qoi": 303478,
+       "delta": 5676,
+       "ratio": 1.0187,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a05",
+       "category": "new_char_expressions",
+       "bytes": 310523,
+       "qoi": 304942,
+       "delta": 5581,
+       "ratio": 1.0183,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a09",
+       "category": "new_char_expressions",
+       "bytes": 309315,
+       "qoi": 303768,
+       "delta": 5547,
+       "ratio": 1.0183,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a12",
+       "category": "new_char_expressions",
+       "bytes": 303569,
+       "qoi": 298088,
+       "delta": 5481,
+       "ratio": 1.0184,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a08",
+       "category": "new_char_expressions",
+       "bytes": 305164,
+       "qoi": 299696,
+       "delta": 5468,
+       "ratio": 1.0182,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a26",
+       "category": "new_char_expressions",
+       "bytes": 303406,
+       "qoi": 298014,
+       "delta": 5392,
+       "ratio": 1.0181,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a22",
+       "category": "new_char_expressions",
+       "bytes": 308309,
+       "qoi": 302933,
+       "delta": 5376,
+       "ratio": 1.0177,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a06",
+       "category": "new_char_expressions",
+       "bytes": 302615,
+       "qoi": 297287,
+       "delta": 5328,
+       "ratio": 1.0179,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a10",
+       "category": "new_char_expressions",
+       "bytes": 298607,
+       "qoi": 293299,
+       "delta": 5308,
+       "ratio": 1.0181,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a24",
+       "category": "new_char_expressions",
+       "bytes": 306139,
+       "qoi": 300848,
+       "delta": 5291,
+       "ratio": 1.0176,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a20",
+       "category": "new_char_expressions",
+       "bytes": 309807,
+       "qoi": 304545,
+       "delta": 5262,
+       "ratio": 1.0173,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a13",
+       "category": "new_char_expressions",
+       "bytes": 307138,
+       "qoi": 301960,
+       "delta": 5178,
+       "ratio": 1.0171,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a04",
+       "category": "new_char_expressions",
+       "bytes": 303693,
+       "qoi": 298730,
+       "delta": 4963,
+       "ratio": 1.0166,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a03",
+       "category": "new_char_expressions",
+       "bytes": 309891,
+       "qoi": 304939,
+       "delta": 4952,
+       "ratio": 1.0162,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a02",
+       "category": "new_char_expressions",
+       "bytes": 310195,
+       "qoi": 305304,
+       "delta": 4891,
+       "ratio": 1.016,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a00",
+       "category": "new_char_expressions",
+       "bytes": 313409,
+       "qoi": 308599,
+       "delta": 4810,
+       "ratio": 1.0156,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a14",
+       "category": "new_char_expressions",
+       "bytes": 311111,
+       "qoi": 306311,
+       "delta": 4800,
+       "ratio": 1.0157,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a18",
+       "category": "new_char_expressions",
+       "bytes": 308069,
+       "qoi": 303290,
+       "delta": 4779,
+       "ratio": 1.0158,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a01",
+       "category": "new_char_expressions",
+       "bytes": 314241,
+       "qoi": 309633,
+       "delta": 4608,
+       "ratio": 1.0149,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a16",
+       "category": "new_char_expressions",
+       "bytes": 310471,
+       "qoi": 305916,
+       "delta": 4555,
+       "ratio": 1.0149,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a15",
+       "category": "new_char_expressions",
+       "bytes": 313227,
+       "qoi": 308884,
+       "delta": 4343,
+       "ratio": 1.0141,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a21",
+       "category": "new_char_expressions",
+       "bytes": 316060,
+       "qoi": 311726,
+       "delta": 4334,
+       "ratio": 1.0139,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a17",
+       "category": "new_char_expressions",
+       "bytes": 310341,
+       "qoi": 306162,
+       "delta": 4179,
+       "ratio": 1.0136,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a07",
+       "category": "new_char_expressions",
+       "bytes": 310045,
+       "qoi": 305926,
+       "delta": 4119,
+       "ratio": 1.0135,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a60",
+       "category": "new_ui_logo",
+       "bytes": 17641,
+       "qoi": 14867,
+       "delta": 2774,
+       "ratio": 1.1866,
+       "w": 330,
+       "h": 330
+      },
+      {
+       "item": "real_icon_family",
+       "category": "ui_icon_color",
+       "bytes": 11501,
+       "qoi": 8937,
+       "delta": 2564,
+       "ratio": 1.2869,
+       "w": 256,
+       "h": 256
+      },
+      {
+       "item": "r11a09",
+       "category": "c256",
+       "bytes": 106218,
+       "qoi": 105674,
+       "delta": 544,
+       "ratio": 1.0051,
+       "w": 480,
+       "h": 256
+      },
+      {
+       "item": "r9a14",
+       "category": "r9_alpha",
+       "bytes": 3627,
+       "qoi": 3085,
+       "delta": 542,
+       "ratio": 1.1757,
+       "w": 128,
+       "h": 128
+      },
+      {
+       "item": "r11a12",
+       "category": "c256",
+       "bytes": 15673,
+       "qoi": 15164,
+       "delta": 509,
+       "ratio": 1.0336,
+       "w": 152,
+       "h": 180
+      },
+      {
+       "item": "real_icon_ribbon",
+       "category": "ui_icon_ribbon",
+       "bytes": 8813,
+       "qoi": 8370,
+       "delta": 443,
+       "ratio": 1.0529,
+       "w": 256,
+       "h": 256
+      },
+      {
+       "item": "r11a13",
+       "category": "c256",
+       "bytes": 3679,
+       "qoi": 3241,
+       "delta": 438,
+       "ratio": 1.1351,
+       "w": 90,
+       "h": 90
+      },
+      {
+       "item": "r10u12",
+       "category": "new_sysui_fresh",
+       "bytes": 6974,
+       "qoi": 6552,
+       "delta": 422,
+       "ratio": 1.0644,
+       "w": 620,
+       "h": 300
+      },
+      {
+       "item": "r11a10",
+       "category": "c256",
+       "bytes": 1952,
+       "qoi": 1588,
+       "delta": 364,
+       "ratio": 1.2292,
+       "w": 80,
+       "h": 80
+      },
+      {
+       "item": "r11a24",
+       "category": "lt64",
+       "bytes": 1961,
+       "qoi": 1616,
+       "delta": 345,
+       "ratio": 1.2135,
+       "w": 80,
+       "h": 80
+      },
+      {
+       "item": "r11a20",
+       "category": "lt64",
+       "bytes": 1139,
+       "qoi": 929,
+       "delta": 210,
+       "ratio": 1.226,
+       "w": 72,
+       "h": 72
+      },
+      {
+       "item": "r11a23",
+       "category": "lt64",
+       "bytes": 714,
+       "qoi": 701,
+       "delta": 13,
+       "ratio": 1.0185,
+       "w": 96,
+       "h": 96
+      },
+      {
+       "item": "r9a08",
+       "category": "r9_alpha",
+       "bytes": 991,
+       "qoi": 987,
+       "delta": 4,
+       "ratio": 1.0041,
+       "w": 30,
+       "h": 30
+      }
+     ],
+     "categories": {
+      "new_char_expressions": {
+       "items": 28,
+       "wins": 0,
+       "ties": 0,
+       "worse": 28,
+       "delta": 144392,
+       "a": 8637205,
+       "b": 8492813
+      },
+      "new_char_card": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -92989,
+       "a": 427130,
+       "b": 520119
+      },
+      "new_reaction_small": {
+       "items": 30,
+       "wins": 30,
+       "ties": 0,
+       "worse": 0,
+       "delta": -57598,
+       "a": 594854,
+       "b": 652452
+      },
+      "new_ui_logo": {
+       "items": 2,
+       "wins": 1,
+       "ties": 0,
+       "worse": 1,
+       "delta": 1600,
+       "a": 19562,
+       "b": 17962
+      },
+      "new_sysui_fresh": {
+       "items": 13,
+       "wins": 12,
+       "ties": 0,
+       "worse": 1,
+       "delta": -279007,
+       "a": 223100,
+       "b": 502107
+      },
+      "continuous": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -21622,
+       "a": 57599,
+       "b": 79221
+      },
+      "thousands": {
+       "items": 8,
+       "wins": 8,
+       "ties": 0,
+       "worse": 0,
+       "delta": -198124,
+       "a": 283246,
+       "b": 481370
+      },
+      "c256": {
+       "items": 8,
+       "wins": 4,
+       "ties": 0,
+       "worse": 4,
+       "delta": -19083,
+       "a": 207908,
+       "b": 226991
+      },
+      "lt64": {
+       "items": 8,
+       "wins": 5,
+       "ties": 0,
+       "worse": 3,
+       "delta": -10221,
+       "a": 12319,
+       "b": 22540
+      },
+      "qt_leaf_photo_cutouts": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -5978,
+       "a": 21408,
+       "b": 27386
+      },
+      "qt_photographic_object_cutouts": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -101905,
+       "a": 117819,
+       "b": 219724
+      },
+      "qt3d_solarsystemscope_texture_maps": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -573558,
+       "a": 658124,
+       "b": 1231682
+      },
+      "qt3d_nasa_uranus_ring": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -260636,
+       "a": 604412,
+       "b": 865048
+      },
+      "round8_alpha": {
+       "items": 3,
+       "wins": 3,
+       "ties": 0,
+       "worse": 0,
+       "delta": -2477191,
+       "a": 10411705,
+       "b": 12888896
+      },
+      "r9_alpha": {
+       "items": 27,
+       "wins": 25,
+       "ties": 0,
+       "worse": 2,
+       "delta": -7638404,
+       "a": 17909642,
+       "b": 25548046
+      },
+      "ui_icon_line": {
+       "items": 2,
+       "wins": 2,
+       "ties": 0,
+       "worse": 0,
+       "delta": -606,
+       "a": 5291,
+       "b": 5897
+      },
+      "ui_icon_color": {
+       "items": 2,
+       "wins": 1,
+       "ties": 0,
+       "worse": 1,
+       "delta": -13444,
+       "a": 34880,
+       "b": 48324
+      },
+      "illustration_alpha": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -66006,
+       "a": 313855,
+       "b": 379861
+      },
+      "ui_icon_ribbon": {
+       "items": 1,
+       "wins": 0,
+       "ties": 0,
+       "worse": 1,
+       "delta": 443,
+       "a": 8813,
+       "b": 8370
+      },
+      "ui_icon_sparse": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -93280,
+       "a": 87534,
+       "b": 180814
+      },
+      "ui_card_alpha": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -24766,
+       "a": 106086,
+       "b": 130852
+      },
+      "alpha_radial": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -686886,
+       "a": 291796,
+       "b": 978682
+      },
+      "alpha_ramp": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -515424,
+       "a": 376098,
+       "b": 891522
+      },
+      "flat_semitransparent": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1039,
+       "a": 46,
+       "b": 1085
+      },
+      "flat_transparent": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1038,
+       "a": 43,
+       "b": 1081
+      },
+      "antialiased_icon": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -5325,
+       "a": 35961,
+       "b": 41286
+      },
+      "flat_color_sprites": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -7290,
+       "a": 13911,
+       "b": 21201
+      },
+      "antialias_text_transparent": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -21032,
+       "a": 82905,
+       "b": 103937
+      }
+     },
+     "sha256_sizes": "4f6cdd782f4b4e5eba63bc3473c83b68cb666f3c2889f23c9c8833d87838c38b"
+    },
+    "ex16rgb_b2r_mask_g0": {
+     "total": 40940380,
+     "vs_qoi_delta": -13628889,
+     "vs_qoi_pct": -24.975,
+     "wins": 110,
+     "ties": 0,
+     "worse_count": 38,
+     "worse": [
+      {
+       "item": "r10a23",
+       "category": "new_char_expressions",
+       "bytes": 307200,
+       "qoi": 301812,
+       "delta": 5388,
+       "ratio": 1.0179,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a27",
+       "category": "new_char_expressions",
+       "bytes": 307318,
+       "qoi": 302043,
+       "delta": 5275,
+       "ratio": 1.0175,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a11",
+       "category": "new_char_expressions",
+       "bytes": 304470,
+       "qoi": 299791,
+       "delta": 4679,
+       "ratio": 1.0156,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a10",
+       "category": "new_char_expressions",
+       "bytes": 297903,
+       "qoi": 293299,
+       "delta": 4604,
+       "ratio": 1.0157,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a19",
+       "category": "new_char_expressions",
+       "bytes": 307978,
+       "qoi": 303478,
+       "delta": 4500,
+       "ratio": 1.0148,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a12",
+       "category": "new_char_expressions",
+       "bytes": 302579,
+       "qoi": 298088,
+       "delta": 4491,
+       "ratio": 1.0151,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a09",
+       "category": "new_char_expressions",
+       "bytes": 308067,
+       "qoi": 303768,
+       "delta": 4299,
+       "ratio": 1.0142,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a20",
+       "category": "new_char_expressions",
+       "bytes": 308840,
+       "qoi": 304545,
+       "delta": 4295,
+       "ratio": 1.0141,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a06",
+       "category": "new_char_expressions",
+       "bytes": 301569,
+       "qoi": 297287,
+       "delta": 4282,
+       "ratio": 1.0144,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a26",
+       "category": "new_char_expressions",
+       "bytes": 302267,
+       "qoi": 298014,
+       "delta": 4253,
+       "ratio": 1.0143,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a08",
+       "category": "new_char_expressions",
+       "bytes": 303861,
+       "qoi": 299696,
+       "delta": 4165,
+       "ratio": 1.0139,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a25",
+       "category": "new_char_expressions",
+       "bytes": 309003,
+       "qoi": 304889,
+       "delta": 4114,
+       "ratio": 1.0135,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a05",
+       "category": "new_char_expressions",
+       "bytes": 308901,
+       "qoi": 304942,
+       "delta": 3959,
+       "ratio": 1.013,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a24",
+       "category": "new_char_expressions",
+       "bytes": 304753,
+       "qoi": 300848,
+       "delta": 3905,
+       "ratio": 1.013,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a22",
+       "category": "new_char_expressions",
+       "bytes": 306759,
+       "qoi": 302933,
+       "delta": 3826,
+       "ratio": 1.0126,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a18",
+       "category": "new_char_expressions",
+       "bytes": 306931,
+       "qoi": 303290,
+       "delta": 3641,
+       "ratio": 1.012,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a04",
+       "category": "new_char_expressions",
+       "bytes": 302355,
+       "qoi": 298730,
+       "delta": 3625,
+       "ratio": 1.0121,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a13",
+       "category": "new_char_expressions",
+       "bytes": 305556,
+       "qoi": 301960,
+       "delta": 3596,
+       "ratio": 1.0119,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a14",
+       "category": "new_char_expressions",
+       "bytes": 309855,
+       "qoi": 306311,
+       "delta": 3544,
+       "ratio": 1.0116,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a00",
+       "category": "new_char_expressions",
+       "bytes": 312131,
+       "qoi": 308599,
+       "delta": 3532,
+       "ratio": 1.0114,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a03",
+       "category": "new_char_expressions",
+       "bytes": 308258,
+       "qoi": 304939,
+       "delta": 3319,
+       "ratio": 1.0109,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a16",
+       "category": "new_char_expressions",
+       "bytes": 309223,
+       "qoi": 305916,
+       "delta": 3307,
+       "ratio": 1.0108,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a02",
+       "category": "new_char_expressions",
+       "bytes": 308598,
+       "qoi": 305304,
+       "delta": 3294,
+       "ratio": 1.0108,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a01",
+       "category": "new_char_expressions",
+       "bytes": 312804,
+       "qoi": 309633,
+       "delta": 3171,
+       "ratio": 1.0102,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a17",
+       "category": "new_char_expressions",
+       "bytes": 309282,
+       "qoi": 306162,
+       "delta": 3120,
+       "ratio": 1.0102,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a15",
+       "category": "new_char_expressions",
+       "bytes": 311988,
+       "qoi": 308884,
+       "delta": 3104,
+       "ratio": 1.01,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a21",
+       "category": "new_char_expressions",
+       "bytes": 314575,
+       "qoi": 311726,
+       "delta": 2849,
+       "ratio": 1.0091,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a60",
+       "category": "new_ui_logo",
+       "bytes": 17551,
+       "qoi": 14867,
+       "delta": 2684,
+       "ratio": 1.1805,
+       "w": 330,
+       "h": 330
+      },
+      {
+       "item": "real_icon_family",
+       "category": "ui_icon_color",
+       "bytes": 11541,
+       "qoi": 8937,
+       "delta": 2604,
+       "ratio": 1.2914,
+       "w": 256,
+       "h": 256
+      },
+      {
+       "item": "r10a07",
+       "category": "new_char_expressions",
+       "bytes": 308529,
+       "qoi": 305926,
+       "delta": 2603,
+       "ratio": 1.0085,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r9a14",
+       "category": "r9_alpha",
+       "bytes": 3628,
+       "qoi": 3085,
+       "delta": 543,
+       "ratio": 1.176,
+       "w": 128,
+       "h": 128
+      },
+      {
+       "item": "real_icon_ribbon",
+       "category": "ui_icon_ribbon",
+       "bytes": 8804,
+       "qoi": 8370,
+       "delta": 434,
+       "ratio": 1.0519,
+       "w": 256,
+       "h": 256
+      },
+      {
+       "item": "r11a24",
+       "category": "lt64",
+       "bytes": 2015,
+       "qoi": 1616,
+       "delta": 399,
+       "ratio": 1.2469,
+       "w": 80,
+       "h": 80
+      },
+      {
+       "item": "r11a13",
+       "category": "c256",
+       "bytes": 3639,
+       "qoi": 3241,
+       "delta": 398,
+       "ratio": 1.1228,
+       "w": 90,
+       "h": 90
+      },
+      {
+       "item": "r11a12",
+       "category": "c256",
+       "bytes": 15557,
+       "qoi": 15164,
+       "delta": 393,
+       "ratio": 1.0259,
+       "w": 152,
+       "h": 180
+      },
+      {
+       "item": "r10u12",
+       "category": "new_sysui_fresh",
+       "bytes": 6931,
+       "qoi": 6552,
+       "delta": 379,
+       "ratio": 1.0578,
+       "w": 620,
+       "h": 300
+      },
+      {
+       "item": "r11a10",
+       "category": "c256",
+       "bytes": 1921,
+       "qoi": 1588,
+       "delta": 333,
+       "ratio": 1.2097,
+       "w": 80,
+       "h": 80
+      },
+      {
+       "item": "r11a20",
+       "category": "lt64",
+       "bytes": 1128,
+       "qoi": 929,
+       "delta": 199,
+       "ratio": 1.2142,
+       "w": 72,
+       "h": 72
+      }
+     ],
+     "categories": {
+      "new_char_expressions": {
+       "items": 28,
+       "wins": 0,
+       "ties": 0,
+       "worse": 28,
+       "delta": 108740,
+       "a": 8601553,
+       "b": 8492813
+      },
+      "new_char_card": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -93415,
+       "a": 426704,
+       "b": 520119
+      },
+      "new_reaction_small": {
+       "items": 30,
+       "wins": 30,
+       "ties": 0,
+       "worse": 0,
+       "delta": -60092,
+       "a": 592360,
+       "b": 652452
+      },
+      "new_ui_logo": {
+       "items": 2,
+       "wins": 1,
+       "ties": 0,
+       "worse": 1,
+       "delta": 1499,
+       "a": 19461,
+       "b": 17962
+      },
+      "new_sysui_fresh": {
+       "items": 13,
+       "wins": 12,
+       "ties": 0,
+       "worse": 1,
+       "delta": -290591,
+       "a": 211516,
+       "b": 502107
+      },
+      "continuous": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -22121,
+       "a": 57100,
+       "b": 79221
+      },
+      "thousands": {
+       "items": 8,
+       "wins": 8,
+       "ties": 0,
+       "worse": 0,
+       "delta": -200736,
+       "a": 280634,
+       "b": 481370
+      },
+      "c256": {
+       "items": 8,
+       "wins": 5,
+       "ties": 0,
+       "worse": 3,
+       "delta": -26304,
+       "a": 200687,
+       "b": 226991
+      },
+      "lt64": {
+       "items": 8,
+       "wins": 6,
+       "ties": 0,
+       "worse": 2,
+       "delta": -9983,
+       "a": 12557,
+       "b": 22540
+      },
+      "qt_leaf_photo_cutouts": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -5858,
+       "a": 21528,
+       "b": 27386
+      },
+      "qt_photographic_object_cutouts": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -101946,
+       "a": 117778,
+       "b": 219724
+      },
+      "qt3d_solarsystemscope_texture_maps": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -574217,
+       "a": 657465,
+       "b": 1231682
+      },
+      "qt3d_nasa_uranus_ring": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -262140,
+       "a": 602908,
+       "b": 865048
+      },
+      "round8_alpha": {
+       "items": 3,
+       "wins": 3,
+       "ties": 0,
+       "worse": 0,
+       "delta": -2830436,
+       "a": 10058460,
+       "b": 12888896
+      },
+      "r9_alpha": {
+       "items": 27,
+       "wins": 26,
+       "ties": 0,
+       "worse": 1,
+       "delta": -7804101,
+       "a": 17743945,
+       "b": 25548046
+      },
+      "ui_icon_line": {
+       "items": 2,
+       "wins": 2,
+       "ties": 0,
+       "worse": 0,
+       "delta": -628,
+       "a": 5269,
+       "b": 5897
+      },
+      "ui_icon_color": {
+       "items": 2,
+       "wins": 1,
+       "ties": 0,
+       "worse": 1,
+       "delta": -14664,
+       "a": 33660,
+       "b": 48324
+      },
+      "illustration_alpha": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -73461,
+       "a": 306400,
+       "b": 379861
+      },
+      "ui_icon_ribbon": {
+       "items": 1,
+       "wins": 0,
+       "ties": 0,
+       "worse": 1,
+       "delta": 434,
+       "a": 8804,
+       "b": 8370
+      },
+      "ui_icon_sparse": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -100963,
+       "a": 79851,
+       "b": 180814
+      },
+      "ui_card_alpha": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -25610,
+       "a": 105242,
+       "b": 130852
+      },
+      "alpha_radial": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -690111,
+       "a": 288571,
+       "b": 978682
+      },
+      "alpha_ramp": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -515424,
+       "a": 376098,
+       "b": 891522
+      },
+      "flat_semitransparent": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1039,
+       "a": 46,
+       "b": 1085
+      },
+      "flat_transparent": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1038,
+       "a": 43,
+       "b": 1081
+      },
+      "antialiased_icon": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -4896,
+       "a": 36390,
+       "b": 41286
+      },
+      "flat_color_sprites": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -8195,
+       "a": 13006,
+       "b": 21201
+      },
+      "antialias_text_transparent": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -21593,
+       "a": 82344,
+       "b": 103937
+      }
+     },
+     "sha256_sizes": "c0e4ccccc17e693b379ce93dbb3ee33947d0d188ae97f3c88c77d2f3313d3db9"
+    },
+    "qoi_c": {
+     "total": 54569269,
+     "vs_qoi_delta": 0,
+     "vs_qoi_pct": 0.0,
+     "wins": 0,
+     "ties": 148,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "new_char_expressions": {
+       "items": 28,
+       "wins": 0,
+       "ties": 28,
+       "worse": 0,
+       "delta": 0,
+       "a": 8492813,
+       "b": 8492813
+      },
+      "new_char_card": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 520119,
+       "b": 520119
+      },
+      "new_reaction_small": {
+       "items": 30,
+       "wins": 0,
+       "ties": 30,
+       "worse": 0,
+       "delta": 0,
+       "a": 652452,
+       "b": 652452
+      },
+      "new_ui_logo": {
+       "items": 2,
+       "wins": 0,
+       "ties": 2,
+       "worse": 0,
+       "delta": 0,
+       "a": 17962,
+       "b": 17962
+      },
+      "new_sysui_fresh": {
+       "items": 13,
+       "wins": 0,
+       "ties": 13,
+       "worse": 0,
+       "delta": 0,
+       "a": 502107,
+       "b": 502107
+      },
+      "continuous": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 79221,
+       "b": 79221
+      },
+      "thousands": {
+       "items": 8,
+       "wins": 0,
+       "ties": 8,
+       "worse": 0,
+       "delta": 0,
+       "a": 481370,
+       "b": 481370
+      },
+      "c256": {
+       "items": 8,
+       "wins": 0,
+       "ties": 8,
+       "worse": 0,
+       "delta": 0,
+       "a": 226991,
+       "b": 226991
+      },
+      "lt64": {
+       "items": 8,
+       "wins": 0,
+       "ties": 8,
+       "worse": 0,
+       "delta": 0,
+       "a": 22540,
+       "b": 22540
+      },
+      "qt_leaf_photo_cutouts": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 27386,
+       "b": 27386
+      },
+      "qt_photographic_object_cutouts": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 219724,
+       "b": 219724
+      },
+      "qt3d_solarsystemscope_texture_maps": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 1231682,
+       "b": 1231682
+      },
+      "qt3d_nasa_uranus_ring": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 865048,
+       "b": 865048
+      },
+      "round8_alpha": {
+       "items": 3,
+       "wins": 0,
+       "ties": 3,
+       "worse": 0,
+       "delta": 0,
+       "a": 12888896,
+       "b": 12888896
+      },
+      "r9_alpha": {
+       "items": 27,
+       "wins": 0,
+       "ties": 27,
+       "worse": 0,
+       "delta": 0,
+       "a": 25548046,
+       "b": 25548046
+      },
+      "ui_icon_line": {
+       "items": 2,
+       "wins": 0,
+       "ties": 2,
+       "worse": 0,
+       "delta": 0,
+       "a": 5897,
+       "b": 5897
+      },
+      "ui_icon_color": {
+       "items": 2,
+       "wins": 0,
+       "ties": 2,
+       "worse": 0,
+       "delta": 0,
+       "a": 48324,
+       "b": 48324
+      },
+      "illustration_alpha": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 379861,
+       "b": 379861
+      },
+      "ui_icon_ribbon": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 8370,
+       "b": 8370
+      },
+      "ui_icon_sparse": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 180814,
+       "b": 180814
+      },
+      "ui_card_alpha": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 130852,
+       "b": 130852
+      },
+      "alpha_radial": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 978682,
+       "b": 978682
+      },
+      "alpha_ramp": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 891522,
+       "b": 891522
+      },
+      "flat_semitransparent": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 1085,
+       "b": 1085
+      },
+      "flat_transparent": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 1081,
+       "b": 1081
+      },
+      "antialiased_icon": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 41286,
+       "b": 41286
+      },
+      "flat_color_sprites": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 21201,
+       "b": 21201
+      },
+      "antialias_text_transparent": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 103937,
+       "b": 103937
+      }
+     },
+     "sha256_sizes": "150792d6e8f1cac7306443dd7adee50241a06841d359da0d703c5e0e09912f09"
+    }
+   }
+  },
+  "bear_rgba": {
+   "items": 1,
+   "raw_bytes": 8388608,
+   "failures": [],
+   "labels": {
+    "ex16rgb_b2r_g0": {
+     "total": 281939,
+     "vs_qoi_delta": -5248,
+     "vs_qoi_pct": -1.827,
+     "wins": 1,
+     "ties": 0,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "character_sheet": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -5248,
+       "a": 281939,
+       "b": 287187
+      }
+     },
+     "sha256_sizes": "20fd43fd98da5a15b0f28a2e9d37c378c8bc58b52df12f6acdcdfdc05f741f52"
+    },
+    "ex16rgb_b2r_mask_g0": {
+     "total": 284117,
+     "vs_qoi_delta": -3070,
+     "vs_qoi_pct": -1.069,
+     "wins": 1,
+     "ties": 0,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "character_sheet": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -3070,
+       "a": 284117,
+       "b": 287187
+      }
+     },
+     "sha256_sizes": "025d169a1bf507c9baba153e58777bb045922a70bdde960a64f7c97740f7fb90"
+    },
+    "qoi_c": {
+     "total": 287187,
+     "vs_qoi_delta": 0,
+     "vs_qoi_pct": 0.0,
+     "wins": 0,
+     "ties": 1,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "character_sheet": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 287187,
+       "b": 287187
+      }
+     },
+     "sha256_sizes": "4ae222a32dd7f0dfb5943fc81046b051e3f8b182fa1fe9c5d3d688d7632fdccf"
+    }
+   }
+  },
+  "new4_rgba": {
+   "items": 4,
+   "raw_bytes": 4724304,
+   "failures": [],
+   "labels": {
+    "ex16rgb_b2r_g0": {
+     "total": 1401763,
+     "vs_qoi_delta": -942077,
+     "vs_qoi_pct": -40.194,
+     "wins": 4,
+     "ties": 0,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "qt_leaf_photo_cutouts": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -5978,
+       "a": 21408,
+       "b": 27386
+      },
+      "qt_photographic_object_cutouts": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -101905,
+       "a": 117819,
+       "b": 219724
+      },
+      "qt3d_solarsystemscope_texture_maps": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -573558,
+       "a": 658124,
+       "b": 1231682
+      },
+      "qt3d_nasa_uranus_ring": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -260636,
+       "a": 604412,
+       "b": 865048
+      }
+     },
+     "sha256_sizes": "4f8ddb78a5d523b8adc13d837825b3fb23f78df6094996959016a476e59d6977"
+    },
+    "ex16rgb_b2r_mask_g0": {
+     "total": 1399679,
+     "vs_qoi_delta": -944161,
+     "vs_qoi_pct": -40.283,
+     "wins": 4,
+     "ties": 0,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "qt_leaf_photo_cutouts": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -5858,
+       "a": 21528,
+       "b": 27386
+      },
+      "qt_photographic_object_cutouts": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -101946,
+       "a": 117778,
+       "b": 219724
+      },
+      "qt3d_solarsystemscope_texture_maps": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -574217,
+       "a": 657465,
+       "b": 1231682
+      },
+      "qt3d_nasa_uranus_ring": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -262140,
+       "a": 602908,
+       "b": 865048
+      }
+     },
+     "sha256_sizes": "e99f96a41dd9e9d55d31e1766add2ac4a94ab1ffdc93198a5163f421ccffd2a7"
+    },
+    "qoi_c": {
+     "total": 2343840,
+     "vs_qoi_delta": 0,
+     "vs_qoi_pct": 0.0,
+     "wins": 0,
+     "ties": 4,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "qt_leaf_photo_cutouts": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 27386,
+       "b": 27386
+      },
+      "qt_photographic_object_cutouts": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 219724,
+       "b": 219724
+      },
+      "qt3d_solarsystemscope_texture_maps": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 1231682,
+       "b": 1231682
+      },
+      "qt3d_nasa_uranus_ring": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 865048,
+       "b": 865048
+      }
+     },
+     "sha256_sizes": "53f3b43848e5ada6876ebe5463432e34561279c18c8b6e5bbe08bc7f6317c803"
+    }
+   }
+  },
+  "rgb_strat": {
+   "items": 12,
+   "raw_bytes": 203866488,
+   "failures": [],
+   "labels": {
+    "ex16rgb_b2r_g0": {
+     "total": 52339898,
+     "vs_qoi_delta": -15032248,
+     "vs_qoi_pct": -22.312,
+     "wins": 12,
+     "ties": 0,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "game": {
+       "items": 2,
+       "wins": 2,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1595177,
+       "a": 11012215,
+       "b": 12607392
+      },
+      "photo": {
+       "items": 4,
+       "wins": 4,
+       "ties": 0,
+       "worse": 0,
+       "delta": -12069881,
+       "a": 31982681,
+       "b": 44052562
+      },
+      "ui_screen": {
+       "items": 4,
+       "wins": 4,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1044806,
+       "a": 8060114,
+       "b": 9104920
+      },
+      "window": {
+       "items": 2,
+       "wins": 2,
+       "ties": 0,
+       "worse": 0,
+       "delta": -322384,
+       "a": 1284888,
+       "b": 1607272
+      }
+     },
+     "sha256_sizes": "245daa082fb9c51f31b2c5d85c1125954ed1ff2a4cac5c474a62cb84c9a27402"
+    },
+    "ex16rgb_b2r_mask_g0": {
+     "total": 51926010,
+     "vs_qoi_delta": -15446136,
+     "vs_qoi_pct": -22.927,
+     "wins": 12,
+     "ties": 0,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "game": {
+       "items": 2,
+       "wins": 2,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1852604,
+       "a": 10754788,
+       "b": 12607392
+      },
+      "photo": {
+       "items": 4,
+       "wins": 4,
+       "ties": 0,
+       "worse": 0,
+       "delta": -12146898,
+       "a": 31905664,
+       "b": 44052562
+      },
+      "ui_screen": {
+       "items": 4,
+       "wins": 4,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1111641,
+       "a": 7993279,
+       "b": 9104920
+      },
+      "window": {
+       "items": 2,
+       "wins": 2,
+       "ties": 0,
+       "worse": 0,
+       "delta": -334993,
+       "a": 1272279,
+       "b": 1607272
+      }
+     },
+     "sha256_sizes": "6b99c3f308970d97624602c88eb3a65067a72c2c15a763c9300792b680cb8ef6"
+    },
+    "qoi_c": {
+     "total": 67372146,
+     "vs_qoi_delta": 0,
+     "vs_qoi_pct": 0.0,
+     "wins": 0,
+     "ties": 12,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "game": {
+       "items": 2,
+       "wins": 0,
+       "ties": 2,
+       "worse": 0,
+       "delta": 0,
+       "a": 12607392,
+       "b": 12607392
+      },
+      "photo": {
+       "items": 4,
+       "wins": 0,
+       "ties": 4,
+       "worse": 0,
+       "delta": 0,
+       "a": 44052562,
+       "b": 44052562
+      },
+      "ui_screen": {
+       "items": 4,
+       "wins": 0,
+       "ties": 4,
+       "worse": 0,
+       "delta": 0,
+       "a": 9104920,
+       "b": 9104920
+      },
+      "window": {
+       "items": 2,
+       "wins": 0,
+       "ties": 2,
+       "worse": 0,
+       "delta": 0,
+       "a": 1607272,
+       "b": 1607272
+      }
+     },
+     "sha256_sizes": "0e5489336ee9d041bbc6efc1f15baf654f37dbd1224e829bc28af03bb0308554"
+    }
+   }
+  },
+  "rgba_strat": {
+   "items": 32,
+   "raw_bytes": 51220004,
+   "failures": [],
+   "labels": {
+    "ex16rgb_b2r_g0": {
+     "total": 3622710,
+     "vs_qoi_delta": -2268618,
+     "vs_qoi_pct": -38.508,
+     "wins": 27,
+     "ties": 0,
+     "worse_count": 5,
+     "worse": [
+      {
+       "item": "r10a12",
+       "category": "new_char_expressions",
+       "bytes": 303569,
+       "qoi": 298088,
+       "delta": 5481,
+       "ratio": 1.0184,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a06",
+       "category": "new_char_expressions",
+       "bytes": 302615,
+       "qoi": 297287,
+       "delta": 5328,
+       "ratio": 1.0179,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a00",
+       "category": "new_char_expressions",
+       "bytes": 313409,
+       "qoi": 308599,
+       "delta": 4810,
+       "ratio": 1.0156,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r11a09",
+       "category": "c256",
+       "bytes": 106218,
+       "qoi": 105674,
+       "delta": 544,
+       "ratio": 1.0051,
+       "w": 480,
+       "h": 256
+      },
+      {
+       "item": "r11a24",
+       "category": "lt64",
+       "bytes": 1961,
+       "qoi": 1616,
+       "delta": 345,
+       "ratio": 1.2135,
+       "w": 80,
+       "h": 80
+      }
+     ],
+     "categories": {
+      "new_char_expressions": {
+       "items": 3,
+       "wins": 0,
+       "ties": 0,
+       "worse": 3,
+       "delta": 15619,
+       "a": 919593,
+       "b": 903974
+      },
+      "new_char_card": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -92989,
+       "a": 427130,
+       "b": 520119
+      },
+      "new_reaction_small": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -2221,
+       "a": 21266,
+       "b": 23487
+      },
+      "new_sysui_fresh": {
+       "items": 2,
+       "wins": 2,
+       "ties": 0,
+       "worse": 0,
+       "delta": -53752,
+       "a": 38881,
+       "b": 92633
+      },
+      "continuous": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -21622,
+       "a": 57599,
+       "b": 79221
+      },
+      "thousands": {
+       "items": 3,
+       "wins": 3,
+       "ties": 0,
+       "worse": 0,
+       "delta": -104812,
+       "a": 64712,
+       "b": 169524
+      },
+      "c256": {
+       "items": 2,
+       "wins": 1,
+       "ties": 0,
+       "worse": 1,
+       "delta": -10271,
+       "a": 154242,
+       "b": 164513
+      },
+      "lt64": {
+       "items": 3,
+       "wins": 2,
+       "ties": 0,
+       "worse": 1,
+       "delta": -6907,
+       "a": 3667,
+       "b": 10574
+      },
+      "qt_leaf_photo_cutouts": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -5978,
+       "a": 21408,
+       "b": 27386
+      },
+      "qt_photographic_object_cutouts": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -101905,
+       "a": 117819,
+       "b": 219724
+      },
+      "qt3d_solarsystemscope_texture_maps": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -573558,
+       "a": 658124,
+       "b": 1231682
+      },
+      "r9_alpha": {
+       "items": 4,
+       "wins": 4,
+       "ties": 0,
+       "worse": 0,
+       "delta": -5698,
+       "a": 21144,
+       "b": 26842
+      },
+      "ui_icon_line": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -484,
+       "a": 2510,
+       "b": 2994
+      },
+      "illustration_alpha": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -66006,
+       "a": 313855,
+       "b": 379861
+      },
+      "alpha_radial": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -686886,
+       "a": 291796,
+       "b": 978682
+      },
+      "alpha_ramp": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -515424,
+       "a": 376098,
+       "b": 891522
+      },
+      "flat_semitransparent": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1039,
+       "a": 46,
+       "b": 1085
+      },
+      "flat_transparent": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1038,
+       "a": 43,
+       "b": 1081
+      },
+      "antialiased_icon": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -5325,
+       "a": 35961,
+       "b": 41286
+      },
+      "flat_color_sprites": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -7290,
+       "a": 13911,
+       "b": 21201
+      },
+      "antialias_text_transparent": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -21032,
+       "a": 82905,
+       "b": 103937
+      }
+     },
+     "sha256_sizes": "0b114a76ae09735d145eac10285978630d50a6ada55faf18e4856bb1cf77cfee"
+    },
+    "ex16rgb_b2r_mask_g0": {
+     "total": 3597327,
+     "vs_qoi_delta": -2294001,
+     "vs_qoi_pct": -38.939,
+     "wins": 28,
+     "ties": 0,
+     "worse_count": 4,
+     "worse": [
+      {
+       "item": "r10a12",
+       "category": "new_char_expressions",
+       "bytes": 302579,
+       "qoi": 298088,
+       "delta": 4491,
+       "ratio": 1.0151,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a06",
+       "category": "new_char_expressions",
+       "bytes": 301569,
+       "qoi": 297287,
+       "delta": 4282,
+       "ratio": 1.0144,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r10a00",
+       "category": "new_char_expressions",
+       "bytes": 312131,
+       "qoi": 308599,
+       "delta": 3532,
+       "ratio": 1.0114,
+       "w": 608,
+       "h": 920
+      },
+      {
+       "item": "r11a24",
+       "category": "lt64",
+       "bytes": 2015,
+       "qoi": 1616,
+       "delta": 399,
+       "ratio": 1.2469,
+       "w": 80,
+       "h": 80
+      }
+     ],
+     "categories": {
+      "new_char_expressions": {
+       "items": 3,
+       "wins": 0,
+       "ties": 0,
+       "worse": 3,
+       "delta": 12305,
+       "a": 916279,
+       "b": 903974
+      },
+      "new_char_card": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -93415,
+       "a": 426704,
+       "b": 520119
+      },
+      "new_reaction_small": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -2348,
+       "a": 21139,
+       "b": 23487
+      },
+      "new_sysui_fresh": {
+       "items": 2,
+       "wins": 2,
+       "ties": 0,
+       "worse": 0,
+       "delta": -55708,
+       "a": 36925,
+       "b": 92633
+      },
+      "continuous": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -22121,
+       "a": 57100,
+       "b": 79221
+      },
+      "thousands": {
+       "items": 3,
+       "wins": 3,
+       "ties": 0,
+       "worse": 0,
+       "delta": -105071,
+       "a": 64453,
+       "b": 169524
+      },
+      "c256": {
+       "items": 2,
+       "wins": 2,
+       "ties": 0,
+       "worse": 0,
+       "delta": -16715,
+       "a": 147798,
+       "b": 164513
+      },
+      "lt64": {
+       "items": 3,
+       "wins": 2,
+       "ties": 0,
+       "worse": 1,
+       "delta": -6871,
+       "a": 3703,
+       "b": 10574
+      },
+      "qt_leaf_photo_cutouts": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -5858,
+       "a": 21528,
+       "b": 27386
+      },
+      "qt_photographic_object_cutouts": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -101946,
+       "a": 117778,
+       "b": 219724
+      },
+      "qt3d_solarsystemscope_texture_maps": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -574217,
+       "a": 657465,
+       "b": 1231682
+      },
+      "r9_alpha": {
+       "items": 4,
+       "wins": 4,
+       "ties": 0,
+       "worse": 0,
+       "delta": -5773,
+       "a": 21069,
+       "b": 26842
+      },
+      "ui_icon_line": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -506,
+       "a": 2488,
+       "b": 2994
+      },
+      "illustration_alpha": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -73461,
+       "a": 306400,
+       "b": 379861
+      },
+      "alpha_radial": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -690111,
+       "a": 288571,
+       "b": 978682
+      },
+      "alpha_ramp": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -515424,
+       "a": 376098,
+       "b": 891522
+      },
+      "flat_semitransparent": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1039,
+       "a": 46,
+       "b": 1085
+      },
+      "flat_transparent": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -1038,
+       "a": 43,
+       "b": 1081
+      },
+      "antialiased_icon": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -4896,
+       "a": 36390,
+       "b": 41286
+      },
+      "flat_color_sprites": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -8195,
+       "a": 13006,
+       "b": 21201
+      },
+      "antialias_text_transparent": {
+       "items": 1,
+       "wins": 1,
+       "ties": 0,
+       "worse": 0,
+       "delta": -21593,
+       "a": 82344,
+       "b": 103937
+      }
+     },
+     "sha256_sizes": "546dfe839d5d203507bcbb9d8edf7637d50db383890ea4204238665f747e510a"
+    },
+    "qoi_c": {
+     "total": 5891328,
+     "vs_qoi_delta": 0,
+     "vs_qoi_pct": 0.0,
+     "wins": 0,
+     "ties": 32,
+     "worse_count": 0,
+     "worse": [],
+     "categories": {
+      "new_char_expressions": {
+       "items": 3,
+       "wins": 0,
+       "ties": 3,
+       "worse": 0,
+       "delta": 0,
+       "a": 903974,
+       "b": 903974
+      },
+      "new_char_card": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 520119,
+       "b": 520119
+      },
+      "new_reaction_small": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 23487,
+       "b": 23487
+      },
+      "new_sysui_fresh": {
+       "items": 2,
+       "wins": 0,
+       "ties": 2,
+       "worse": 0,
+       "delta": 0,
+       "a": 92633,
+       "b": 92633
+      },
+      "continuous": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 79221,
+       "b": 79221
+      },
+      "thousands": {
+       "items": 3,
+       "wins": 0,
+       "ties": 3,
+       "worse": 0,
+       "delta": 0,
+       "a": 169524,
+       "b": 169524
+      },
+      "c256": {
+       "items": 2,
+       "wins": 0,
+       "ties": 2,
+       "worse": 0,
+       "delta": 0,
+       "a": 164513,
+       "b": 164513
+      },
+      "lt64": {
+       "items": 3,
+       "wins": 0,
+       "ties": 3,
+       "worse": 0,
+       "delta": 0,
+       "a": 10574,
+       "b": 10574
+      },
+      "qt_leaf_photo_cutouts": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 27386,
+       "b": 27386
+      },
+      "qt_photographic_object_cutouts": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 219724,
+       "b": 219724
+      },
+      "qt3d_solarsystemscope_texture_maps": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 1231682,
+       "b": 1231682
+      },
+      "r9_alpha": {
+       "items": 4,
+       "wins": 0,
+       "ties": 4,
+       "worse": 0,
+       "delta": 0,
+       "a": 26842,
+       "b": 26842
+      },
+      "ui_icon_line": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 2994,
+       "b": 2994
+      },
+      "illustration_alpha": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 379861,
+       "b": 379861
+      },
+      "alpha_radial": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 978682,
+       "b": 978682
+      },
+      "alpha_ramp": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 891522,
+       "b": 891522
+      },
+      "flat_semitransparent": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 1085,
+       "b": 1085
+      },
+      "flat_transparent": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 1081,
+       "b": 1081
+      },
+      "antialiased_icon": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 41286,
+       "b": 41286
+      },
+      "flat_color_sprites": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 21201,
+       "b": 21201
+      },
+      "antialias_text_transparent": {
+       "items": 1,
+       "wins": 0,
+       "ties": 1,
+       "worse": 0,
+       "delta": 0,
+       "a": 103937,
+       "b": 103937
+      }
+     },
+     "sha256_sizes": "ab156b2569b0cf10753bab353fa12dd0c8a921e1cb2c69bae025e92be5e84534"
+    }
+   }
+  }
+ }
+}

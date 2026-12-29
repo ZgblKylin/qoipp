@@ -1,0 +1,974 @@
+{
+ "note": "fresh = wide_runner rerun over bin/data on the fixed manifest ids; recorded = exp16 results JSON; raw identity = raw_sha256 equality.",
+ "sets": {
+  "i420_full320": {
+   "layout": "i420",
+   "items": 320,
+   "raw_bytes": 2078679780,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/i420_full320.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 668814077,
+    "upstream_total": 782840259,
+    "delta": -114026182,
+    "pct_vs_upstream": -14.565702,
+    "wins": 320,
+    "ties": 0,
+    "losses": 0,
+    "ex16_sha256_of_sizes": "774d46f8f5899aab22ce13cd590e5a9a000033e58342b9f35c6189a03f1580c6",
+    "upstream_sha256_of_sizes": "6cf574591924307e8c9252333db2359077a5536970c1b81cf526a5dd2412da37"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_yuv/results/verify_i420_full320.json",
+    "recorded_json_items": 320,
+    "recorded_labels": {
+     "ex16_total": 668814077,
+     "qoy_total": 782840259,
+     "ex16_sha256_of_sizes": "774d46f8f5899aab22ce13cd590e5a9a000033e58342b9f35c6189a03f1580c6",
+     "qoy_sha256_of_sizes": "6cf574591924307e8c9252333db2359077a5536970c1b81cf526a5dd2412da37"
+    },
+    "recorded_comparison": {
+     "wins": 320,
+     "ties": 0,
+     "losses": 0,
+     "delta": -114026182,
+     "pct": -14.566,
+     "loss_items": []
+    },
+    "recorded_failures": [],
+    "recomputed_from_recorded_per_item": {
+     "items": 320,
+     "ex16_total": 668814077,
+     "qoy_total": 782840259,
+     "wins": 320,
+     "ties": 0,
+     "losses": 0,
+     "ex16_sha256_of_sizes": "774d46f8f5899aab22ce13cd590e5a9a000033e58342b9f35c6189a03f1580c6",
+     "qoy_sha256_of_sizes": "6cf574591924307e8c9252333db2359077a5536970c1b81cf526a5dd2412da37"
+    },
+    "recorded_reported": {
+     "items": 320,
+     "raw_bytes": 2078679780,
+     "ex16_total": 668814077,
+     "qoy_total": 782840259,
+     "wins": 320,
+     "ties": 0,
+     "losses": 0,
+     "pct": -14.566,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "recorded_per_item_vs_recorded_labels": true,
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  },
+  "i420_strat": {
+   "layout": "i420",
+   "items": 25,
+   "raw_bytes": 95595682,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/i420_strat.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 29234170,
+    "upstream_total": 33749197,
+    "delta": -4515027,
+    "pct_vs_upstream": -13.378176,
+    "wins": 25,
+    "ties": 0,
+    "losses": 0,
+    "ex16_sha256_of_sizes": "f1bb468fdf799e57b7d868f96c659ff3afe6b6c1ff74aa843dba94cef8443346",
+    "upstream_sha256_of_sizes": "f3d609eac3da71ec46ba446935650a10ca4cf331c6ea007f2edd0b14042eba8f"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_yuv/results/verify_i420_strat.json",
+    "recorded_json_items": 25,
+    "recorded_labels": {
+     "ex16_total": 29234170,
+     "qoy_total": 33749197,
+     "ex16_sha256_of_sizes": "f1bb468fdf799e57b7d868f96c659ff3afe6b6c1ff74aa843dba94cef8443346",
+     "qoy_sha256_of_sizes": "f3d609eac3da71ec46ba446935650a10ca4cf331c6ea007f2edd0b14042eba8f"
+    },
+    "recorded_comparison": {
+     "wins": 25,
+     "ties": 0,
+     "losses": 0,
+     "delta": -4515027,
+     "pct": -13.378,
+     "loss_items": []
+    },
+    "recorded_failures": [],
+    "recomputed_from_recorded_per_item": {
+     "items": 25,
+     "ex16_total": 29234170,
+     "qoy_total": 33749197,
+     "wins": 25,
+     "ties": 0,
+     "losses": 0,
+     "ex16_sha256_of_sizes": "f1bb468fdf799e57b7d868f96c659ff3afe6b6c1ff74aa843dba94cef8443346",
+     "qoy_sha256_of_sizes": "f3d609eac3da71ec46ba446935650a10ca4cf331c6ea007f2edd0b14042eba8f"
+    },
+    "recorded_reported": {
+     "items": 25,
+     "raw_bytes": 95595682,
+     "ex16_total": 29234170,
+     "qoy_total": 33749197,
+     "wins": 25,
+     "ties": 0,
+     "losses": 0,
+     "pct": -13.378,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "recorded_per_item_vs_recorded_labels": true,
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  },
+  "bear_i420": {
+   "layout": "i420",
+   "items": 1,
+   "raw_bytes": 3145728,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/bear_i420.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 169201,
+    "upstream_total": 170480,
+    "delta": -1279,
+    "pct_vs_upstream": -0.750235,
+    "wins": 1,
+    "ties": 0,
+    "losses": 0,
+    "ex16_sha256_of_sizes": "9b08a1fa43343e8e31299f6fffacb0ba2839c64e7d0305ab4a70a8411760b66c",
+    "upstream_sha256_of_sizes": "f52647f7806f3d41bb29715644d71d4ef5da28d94ed0672edf45f0d2c07929c1"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_yuv/results/verify_bear_i420.json",
+    "recorded_json_items": 1,
+    "recorded_labels": {
+     "ex16_total": 169201,
+     "qoy_total": 170480,
+     "ex16_sha256_of_sizes": "9b08a1fa43343e8e31299f6fffacb0ba2839c64e7d0305ab4a70a8411760b66c",
+     "qoy_sha256_of_sizes": "f52647f7806f3d41bb29715644d71d4ef5da28d94ed0672edf45f0d2c07929c1"
+    },
+    "recorded_comparison": {
+     "wins": 1,
+     "ties": 0,
+     "losses": 0,
+     "delta": -1279,
+     "pct": -0.75,
+     "loss_items": []
+    },
+    "recorded_failures": [],
+    "recomputed_from_recorded_per_item": {
+     "items": 1,
+     "ex16_total": 169201,
+     "qoy_total": 170480,
+     "wins": 1,
+     "ties": 0,
+     "losses": 0,
+     "ex16_sha256_of_sizes": "9b08a1fa43343e8e31299f6fffacb0ba2839c64e7d0305ab4a70a8411760b66c",
+     "qoy_sha256_of_sizes": "f52647f7806f3d41bb29715644d71d4ef5da28d94ed0672edf45f0d2c07929c1"
+    },
+    "recorded_reported": {
+     "items": 1,
+     "raw_bytes": 3145728,
+     "ex16_total": 169201,
+     "qoy_total": 170480,
+     "wins": 1,
+     "ties": 0,
+     "losses": 0,
+     "pct": -0.75,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "recorded_per_item_vs_recorded_labels": true,
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  },
+  "new4_i420": {
+   "layout": "i420",
+   "items": 4,
+   "raw_bytes": 1771814,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/new4_i420.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 545502,
+    "upstream_total": 644203,
+    "delta": -98701,
+    "pct_vs_upstream": -15.321413,
+    "wins": 4,
+    "ties": 0,
+    "losses": 0,
+    "ex16_sha256_of_sizes": "ffe92762a0248788b9655fca448686cd70e3e420f68b1f795582b4c3d254d1e9",
+    "upstream_sha256_of_sizes": "fce37704821bdb5e22edd8a95fc1a37cd5915ef3a4c97dc4e7ef798b264bb2e7"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_yuv/results/verify_new4_i420.json",
+    "recorded_json_items": 4,
+    "recorded_labels": {
+     "ex16_total": 545502,
+     "qoy_total": 644203,
+     "ex16_sha256_of_sizes": "ffe92762a0248788b9655fca448686cd70e3e420f68b1f795582b4c3d254d1e9",
+     "qoy_sha256_of_sizes": "fce37704821bdb5e22edd8a95fc1a37cd5915ef3a4c97dc4e7ef798b264bb2e7"
+    },
+    "recorded_comparison": {
+     "wins": 4,
+     "ties": 0,
+     "losses": 0,
+     "delta": -98701,
+     "pct": -15.321,
+     "loss_items": []
+    },
+    "recorded_failures": [],
+    "recomputed_from_recorded_per_item": {
+     "items": 4,
+     "ex16_total": 545502,
+     "qoy_total": 644203,
+     "wins": 4,
+     "ties": 0,
+     "losses": 0,
+     "ex16_sha256_of_sizes": "ffe92762a0248788b9655fca448686cd70e3e420f68b1f795582b4c3d254d1e9",
+     "qoy_sha256_of_sizes": "fce37704821bdb5e22edd8a95fc1a37cd5915ef3a4c97dc4e7ef798b264bb2e7"
+    },
+    "recorded_reported": {
+     "items": 4,
+     "raw_bytes": 1771814,
+     "ex16_total": 545502,
+     "qoy_total": 644203,
+     "wins": 4,
+     "ties": 0,
+     "losses": 0,
+     "pct": -15.321,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "recorded_per_item_vs_recorded_labels": true,
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  },
+  "yuva_full119": {
+   "layout": "yuva420p",
+   "items": 119,
+   "raw_bytes": 187906340,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/yuva_full119.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 22226143,
+    "upstream_total": 27562904,
+    "delta": -5336761,
+    "pct_vs_upstream": -19.362114,
+    "wins": 111,
+    "ties": 0,
+    "losses": 8,
+    "ex16_sha256_of_sizes": "9a8202326276f54671e61976ea7390ebccc3c1b125b2e3c55085df1eced0a26f",
+    "upstream_sha256_of_sizes": "09ea2c28167e692cf0e01ce20d75942d23e0cc263645ab96f735425bb21fafdd"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_yuv/results/verify_yuva_full119.json",
+    "recorded_json_items": 119,
+    "recorded_labels": {
+     "ex16_total": 22226143,
+     "qoy_total": 27562904,
+     "ex16_sha256_of_sizes": "9a8202326276f54671e61976ea7390ebccc3c1b125b2e3c55085df1eced0a26f",
+     "qoy_sha256_of_sizes": "09ea2c28167e692cf0e01ce20d75942d23e0cc263645ab96f735425bb21fafdd"
+    },
+    "recorded_comparison": {
+     "wins": 111,
+     "ties": 0,
+     "losses": 8,
+     "delta": -5336761,
+     "pct": -19.362,
+     "loss_items": [
+      {
+       "item": "r10a52",
+       "ex16": 9266,
+       "qoy": 8629,
+       "delta": 637
+      },
+      {
+       "item": "r10a44",
+       "ex16": 12583,
+       "qoy": 12196,
+       "delta": 387
+      },
+      {
+       "item": "r10a37",
+       "ex16": 11175,
+       "qoy": 10876,
+       "delta": 299
+      },
+      {
+       "item": "r10a41",
+       "ex16": 8443,
+       "qoy": 8264,
+       "delta": 179
+      },
+      {
+       "item": "r10a42",
+       "ex16": 13370,
+       "qoy": 13244,
+       "delta": 126
+      },
+      {
+       "item": "real_icon_family",
+       "ex16": 16031,
+       "qoy": 15913,
+       "delta": 118
+      },
+      {
+       "item": "r10a33",
+       "ex16": 8450,
+       "qoy": 8392,
+       "delta": 58
+      },
+      {
+       "item": "r10a31",
+       "ex16": 12084,
+       "qoy": 12083,
+       "delta": 1
+      }
+     ]
+    },
+    "recorded_failures": [],
+    "recomputed_from_recorded_per_item": {
+     "items": 119,
+     "ex16_total": 22226143,
+     "qoy_total": 27562904,
+     "wins": 111,
+     "ties": 0,
+     "losses": 8,
+     "ex16_sha256_of_sizes": "9a8202326276f54671e61976ea7390ebccc3c1b125b2e3c55085df1eced0a26f",
+     "qoy_sha256_of_sizes": "09ea2c28167e692cf0e01ce20d75942d23e0cc263645ab96f735425bb21fafdd"
+    },
+    "recorded_reported": {
+     "items": 119,
+     "raw_bytes": 187906340,
+     "ex16_total": 22226143,
+     "qoy_total": 27562904,
+     "wins": 111,
+     "ties": 0,
+     "losses": 8,
+     "pct": -19.362,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "recorded_per_item_vs_recorded_labels": true,
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  },
+  "yuva_strat": {
+   "layout": "yuva420p",
+   "items": 32,
+   "raw_bytes": 52126010,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/yuva_strat.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 3853634,
+    "upstream_total": 5573189,
+    "delta": -1719555,
+    "pct_vs_upstream": -30.854059,
+    "wins": 30,
+    "ties": 0,
+    "losses": 2,
+    "ex16_sha256_of_sizes": "d8a390fbaa04eef8f9e2fe76062b9b90a06a1e5303a2e4f876d9db6c71c29cde",
+    "upstream_sha256_of_sizes": "bb4df90077154ab7f0918b350ed982eb8dbc99fa97968110dcf3b8341075f42f"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_yuv/results/verify_yuva_strat.json",
+    "recorded_json_items": 32,
+    "recorded_labels": {
+     "ex16_total": 3853634,
+     "qoy_total": 5573189,
+     "ex16_sha256_of_sizes": "d8a390fbaa04eef8f9e2fe76062b9b90a06a1e5303a2e4f876d9db6c71c29cde",
+     "qoy_sha256_of_sizes": "bb4df90077154ab7f0918b350ed982eb8dbc99fa97968110dcf3b8341075f42f"
+    },
+    "recorded_comparison": {
+     "wins": 30,
+     "ties": 0,
+     "losses": 2,
+     "delta": -1719555,
+     "pct": -30.854,
+     "loss_items": [
+      {
+       "item": "r10a42",
+       "ex16": 13370,
+       "qoy": 13244,
+       "delta": 126
+      },
+      {
+       "item": "real_icon_family",
+       "ex16": 16031,
+       "qoy": 15913,
+       "delta": 118
+      }
+     ]
+    },
+    "recorded_failures": [],
+    "recomputed_from_recorded_per_item": {
+     "items": 32,
+     "ex16_total": 3853634,
+     "qoy_total": 5573189,
+     "wins": 30,
+     "ties": 0,
+     "losses": 2,
+     "ex16_sha256_of_sizes": "d8a390fbaa04eef8f9e2fe76062b9b90a06a1e5303a2e4f876d9db6c71c29cde",
+     "qoy_sha256_of_sizes": "bb4df90077154ab7f0918b350ed982eb8dbc99fa97968110dcf3b8341075f42f"
+    },
+    "recorded_reported": {
+     "items": 32,
+     "raw_bytes": 52126010,
+     "ex16_total": 3853634,
+     "qoy_total": 5573189,
+     "wins": 30,
+     "ties": 0,
+     "losses": 2,
+     "pct": -30.854,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "recorded_per_item_vs_recorded_labels": true,
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  },
+  "bear_yuva": {
+   "layout": "yuva420p",
+   "items": 1,
+   "raw_bytes": 5242880,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/bear_yuva.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 221549,
+    "upstream_total": 228958,
+    "delta": -7409,
+    "pct_vs_upstream": -3.235965,
+    "wins": 1,
+    "ties": 0,
+    "losses": 0,
+    "ex16_sha256_of_sizes": "a16f984566271bb787bbaae103ee93e45cd1be2770cc05468253b786154149f1",
+    "upstream_sha256_of_sizes": "661551663cf2cb05f454b87ce308ce89fd5f2d03f7c394b3c3c93cc6c696f5ae"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_yuv/results/verify_bear_yuva.json",
+    "recorded_json_items": 1,
+    "recorded_labels": {
+     "ex16_total": 221549,
+     "qoy_total": 228958,
+     "ex16_sha256_of_sizes": "a16f984566271bb787bbaae103ee93e45cd1be2770cc05468253b786154149f1",
+     "qoy_sha256_of_sizes": "661551663cf2cb05f454b87ce308ce89fd5f2d03f7c394b3c3c93cc6c696f5ae"
+    },
+    "recorded_comparison": {
+     "wins": 1,
+     "ties": 0,
+     "losses": 0,
+     "delta": -7409,
+     "pct": -3.236,
+     "loss_items": []
+    },
+    "recorded_failures": [],
+    "recomputed_from_recorded_per_item": {
+     "items": 1,
+     "ex16_total": 221549,
+     "qoy_total": 228958,
+     "wins": 1,
+     "ties": 0,
+     "losses": 0,
+     "ex16_sha256_of_sizes": "a16f984566271bb787bbaae103ee93e45cd1be2770cc05468253b786154149f1",
+     "qoy_sha256_of_sizes": "661551663cf2cb05f454b87ce308ce89fd5f2d03f7c394b3c3c93cc6c696f5ae"
+    },
+    "recorded_reported": {
+     "items": 1,
+     "raw_bytes": 5242880,
+     "ex16_total": 221549,
+     "qoy_total": 228958,
+     "wins": 1,
+     "ties": 0,
+     "losses": 0,
+     "pct": -3.236,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "recorded_per_item_vs_recorded_labels": true,
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  },
+  "new4_yuva": {
+   "layout": "yuva420p",
+   "items": 4,
+   "raw_bytes": 2952890,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/new4_yuva.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 735236,
+    "upstream_total": 887706,
+    "delta": -152470,
+    "pct_vs_upstream": -17.175732,
+    "wins": 4,
+    "ties": 0,
+    "losses": 0,
+    "ex16_sha256_of_sizes": "3af222e752724d7b3b6bc9d387144013094840f071013e32f311afcfd772cc30",
+    "upstream_sha256_of_sizes": "75ee74811949041ca478d22aa8941cc94aa55bdedb632669dc6e873d0e0b946a"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_yuv/results/verify_new4_yuva.json",
+    "recorded_json_items": 4,
+    "recorded_labels": {
+     "ex16_total": 735236,
+     "qoy_total": 887706,
+     "ex16_sha256_of_sizes": "3af222e752724d7b3b6bc9d387144013094840f071013e32f311afcfd772cc30",
+     "qoy_sha256_of_sizes": "75ee74811949041ca478d22aa8941cc94aa55bdedb632669dc6e873d0e0b946a"
+    },
+    "recorded_comparison": {
+     "wins": 4,
+     "ties": 0,
+     "losses": 0,
+     "delta": -152470,
+     "pct": -17.176,
+     "loss_items": []
+    },
+    "recorded_failures": [],
+    "recomputed_from_recorded_per_item": {
+     "items": 4,
+     "ex16_total": 735236,
+     "qoy_total": 887706,
+     "wins": 4,
+     "ties": 0,
+     "losses": 0,
+     "ex16_sha256_of_sizes": "3af222e752724d7b3b6bc9d387144013094840f071013e32f311afcfd772cc30",
+     "qoy_sha256_of_sizes": "75ee74811949041ca478d22aa8941cc94aa55bdedb632669dc6e873d0e0b946a"
+    },
+    "recorded_reported": {
+     "items": 4,
+     "raw_bytes": 2952890,
+     "ex16_total": 735236,
+     "qoy_total": 887706,
+     "wins": 4,
+     "ties": 0,
+     "losses": 0,
+     "pct": -17.176,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "recorded_per_item_vs_recorded_labels": true,
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  },
+  "rgb_full59": {
+   "layout": "rgb24",
+   "items": 59,
+   "raw_bytes": 1161307146,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/rgb_full59.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 347514651,
+    "upstream_total": 445288855,
+    "delta": -97774204,
+    "pct_vs_upstream": -21.957478,
+    "wins": 59,
+    "ties": 0,
+    "losses": 0,
+    "ex16_sha256_of_sizes": "3ddb0f3c9ad162f4c5693bf6ab7476a71afa8af1e5d3cdc681c820c554a2caae",
+    "upstream_sha256_of_sizes": "3a330049584d69d3bca25418ba5e4e436f33e00106648d74257a807bf6488e36"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_rgb/results/bytes_final2.json",
+    "recorded_json_items": 59,
+    "recorded_raw_bytes": 1161307146,
+    "recorded_labels": {
+     "ex16_total": 347514651,
+     "qoy_total": 445288855,
+     "ex16_sha256_of_sizes": "3ddb0f3c9ad162f4c5693bf6ab7476a71afa8af1e5d3cdc681c820c554a2caae",
+     "qoy_sha256_of_sizes": "3a330049584d69d3bca25418ba5e4e436f33e00106648d74257a807bf6488e36"
+    },
+    "recorded_comparison": {
+     "wins": 59,
+     "ties": 0,
+     "losses": 0,
+     "delta": -97774204,
+     "pct": -21.957
+    },
+    "recorded_failures": [],
+    "per_item_available_in_recorded_json": false,
+    "recorded_reported": {
+     "items": 59,
+     "raw_bytes": 1161307146,
+     "ex16_total": 347514651,
+     "qoi_total": 445288855,
+     "wins": 59,
+     "ties": 0,
+     "losses": 0,
+     "pct": -21.957,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  },
+  "rgb_strat": {
+   "layout": "rgb24",
+   "items": 12,
+   "raw_bytes": 203866488,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/rgb_strat.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 52871010,
+    "upstream_total": 67372146,
+    "delta": -14501136,
+    "pct_vs_upstream": -21.523934,
+    "wins": 12,
+    "ties": 0,
+    "losses": 0,
+    "ex16_sha256_of_sizes": "fbba7f841a1a6460e670ebdebccd445b199abd287080864a36e8bdae63076f9f",
+    "upstream_sha256_of_sizes": "0e5489336ee9d041bbc6efc1f15baf654f37dbd1224e829bc28af03bb0308554"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_rgb/results/bytes_final2.json",
+    "recorded_json_items": 12,
+    "recorded_raw_bytes": 203866488,
+    "recorded_labels": {
+     "ex16_total": 52871010,
+     "qoy_total": 67372146,
+     "ex16_sha256_of_sizes": "fbba7f841a1a6460e670ebdebccd445b199abd287080864a36e8bdae63076f9f",
+     "qoy_sha256_of_sizes": "0e5489336ee9d041bbc6efc1f15baf654f37dbd1224e829bc28af03bb0308554"
+    },
+    "recorded_comparison": {
+     "wins": 12,
+     "ties": 0,
+     "losses": 0,
+     "delta": -14501136,
+     "pct": -21.524
+    },
+    "recorded_failures": [],
+    "per_item_available_in_recorded_json": false,
+    "recorded_reported": {
+     "items": 12,
+     "raw_bytes": 203866488,
+     "ex16_total": 52871010,
+     "qoi_total": 67372146,
+     "wins": 12,
+     "ties": 0,
+     "losses": 0,
+     "pct": -21.524,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  },
+  "rgba_full148": {
+   "layout": "rgba32",
+   "items": 148,
+   "raw_bytes": 318129564,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/rgba_full148.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 41635965,
+    "upstream_total": 54569269,
+    "delta": -12933304,
+    "pct_vs_upstream": -23.70071,
+    "wins": 148,
+    "ties": 0,
+    "losses": 0,
+    "ex16_sha256_of_sizes": "84697c7435dfc016a05ed353cf3b9128d996f66fa553a3405912c6cffd00383d",
+    "upstream_sha256_of_sizes": "150792d6e8f1cac7306443dd7adee50241a06841d359da0d703c5e0e09912f09"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_rgb/results/bytes_final2.json",
+    "recorded_json_items": 148,
+    "recorded_raw_bytes": 318129564,
+    "recorded_labels": {
+     "ex16_total": 41635965,
+     "qoy_total": 54569269,
+     "ex16_sha256_of_sizes": "84697c7435dfc016a05ed353cf3b9128d996f66fa553a3405912c6cffd00383d",
+     "qoy_sha256_of_sizes": "150792d6e8f1cac7306443dd7adee50241a06841d359da0d703c5e0e09912f09"
+    },
+    "recorded_comparison": {
+     "wins": 148,
+     "ties": 0,
+     "losses": 0,
+     "delta": -12933304,
+     "pct": -23.701
+    },
+    "recorded_failures": [],
+    "per_item_available_in_recorded_json": false,
+    "recorded_reported": {
+     "items": 148,
+     "raw_bytes": 318129564,
+     "ex16_total": 41635965,
+     "qoi_total": 54569269,
+     "wins": 148,
+     "ties": 0,
+     "losses": 0,
+     "pct": -23.701,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  },
+  "rgba_strat": {
+   "layout": "rgba32",
+   "items": 32,
+   "raw_bytes": 51220004,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/rgba_strat.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 3598127,
+    "upstream_total": 5891328,
+    "delta": -2293201,
+    "pct_vs_upstream": -38.925027,
+    "wins": 32,
+    "ties": 0,
+    "losses": 0,
+    "ex16_sha256_of_sizes": "04df10f3594e61621dd4694072c170f67dd82295fbe24ee96f199a11e1538ac2",
+    "upstream_sha256_of_sizes": "ab156b2569b0cf10753bab353fa12dd0c8a921e1cb2c69bae025e92be5e84534"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_rgb/results/bytes_final2.json",
+    "recorded_json_items": 32,
+    "recorded_raw_bytes": 51220004,
+    "recorded_labels": {
+     "ex16_total": 3598127,
+     "qoy_total": 5891328,
+     "ex16_sha256_of_sizes": "04df10f3594e61621dd4694072c170f67dd82295fbe24ee96f199a11e1538ac2",
+     "qoy_sha256_of_sizes": "ab156b2569b0cf10753bab353fa12dd0c8a921e1cb2c69bae025e92be5e84534"
+    },
+    "recorded_comparison": {
+     "wins": 32,
+     "ties": 0,
+     "losses": 0,
+     "delta": -2293201,
+     "pct": -38.925
+    },
+    "recorded_failures": [],
+    "per_item_available_in_recorded_json": false,
+    "recorded_reported": {
+     "items": 32,
+     "raw_bytes": 51220004,
+     "ex16_total": 3598127,
+     "qoi_total": 5891328,
+     "wins": 32,
+     "ties": 0,
+     "losses": 0,
+     "pct": -38.925,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  },
+  "bear_rgba": {
+   "layout": "rgba32",
+   "items": 1,
+   "raw_bytes": 8388608,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/bear_rgba.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 264801,
+    "upstream_total": 287187,
+    "delta": -22386,
+    "pct_vs_upstream": -7.794921,
+    "wins": 1,
+    "ties": 0,
+    "losses": 0,
+    "ex16_sha256_of_sizes": "ad82c334c5386c2ed5490656ad02b5595b5e60d8bda431c0b9b3543c72aadb68",
+    "upstream_sha256_of_sizes": "4ae222a32dd7f0dfb5943fc81046b051e3f8b182fa1fe9c5d3d688d7632fdccf"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_rgb/results/bytes_final2.json",
+    "recorded_json_items": 1,
+    "recorded_raw_bytes": 8388608,
+    "recorded_labels": {
+     "ex16_total": 264801,
+     "qoy_total": 287187,
+     "ex16_sha256_of_sizes": "ad82c334c5386c2ed5490656ad02b5595b5e60d8bda431c0b9b3543c72aadb68",
+     "qoy_sha256_of_sizes": "4ae222a32dd7f0dfb5943fc81046b051e3f8b182fa1fe9c5d3d688d7632fdccf"
+    },
+    "recorded_comparison": {
+     "wins": 1,
+     "ties": 0,
+     "losses": 0,
+     "delta": -22386,
+     "pct": -7.795
+    },
+    "recorded_failures": [],
+    "per_item_available_in_recorded_json": false,
+    "recorded_reported": {
+     "items": 1,
+     "raw_bytes": 8388608,
+     "ex16_total": 264801,
+     "qoi_total": 287187,
+     "wins": 1,
+     "ties": 0,
+     "losses": 0,
+     "pct": -7.795,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  },
+  "new4_rgba": {
+   "layout": "rgba32",
+   "items": 4,
+   "raw_bytes": 4724304,
+   "fixed_manifest": "research/qoi-next/perf14/manifests/new4_rgba.tsv",
+   "missing_in_fresh": [],
+   "input_raw_sha_mismatches": [],
+   "fresh": {
+    "ex16_total": 1416604,
+    "upstream_total": 2343840,
+    "delta": -927236,
+    "pct_vs_upstream": -39.56055,
+    "wins": 4,
+    "ties": 0,
+    "losses": 0,
+    "ex16_sha256_of_sizes": "1389bd3e51b7751b27519d1a69b6ec3eea2d8f9d9ff006c898c6bcc2fcc255c5",
+    "upstream_sha256_of_sizes": "53f3b43848e5ada6876ebe5463432e34561279c18c8b6e5bbe08bc7f6317c803"
+   },
+   "recorded": {
+    "recorded_file": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/exp16_rgb/results/bytes_final2.json",
+    "recorded_json_items": 4,
+    "recorded_raw_bytes": 4724304,
+    "recorded_labels": {
+     "ex16_total": 1416604,
+     "qoy_total": 2343840,
+     "ex16_sha256_of_sizes": "1389bd3e51b7751b27519d1a69b6ec3eea2d8f9d9ff006c898c6bcc2fcc255c5",
+     "qoy_sha256_of_sizes": "53f3b43848e5ada6876ebe5463432e34561279c18c8b6e5bbe08bc7f6317c803"
+    },
+    "recorded_comparison": {
+     "wins": 4,
+     "ties": 0,
+     "losses": 0,
+     "delta": -927236,
+     "pct": -39.561
+    },
+    "recorded_failures": [],
+    "per_item_available_in_recorded_json": false,
+    "recorded_reported": {
+     "items": 4,
+     "raw_bytes": 4724304,
+     "ex16_total": 1416604,
+     "qoi_total": 2343840,
+     "wins": 4,
+     "ties": 0,
+     "losses": 0,
+     "pct": -39.561,
+     "failures": 0
+    }
+   },
+   "comparisons": {
+    "fresh_ex16_total_vs_recorded": true,
+    "fresh_qoy_total_vs_recorded": true,
+    "fresh_wins_vs_recorded": true,
+    "fresh_ties_vs_recorded": true,
+    "fresh_ex16_sha_vs_recorded": true,
+    "fresh_qoy_sha_vs_recorded": true
+   },
+   "all_match": true
+  }
+ },
+ "all_match": true
+}

@@ -1,0 +1,8 @@
+raw exists True
+rows 36 labels ['crc_none', 'crc_orig', 'crc_serial', 'crc_slice4', 'crc_slice8', 'crc_swar']
+timing_crc recompute issues: [] count 0
+encode orig cyc 13.346835927170853 none cyc 10.878936739004592 delta pct of orig 18.490518663994578 claim 18.490518663994578
+encode orig instr 25.477986014054483 none instr 22.68100938910609 delta pct 10.97801303213484 claim None delta_perB 2.7969766249483925 claim_delta 2.7969766249483925
+decode orig cyc 8.971815024030061 none cyc 6.720685856919772 delta pct of orig 25.091123268601468 claim 25.091123268601468
+decode orig instr 14.859139537285795 none instr 12.372936426145273 delta pct 16.731810781518902 claim 16.7318107815189 delta_perB 2.4862031111405223 claim_delta 2.4862031111405223
+stream_bytes 29708818 raw 95595682 ratio 0.31077573148126086
