@@ -322,7 +322,9 @@ static inline unsigned qn_put(qn_byte *p, qn_word z) {
     qn_word f = qn_flags(z);
     unsigned k = qn_bits(z), count = (unsigned)((f*QN_ONES) >> 56);
     if (count+1 < k) return qn_sparse(p, z, f, count);
-    if (z == ((z >> 8) | (z << 56)) && k > 1) {
+    /* Compare every byte explicitly. ROCm Clang 19 can miscompile a
+     * comparison with an eight-bit rotation into an endpoint check. */
+    if (z == (qn_byte)z*QN_ONES && k > 1) {
         p[0] = (qn_byte)z;
         return 9;
     }

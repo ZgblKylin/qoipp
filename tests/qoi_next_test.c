@@ -259,6 +259,18 @@ static void mutations(void) {
     }
 }
 
+static void unequal_octet(void) {
+    /* Zigzag deltas 4,6,8,10,12,14,2,4 agree only at the ends. */
+    const byte gray[] = {2,5,9,14,20,27,28,30};
+    qoi_next_desc d = {8,1,QOI_NEXT_RGB,0}, result;
+    byte rgb[8*3], decoded[sizeof rgb], wire[20+6+2];
+    for (unsigned i = 0; i < 8; i++) memset(rgb+3*i, gray[i], 3);
+    CHECK(qoi_next_encode_into(wire, sizeof wire, rgb, sizeof rgb, &d) == sizeof wire);
+    CHECK(wire[21] == 4);
+    CHECK(qoi_next_decode_into(decoded, sizeof decoded, wire, sizeof wire, &result, 0));
+    CHECK(!memcmp(decoded, rgb, sizeof rgb));
+}
+
 static void initial_run(void) {
     /* Each plane can copy its virtual zero row for the full tile height. */
     qoi_next_desc d = {16,64,QOI_NEXT_I444,0}, result;
@@ -326,6 +338,7 @@ static void file_io(const char *path) {
 
 int main(int argc, char **argv) {
     static const unsigned widths[] = {1,2,7,8,9,15,16,17,31,63,128,255,256,257,513,514};
+    unequal_octet();
     for (unsigned i = 0; i < sizeof widths/sizeof *widths; i++)
         for (unsigned j = 0; j < 6; j++) layouts(widths[i], 1+(i+j)%6, j);
     for (unsigned j = 0; j < 6; j++) layouts(258, 62+j, j);
