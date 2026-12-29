@@ -6,7 +6,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#else
 #include <time.h>
+#endif
 
 static unsigned char *arena;
 static size_t capacity;
@@ -61,9 +66,17 @@ static void *allocate(size_t len) {
 }
 
 static double now(void) {
+#ifdef _WIN32
+    static LARGE_INTEGER frequency;
+    LARGE_INTEGER ticks;
+    if (!frequency.QuadPart) check(QueryPerformanceFrequency(&frequency), "timer frequency");
+    check(QueryPerformanceCounter(&ticks), "timer");
+    return (double)ticks.QuadPart / frequency.QuadPart;
+#else
     struct timespec t;
     clock_gettime(CLOCK_MONOTONIC, &t);
     return t.tv_sec + t.tv_nsec * 1e-9;
+#endif
 }
 
 static int order(const void *a, const void *b) {

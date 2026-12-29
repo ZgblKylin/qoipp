@@ -129,7 +129,7 @@ else()
     message(STATUS "codec_compare: LZ4 not found (need lz4.h, lz4frame.h and liblz4); skipping codec_compare target")
 endif()
 
-if(UNIX)
+if(UNIX OR WIN32)
     add_executable(qoi_next_compare next/compare.c next/reference.c)
     target_include_directories(qoi_next_compare PRIVATE ../include)
     target_include_directories(qoi_next_compare SYSTEM PRIVATE ../third_party)

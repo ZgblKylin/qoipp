@@ -3,6 +3,29 @@ import csv
 from collections import defaultdict
 from argparse import ArgumentParser
 import math
+from statistics import median
+
+
+def read_passes(paths):
+    """Match images across passes, allowing a different input order."""
+    if len(paths) % 2 == 0:
+        raise SystemExit("expected an odd number of passes")
+    passes = []
+    for path in paths:
+        with open(path, newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        keys = ("id", "category", "layout", "w", "h", "raw", "codec", "bytes")
+        index = {tuple(r[k] for k in keys): r for r in rows}
+        if not index or len(index) != len(rows) or (passes and index.keys() != passes[0].keys()):
+            raise SystemExit(f"{path}: missing, repeated or mismatched cases or stream sizes")
+        passes.append(index)
+    for key, row in passes[0].items():
+        for field in ("encode_ns", "decode_ns"):
+            times = [float(p[key][field]) for p in passes]
+            if not all(0 < t < math.inf for t in times):
+                raise SystemExit(f"invalid {field} for {key}")
+            row[field] = median(times)
+    return list(passes[0].values())
 
 
 def bucket(row, field):
@@ -78,12 +101,13 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("file")
     parser.add_argument("groups", nargs="*", default=["layout", "family", "all"])
+    parser.add_argument("--repeat", action="append", default=[], metavar="CSV",
+                        help="additional pass of the same build and inputs (odd total)")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--csv", help="write exact aggregate counts and times")
     parser.add_argument("--tolerance", type=float, default=0.02)
     args = parser.parse_args()
-    with open(args.file, newline="") as fh:
-        data = list(csv.DictReader(fh))
+    data = read_passes([args.file] + args.repeat)
     for field in args.groups:
         summarize(data, field)
     if args.check:
