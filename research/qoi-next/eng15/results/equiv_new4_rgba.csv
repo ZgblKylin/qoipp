@@ -1,0 +1,13 @@
+label,plugin_name,item,width,height,fmt,raw_bytes,prepared_bytes,stream_bytes,own_public_ok,own_prealloc_ok,cross_decode_ok,dump_path
+ref,ref,r12n00,110,110,rgba32,48400,48400,21580,1,-1,0,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/ref/r12n00.stream
+ref,ref,r12n01,400,301,rgba32,481600,481600,125076,1,-1,0,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/ref/r12n01.stream
+ref,ref,r12n02,1024,512,rgba32,2097152,2097152,658151,1,-1,0,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/ref/r12n02.stream
+ref,ref,r12n03,1024,512,rgba32,2097152,2097152,650264,1,-1,0,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/ref/r12n03.stream
+ref15,ref15,r12n00,110,110,rgba32,48400,48400,21580,1,-1,0,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/ref15/r12n00.stream
+ref15,ref15,r12n01,400,301,rgba32,481600,481600,125076,1,-1,0,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/ref15/r12n01.stream
+ref15,ref15,r12n02,1024,512,rgba32,2097152,2097152,658151,1,-1,0,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/ref15/r12n02.stream
+ref15,ref15,r12n03,1024,512,rgba32,2097152,2097152,650264,1,-1,0,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/ref15/r12n03.stream
+eng,eng,r12n00,110,110,rgba32,48400,48400,21580,1,-1,1,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/eng/r12n00.stream
+eng,eng,r12n01,400,301,rgba32,481600,481600,125076,1,-1,1,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/eng/r12n01.stream
+eng,eng,r12n02,1024,512,rgba32,2097152,2097152,658151,1,-1,1,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/eng/r12n02.stream
+eng,eng,r12n03,1024,512,rgba32,2097152,2097152,650264,1,-1,1,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/eng/r12n03.stream

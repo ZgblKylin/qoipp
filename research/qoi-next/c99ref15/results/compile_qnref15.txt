@@ -1,0 +1,2 @@
+$ gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror research/qoi-next/c99ref15/qnref.c -o bin/qoi-next-research/build-ref15/qnref15
+rc=0

@@ -1,0 +1,15 @@
+{
+  "problems": [],
+  "candidate_sha": {
+    "reference": "18cbf01be6021396558c3ecb756147f65ef03cca50276882e0f1b57c9dbbc295",
+    "engineering": "c9612a5a612ce68060e02a6bb4fe038a0e52eb3f5f05020f6fb4485f9c75e721"
+  },
+  "ref_counted": 800,
+  "eng_counted": 1362,
+  "verify_rows": 1995,
+  "suites": 9,
+  "strict_failures": 32,
+  "alpha_items": 285,
+  "ref_eng_byte_diff": 0,
+  "anchors_pass": true
+}

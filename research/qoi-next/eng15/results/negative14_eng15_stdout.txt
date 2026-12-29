@@ -1,0 +1,10 @@
+GROUP flags_headers          checks=290 failures=0
+GROUP decode_flags           checks=775 failures=0
+GROUP encode_args            checks=100 failures=0
+INFO prefixes=993 bytes_of_bases=993
+GROUP truncation_all_formats checks=2995 failures=0
+GROUP trailing_crc_padding   checks=184 failures=0
+GROUP copyup_policy          checks=44 failures=0
+GROUP crafted                checks=95 failures=0
+GROUP api                    checks=15 failures=0
+SUMMARY checks=4498 failures=0

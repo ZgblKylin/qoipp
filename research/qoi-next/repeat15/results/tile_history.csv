@@ -1,0 +1,6 @@
+class_,tiles,share_pct,current_block_bits,current_block_bytes,avg_bits_per_tile
+all_tiles,32768,100.0,2092334.0,261541.8,63.853
+const_all_planes,26672,81.4,235413.6,29426.7,8.826
+equal_up,26400,80.57,229785.5,28723.2,8.704
+equal_prev,24249,74.0,181887.0,22735.9,7.501
+equal_both,24057,73.42,179901.6,22487.7,7.478

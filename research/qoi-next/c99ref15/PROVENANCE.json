@@ -1,0 +1,68 @@
+{
+  "task": "c99ref15",
+  "sources": {
+    "c99ref14_qoi_next_h": {
+      "sha256": "fb08f73331a53f7501de76fbb7b6da90c7cc20dab1a40450253e7e896ba7917f",
+      "bytes": 35892
+    },
+    "review_ablation14_split_patch": {
+      "path": "bin/qoi-next-research/review-ablation14/split.patch",
+      "sha256": "b94e63d7f0bf6d322abeeaadac4cc3c618b04934be3a44422fd2926c971af0a9",
+      "bytes": 3321
+    },
+    "review_ablation14_split_header": {
+      "path": "bin/qoi-next-research/review-ablation14/split/qoi_next.h",
+      "sha256": "18cbf01be6021396558c3ecb756147f65ef03cca50276882e0f1b57c9dbbc295",
+      "bytes": 36260
+    }
+  },
+  "candidate": {
+    "sha256": "18cbf01be6021396558c3ecb756147f65ef03cca50276882e0f1b57c9dbbc295",
+    "bytes": 36260,
+    "source_relative": "research/qoi-next/c99ref14/qoi_next.h",
+    "patch": "bin/qoi-next-research/review-ablation14/split.patch",
+    "patch_sha256": "b94e63d7f0bf6d322abeeaadac4cc3c618b04934be3a44422fd2926c971af0a9",
+    "patch_apply_verified": true,
+    "equals_review_split_header": true,
+    "diff": "results/diff_c99ref14_to_c99ref15.patch",
+    "diff_sha256": "d196b0ba295d19122440aa2cf25c9481a64e4391f5f2d14abf2c9a1492e3a943"
+  },
+  "candidate_census": {
+    "file": "research/qoi-next/c99ref15/qoi_next.h",
+    "counted": 800,
+    "physical": 850,
+    "modules": {
+      "api_declarations": 35,
+      "bit_crc_buffers": 66,
+      "color_rgb_rgba": 274,
+      "planar_flags7_rowrun": 305,
+      "qnc2_container_api": 120
+    },
+    "budget": 800,
+    "margin": 0
+  },
+  "source_census": {
+    "file": "research/qoi-next/c99ref14/qoi_next.h",
+    "counted": 799,
+    "physical": 848,
+    "modules": {
+      "api_declarations": 35,
+      "bit_crc_buffers": 62,
+      "color_rgb_rgba": 274,
+      "planar_flags7_rowrun": 305,
+      "qnc2_container_api": 123
+    },
+    "budget": 800,
+    "margin": 1
+  },
+  "change_summary": "qn_crc32 replaced by a compile-time 32-entry static const lookup table (read-only, no shared lazy init); qn_raw removed; qn_leb_put/header/CRC tail write through qn_put/qn_grow with reserved space; wire format, flags, grammar, codec decisions unchanged",
+  "qnref": {
+    "sha256": "10c59d2a4016cd0932c78e160def6a1f56815824d7dc5b269fa7553adda3a4e3",
+    "bytes": 6267,
+    "counted_in_budget": false
+  },
+  "build": {
+    "strict_flags": "gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror",
+    "compile_log": "results/compile_qnref15.txt"
+  }
+}

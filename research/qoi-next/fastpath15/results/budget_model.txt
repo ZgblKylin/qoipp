@@ -1,0 +1,4 @@
+rgb_full59    total=112.9G gross=0.95-1.62% detect=1.98% net=-1.03--0.36% | C1/C2 pixloop 0.83-1.38% C2 qn_code 0.10-0.20% C2 cg 0.02-0.04%
+rgba_full148  total=13.7G gross=4.14-6.97% detect=2.73% net=1.40-4.24% | C1/C2 pixloop 3.90-6.50% C2 qn_code 0.20-0.40% C2 cg 0.04-0.08%
+i420_full320  total=238.1G gross=5.96-7.06% detect=2.40% net=3.56-4.66% | C3 ul iter 1.04-1.73% C2Y iter 0.61-1.01% C2Y plan 2.38-2.38% C2Y gap 0.00-0.00% C4 net upper 1.94-1.94%
+yuva_full119  total=11.3G gross=12.28-15.68% detect=6.20% net=6.08-9.49% | C3 ul iter 3.82-6.36% C2Y iter 0.71-1.18% C2Y plan 2.82-2.82% C2Y gap 0.46-0.85% C4 net upper 4.47-4.47%

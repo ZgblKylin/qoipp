@@ -1,0 +1,373 @@
+{
+  "task": "verify15 / task-88",
+  "tree": "tree-21b19fe07dab03c8",
+  "worktree": "feat-qoi-next",
+  "head": "15b9eee",
+  "status": "complete",
+  "scope": [
+    "research/qoi-next/round15-verify/",
+    "bin/qoi-next-research/build-verify15/ (ignored)"
+  ],
+  "independent_statement": "未把实现者测试冒充独立证据；自行编译/探针/复算；未独立重跑 gate 正式计时（仅由 raw_samples 复算）；未修改实现者目录、未 stage/commit。",
+  "negative14": {
+    "original_exit": 1,
+    "original_error": "tests/negative14.c:63:47 runtime error: shift exponent 32 is too large for 32-bit type unsigned int (UBSan)",
+    "guarded_exit": 0,
+    "checks": {
+      "negative14": 4498,
+      "geom13_reuse": 10592,
+      "failalloc": 346
+    },
+    "original_failure_log_preserved": "research/qoi-next/c99ref14/results/negative14_sanitizer_initial_exit1.txt sha aa107c94...",
+    "report_corrected_honestly": true,
+    "evidence": [
+      "results/negative14_before_sanitizer.txt",
+      "results/negative14_guarded_sanitizer.txt",
+      "results/geom13_reuse_sanitizer.txt",
+      "results/failalloc_sanitizer.txt"
+    ]
+  },
+  "c99ref15": {
+    "sha256": "18cbf01be6021396558c3ecb756147f65ef03cca50276882e0f1b57c9dbbc295",
+    "bytes": 36260,
+    "counted_lines": 800,
+    "physical": {
+      "wc_l": 849,
+      "project_split_convention": 850
+    },
+    "equals_review_ablation_split_header": true,
+    "diff_scope": "qn_crc32 -> 32-entry static const nibble table; qn_raw removed; container writer simplified; decoder/grammar/flags unchanged",
+    "crc": {
+      "table_constants_match_independent_derivation": true,
+      "zlib_cases": 1291,
+      "mismatches": 0
+    },
+    "readonly": {
+      "header_statics_all_const": true,
+      "object_data_bytes": 0,
+      "object_bss_bytes": 0,
+      "writable_static_in_header": false
+    },
+    "tests_o2_and_sanitizer": {
+      "geom13_reuse": 10592,
+      "negative14": 4498,
+      "failalloc": 346,
+      "all_exit0": true
+    },
+    "equiv_vs_c99ref14": {
+      "total": 675,
+      "passed": 675,
+      "fixed29": 29,
+      "old646": 646,
+      "encode_bytes_equal": true,
+      "both_decode_roundtrip": true
+    },
+    "report_hash_table_checked": "19/19",
+    "evidence": [
+      "results/equiv_ref15_vs_ref14.json",
+      "results/crc15_audit.json",
+      "results/c99ref15_*_sanitizer.txt"
+    ]
+  },
+  "eng15": {
+    "frozen_sha256": "c9612a5a612ce68060e02a6bb4fe038a0e52eb3f5f05020f6fb4485f9c75e721",
+    "bytes": 64554,
+    "counted_lines": 1362,
+    "physical": {
+      "wc_l": 1417,
+      "project_split_convention": 1418
+    },
+    "equiv_vs_c99ref15": {
+      "total": 706,
+      "passed": 706,
+      "fixed29_old646": 675,
+      "holdouts_new4": 31
+    },
+    "tests_o2_and_sanitizer": {
+      "geom13_reuse": 10592,
+      "negative14": 4498,
+      "failalloc": 347,
+      "all_exit0": true
+    },
+    "provenance": {
+      "plugins_checked": 13,
+      "driver_sha_ok": true,
+      "variant_headers_checked": 7
+    },
+    "readonly_default_build": {
+      "data_bytes": 0,
+      "bss_bytes": 0,
+      "counters_only_under_QN_PROBE_COUNTERS": true
+    },
+    "v2_to_final": {
+      "diff_semantic_lines": 1,
+      "note": "qn_gw_put parameter const removal",
+      "plugin_so_byte_identical_when_rebuilt": true
+    },
+    "screening": {
+      "cpu": 10,
+      "exclusive": false,
+      "eng_vs_upstream_main": {
+        "rgb": [
+          0.398,
+          0.546
+        ],
+        "rgba": [
+          0.745,
+          0.735
+        ],
+        "i420": [
+          0.337,
+          0.432
+        ],
+        "yuva": [
+          0.625,
+          1.548
+        ]
+      },
+      "eng_vs_upstream_strat": {
+        "rgb": [
+          0.413,
+          0.531
+        ],
+        "rgba": [
+          0.483,
+          0.528
+        ],
+        "i420": [
+          0.306,
+          0.384
+        ],
+        "yuva": [
+          0.306,
+          0.577
+        ]
+      },
+      "note": "not gate; YUVA main decode 1.548 vs strat 0.577 anomaly disclosed"
+    },
+    "evidence": [
+      "results/equiv_eng15_snapshot.json",
+      "results/equiv_eng15_holdouts.json",
+      "results/eng15_snapshot_*"
+    ]
+  },
+  "repeat15": {
+    "streams_verified_vs_ref15": 16,
+    "parser_raw_roundtrip": 16,
+    "report_upper_recomputed_match": 16,
+    "s2b_independent_reimplementation_match": 16,
+    "bear": {
+      "delta_bytes": 33103,
+      "repeat_upper_bits": 308519,
+      "s2b_bits": 259541,
+      "s2b_bytes": 32442.625,
+      "s2b_plus_s3_bytes": 33932.25,
+      "s2b_short_by_bytes": 660.375,
+      "proto_bytes": 231257,
+      "proto_sha256": "8cf7f09f47c71606d6b4bd9d3dec211a1359eb957f65b86f54353926bff8a7fd",
+      "proto_roundtrip": "16/16"
+    },
+    "conclusion": "不满足逐流门槛；不建议改标准/加操作码；S2b+S3 账面翻盘 829.25 B 依赖零协调假设，报告明确不采用",
+    "evidence": [
+      "results/repeat15_audit.json",
+      "results/repeat15_s2b_recheck.json"
+    ]
+  },
+  "fastpath15": {
+    "prereg_sha256": "b829f3b313163628a438b9dbc723f2a5ac7a21cd833f3e30fd731bacf4fc8f47",
+    "freeze_before_measure": true,
+    "scanner_rerun": {
+      "set": "i420_strat",
+      "items": 25,
+      "compared_cells": 525,
+      "mismatches": 0
+    },
+    "coverage_aggregate_8_sets_consistent": true,
+    "equivalence_summary_rows": 62,
+    "equivalence_all_equal": true,
+    "screening": {
+      "cpu": 8,
+      "exclusive": false,
+      "bitio_main_gain": true,
+      "packed_alone_unstable": true,
+      "exact_approx_bitio": true,
+      "note": "screening only, not gate"
+    },
+    "doc_issues": [
+      "REPORT still says CPU6 in several places while actual screening CPU is 8",
+      "PREREGISTRATION.md references prereg_freeze.json which does not exist (only .sha256)"
+    ]
+  },
+  "exp15": {
+    "format": "EX15 independent I420-only experimental bitstream (not QNC2)",
+    "file_hashes_checked": "8/8",
+    "verify_final": {
+      "items": 25,
+      "failures": 0,
+      "ex15_bytes": 29708818,
+      "qoy3_bytes": 33749197,
+      "qn_combined_bytes": 27244649,
+      "strict_smaller_than_qoy3": "24/25",
+      "only_failure": "hphoto01 78012 vs 74142 (+3870)"
+    },
+    "independent_rerun": {
+      "synthetic_cases": 192,
+      "real_items": 25,
+      "failures": 0,
+      "stream_bytes": 29708818,
+      "o2_exit0": true,
+      "san_exit0": true
+    },
+    "timing": {
+      "cpu": 9,
+      "exclusive": false,
+      "rounds": "3 (v9clean) / 2 (v9screen)",
+      "evidence": "raw_samples 24/32 rows cpu9 hw_ok=1"
+    },
+    "doc_nit": "REPORT §5.2 配对/比值 uses ratio-of-medians (0.902/0.905); JSON paired-round medians are 0.827/0.915; conclusion unchanged (fails strict > upstream)"
+  },
+  "gate15": {
+    "verdict": "FAIL",
+    "verifier_verdict_recomputed": "FAIL",
+    "prereg_frozen_at": "2026-12-29T03:39:57+08:00",
+    "frozen_manifest": {
+      "recorded_at": "2026-12-29T03:46:32+08:00",
+      "files": 44,
+      "mismatches": 0,
+      "unchanged_after_timing": true
+    },
+    "window": {
+      "start": "2026-12-29T04:17:57+08:00",
+      "end": "2026-12-29T04:45:49+08:00",
+      "suite_elapsed_sum_s": 1669.1
+    },
+    "suites": 39,
+    "raw_samples_files": 39,
+    "raw_sample_rows": 726,
+    "cells_recomputed": 156,
+    "missing_cells": 0,
+    "rerun_required": 0,
+    "independent_recomputation_problems": 0,
+    "candidate_sha": {
+      "reference": "18cbf01be6021396558c3ecb756147f65ef03cca50276882e0f1b57c9dbbc295",
+      "engineering": "c9612a5a612ce68060e02a6bb4fe038a0e52eb3f5f05020f6fb4485f9c75e721"
+    },
+    "overall": {
+      "ref15": {
+        "pass": "0/8",
+        "R_range": [
+          0.1214,
+          0.2849
+        ]
+      },
+      "eng15": {
+        "pass": "0/8",
+        "R_range": [
+          0.2802,
+          0.5256
+        ]
+      }
+    },
+    "category": {
+      "ref15": "2/60 PASS",
+      "eng15": "5/60 PASS",
+      "pass_cells": [
+        "eng15 rgba32 ui_system enc 1.579",
+        "eng15 rgba32 ui_system dec 1.787",
+        "eng15 yuva ui_system enc 1.196",
+        "eng15 yuva ui_system dec 4.495",
+        "ref15 yuva ui_system dec 2.849",
+        "ref15 yuva icon_illustration dec 1.064",
+        "eng15 yuva icon_illustration dec 1.645"
+      ],
+      "window_categories": "16/16 FAIL"
+    },
+    "holdout": {
+      "ref15": "0/10 PASS",
+      "eng15": "2/10 PASS (BearSheet I420 decode 1.1292, BearSheet YUVA decode 1.0893)",
+      "newdata14_both_layouts": "all 8 units 0.352-0.577 FAIL"
+    },
+    "stream_size": {
+      "per_candidate_audited": 665,
+      "wins": 649,
+      "fails": 16,
+      "delta_bytes": 80101,
+      "failures": [
+        "RGBA r11a10 +37",
+        "YUVA 13 items +14116",
+        "BearSheet I420 +32845",
+        "BearSheet YUVA +33103"
+      ],
+      "ref_equals_eng_streams": true
+    },
+    "alpha": {
+      "items": 285,
+      "pass": true,
+      "rgba": 157,
+      "yuva": 128,
+      "alpha_zero": 119900456,
+      "hidden_nonzero_y": 96335486,
+      "hidden_nonzero_chroma": 14775532,
+      "flags_ok": true
+    },
+    "c99_reference": {
+      "counted_lines": 800,
+      "within_budget": true
+    },
+    "eng_counted_lines": 1362,
+    "verify_summary": {
+      "rows": 1995,
+      "suites": 9,
+      "roundtrip_each_candidate": "665/665",
+      "failures": 0,
+      "ref_eng_byte_differences": 0,
+      "anchors_exact": true
+    },
+    "lz4": {
+      "in_gate": false,
+      "recorded_rows": 24,
+      "only_in_overall_suites": true
+    },
+    "quiet": {
+      "before_loadavg": "1.07 2.33 2.95",
+      "after_loadavg": "1.00 1.03 1.35",
+      "suite_boundary_1min_loadavg_range": [
+        1,
+        1.25
+      ],
+      "exp15_v9quiet": {
+        "start": "04:17:31",
+        "end": "04:17:46",
+        "cpu": 6,
+        "no_overlap_with_gate_start_041757": true
+      },
+      "limitation": "WSL no frequency lock; residual loadavg from prior activity; failures far from threshold (eng max R 0.526)"
+    },
+    "policy": "pre-registration applied to both candidates (frozen, not changed post hoc); per lead/user policy, throughput/scenario hard gate subject is the engineering implementation; ref15 reported separately (800 lines/wire equivalence); verdict FAIL under both readings.",
+    "report_text_nits_found_and_fixed": [
+      "frozen_manifest 46 -> 44 files",
+      "category PASS 9 -> 7 (+2 holdout in §3)",
+      "loadavg 1.06-1.25 -> 1.00-1.25"
+    ],
+    "evidence": [
+      "results/gate15_audit.json",
+      "results/gate15_verify_audit.json",
+      "results/gate15_final_checks.py output"
+    ]
+  },
+  "findings_doc_only": [
+    "c99ref15 REPORT physical 850 vs wc -l 849 (project split convention; counted 800 unaffected)",
+    "exp15 REPORT 配对/比值 uses ratio-of-medians instead of paired-round medians; conclusion unchanged",
+    "fastpath15 REPORT CPU6 vs actual CPU8 in several places; prereg_freeze.json referenced but absent",
+    "gate15 REPORT three text/count nits (fixed by gate15 after my notice; data unchanged)"
+  ],
+  "limits": [
+    "未独立重跑正式计时；仅由 raw samples 复算",
+    "未跨平台/ARM/Clang 验证",
+    "未对完整实流独立跑 sanitizer（仅 C 套件与 exp15 25 项）",
+    "fastpath15 仅重跑 i420_strat 扫描器（525 字段）+聚合核对，未重跑全部 8 集扫描",
+    "未独立实现 QNRB 解码器；仅核 SHA/回放 CSV/算术",
+    "未验证 repeat15 S3 模型（报告本身不采用其为可实现结论）",
+    "gate 类别为既有完整集固定分组，非未见数据泛化"
+  ]
+}

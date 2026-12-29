@@ -1,0 +1,97 @@
+{
+  "bear": {
+    "bytes": 262061,
+    "delta_bytes": 33103,
+    "fixed_by_proto": 0,
+    "fixed_by_s2b_model": 0,
+    "fixed_by_s2b_s3_all_model": 1,
+    "height": 2048,
+    "id": "r13n00",
+    "qoy4_bytes": 228958,
+    "repeat_upper_bytes": 38564.875,
+    "s1_saved_bytes": 0.0,
+    "s2a_coverage": 0.2397,
+    "s2a_saved_bytes": 7934.5,
+    "s2b_lean_coverage": 0.9987,
+    "s2b_lean_saved_bytes": 33060.125,
+    "s2b_lean_share_of_repeat_upper": 0.8573,
+    "s2b_model_coverage": 0.9801,
+    "s2b_model_saved_bytes": 32442.625,
+    "s2b_model_share_of_repeat_upper": 0.8412,
+    "s2b_nohdr_saved_bytes": 34061.0,
+    "s2b_plus_feasible_s3_residual_bytes": 298.125,
+    "s2b_plus_feasible_s3_saved_bytes": 32804.875,
+    "s2b_proto_coverage": 0.9306,
+    "s2b_proto_residual_bytes": 2299,
+    "s2b_proto_saved_bytes": 30804,
+    "s2b_proto_share_of_repeat_upper": 0.7988,
+    "s2b_s3_all_model_coverage": 1.0251,
+    "s2b_s3_all_model_residual_bytes": -829.25,
+    "s2b_s3_all_model_saved_bytes": 33932.25,
+    "s3_all_model_saved_bytes": 1489.625,
+    "s3_feasible_no_YA_saved_bytes": 362.25,
+    "width": 1024
+  },
+  "bear_ledger": {
+    "model_shortfall_bits": 5283.0,
+    "model_token_bits": 43638.0,
+    "model_token_bits_per_region": 18.289,
+    "proto_shortfall_bits": 18395,
+    "proto_table_bits": 56750,
+    "proto_table_bits_per_region": 23.785,
+    "proto_used_bits": 303179,
+    "required_savings_bits": 264824,
+    "used_group_bits": 303179
+  },
+  "failure_fixed_by_proto": 9,
+  "failure_fixed_by_s2b_model": 9,
+  "failure_fixed_by_s2b_s3_all_model": 10,
+  "failure_ids_still_over_proto": [
+    "real_icon_family",
+    "r10a37",
+    "r10a41",
+    "r10a44",
+    "r10a52",
+    "r13n00"
+  ],
+  "failure_ids_still_over_s2b_s3_all_model": [
+    "real_icon_family",
+    "r10a37",
+    "r10a41",
+    "r10a44",
+    "r10a52"
+  ],
+  "failure_items_delta_positive": 15,
+  "failure_total_delta_bytes": 47689,
+  "failure_total_proto_bytes": 46681,
+  "failure_total_s2b_model_bytes": 49065.5,
+  "items_total": 16,
+  "notes": "S2b model and S3 are structural estimates under stated experimental token costs; S2b proto is a verified QNRB experimental stream (new magic/table), not formal QNC2 syntax. No final performance claims.",
+  "proto_roundtrip_all_16": 1,
+  "r3_subsets": {
+    "AUVY": {
+      "count": 4,
+      "saved": 190.0
+    },
+    "AUY": {
+      "count": 2,
+      "saved": 60.0
+    },
+    "AY": {
+      "count": 529,
+      "saved": 9019.0
+    },
+    "UV": {
+      "count": 241,
+      "saved": 2599.0
+    },
+    "UVY": {
+      "count": 2,
+      "saved": 40.0
+    },
+    "UY": {
+      "count": 1,
+      "saved": 9.0
+    }
+  }
+}

@@ -1,0 +1,5 @@
+time_utc=2026-12-28T18:59:04Z
+time_local=2026-12-29T02:59:04+08:00
+loadavg=0.41 0.23 0.47 1/714 400869
+uptime_seconds=166977.14
+out_dir=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/bench-rounds/results/ablation

@@ -1,0 +1,45 @@
+== source (research/qoi-next/c99ref15/qoi_next.h)
+static uint32_t qn_crc32(const uint8_t *p, size_t n) {
+    /* CRC-32/IEEE byte contribution = low nibble contribution XOR high nibble contribution. */
+    static const uint32_t t[32] = {
+        0x00000000u, 0x77073096u, 0xEE0E612Cu, 0x990951BAu,
+        0x076DC419u, 0x706AF48Fu, 0xE963A535u, 0x9E6495A3u,
+        0x0EDB8832u, 0x79DCB8A4u, 0xE0D5E91Eu, 0x97D2D988u,
+        0x09B64C2Bu, 0x7EB17CBDu, 0xE7B82D07u, 0x90BF1D91u,
+        0x00000000u, 0x1DB71064u, 0x3B6E20C8u, 0x26D930ACu,
+        0x76DC4190u, 0x6B6B51F4u, 0x4DB26158u, 0x5005713Cu,
+        0xEDB88320u, 0xF00F9344u, 0xD6D6A3E8u, 0xCB61B38Cu,
+        0x9B64C2B0u, 0x86D3D2D4u, 0xA00AE278u, 0xBDBDF21Cu,
+    };
+    uint32_t c = 0xFFFFFFFFu;
+    while (n--) {
+        unsigned b = (c ^ *p++) & 255u;
+        c = (c >> 8) ^ t[b & 15u] ^ t[16 + (b >> 4)];
+    }
+    return c ^ 0xFFFFFFFFu;
+}
+
+== static storage audit: all file-scope/function-local static arrays/tables
+54:static const QnFmt qn_fmts[8] = {
+70:    static const uint32_t t[32] = {
+134:static const int qn_wtab[8] = {0, 2, 3, 4, 5, 6, 7, 8};
+730:static const char qn_old_magic[7][5] = {"QNC1", "QNRG", "QNRY", "QNY8", "QNY9", "QNA9", "QNXT"};
+
+== ELF local symbol t.0 (32 entries x 4 B = 128 B)
+    32: 0000000000007100   128 OBJECT  LOCAL  DEFAULT   13 t.0
+
+== ELF section 13 holding t.0 (flags: A = alloc, no W/X)
+  [13] .rodata           PROGBITS        0000000000007000 007000 000220 00   A  0   0 32
+  [22] .data             PROGBITS        0000000000009050 008050 000008 00  WA  0   0  8
+  [23] .bss              NOBITS          0000000000009058 008058 000008 00  WA  0   0  1
+
+== nm symbol type: r = read-only small data
+0000000000007100 r t.0
+
+== -Wcast-qual build (no const-dropping cast):
+$ gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror -Wcast-qual research/qoi-next/c99ref15/qnref.c -o bin/qoi-next-research/build-ref15/qnref15_castqual
+rc=0
+
+== diff c99ref14->c99ref15: table is a block-scope static const initialized at compile time; no writable static, no lazy init
+non-declaration writes to t[] in diff: none
+exit=0

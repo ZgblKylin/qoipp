@@ -1,0 +1,24 @@
+{
+ "schema": "qoi-next-gate15-line-count-v1",
+ "rule": "c99ref14/count_lines.py strip_comments + count non-blank non-comment physical lines",
+ "headers": {
+  "reference": {
+   "label": "ref15",
+   "path": "research/qoi-next/c99ref15/qoi_next.h",
+   "sha256": "18cbf01be6021396558c3ecb756147f65ef03cca50276882e0f1b57c9dbbc295",
+   "counted_lines": 800,
+   "physical_lines": 850,
+   "budget": 800,
+   "within_budget": true
+  },
+  "engineering": {
+   "label": "eng15",
+   "path": "research/qoi-next/eng15/qoi_next.h",
+   "sha256": "c9612a5a612ce68060e02a6bb4fe038a0e52eb3f5f05020f6fb4485f9c75e721",
+   "counted_lines": 1362,
+   "physical_lines": 1418,
+   "budget": null,
+   "within_budget": null
+  }
+ }
+}

@@ -1,0 +1,1198 @@
+{
+ "schema": "qoi-next-gate15-status-v1",
+ "verdict": "FAIL",
+ "note": "FAIL if any measured required criterion fails; INCOMPLETE if required cells/verification missing or CI-crossing rerun pending; PASS only if everything passes for both candidates.",
+ "candidate_labels": [
+  "ref15",
+  "eng15"
+ ],
+ "candidate_sha256": {
+  "reference": "18cbf01be6021396558c3ecb756147f65ef03cca50276882e0f1b57c9dbbc295",
+  "engineering": "c9612a5a612ce68060e02a6bb4fe038a0e52eb3f5f05020f6fb4485f9c75e721"
+ },
+ "measured_suites": [
+  "cat_i420_auto",
+  "cat_i420_game",
+  "cat_i420_photo",
+  "cat_i420_ui_control",
+  "cat_i420_ui_screen",
+  "cat_i420_video",
+  "cat_i420_window",
+  "cat_rgb24_game",
+  "cat_rgb24_photo",
+  "cat_rgb24_ui_screen",
+  "cat_rgb24_window",
+  "cat_rgba32_character_art",
+  "cat_rgba32_game_screenshot",
+  "cat_rgba32_icon_illustration",
+  "cat_rgba32_photo_cutout",
+  "cat_rgba32_r9_alpha_holdout",
+  "cat_rgba32_reaction_small",
+  "cat_rgba32_software_ui_graphics",
+  "cat_rgba32_synthetic_fixtures",
+  "cat_rgba32_texture_material",
+  "cat_rgba32_ui_system",
+  "cat_rgba32_window_screenshot",
+  "cat_yuva420p_character_art",
+  "cat_yuva420p_game_screenshot",
+  "cat_yuva420p_icon_illustration",
+  "cat_yuva420p_r9_alpha_holdout",
+  "cat_yuva420p_reaction_small",
+  "cat_yuva420p_synthetic_fixtures",
+  "cat_yuva420p_ui_system",
+  "cat_yuva420p_window_screenshot",
+  "hold_bear_i420",
+  "hold_bear_rgba",
+  "hold_bear_yuva",
+  "hold_newdata14_rgba",
+  "hold_newdata14_yuva",
+  "overall_i420",
+  "overall_rgb24",
+  "overall_rgba32",
+  "overall_yuva420p"
+ ],
+ "missing_cells": [],
+ "per_candidate": {
+  "ref15": {
+   "overall_status": [
+    "FAIL"
+   ],
+   "category_status": [
+    "FAIL",
+    "PASS"
+   ],
+   "holdout_status": [
+    "FAIL"
+   ],
+   "overall_fail_cells": [
+    [
+     "rgb24",
+     "encode",
+     0.2133
+    ],
+    [
+     "rgb24",
+     "decode",
+     0.2542
+    ],
+    [
+     "rgba32",
+     "encode",
+     0.2529
+    ],
+    [
+     "rgba32",
+     "decode",
+     0.2699
+    ],
+    [
+     "i420",
+     "encode",
+     0.1306
+    ],
+    [
+     "i420",
+     "decode",
+     0.1645
+    ],
+    [
+     "yuva420p",
+     "encode",
+     0.1214
+    ],
+    [
+     "yuva420p",
+     "decode",
+     0.2849
+    ]
+   ],
+   "category_fail_cells": [
+    [
+     "rgb24",
+     "photo",
+     "encode",
+     0.2241
+    ],
+    [
+     "rgb24",
+     "photo",
+     "decode",
+     0.2519
+    ],
+    [
+     "rgb24",
+     "game",
+     "encode",
+     0.2258
+    ],
+    [
+     "rgb24",
+     "game",
+     "decode",
+     0.2732
+    ],
+    [
+     "rgb24",
+     "ui_screen",
+     "encode",
+     0.2553
+    ],
+    [
+     "rgb24",
+     "ui_screen",
+     "decode",
+     0.2656
+    ],
+    [
+     "rgb24",
+     "window",
+     "encode",
+     0.236
+    ],
+    [
+     "rgb24",
+     "window",
+     "decode",
+     0.2762
+    ],
+    [
+     "rgba32",
+     "photo_cutout",
+     "encode",
+     0.2183
+    ],
+    [
+     "rgba32",
+     "photo_cutout",
+     "decode",
+     0.2122
+    ],
+    [
+     "rgba32",
+     "texture_material",
+     "encode",
+     0.1924
+    ],
+    [
+     "rgba32",
+     "texture_material",
+     "decode",
+     0.173
+    ],
+    [
+     "rgba32",
+     "character_art",
+     "encode",
+     0.2816
+    ],
+    [
+     "rgba32",
+     "character_art",
+     "decode",
+     0.3357
+    ],
+    [
+     "rgba32",
+     "reaction_small",
+     "encode",
+     0.2176
+    ],
+    [
+     "rgba32",
+     "reaction_small",
+     "decode",
+     0.2017
+    ],
+    [
+     "rgba32",
+     "ui_system",
+     "encode",
+     0.3024
+    ],
+    [
+     "rgba32",
+     "ui_system",
+     "decode",
+     0.3271
+    ],
+    [
+     "rgba32",
+     "icon_illustration",
+     "encode",
+     0.3131
+    ],
+    [
+     "rgba32",
+     "icon_illustration",
+     "decode",
+     0.3135
+    ],
+    [
+     "rgba32",
+     "software_ui_graphics",
+     "encode",
+     0.2701
+    ],
+    [
+     "rgba32",
+     "software_ui_graphics",
+     "decode",
+     0.2934
+    ],
+    [
+     "rgba32",
+     "window_screenshot",
+     "encode",
+     0.2258
+    ],
+    [
+     "rgba32",
+     "window_screenshot",
+     "decode",
+     0.2537
+    ],
+    [
+     "rgba32",
+     "game_screenshot",
+     "encode",
+     0.2591
+    ],
+    [
+     "rgba32",
+     "game_screenshot",
+     "decode",
+     0.2974
+    ],
+    [
+     "rgba32",
+     "r9_alpha_holdout",
+     "encode",
+     0.2111
+    ],
+    [
+     "rgba32",
+     "r9_alpha_holdout",
+     "decode",
+     0.2331
+    ],
+    [
+     "rgba32",
+     "synthetic_fixtures",
+     "encode",
+     0.2239
+    ],
+    [
+     "rgba32",
+     "synthetic_fixtures",
+     "decode",
+     0.2089
+    ],
+    [
+     "i420",
+     "photo",
+     "encode",
+     0.1196
+    ],
+    [
+     "i420",
+     "photo",
+     "decode",
+     0.1302
+    ],
+    [
+     "i420",
+     "auto",
+     "encode",
+     0.1385
+    ],
+    [
+     "i420",
+     "auto",
+     "decode",
+     0.1559
+    ],
+    [
+     "i420",
+     "game",
+     "encode",
+     0.1036
+    ],
+    [
+     "i420",
+     "game",
+     "decode",
+     0.1741
+    ],
+    [
+     "i420",
+     "ui_screen",
+     "encode",
+     0.1777
+    ],
+    [
+     "i420",
+     "ui_screen",
+     "decode",
+     0.269
+    ],
+    [
+     "i420",
+     "ui_control",
+     "encode",
+     0.1864
+    ],
+    [
+     "i420",
+     "ui_control",
+     "decode",
+     0.4197
+    ],
+    [
+     "i420",
+     "video",
+     "encode",
+     0.1401
+    ],
+    [
+     "i420",
+     "video",
+     "decode",
+     0.1934
+    ],
+    [
+     "i420",
+     "window",
+     "encode",
+     0.1868
+    ],
+    [
+     "i420",
+     "window",
+     "decode",
+     0.2383
+    ],
+    [
+     "yuva420p",
+     "character_art",
+     "encode",
+     0.1174
+    ],
+    [
+     "yuva420p",
+     "character_art",
+     "decode",
+     0.2136
+    ],
+    [
+     "yuva420p",
+     "reaction_small",
+     "encode",
+     0.0868
+    ],
+    [
+     "yuva420p",
+     "reaction_small",
+     "decode",
+     0.1319
+    ],
+    [
+     "yuva420p",
+     "ui_system",
+     "encode",
+     0.6706
+    ],
+    [
+     "yuva420p",
+     "icon_illustration",
+     "encode",
+     0.2946
+    ],
+    [
+     "yuva420p",
+     "window_screenshot",
+     "encode",
+     0.1126
+    ],
+    [
+     "yuva420p",
+     "window_screenshot",
+     "decode",
+     0.1699
+    ],
+    [
+     "yuva420p",
+     "game_screenshot",
+     "encode",
+     0.0974
+    ],
+    [
+     "yuva420p",
+     "game_screenshot",
+     "decode",
+     0.2532
+    ],
+    [
+     "yuva420p",
+     "r9_alpha_holdout",
+     "encode",
+     0.122
+    ],
+    [
+     "yuva420p",
+     "r9_alpha_holdout",
+     "decode",
+     0.2314
+    ],
+    [
+     "yuva420p",
+     "synthetic_fixtures",
+     "encode",
+     0.1148
+    ],
+    [
+     "yuva420p",
+     "synthetic_fixtures",
+     "decode",
+     0.3563
+    ]
+   ],
+   "holdout_fail_cells": [
+    [
+     "rgba32",
+     "natural_cutout_holdout",
+     "encode",
+     0.223
+    ],
+    [
+     "rgba32",
+     "natural_cutout_holdout",
+     "decode",
+     0.2422
+    ],
+    [
+     "yuva420p",
+     "natural_cutout_holdout",
+     "encode",
+     0.119
+    ],
+    [
+     "yuva420p",
+     "natural_cutout_holdout",
+     "decode",
+     0.2697
+    ],
+    [
+     "rgba32",
+     "character_sheet_holdout",
+     "encode",
+     0.2902
+    ],
+    [
+     "rgba32",
+     "character_sheet_holdout",
+     "decode",
+     0.2871
+    ],
+    [
+     "i420",
+     "character_sheet_holdout",
+     "encode",
+     0.3502
+    ],
+    [
+     "i420",
+     "character_sheet_holdout",
+     "decode",
+     0.5871
+    ],
+    [
+     "yuva420p",
+     "character_sheet_holdout",
+     "encode",
+     0.2632
+    ],
+    [
+     "yuva420p",
+     "character_sheet_holdout",
+     "decode",
+     0.692
+    ]
+   ],
+   "rerun_cells": [],
+   "cells": 78
+  },
+  "eng15": {
+   "overall_status": [
+    "FAIL"
+   ],
+   "category_status": [
+    "FAIL",
+    "PASS"
+   ],
+   "holdout_status": [
+    "FAIL",
+    "PASS"
+   ],
+   "overall_fail_cells": [
+    [
+     "rgb24",
+     "encode",
+     0.3699
+    ],
+    [
+     "rgb24",
+     "decode",
+     0.4959
+    ],
+    [
+     "rgba32",
+     "encode",
+     0.4108
+    ],
+    [
+     "rgba32",
+     "decode",
+     0.4405
+    ],
+    [
+     "i420",
+     "encode",
+     0.3032
+    ],
+    [
+     "i420",
+     "decode",
+     0.345
+    ],
+    [
+     "yuva420p",
+     "encode",
+     0.2802
+    ],
+    [
+     "yuva420p",
+     "decode",
+     0.5256
+    ]
+   ],
+   "category_fail_cells": [
+    [
+     "rgb24",
+     "photo",
+     "encode",
+     0.3663
+    ],
+    [
+     "rgb24",
+     "photo",
+     "decode",
+     0.4892
+    ],
+    [
+     "rgb24",
+     "game",
+     "encode",
+     0.3698
+    ],
+    [
+     "rgb24",
+     "game",
+     "decode",
+     0.5092
+    ],
+    [
+     "rgb24",
+     "ui_screen",
+     "encode",
+     0.4372
+    ],
+    [
+     "rgb24",
+     "ui_screen",
+     "decode",
+     0.5708
+    ],
+    [
+     "rgb24",
+     "window",
+     "encode",
+     0.4003
+    ],
+    [
+     "rgb24",
+     "window",
+     "decode",
+     0.5737
+    ],
+    [
+     "rgba32",
+     "photo_cutout",
+     "encode",
+     0.3714
+    ],
+    [
+     "rgba32",
+     "photo_cutout",
+     "decode",
+     0.3866
+    ],
+    [
+     "rgba32",
+     "texture_material",
+     "encode",
+     0.2991
+    ],
+    [
+     "rgba32",
+     "texture_material",
+     "decode",
+     0.3085
+    ],
+    [
+     "rgba32",
+     "character_art",
+     "encode",
+     0.3586
+    ],
+    [
+     "rgba32",
+     "character_art",
+     "decode",
+     0.4684
+    ],
+    [
+     "rgba32",
+     "reaction_small",
+     "encode",
+     0.3198
+    ],
+    [
+     "rgba32",
+     "reaction_small",
+     "decode",
+     0.3274
+    ],
+    [
+     "rgba32",
+     "icon_illustration",
+     "encode",
+     0.8701
+    ],
+    [
+     "rgba32",
+     "icon_illustration",
+     "decode",
+     0.7847
+    ],
+    [
+     "rgba32",
+     "software_ui_graphics",
+     "encode",
+     0.6759
+    ],
+    [
+     "rgba32",
+     "software_ui_graphics",
+     "decode",
+     0.6764
+    ],
+    [
+     "rgba32",
+     "window_screenshot",
+     "encode",
+     0.3231
+    ],
+    [
+     "rgba32",
+     "window_screenshot",
+     "decode",
+     0.4111
+    ],
+    [
+     "rgba32",
+     "game_screenshot",
+     "encode",
+     0.3832
+    ],
+    [
+     "rgba32",
+     "game_screenshot",
+     "decode",
+     0.4537
+    ],
+    [
+     "rgba32",
+     "r9_alpha_holdout",
+     "encode",
+     0.3657
+    ],
+    [
+     "rgba32",
+     "r9_alpha_holdout",
+     "decode",
+     0.4006
+    ],
+    [
+     "rgba32",
+     "synthetic_fixtures",
+     "encode",
+     0.4049
+    ],
+    [
+     "rgba32",
+     "synthetic_fixtures",
+     "decode",
+     0.374
+    ],
+    [
+     "i420",
+     "photo",
+     "encode",
+     0.2946
+    ],
+    [
+     "i420",
+     "photo",
+     "decode",
+     0.2944
+    ],
+    [
+     "i420",
+     "auto",
+     "encode",
+     0.334
+    ],
+    [
+     "i420",
+     "auto",
+     "decode",
+     0.3582
+    ],
+    [
+     "i420",
+     "game",
+     "encode",
+     0.2412
+    ],
+    [
+     "i420",
+     "game",
+     "decode",
+     0.3138
+    ],
+    [
+     "i420",
+     "ui_screen",
+     "encode",
+     0.3768
+    ],
+    [
+     "i420",
+     "ui_screen",
+     "decode",
+     0.5338
+    ],
+    [
+     "i420",
+     "ui_control",
+     "encode",
+     0.3959
+    ],
+    [
+     "i420",
+     "ui_control",
+     "decode",
+     0.7023
+    ],
+    [
+     "i420",
+     "video",
+     "encode",
+     0.3235
+    ],
+    [
+     "i420",
+     "video",
+     "decode",
+     0.3968
+    ],
+    [
+     "i420",
+     "window",
+     "encode",
+     0.405
+    ],
+    [
+     "i420",
+     "window",
+     "decode",
+     0.5322
+    ],
+    [
+     "yuva420p",
+     "character_art",
+     "encode",
+     0.2098
+    ],
+    [
+     "yuva420p",
+     "character_art",
+     "decode",
+     0.382
+    ],
+    [
+     "yuva420p",
+     "reaction_small",
+     "encode",
+     0.1856
+    ],
+    [
+     "yuva420p",
+     "reaction_small",
+     "decode",
+     0.2686
+    ],
+    [
+     "yuva420p",
+     "icon_illustration",
+     "encode",
+     0.6005
+    ],
+    [
+     "yuva420p",
+     "window_screenshot",
+     "encode",
+     0.3113
+    ],
+    [
+     "yuva420p",
+     "window_screenshot",
+     "decode",
+     0.3528
+    ],
+    [
+     "yuva420p",
+     "game_screenshot",
+     "encode",
+     0.2485
+    ],
+    [
+     "yuva420p",
+     "game_screenshot",
+     "decode",
+     0.4112
+    ],
+    [
+     "yuva420p",
+     "r9_alpha_holdout",
+     "encode",
+     0.3271
+    ],
+    [
+     "yuva420p",
+     "r9_alpha_holdout",
+     "decode",
+     0.4208
+    ],
+    [
+     "yuva420p",
+     "synthetic_fixtures",
+     "encode",
+     0.2528
+    ],
+    [
+     "yuva420p",
+     "synthetic_fixtures",
+     "decode",
+     0.479
+    ]
+   ],
+   "holdout_fail_cells": [
+    [
+     "rgba32",
+     "natural_cutout_holdout",
+     "encode",
+     0.3956
+    ],
+    [
+     "rgba32",
+     "natural_cutout_holdout",
+     "decode",
+     0.4199
+    ],
+    [
+     "yuva420p",
+     "natural_cutout_holdout",
+     "encode",
+     0.3521
+    ],
+    [
+     "yuva420p",
+     "natural_cutout_holdout",
+     "decode",
+     0.5774
+    ],
+    [
+     "rgba32",
+     "character_sheet_holdout",
+     "encode",
+     0.8194
+    ],
+    [
+     "rgba32",
+     "character_sheet_holdout",
+     "decode",
+     0.9378
+    ],
+    [
+     "i420",
+     "character_sheet_holdout",
+     "encode",
+     0.5827
+    ],
+    [
+     "yuva420p",
+     "character_sheet_holdout",
+     "encode",
+     0.3857
+    ]
+   ],
+   "rerun_cells": [],
+   "cells": 78
+  }
+ },
+ "strict_size_failures_count": 32,
+ "strict_size_pass": false,
+ "alpha_pass": true,
+ "reference_line_pass": true,
+ "verify_current": true,
+ "build_current": true,
+ "lz4_record": [
+  {
+   "suite": "overall_rgb24",
+   "layout": "rgb24",
+   "op": "encode",
+   "lz4_over_label": "ref15",
+   "n_rounds": 3,
+   "ratio_median": 9.685937339421532,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_rgb24",
+   "layout": "rgb24",
+   "op": "encode",
+   "lz4_over_label": "eng15",
+   "n_rounds": 3,
+   "ratio_median": 5.9433629258972545,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_rgb24",
+   "layout": "rgb24",
+   "op": "encode",
+   "lz4_over_label": "qoi_c",
+   "n_rounds": 3,
+   "ratio_median": 2.0810745379776736,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_rgb24",
+   "layout": "rgb24",
+   "op": "decode",
+   "lz4_over_label": "ref15",
+   "n_rounds": 3,
+   "ratio_median": 25.288806059001725,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_rgb24",
+   "layout": "rgb24",
+   "op": "decode",
+   "lz4_over_label": "eng15",
+   "n_rounds": 3,
+   "ratio_median": 12.90608713427521,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_rgb24",
+   "layout": "rgb24",
+   "op": "decode",
+   "lz4_over_label": "qoi_c",
+   "n_rounds": 3,
+   "ratio_median": 6.773362055792119,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_rgba32",
+   "layout": "rgba32",
+   "op": "encode",
+   "lz4_over_label": "ref15",
+   "n_rounds": 3,
+   "ratio_median": 6.020317340938081,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_rgba32",
+   "layout": "rgba32",
+   "op": "encode",
+   "lz4_over_label": "eng15",
+   "n_rounds": 3,
+   "ratio_median": 3.57280774428023,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_rgba32",
+   "layout": "rgba32",
+   "op": "encode",
+   "lz4_over_label": "qoi_c",
+   "n_rounds": 3,
+   "ratio_median": 1.4780366652508539,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_rgba32",
+   "layout": "rgba32",
+   "op": "decode",
+   "lz4_over_label": "ref15",
+   "n_rounds": 3,
+   "ratio_median": 18.591465539123305,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_rgba32",
+   "layout": "rgba32",
+   "op": "decode",
+   "lz4_over_label": "eng15",
+   "n_rounds": 3,
+   "ratio_median": 11.008673733903937,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_rgba32",
+   "layout": "rgba32",
+   "op": "decode",
+   "lz4_over_label": "qoi_c",
+   "n_rounds": 3,
+   "ratio_median": 4.783429356121549,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_i420",
+   "layout": "i420",
+   "op": "encode",
+   "lz4_over_label": "ref15",
+   "n_rounds": 3,
+   "ratio_median": 13.81007052910447,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_i420",
+   "layout": "i420",
+   "op": "encode",
+   "lz4_over_label": "eng15",
+   "n_rounds": 3,
+   "ratio_median": 5.889069244719899,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_i420",
+   "layout": "i420",
+   "op": "encode",
+   "lz4_over_label": "qoy_e2e",
+   "n_rounds": 3,
+   "ratio_median": 1.769283328773021,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_i420",
+   "layout": "i420",
+   "op": "decode",
+   "lz4_over_label": "ref15",
+   "n_rounds": 3,
+   "ratio_median": 38.39347957788833,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_i420",
+   "layout": "i420",
+   "op": "decode",
+   "lz4_over_label": "eng15",
+   "n_rounds": 3,
+   "ratio_median": 18.301433290358226,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_i420",
+   "layout": "i420",
+   "op": "decode",
+   "lz4_over_label": "qoy_e2e",
+   "n_rounds": 3,
+   "ratio_median": 6.31417846422099,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_yuva420p",
+   "layout": "yuva420p",
+   "op": "encode",
+   "lz4_over_label": "ref15",
+   "n_rounds": 3,
+   "ratio_median": 14.886354723615321,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_yuva420p",
+   "layout": "yuva420p",
+   "op": "encode",
+   "lz4_over_label": "eng15",
+   "n_rounds": 3,
+   "ratio_median": 6.206475867605152,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_yuva420p",
+   "layout": "yuva420p",
+   "op": "encode",
+   "lz4_over_label": "qoy_e2e",
+   "n_rounds": 3,
+   "ratio_median": 1.80756888228558,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_yuva420p",
+   "layout": "yuva420p",
+   "op": "decode",
+   "lz4_over_label": "ref15",
+   "n_rounds": 3,
+   "ratio_median": 21.95209594701995,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_yuva420p",
+   "layout": "yuva420p",
+   "op": "decode",
+   "lz4_over_label": "eng15",
+   "n_rounds": 3,
+   "ratio_median": 12.09366836873788,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  },
+  {
+   "suite": "overall_yuva420p",
+   "layout": "yuva420p",
+   "op": "decode",
+   "lz4_over_label": "qoy_e2e",
+   "n_rounds": 3,
+   "ratio_median": 6.1395280125726766,
+   "note": "LZ4 independent record only; NOT part of pass/fail"
+  }
+ ],
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 20261515,
+  "statistic": "median of paired ratios"
+ },
+ "limitations": [
+  "Only cells measured in the GA quiet window are judged; screening data never substitutes.",
+  "LZ4 is independent record only.",
+  "Reference and engineering are reported separately; neither substitutes the other."
+ ]
+}

@@ -1,0 +1,18 @@
+manifest fmt=rgb24 file=rgb_main.tsv items=7 raw_bytes=25176552
+manifest fmt=rgba32 file=rgba_main.tsv items=7 raw_bytes=10335248
+manifest fmt=i420 file=i420_main.tsv items=8 raw_bytes=17011956
+manifest fmt=yuva420p file=yuva_main.tsv items=7 raw_bytes=11979530
+plugin label=upstream_qoi name=upstream_qoi mask=0x33 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/plugins/upstream_qoi.so
+plugin label=upstream_qoy name=upstream_qoy mask=0xCC path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/plugins/upstream_qoy.so
+plugin label=r03_lean name=lean-tiers mask=0x55 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g2/plugins/r03_lean.so
+plugin label=r03_lean_simd name=lean-tiers-simd mask=0x55 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g2/plugins/r03_lean_simd.so
+plugin label=r03_shared name=shared-tag mask=0x44 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g2/plugins/r03_shared.so
+plugin label=r03_shared_simd name=shared-tag-simd mask=0x44 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g2/plugins/r03_shared_simd.so
+plugin label=r04_leanhot name=lean-hot mask=0x55 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g2/plugins/r04_leanhot.so
+plugin label=r04_leanhot_simd name=lean-hot-simd mask=0x55 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g2/plugins/r04_leanhot_simd.so
+plugin label=r04_hybrid name=shared-hybrid mask=0x44 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g2/plugins/r04_hybrid.so
+plugin label=r04_hybrid_simd name=shared-hybrid-simd mask=0x44 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g2/plugins/r04_hybrid_simd.so
+plugin label=r04_dict name=dict-opt mask=0x44 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g2/plugins/r04_dict.so
+plugin label=r04_dict_none name=dict-opt-none mask=0x44 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g2/plugins/r04_dict_none.so
+hw counters requested=1 available=1
+measurement done: rows=180 jobs=36 rounds=5 target_ms=100 warmup_ms=100 seed=20261229 cpu=6 hw_ok_samples=180

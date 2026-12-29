@@ -1,0 +1,17 @@
+candidate,role,suite,kind,layout,category,op,upstream,n_rounds,ratio_median,ci95_low,ci95_high,p10,p90,candidate_median_mbps,upstream_median_mbps,time_ratio_median,time_cut_pct_median,rounds_candidate_faster,rounds_at_or_above_threshold,threshold,threshold_kind,status
+ref15,reference,overall_rgb24,overall,rgb24,overall,encode,qoi_c,3,0.213307,0.208976,0.226976,0.209842,0.224242,75.052171,351.789931,4.688088,78.669343,0,0,1.0,strict > 1 overall,FAIL
+eng15,engineering,overall_rgb24,overall,rgb24,overall,encode,qoi_c,3,0.369905,0.347972,0.375308,0.352359,0.374227,130.128862,351.789931,2.703397,63.009498,0,0,1.0,strict > 1 overall,FAIL
+ref15,reference,overall_rgb24,overall,rgb24,overall,decode,qoi_c,3,0.25423,0.239242,0.26784,0.24224,0.265118,107.103584,446.100753,3.933446,74.577001,0,0,1.0,strict > 1 overall,FAIL
+eng15,engineering,overall_rgb24,overall,rgb24,overall,decode,qoi_c,3,0.495934,0.475729,0.564039,0.47977,0.550418,221.236641,446.100753,2.016396,50.406575,0,0,1.0,strict > 1 overall,FAIL
+ref15,reference,overall_rgba32,overall,rgba32,overall,encode,qoi_c,3,0.252873,0.236577,0.2771,0.239836,0.272255,164.4389,650.282337,3.954553,74.712692,0,0,1.0,strict > 1 overall,FAIL
+eng15,engineering,overall_rgba32,overall,rgba32,overall,encode,qoi_c,3,0.410807,0.384744,0.466925,0.389956,0.455701,267.140531,650.282337,2.434233,58.919301,0,0,1.0,strict > 1 overall,FAIL
+ref15,reference,overall_rgba32,overall,rgba32,overall,decode,qoi_c,3,0.269852,0.253399,0.270463,0.256689,0.27034,248.513715,962.371079,3.705741,73.014847,0,0,1.0,strict > 1 overall,FAIL
+eng15,engineering,overall_rgba32,overall,rgba32,overall,decode,qoi_c,3,0.440458,0.434515,0.481228,0.435703,0.473074,426.138044,962.371079,2.270366,55.95424,0,0,1.0,strict > 1 overall,FAIL
+ref15,reference,overall_i420,overall,i420,overall,encode,qoy_e2e,3,0.130614,0.128115,0.130768,0.128615,0.130737,51.473502,396.35963,7.656151,86.938606,0,0,1.0,strict > 1 overall,FAIL
+eng15,engineering,overall_i420,overall,i420,overall,encode,qoy_e2e,3,0.303245,0.288933,0.307206,0.291795,0.306414,121.76423,396.35963,3.297662,69.675485,0,0,1.0,strict > 1 overall,FAIL
+ref15,reference,overall_i420,overall,i420,overall,decode,qoy_e2e,3,0.16446,0.164049,0.172229,0.164131,0.170675,81.433109,496.393756,6.080519,83.554034,0,0,1.0,strict > 1 overall,FAIL
+eng15,engineering,overall_i420,overall,i420,overall,decode,qoy_e2e,3,0.34501,0.341501,0.369147,0.342203,0.36432,169.627143,496.393756,2.898466,65.498995,0,0,1.0,strict > 1 overall,FAIL
+ref15,reference,overall_yuva420p,overall,yuva420p,overall,encode,qoy_e2e,3,0.121425,0.11611,0.122858,0.117173,0.122572,82.231548,681.377024,8.235567,87.857545,0,0,1.0,strict > 1 overall,FAIL
+eng15,engineering,overall_yuva420p,overall,yuva420p,overall,encode,qoy_e2e,3,0.280205,0.276119,0.291239,0.276936,0.289032,195.47286,681.377024,3.568817,71.979508,0,0,1.0,strict > 1 overall,FAIL
+ref15,reference,overall_yuva420p,overall,yuva420p,overall,decode,qoy_e2e,3,0.284893,0.252381,0.289538,0.258884,0.288609,201.342208,742.450161,3.510088,71.510685,0,0,1.0,strict > 1 overall,FAIL
+eng15,engineering,overall_yuva420p,overall,yuva420p,overall,decode,qoy_e2e,3,0.525561,0.443619,0.541647,0.460008,0.53843,382.7979,742.450161,1.902727,47.44385,0,0,1.0,strict > 1 overall,FAIL

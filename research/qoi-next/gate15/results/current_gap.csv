@@ -1,0 +1,21 @@
+kind,layout,cell,candidate,upstream,rounds,ratio,time_ratio,time_cut_pct,status
+overall_engineering,rgb,encode,engineering qn_pruned (perf14),qoi_c,3,0.23036,4.34107,76.96,FAIL (ratio < 1)
+overall_engineering,rgb,decode,engineering qn_pruned (perf14),qoi_c,3,0.34197,2.92423,65.8,FAIL (ratio < 1)
+overall_engineering,rgba,encode,engineering qn_pruned (perf14),qoi_c,5,0.24587,4.0672,75.41,FAIL (ratio < 1)
+overall_engineering,rgba,decode,engineering qn_pruned (perf14),qoi_c,5,0.32196,3.10597,67.8,FAIL (ratio < 1)
+overall_engineering,i420,encode,engineering qn_pruned (perf14),qoy_e2e,3,0.17528,5.70511,82.47,FAIL (ratio < 1)
+overall_engineering,i420,decode,engineering qn_pruned (perf14),qoy_e2e,3,0.19065,5.24534,80.94,FAIL (ratio < 1)
+overall_engineering,yuva,encode,engineering qn_pruned (perf14),qoy_e2e,5,0.22235,4.4975,77.77,FAIL (ratio < 1)
+overall_engineering,yuva,decode,engineering qn_pruned (perf14),qoy_e2e,5,0.29338,3.40855,70.66,FAIL (ratio < 1)
+overall_reference_approx,rgba32,encode,formal-reference-baseline c99ref14 qn_merged (perf14 Window B),qoi_c,0,0.2516,3.975,74.84,"FAIL (ratio < 1; same-window cross-suite medians, not paired)"
+overall_reference_approx,rgba32,decode,formal-reference-baseline c99ref14 qn_merged (perf14 Window B),qoi_c,0,0.2522,3.965,74.78,"FAIL (ratio < 1; same-window cross-suite medians, not paired)"
+overall_reference_approx,yuva420p,encode,formal-reference-baseline c99ref14 qn_merged (perf14 Window B),qoy_e2e,0,0.1255,7.968,87.45,"FAIL (ratio < 1; same-window cross-suite medians, not paired)"
+overall_reference_approx,yuva420p,decode,formal-reference-baseline c99ref14 qn_merged (perf14 Window B),qoy_e2e,0,0.3413,2.93,65.87,"FAIL (ratio < 1; same-window cross-suite medians, not paired)"
+lz4_record,rgba_full,encode,lz4_fast (future),qn_pruned,5,6.181,,,not gate
+lz4_record,rgba_full,decode,lz4_fast (future),qn_pruned,5,13.5728,,,not gate
+lz4_record,yuva_full,encode,lz4_fast (future),qn_pruned,5,6.7237,,,not gate
+lz4_record,yuva_full,decode,lz4_fast (future),qn_pruned,5,21.7689,,,not gate
+lz4_record,rgb_full,encode,lz4_fast (future),qn_pruned,3,8.3848,,,not gate
+lz4_record,rgb_full,decode,lz4_fast (future),qn_pruned,3,22.2183,,,not gate
+lz4_record,i420_full,encode,lz4_fast (future),qn_pruned,3,9.729,,,not gate
+lz4_record,i420_full,decode,lz4_fast (future),qn_pruned,3,19.8827,,,not gate

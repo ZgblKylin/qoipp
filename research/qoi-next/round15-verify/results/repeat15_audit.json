@@ -1,0 +1,239 @@
+{
+  "items": [
+    {
+      "id": "real_icon_ignore",
+      "stream_bytes": 4810,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 3040,
+      "repeat_upper_bytes": 380.0,
+      "summary_upper_bits": 3040.0
+    },
+    {
+      "id": "real_icon_ribbon",
+      "stream_bytes": 16232,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 31209,
+      "repeat_upper_bytes": 3901.125,
+      "summary_upper_bits": 31209.0
+    },
+    {
+      "id": "real_icon_family",
+      "stream_bytes": 19762,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 21549,
+      "repeat_upper_bytes": 2693.625,
+      "summary_upper_bits": 21549.0
+    },
+    {
+      "id": "syn_icon_antialiased",
+      "stream_bytes": 34409,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 60086,
+      "repeat_upper_bytes": 7510.75,
+      "summary_upper_bits": 60086.0
+    },
+    {
+      "id": "r10a31",
+      "stream_bytes": 12096,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 2931,
+      "repeat_upper_bytes": 366.375,
+      "summary_upper_bits": 2931.0
+    },
+    {
+      "id": "r10a33",
+      "stream_bytes": 8802,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 4914,
+      "repeat_upper_bytes": 614.25,
+      "summary_upper_bits": 4914.0
+    },
+    {
+      "id": "r10a37",
+      "stream_bytes": 11238,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 3034,
+      "repeat_upper_bytes": 379.25,
+      "summary_upper_bits": 3034.0
+    },
+    {
+      "id": "r10a41",
+      "stream_bytes": 8895,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 4913,
+      "repeat_upper_bytes": 614.125,
+      "summary_upper_bits": 4913.0
+    },
+    {
+      "id": "r10a42",
+      "stream_bytes": 13411,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 3409,
+      "repeat_upper_bytes": 426.125,
+      "summary_upper_bits": 3409.0
+    },
+    {
+      "id": "r10a44",
+      "stream_bytes": 12467,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 2898,
+      "repeat_upper_bytes": 362.25,
+      "summary_upper_bits": 2898.0
+    },
+    {
+      "id": "r10a52",
+      "stream_bytes": 9627,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 5483,
+      "repeat_upper_bytes": 685.375,
+      "summary_upper_bits": 5483.0
+    },
+    {
+      "id": "r10a54",
+      "stream_bytes": 6612,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 6592,
+      "repeat_upper_bytes": 824.0,
+      "summary_upper_bits": 6592.0
+    },
+    {
+      "id": "r10u07",
+      "stream_bytes": 6285,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 21797,
+      "repeat_upper_bytes": 2724.625,
+      "summary_upper_bits": 21797.0
+    },
+    {
+      "id": "r11a12",
+      "stream_bytes": 11496,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 9283,
+      "repeat_upper_bytes": 1160.375,
+      "summary_upper_bits": 9283.0
+    },
+    {
+      "id": "r11a10",
+      "stream_bytes": 1664,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 1870,
+      "repeat_upper_bytes": 233.75,
+      "summary_upper_bits": 1870.0
+    },
+    {
+      "id": "r13n00",
+      "stream_bytes": 262061,
+      "stream_sha_ok": true,
+      "reencode_ref15_byte_equal": true,
+      "ledger_roundtrip": true,
+      "repeat_upper_bits": 308519,
+      "repeat_upper_bytes": 38564.875,
+      "summary_upper_bits": 308519.0
+    }
+  ],
+  "problems": [],
+  "bear_breakdown": {
+    "planes": [
+      "Y",
+      "U",
+      "V",
+      "A"
+    ],
+    "cols": [
+      "plane",
+      "pw",
+      "ph",
+      "bpr",
+      "tail",
+      "coded_rows",
+      "const_runs",
+      "const_rows",
+      "repeat_runs",
+      "repeat_rows",
+      "coded_row_bits",
+      "zero_tokens",
+      "zero_blocks",
+      "zero_bits",
+      "max_count",
+      "over256",
+      "tag0_left_blocks",
+      "tag0_left_bits",
+      "tag0_up_blocks",
+      "tag0_up_bits",
+      "coded_block_bits",
+      "const_blocks",
+      "const_bits",
+      "up_blocks",
+      "up_bits",
+      "s1_gamma_saved",
+      "s1_widen16_cost",
+      "s2a_runs",
+      "s2a_cross_runs",
+      "s2a_blocks",
+      "s2a_used",
+      "s2a_cross_used",
+      "s2a_saved",
+      "s2a_cross_saved",
+      "s2b_groups",
+      "s2b_used",
+      "s2b_saved",
+      "s2b_saved_lean",
+      "s2b_saved_nohdr"
+    ],
+    "s2b_saved_bits_sum": 259541.0
+  },
+  "scheme_summary_bear": {
+    "bytes": "262061",
+    "qoy4_bytes": "228958",
+    "delta_bytes": "33103",
+    "repeat_upper_bits": "308519.0",
+    "repeat_upper_bytes": "38564.875",
+    "s2a_saved_bytes": "7934.5",
+    "s2b_saved_bytes": "32442.625",
+    "s2b_s3_saved_bytes": "33932.25",
+    "s3_merged_rects": "779"
+  },
+  "audit_json_checks": {
+    "all_16_streams_expected_sha_bytes": true,
+    "bear_delta": 33103,
+    "bear_repeat_upper_bytes": 38564.875,
+    "bear_s2a_bytes": 7934.5,
+    "bear_s2b_bytes": 32442.625,
+    "bear_s2b_s3_bytes": 33932.25,
+    "max_blocks_per_row": 155,
+    "raw_roundtrip_parser": true,
+    "s1_over256_total": 0,
+    "s1_saved_bits": 0
+  },
+  "items_count": 16
+}

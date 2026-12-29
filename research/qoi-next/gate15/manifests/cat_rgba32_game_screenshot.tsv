@@ -1,0 +1,3 @@
+id	layout	stratum	category	gate_category	width	height	raw_path	raw_bytes	raw_sha256
+r8game09	rgba32	old45/round8_alpha	round8_alpha	game_screenshot	3840	1824	bin/qoi-next-research/build-alpha9/round8_alpha/r8game09/rgba32.raw	28016640	655eb82600fe3367e0d31ceb1df3b3332422654ebb109c92ab3e254c9756a926
+r8game11	rgba32	old45/round8_alpha	round8_alpha	game_screenshot	3541	1698	bin/qoi-next-research/build-alpha9/round8_alpha/r8game11/rgba32.raw	24050472	995cac02ee5c183f5ffa9818460674f8c6f7225a93036bf538e2fed098437648

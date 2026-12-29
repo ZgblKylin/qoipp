@@ -1,0 +1,3 @@
+id	layout	stratum	category	gate_category	width	height	raw_path	raw_bytes	raw_sha256
+r12n00	rgba32	new4/qt_leaf_photo_cutouts	qt_leaf_photo_cutouts	photo_cutout	110	110	bin/qoi-next-research/build-round12-newdata/raw/r12n00/rgba32.raw	48400	4d0f0db36f5860860f1001faa6579cf3ddffd4f6e3cfd79c1ca84ddb5bff5528
+r12n01	rgba32	new4/qt_photographic_object_cutouts	qt_photographic_object_cutouts	photo_cutout	400	301	bin/qoi-next-research/build-round12-newdata/raw/r12n01/rgba32.raw	481600	fb11de55cbf88f915adc179ec429d8912afbf2ff441b91df9a2d2f17514217f4

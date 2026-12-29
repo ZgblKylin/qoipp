@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "all_16_streams_expected_sha_bytes": true,
+    "bear_delta": 33103,
+    "bear_repeat_upper_bytes": 38564.875,
+    "bear_s2a_bytes": 7934.5,
+    "bear_s2b_bytes": 32442.625,
+    "bear_s2b_s3_bytes": 33932.25,
+    "failure_fixed_by_proto": 9,
+    "failure_fixed_by_s2b_model": 9,
+    "max_blocks_per_row": 155,
+    "proto_bear_new_bytes": "231257",
+    "proto_bear_saved_bytes": "30804",
+    "proto_roundtrip_16": 1,
+    "proto_table_bits_bear": "56750",
+    "raw_roundtrip_parser": true,
+    "s1_over256_total": 0,
+    "s1_saved_bits": 0
+  },
+  "items": [
+    "real_icon_ignore",
+    "real_icon_ribbon",
+    "real_icon_family",
+    "syn_icon_antialiased",
+    "r10a31",
+    "r10a33",
+    "r10a37",
+    "r10a41",
+    "r10a42",
+    "r10a44",
+    "r10a52",
+    "r10a54",
+    "r10u07",
+    "r11a12",
+    "r11a10",
+    "r13n00"
+  ]
+}

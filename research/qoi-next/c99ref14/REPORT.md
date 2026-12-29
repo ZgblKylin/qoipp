@@ -8,13 +8,15 @@
 
 - **正式状态（按用户 review-rate13）**：copy799 短 RUN→COPY_UP 编码选择 E 已正式采纳；**`c99ref14` 为八布局正式参考候选**（799 counted / 848 physical，800 计行预算，余 1）；**`c99ref12`（798 counted / 852 physical）为历史四布局基线**；**最终 Alpha 载荷尚未作产品冻结**（YUVA Alpha 仍为全分辨率最后平面 plain 定义，优化载荷未冻结）。`copy799` 当前计行 **799 counted / 854 physical**（模块 29/66/274/303/127），review-rate13 proto 799/847，二者与 `c99ref14` 的 799/848 仅物理行数/注释不同。
 - 补测 1（分配失败）：新增 [tests/failalloc.c](tests/failalloc.c)（仅对 header 内 `malloc/realloc` 注入失败）并纳入 `run_all.sh`；8 格式 × 3 尺寸共 24 例，**346 checks / 0 failures**，O2 与 ASan/UBSan 均通过。
-- 补测 2（flags 解码入口/ERR_UNSUPPORTED）：[tests/negative14.c](tests/negative14.c) 新增 `decode_flags` 组 775 checks：256 个 flags 经 `qoi_next_decode` 入口，接受 8 个（7 B 头后走到长度检查→`ERR_TRUNCATED`），其余 248 个→`ERR_FLAGS`，旧 `0x04/0x05/0x0D/0x1C/0x2C` 仍拒绝，失败时 `out=NULL` 且描述符清零，**完整参考任何情况下不返回 `ERR_UNSUPPORTED`**（枚举值保留且与 `ERR_FLAGS` 不同）。negative14 总计由 3,717 增至 **4,498 checks / 0 failures**；ASan/UBSan 同步通过。
+- 补测 2（flags 解码入口/ERR_UNSUPPORTED）：[tests/negative14.c](tests/negative14.c) 新增 `decode_flags` 组 775 checks：256 个 flags 经 `qoi_next_decode` 入口，接受 8 个（7 B 头后走到长度检查→`ERR_TRUNCATED`），其余 248 个→`ERR_FLAGS`，旧 `0x04/0x05/0x0D/0x1C/0x2C` 仍拒绝，失败时 `out=NULL` 且描述符清零，**完整参考任何情况下不返回 `ERR_UNSUPPORTED`**（枚举值保留且与 `ERR_FLAGS` 不同）。negative14 总计由 3,717 增至 **4,498 checks / 0 failures**；ASan/UBSan 在修正测试辅助 `bp()` 的移位保护后通过（原始 negative14 sanitizer 曾 `exit=1`，见上条勘误与 §4.4）。
 - 补测 3（规范）：`qnc2-spec14` §6 表 `RGBA32_1x1_INDEX0` 缺失的一个 `00` 已修正（13 B `51 4E 43 32 24 01 01 00 00 90 DC 59 0E`）；状态段补回“最终 Alpha 载荷尚未作产品冻结”，并写明 `c99ref14` 正式参考候选/`c99ref12` 历史基线。重建 HTML/PDF 仍 **2 页 A4**，新哈希 MD `13bb1a9b…8e41`、HTML `8894b3d7…a0df`、PDF `ce2e0cd9…e650`；`validate_pdf.py` 新增“§6 Markdown 表 11/11 独立解码并与 `examples.json` 对账”，全部校验通过（详见 [qnc2-spec14/REPORT.md](../qnc2-spec14/REPORT.md)）。
 - 未做/未同步：`research/qoi-next/stream13` 工程层本轮不更新（scope 外），仍为旧四布局/flags 集合与 RUN-only 编码，**未**同步 copy799 E 与八布局流式编码/黄金 SHA；列为下一轮工作。真实新四布局原生采集流仍为 0（仅实际素材派生覆盖）。
+- **ref15 勘误（2026-12-29）**：`results/negative14_sanitizer.txt` 原始提交实际为 `exit=1`（UBSan：`research/qoi-next/c99ref14/tests/negative14.c:63:47: runtime error: shift exponent 32 is too large for 32-bit type 'unsigned int'`），与本节/§4.4 原先“三套均 exit=0”的表述不符。原因是测试辅助 `bp()` 对 `uint32_t v` 右移 `i` 位时未在 `i>=32` 短路，`copyup_policy` 530/537 行需要写 256/64 个零，`i=32` 触发 UBSan。已按 `bin/qoi-next-research/review-rate14/negative14.patch` 在 [tests/negative14.c](tests/negative14.c) 第 63 行加 `i < 32 &&`（不改 `qoi_next.h`，候选仍 799 counted；测试文件 SHA `62de4b98…5705c`）。原始失败日志原样保留为 [results/negative14_sanitizer_initial_exit1.txt](results/negative14_sanitizer_initial_exit1.txt)（137 B，SHA `aa107c94bd9b983ecd08934ae7a5c93b02b064fb4954c1f7adeea483a175a4cc`）；`run_all.sh` 遇非零退出会在日志写入 `exit=<rc>` 并 `exit 1`，不会掩盖失败。随后以原 ASan/UBSan 参数 fresh 重跑（`QN_SKIP_REAL=1 bash research/qoi-next/c99ref14/run_all.sh`，rc=0）：geom13 10,592/0、negative14 4,498/0、failalloc 346/0 均 `exit=0`、无 sanitizer/泄漏报告，[results/negative14_sanitizer.txt](results/negative14_sanitizer.txt) 已刷新为 `SUMMARY checks=4498 failures=0` + `exit=0`。
+- **替代关系**：`research/qoi-next/c99ref15`（800 counted / 850 physical，SHA-256 `18cbf01be6021396558c3ecb756147f65ef03cca50276882e0f1b57c9dbbc295`）以本目录 `qoi_next.h` 为来源，加入 32 项 `static const` 只读 CRC 表并简化容器写入（`qn_raw` 移除、ULEB/固定头/CRC 尾改走 `qn_put`/预留空间），线格式、flags 与语法不变，是新的只读 CRC 参考候选。本目录保留为历史 799 计行参考，已由 c99ref15 替代（二者同一线格式，`c99ref14` 的线格式/测试结论继续有效）。
 
 ## 1. 结论
 
-**通过。** 候选 `qoi_next.h` 在 800 计行预算内实现八布局，保留并正式采纳 copy799 RGBA 短段 COPY_UP 编码选择，未新增解码操作码；解码器同时接受 RUN 与 COPY_UP 两种合法表示。旧四布局 646 条实流全量、按素材派生的新四布局 646 条、geom13 原 10,592 项检查、扩展负向/策略/API 4,498 项与分配失败注入 346 项全部零失败；ASan/UBSan 三套 C 测试退出 0；八布局/旧四布局 flags 跨版本规则通过；规范经修正后为 2 页 A4。
+**通过（含 ref15 勘误）。** 候选 `qoi_next.h` 在 800 计行预算内实现八布局，保留并正式采纳 copy799 RGBA 短段 COPY_UP 编码选择，未新增解码操作码；解码器同时接受 RUN 与 COPY_UP 两种合法表示。旧四布局 646 条实流全量、按素材派生的新四布局 646 条、geom13 原 10,592 项检查、扩展负向/策略/API 4,498 项与分配失败注入 346 项全部零失败；ASan/UBSan 三套 C 测试在修正测试辅助 `bp()` 的越界移位后退出 0（初始 `negative14_sanitizer.txt` 曾 `exit=1`，原始日志保留，见 §0 勘误）；八布局/旧四布局 flags 跨版本规则通过；规范经修正后为 2 页 A4。
 
 | 项目 | 实际结果 | 证据 |
 |---|---|---|
@@ -23,7 +25,7 @@
 | 计行 | **799 counted / 848 physical**，预算 800，余 1；模块 api/bit+crc/RGB+RGBA/planar/container = **35/62/274/305/123**；`qnref.c` CLI 不计；copy799 为 799/854、c99ref12 为 798/852、review13 proto 为 799/847 | [results/line_count.txt](results/line_count.txt)、[results/line_count_copy799.txt](results/line_count_copy799.txt) |
 | 严格 C99 | `gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Werror` rc=0，stderr 0 B（候选 CLI/两个 C 测试/derive/failalloc 全部 rc=0） | [results/compile_candidate_qnref.txt](results/compile_candidate_qnref.txt) |
 | C 自测 | geom13 复用 **10,592/10,592**；negative14 **4,498/4,498**（含 decode_flags 775）；failalloc **346/346**；失败 0 | 下文 §4–§5 |
-| ASan+UBSan | geom13 10,592、negative14 4,498、failalloc 346 三套均 exit=0，无 sanitizer/泄漏报告；未对真实大图/CLI 跑 sanitizer | [geom13_reuse_sanitizer.txt](results/geom13_reuse_sanitizer.txt)、[negative14_sanitizer.txt](results/negative14_sanitizer.txt)、[failalloc_sanitizer.txt](results/failalloc_sanitizer.txt) |
+| ASan+UBSan | geom13 10,592、negative14 4,498、failalloc 346 三套在修复测试越界移位后 fresh 复跑均 exit=0，无 sanitizer/泄漏报告；初始 negative14 sanitizer 曾 exit=1（原始日志保留为 [negative14_sanitizer_initial_exit1.txt](results/negative14_sanitizer_initial_exit1.txt)，见 §0 勘误）；未对真实大图/CLI 跑 sanitizer | [geom13_reuse_sanitizer.txt](results/geom13_reuse_sanitizer.txt)、[negative14_sanitizer.txt](results/negative14_sanitizer.txt)、[failalloc_sanitizer.txt](results/failalloc_sanitizer.txt) |
 | 旧四布局实流 | **646/646**：RGB59、RGBA148、I420306、video14、YUVA119；字节/回环/双向解码零失败（上一段全量实测记录保留；本段未重跑） | [real_summary.json](results/real_summary.json) |
 | 新四布局 | 复用 geom13 10,592 项合成检查；另 **646/646** 条实际素材派生 raw 回环（**不是原生新布局实拍流**；上一段全量实测记录保留；本段未重跑） | [real_summary.json](results/real_summary.json) |
 | flags 跨版本 | 候选精确接受 8 个；c99ref12 与 copy799 各精确接受旧 4 个并拒绝新 4 个；历史 flags 全拒；解码入口 256 flags 分类与永不 `ERR_UNSUPPORTED` 已显式断言 | [flags_cross.json](results/flags_cross.json)、[negative14_stdout.txt](results/negative14_stdout.txt) |
@@ -105,6 +107,7 @@
 
 - `gcc -std=c99 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -Wshadow -Werror` 编译零警告（日志 [compile_geom13_reuse_san.txt](results/compile_geom13_reuse_san.txt)、[compile_negative14_san.txt](results/compile_negative14_san.txt)、[compile_failalloc_san.txt](results/compile_failalloc_san.txt)）。
 - `ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1`：geom13 复用 10,592/0、negative14 4,498/0、failalloc 346/0，均 exit=0；日志无 ASan/UBSan/泄漏报告（[geom13_reuse_sanitizer.txt](results/geom13_reuse_sanitizer.txt)、[negative14_sanitizer.txt](results/negative14_sanitizer.txt)、[failalloc_sanitizer.txt](results/failalloc_sanitizer.txt)）。覆盖边界如上，不是全量语料 sanitizer。
+- **失败与修复记录（ref15 勘误）**：首次提交的 [results/negative14_sanitizer.txt](results/negative14_sanitizer.txt) 实际只有一行 UBSan 报告加 `exit=1`：`research/qoi-next/c99ref14/tests/negative14.c:63:47: runtime error: shift exponent 32 is too large for 32-bit type 'unsigned int'`；原因是测试辅助 `bp()` 在 `n>32` 时（`copyup_policy` 等组构造位流时逐位推进）对 32 位 `v` 右移 `i>=32`，默认 `UBSAN_OPTIONS=halt_on_error=1` 中止。该日志已原样保留为 [results/negative14_sanitizer_initial_exit1.txt](results/negative14_sanitizer_initial_exit1.txt)（SHA `aa107c94…`）。修复仅在测试 `bp()` 的条件前加 `i < 32 &&`（超出 32 位的零位仍逐位推进并写入零初始化缓冲区），`qoi_next.h` 未改。随后用相同 SAN 编译参数与运行环境变量 fresh 重跑 `QN_SKIP_REAL=1 bash research/qoi-next/c99ref14/run_all.sh`（rc=0；全套 stdout 存 ignored `bin/qoi-next-research/build-ref15/ref14_run_all_skipreal.log`），三份日志均为最终 `exit=0` 版本（negative14 日志 SHA `26cb0b7a…25cd`）。
 
 ### 4.5 分配失败注入（本段新增）
 
@@ -150,7 +153,7 @@ python3 -B research/qoi-next/c99ref14/tests/run_real_tests.py --merge
 | [count_lines.py](count_lines.py) | 4,435 | `3b566213ca847c7103fe2836590c809a2f611bcee22dcde0954f29dcf39732bd` |
 | [run_all.sh](run_all.sh) | 4,912 | `df0bbe70944cab16fca37d24814b86c9d20d9ebc759aaa8948c0a201e7950f6a` |
 | [tests/geom13_reuse.c](tests/geom13_reuse.c) | 11,647 | `0e671a48992338ea5d0742a6073b0fb491584589698922d4c557d0378b009fe2` |
-| [tests/negative14.c](tests/negative14.c) | 33,068 | `f1c9b1b2c20d3f8f120ea032e0c702d0e4962adf5b6ae1a5702469642453b94c` |
+| [tests/negative14.c](tests/negative14.c) | 33,078 | `62de4b98d5403eafb72a7c2e65ee1c5dd50c302a6f0544deb732c9ee7905705c`（ref15 勘误后；原 33,068 B SHA `f1c9b1b2…b94c` 仅差 `i < 32 &&` 一行） |
 | [tests/failalloc.c](tests/failalloc.c) | 7,041 | `f4a7304ed570170d1a8e04890b99a88dcd7faca5cb23d20b3f99ccad1af5bdfe` |
 | [tests/run_real_tests.py](tests/run_real_tests.py) | 28,776 | `4d2f53e6f74fd5b7ed1cad7ab99978d4aecb9d0123afaec63317081450dd0a24` |
 | [tools/derive14.c](tools/derive14.c) | 3,373 | `fb69f64de0a60106fc501f8201d41a5e700f3cf7af43e4fee32a72eb739607dd` |
@@ -159,6 +162,8 @@ python3 -B research/qoi-next/c99ref14/tests/run_real_tests.py --merge
 | [results/candidate_from_review13_proto.patch](results/candidate_from_review13_proto.patch) | 970 | `3446b48af298881dd4272c5644df4d7e7ab9ca20e1c0c9cd9db01fbcbecbe8c0` |
 | [results/real_summary.json](results/real_summary.json) | 5,689 | `6e8e4aadf521175d04b401994ea1042069017472cd00134d2df85e197cf22ee9` |
 | [results/negative14_stdout.txt](results/negative14_stdout.txt) | 481 | `26cb0b7a8cb8ef3574174e40ec030c50be406cb7c054392c38da5d159acd25cd` |
+| [results/negative14_sanitizer.txt](results/negative14_sanitizer.txt) | 481 | `26cb0b7a8cb8ef3574174e40ec030c50be406cb7c054392c38da5d159acd25cd`（fresh 复跑后；旧 exit=1 证据见下行） |
+| [results/negative14_sanitizer_initial_exit1.txt](results/negative14_sanitizer_initial_exit1.txt) | 137 | `aa107c94bd9b983ecd08934ae7a5c93b02b064fb4954c1f7adeea483a175a4cc`（原始失败日志，保留） |
 | [results/failalloc_stdout.txt](results/failalloc_stdout.txt) | 37 | `7be7e9c82eb73339634a7b93b9b56379bf8f1afc3894b67750dc841ea5d18db6` |
 | [results/compile_failalloc.txt](results/compile_failalloc.txt) | 158 | `7da82cd769e4f4218b0ff0866c5e663811af92388b67c89c0322149c141971a0` |
 | [results/geom13_reuse_stdout.txt](results/geom13_reuse_stdout.txt) | 39 | `30333f55560898e93f593e8d141d61cb91402fcc426045123b9208623906334f` |

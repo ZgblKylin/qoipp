@@ -1,0 +1,89 @@
+--- a/research/qoi-next/c99ref14/qoi_next.h
++++ b/research/qoi-next/c99ref15/qoi_next.h
+@@ -66,10 +66,21 @@
+     p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); p[2] = (uint8_t)(v >> 16); p[3] = (uint8_t)(v >> 24);
+ }
+ static uint32_t qn_crc32(const uint8_t *p, size_t n) {
++    /* CRC-32/IEEE byte contribution = low nibble contribution XOR high nibble contribution. */
++    static const uint32_t t[32] = {
++        0x00000000u, 0x77073096u, 0xEE0E612Cu, 0x990951BAu,
++        0x076DC419u, 0x706AF48Fu, 0xE963A535u, 0x9E6495A3u,
++        0x0EDB8832u, 0x79DCB8A4u, 0xE0D5E91Eu, 0x97D2D988u,
++        0x09B64C2Bu, 0x7EB17CBDu, 0xE7B82D07u, 0x90BF1D91u,
++        0x00000000u, 0x1DB71064u, 0x3B6E20C8u, 0x26D930ACu,
++        0x76DC4190u, 0x6B6B51F4u, 0x4DB26158u, 0x5005713Cu,
++        0xEDB88320u, 0xF00F9344u, 0xD6D6A3E8u, 0xCB61B38Cu,
++        0x9B64C2B0u, 0x86D3D2D4u, 0xA00AE278u, 0xBDBDF21Cu,
++    };
+     uint32_t c = 0xFFFFFFFFu;
+     while (n--) {
+-        c ^= *p++;
+-        for (int k = 0; k < 8; k++) c = (c & 1u) ? (0xEDB88320u ^ (c >> 1)) : (c >> 1);
++        unsigned b = (c ^ *p++) & 255u;
++        c = (c >> 8) ^ t[b & 15u] ^ t[16 + (b >> 4)];
+     }
+     return c ^ 0xFFFFFFFFu;
+ }
+@@ -86,12 +97,6 @@
+     if (!np) { w->err = 1; return 0; }
+     w->p = np;
+     w->cap = cap;
+-    return 1;
+-}
+-static int qn_raw(QnBW *w, const uint8_t *p, size_t n) {
+-    if (!qn_grow(w, n)) return 0;
+-    memcpy(w->p + w->n, p, n);
+-    w->n += n;
+     return 1;
+ }
+ /* Nonzero fields are at most 40 bits. Only unary zero runs can be longer. */
+@@ -734,10 +739,8 @@
+ }
+ static void qn_leb_put(QnBW *w, uint32_t v) {
+     do {
+-        uint8_t b = (uint8_t)(v & 127u);
++        qn_put(w, (v & 127u) | (v >= 128u ? 128u : 0u), 8);
+         v >>= 7;
+-        if (v) b = (uint8_t)(b | 128u);
+-        qn_raw(w, &b, 1);
+     } while (v);
+ }
+ static int qn_leb_get(const uint8_t *s, size_t n, size_t *pos, uint32_t *out) {
+@@ -780,8 +783,7 @@
+     return QOI_NEXT_OK;
+ }
+ int qoi_next_encode(const void *pixels, const qoi_next_desc *d, uint8_t **out_stream, size_t *out_size) {
+-    QnBW w;
+-    uint8_t lf, tail[4];
++    QnBW w = {0};
+     int ok;
+     uint64_t raw;
+     if (!pixels || !d || !out_stream || !out_size) return QOI_NEXT_ERR_ARG;
+@@ -790,10 +792,10 @@
+     if (d->format >= 8u) return QOI_NEXT_ERR_FLAGS;
+     if (d->flags != (qn_fmts[d->format].rowrun ? QOI_NEXT_ROW_RUN : 0u)) return QOI_NEXT_ERR_FLAGS;
+     if (!qn_raw_size(d->format, d->width, d->height, &raw)) return QOI_NEXT_ERR_LIMIT;
+-    lf = qn_fmts[d->format].flags;
+-    memset(&w, 0, sizeof w);
+-    qn_raw(&w, (const uint8_t *)"QNC2", 4);
+-    qn_raw(&w, &lf, 1);
++    if (!qn_grow(&w, 5)) goto bad;
++    memcpy(w.p, "QNC2", 4);
++    w.p[4] = qn_fmts[d->format].flags;
++    w.n = 5;
+     qn_leb_put(&w, d->width);
+     qn_leb_put(&w, d->height);
+     if (w.err) goto bad;
+@@ -802,9 +804,9 @@
+     else
+         ok = qn_yuv_put(&w, (const uint8_t *)pixels, d->width, d->height, &qn_fmts[d->format]);
+     if (w.have) qn_put(&w, 0, 8 - (int)w.have);
+-    if (!ok || w.err) goto bad;
+-    qn_wr32(tail, qn_crc32(w.p, w.n));
+-    if (!qn_raw(&w, tail, 4)) goto bad;
++    if (!ok || w.err || !qn_grow(&w, 4)) goto bad;
++    qn_wr32(w.p + w.n, qn_crc32(w.p, w.n));
++    w.n += 4;
+     *out_stream = w.p; *out_size = w.n;
+     return QOI_NEXT_OK;
+ bad:

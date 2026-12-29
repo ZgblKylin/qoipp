@@ -1,0 +1,14 @@
+{
+ "captured": "2026-12-29T04:17:55+08:00",
+ "kernel": "6.18.58.1-microsoft-standard-WSL2",
+ "machine": "x86_64",
+ "gcc": "gcc (GCC) 16.2.1 20260810",
+ "g++": "g++ (GCC) 16.2.1 20260810",
+ "python": "3.14.10",
+ "liblz4": "1.11.1",
+ "loadavg": "1.07 2.33 2.95 1/728 426967",
+ "online_cpus": "16",
+ "capture": "CLOCK_MONOTONIC_RAW; driver pinned to CPU6; single thread; public API; target_ms/warmup_ms per suite",
+ "cflags": "driver g++ -O2 -std=c++14; plugins gcc -O2 -std=c99; no -march=native, no SIMD",
+ "frequency_locking": "not available (WSL); recorded only"
+}

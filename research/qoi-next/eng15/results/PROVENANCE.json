@@ -1,0 +1,34 @@
+{
+  "eng15": {
+    "path": "research/qoi-next/eng15/qoi_next.h",
+    "sha256": "c9612a5a612ce68060e02a6bb4fe038a0e52eb3f5f05020f6fb4485f9c75e721",
+    "bytes": 64554,
+    "physical_lines": 1417
+  },
+  "sources": {
+    "ref14": "fb08f73331a53f7501de76fbb7b6da90c7cc20dab1a40450253e7e896ba7917f",
+    "ref15": "18cbf01be6021396558c3ecb756147f65ef03cca50276882e0f1b57c9dbbc295",
+    "combined": "78ae99267bd7a1fd09bee108e9ec0063d6c040b07e57afcb05e2c2e87655db5a",
+    "pruned_header_sha256": "b01d1dcc373900b89e3157701c73a3bfc8fadf6d92747f612f0b0367e0a4b959",
+    "packed_header_sha256": "2e976da3b94123e1b5796737153adc5279aa5ceb0cd8bb2e91c25214b2c76664",
+    "bitio_header_sha256": "cd6035bfabefaa1eb0e5b14eb3ef3aa1aa44f96a167346860feb297e768c8232",
+    "exact_header_sha256": "c0bc775a05688cf65acacc5d9397d34469849ac91c648d65e97ea5d8dd61bae7",
+    "color_header_sha256": "a5bdd9f20130eae395b16a6ed9d049e9fee8339ca943f0894642e9df6f9b0e08"
+  },
+  "plugins": {
+    "bitio.so": "ee1eba70370ce26c7c15c114f77e6bb2fd4e1649fb9caf9beaf87238e550feb5",
+    "color.so": "797034085cc88522aebd9c2924600d5ed81a6675a78c707fafc8989e28f5e3a2",
+    "combined.so": "4e4a459cea9d73894d431dd35a8c560b825f5bdf3da1f68b8c25053506ad9658",
+    "dbg.so": "b7035257c1c9e44e49aa35c4c913511a9c44a7b1562dd3455294347c52c9d0c7",
+    "dbg2.so": "e67338ae7837ec1338bc72fa04692fac671dfa6f6c58f570fd61a876a1e17979",
+    "eng.so": "6e93f790e222ddcf9afbc4faf4ebf93bb375783c56ba50c2411d3216ddbf3768",
+    "exact.so": "68e3323bf8fd61051f4e380ddf8db2d2412ab23d78be9e48522e4fa153b84a37",
+    "packed.so": "69f96ee92760adbb28d3b3c83bcd39d7dbfaecf1bdbe6a8ea5c9bdf80c6d7f1c",
+    "pruned.so": "2b2f5842a843fb264b0bf17e090e1b632d9e37ee996fb57be24615ab95c5a936",
+    "qoi.so": "7f67becf775d0bf15d4067d5682f7c76a56f12044481e4322452b6d2318b2975",
+    "qoy.so": "979012cc6a6ea0582d29978273e350c7bf17bc5b4c4f25f6ed215fd929fcd90e",
+    "ref.so": "3e157f3c549d70309aa1944d786114223a4ea44e0d372fdb92596f747573b754",
+    "ref15.so": "7613471e9e71036e7433c95fdaa904f38f4bef1be13c32a017b0e3cb066c0ec5"
+  },
+  "driver_sha256": "b55ec7893f3948430488b8d0dec185fb167983f30e4fab542fbff5f540fc70bf"
+}

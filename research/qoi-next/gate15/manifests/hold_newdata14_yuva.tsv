@@ -1,0 +1,9 @@
+id	layout	stratum	category	gate_category	width	height	raw_path	raw_bytes	raw_sha256
+r14n00	yuva420p	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	1899	1425	bin/qoi-next-research/build-gate15/raw/newdata14/r14n00/yuva420p.raw	6766850	af5cf7e38ca2248741ab3651c8137d1a0c27b0eb65add9b4fd150163b75bdebc
+r14n01	yuva420p	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	1753	2567	bin/qoi-next-research/build-gate15/raw/newdata14/r14n01/yuva420p.raw	11252038	b2b486a3ecd09a44fe17a9b62db7d7ebecb807a4fe2eb07af0b9ab7b3137e02a
+r14n02	yuva420p	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	1811	1334	bin/qoi-next-research/build-gate15/raw/newdata14/r14n02/yuva420p.raw	6040352	89fe48647dca37774f555a895e13d3c9823294883d6287d8c1142b881352c791
+r14n03	yuva420p	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	3500	3500	bin/qoi-next-research/build-gate15/raw/newdata14/r14n03/yuva420p.raw	30625000	20536965a41611fc1dd79ca1e64c0326ba875e0cba19752939693c758e935818
+r14n04	yuva420p	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	2180	1619	bin/qoi-next-research/build-gate15/raw/newdata14/r14n04/yuva420p.raw	8824640	e86c1f7f374ca4f9e13f1c15d23d9f00efc9be5bedffc0d7e9ea107ad55f7ca7
+r14n05	yuva420p	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	2700	1800	bin/qoi-next-research/build-gate15/raw/newdata14/r14n05/yuva420p.raw	12150000	52a56f975d74efa404b5852826172e3a7704a126b3ac1c010709f7c3b5b1bc0c
+r14n06	yuva420p	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	2001	2782	bin/qoi-next-research/build-gate15/raw/newdata14/r14n06/yuva420p.raw	13918346	b7a70a77318e4e5aadd8db5d02dd054098222b4a047c2bbb8e531fae6a3ff362
+r14n07	yuva420p	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	3025	1664	bin/qoi-next-research/build-gate15/raw/newdata14/r14n07/yuva420p.raw	12584832	b410bb7af1fa600a4a0b8392d52789da8c9befdc0440afb6b33dc5404fef880f

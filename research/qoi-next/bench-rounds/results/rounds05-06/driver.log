@@ -1,0 +1,12 @@
+manifest fmt=rgb24 file=rgb_main.tsv items=7 raw_bytes=25176552
+manifest fmt=rgba32 file=rgba_main.tsv items=7 raw_bytes=10335248
+manifest fmt=i420 file=i420_main.tsv items=8 raw_bytes=17011956
+manifest fmt=yuva420p file=yuva_main.tsv items=7 raw_bytes=11979530
+plugin label=upstream_qoi name=upstream_qoi mask=0x33 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/plugins/upstream_qoi.so
+plugin label=upstream_qoy name=upstream_qoy mask=0xCC path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/plugins/upstream_qoy.so
+plugin label=r05_alpha name=qnalpha mask=0xFF path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g3/plugins/r05_alpha.so
+plugin label=r05_geom name=qngeom mask=0x55 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g3/plugins/r05_geom.so
+plugin label=r06_intalpha name=qnint mask=0xFF path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g3/plugins/r06_intalpha.so
+plugin label=r06_core name=qncore mask=0x55 path=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-bench-rounds/groups/g3/plugins/r06_core.so
+hw counters requested=1 available=1
+measurement done: rows=160 jobs=32 rounds=5 target_ms=100 warmup_ms=100 seed=20261229 cpu=6 hw_ok_samples=160

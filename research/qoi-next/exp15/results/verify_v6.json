@@ -1,0 +1,689 @@
+{
+ "tag": "v6",
+ "items": 25,
+ "failures": [],
+ "labels": {
+  "ex15": {
+   "total_stream_bytes": 30098162,
+   "sha256_of_sizes": "fc4326d4e4d2ecc8d5fa4ad4feb56ec94f82a8142945cd1a2902a3d379de23f2"
+  },
+  "ex15_nosplit": {
+   "total_stream_bytes": 31389529,
+   "sha256_of_sizes": "9324e0446c013f7558008221a567af1250cd7cc34b73a74335239c6f215ad220"
+  },
+  "ex15_norow": {
+   "total_stream_bytes": 30126818,
+   "sha256_of_sizes": "733d49b1007c2ce46e6a84a14b328f23932546599160f636f24c0ed4a5e70cda"
+  },
+  "ex15_nolong": {
+   "total_stream_bytes": 30363619,
+   "sha256_of_sizes": "7e231a4a9c73f04c132eb3c1ed7c19c019a6f9ca78d3ce0e8ba5ebe2230873fe"
+  },
+  "ex15_plain": {
+   "total_stream_bytes": 31832162,
+   "sha256_of_sizes": "1444f58a89385b5a2627666fd85845ad8473b8fdc3720ad949859ccfbeaa4ad1"
+  },
+  "qn_pruned": {
+   "total_stream_bytes": 27244649,
+   "sha256_of_sizes": "f7a0355fc4674c247f6bc1707c0d868e77923793c042109e68bb63937b60387d"
+  },
+  "qn_combined": {
+   "total_stream_bytes": 27244649,
+   "sha256_of_sizes": "f7a0355fc4674c247f6bc1707c0d868e77923793c042109e68bb63937b60387d"
+  },
+  "qoy_e2e": {
+   "total_stream_bytes": 33749197,
+   "sha256_of_sizes": "f3d609eac3da71ec46ba446935650a10ca4cf331c6ea007f2edd0b14042eba8f"
+  }
+ },
+ "comparisons": {
+  "ex15": {
+   "vs_qoy3_total_delta": -3651035,
+   "vs_qoy3_strict_smaller": 24,
+   "vs_qoy3_ties": 0,
+   "vs_qoy3_not_smaller": [
+    {
+     "item": "hphoto01",
+     "ex15": 81147,
+     "qoy3": 74142,
+     "delta": 7005
+    }
+   ],
+   "vs_qn_combined_total_delta": 2853513,
+   "vs_qn_combined_strict_smaller": 0,
+   "vs_qn_combined_larger_count": 25,
+   "vs_qn_combined_larger_top": [
+    {
+     "item": "r9v11",
+     "ex15": 4846109,
+     "qn_combined": 4242774,
+     "delta": 603335
+    },
+    {
+     "item": "photo08",
+     "ex15": 5662638,
+     "qn_combined": 5299595,
+     "delta": 363043
+    },
+    {
+     "item": "r8photo23",
+     "ex15": 2639268,
+     "qn_combined": 2298179,
+     "delta": 341089
+    },
+    {
+     "item": "game01",
+     "ex15": 1972869,
+     "qn_combined": 1703445,
+     "delta": 269424
+    },
+    {
+     "item": "r8screen05",
+     "ex15": 1745343,
+     "qn_combined": 1534585,
+     "delta": 210758
+    }
+   ]
+  },
+  "ex15_nosplit": {
+   "vs_qoy3_total_delta": -2359668,
+   "vs_qoy3_strict_smaller": 13,
+   "vs_qoy3_ties": 0,
+   "vs_qoy3_not_smaller": [
+    {
+     "item": "hphoto01",
+     "ex15": 101257,
+     "qoy3": 74142,
+     "delta": 27115
+    },
+    {
+     "item": "win02",
+     "ex15": 84040,
+     "qoy3": 76138,
+     "delta": 7902
+    },
+    {
+     "item": "hgame11",
+     "ex15": 1183361,
+     "qoy3": 1141586,
+     "delta": 41775
+    },
+    {
+     "item": "r8screen07",
+     "ex15": 961692,
+     "qoy3": 949370,
+     "delta": 12322
+    },
+    {
+     "item": "uic000",
+     "ex15": 89522,
+     "qoy3": 77957,
+     "delta": 11565
+    },
+    {
+     "item": "uic024",
+     "ex15": 104362,
+     "qoy3": 81840,
+     "delta": 22522
+    },
+    {
+     "item": "hgame07",
+     "ex15": 916802,
+     "qoy3": 871930,
+     "delta": 44872
+    },
+    {
+     "item": "hscreen07",
+     "ex15": 220513,
+     "qoy3": 205365,
+     "delta": 15148
+    },
+    {
+     "item": "r8screen05",
+     "ex15": 1871042,
+     "qoy3": 1800473,
+     "delta": 70569
+    },
+    {
+     "item": "r9v00",
+     "ex15": 135958,
+     "qoy3": 135374,
+     "delta": 584
+    },
+    {
+     "item": "r9v11",
+     "ex15": 5053850,
+     "qoy3": 4924880,
+     "delta": 128970
+    },
+    {
+     "item": "win03",
+     "ex15": 629510,
+     "qoy3": 609473,
+     "delta": 20037
+    }
+   ],
+   "vs_qn_combined_total_delta": 4144880,
+   "vs_qn_combined_strict_smaller": 0,
+   "vs_qn_combined_larger_count": 25,
+   "vs_qn_combined_larger_top": [
+    {
+     "item": "r9v11",
+     "ex15": 5053850,
+     "qn_combined": 4242774,
+     "delta": 811076
+    },
+    {
+     "item": "photo08",
+     "ex15": 5756289,
+     "qn_combined": 5299595,
+     "delta": 456694
+    },
+    {
+     "item": "r8photo23",
+     "ex15": 2677343,
+     "qn_combined": 2298179,
+     "delta": 379164
+    },
+    {
+     "item": "r8screen05",
+     "ex15": 1871042,
+     "qn_combined": 1534585,
+     "delta": 336457
+    },
+    {
+     "item": "game01",
+     "ex15": 2034928,
+     "qn_combined": 1703445,
+     "delta": 331483
+    }
+   ]
+  },
+  "ex15_norow": {
+   "vs_qoy3_total_delta": -3622379,
+   "vs_qoy3_strict_smaller": 24,
+   "vs_qoy3_ties": 0,
+   "vs_qoy3_not_smaller": [
+    {
+     "item": "hphoto01",
+     "ex15": 85143,
+     "qoy3": 74142,
+     "delta": 11001
+    }
+   ],
+   "vs_qn_combined_total_delta": 2882169,
+   "vs_qn_combined_strict_smaller": 0,
+   "vs_qn_combined_larger_count": 25,
+   "vs_qn_combined_larger_top": [
+    {
+     "item": "r9v11",
+     "ex15": 4845569,
+     "qn_combined": 4242774,
+     "delta": 602795
+    },
+    {
+     "item": "photo08",
+     "ex15": 5662142,
+     "qn_combined": 5299595,
+     "delta": 362547
+    },
+    {
+     "item": "r8photo23",
+     "ex15": 2638684,
+     "qn_combined": 2298179,
+     "delta": 340505
+    },
+    {
+     "item": "game01",
+     "ex15": 1972138,
+     "qn_combined": 1703445,
+     "delta": 268693
+    },
+    {
+     "item": "r8screen05",
+     "ex15": 1745085,
+     "qn_combined": 1534585,
+     "delta": 210500
+    }
+   ]
+  },
+  "ex15_nolong": {
+   "vs_qoy3_total_delta": -3385578,
+   "vs_qoy3_strict_smaller": 23,
+   "vs_qoy3_ties": 0,
+   "vs_qoy3_not_smaller": [
+    {
+     "item": "hphoto01",
+     "ex15": 119878,
+     "qoy3": 74142,
+     "delta": 45736
+    },
+    {
+     "item": "uic024",
+     "ex15": 86342,
+     "qoy3": 81840,
+     "delta": 4502
+    }
+   ],
+   "vs_qn_combined_total_delta": 3118970,
+   "vs_qn_combined_strict_smaller": 0,
+   "vs_qn_combined_larger_count": 25,
+   "vs_qn_combined_larger_top": [
+    {
+     "item": "r9v11",
+     "ex15": 4850978,
+     "qn_combined": 4242774,
+     "delta": 608204
+    },
+    {
+     "item": "photo08",
+     "ex15": 5662642,
+     "qn_combined": 5299595,
+     "delta": 363047
+    },
+    {
+     "item": "r8photo23",
+     "ex15": 2658407,
+     "qn_combined": 2298179,
+     "delta": 360228
+    },
+    {
+     "item": "game01",
+     "ex15": 1973009,
+     "qn_combined": 1703445,
+     "delta": 269564
+    },
+    {
+     "item": "r8screen05",
+     "ex15": 1746152,
+     "qn_combined": 1534585,
+     "delta": 211567
+    }
+   ]
+  },
+  "ex15_plain": {
+   "vs_qoy3_total_delta": -1917035,
+   "vs_qoy3_strict_smaller": 10,
+   "vs_qoy3_ties": 0,
+   "vs_qoy3_not_smaller": [
+    {
+     "item": "hphoto01",
+     "ex15": 197379,
+     "qoy3": 74142,
+     "delta": 123237
+    },
+    {
+     "item": "win02",
+     "ex15": 95717,
+     "qoy3": 76138,
+     "delta": 19579
+    },
+    {
+     "item": "win08",
+     "ex15": 74731,
+     "qoy3": 51024,
+     "delta": 23707
+    },
+    {
+     "item": "hgame11",
+     "ex15": 1183009,
+     "qoy3": 1141586,
+     "delta": 41423
+    },
+    {
+     "item": "r8screen07",
+     "ex15": 961423,
+     "qoy3": 949370,
+     "delta": 12053
+    },
+    {
+     "item": "uic000",
+     "ex15": 120114,
+     "qoy3": 77957,
+     "delta": 42157
+    },
+    {
+     "item": "uic024",
+     "ex15": 136278,
+     "qoy3": 81840,
+     "delta": 54438
+    },
+    {
+     "item": "hgame07",
+     "ex15": 941213,
+     "qoy3": 871930,
+     "delta": 69283
+    },
+    {
+     "item": "hscreen07",
+     "ex15": 276512,
+     "qoy3": 205365,
+     "delta": 71147
+    },
+    {
+     "item": "r8screen05",
+     "ex15": 1871593,
+     "qoy3": 1800473,
+     "delta": 71120
+    },
+    {
+     "item": "uic002",
+     "ex15": 127061,
+     "qoy3": 116286,
+     "delta": 10775
+    },
+    {
+     "item": "r9v00",
+     "ex15": 149965,
+     "qoy3": 135374,
+     "delta": 14591
+    },
+    {
+     "item": "r9v11",
+     "ex15": 5058179,
+     "qoy3": 4924880,
+     "delta": 133299
+    },
+    {
+     "item": "win14",
+     "ex15": 204279,
+     "qoy3": 177475,
+     "delta": 26804
+    },
+    {
+     "item": "win03",
+     "ex15": 630254,
+     "qoy3": 609473,
+     "delta": 20781
+    }
+   ],
+   "vs_qn_combined_total_delta": 4587513,
+   "vs_qn_combined_strict_smaller": 0,
+   "vs_qn_combined_larger_count": 25,
+   "vs_qn_combined_larger_top": [
+    {
+     "item": "r9v11",
+     "ex15": 5058179,
+     "qn_combined": 4242774,
+     "delta": 815405
+    },
+    {
+     "item": "photo08",
+     "ex15": 5755797,
+     "qn_combined": 5299595,
+     "delta": 456202
+    },
+    {
+     "item": "r8photo23",
+     "ex15": 2695898,
+     "qn_combined": 2298179,
+     "delta": 397719
+    },
+    {
+     "item": "r8screen05",
+     "ex15": 1871593,
+     "qn_combined": 1534585,
+     "delta": 337008
+    },
+    {
+     "item": "game01",
+     "ex15": 2034336,
+     "qn_combined": 1703445,
+     "delta": 330891
+    }
+   ]
+  }
+ },
+ "per_item": {
+  "photo06": {
+   "ex15": 470644,
+   "ex15_nosplit": 479451,
+   "ex15_norow": 470452,
+   "ex15_nolong": 471761,
+   "ex15_plain": 480376,
+   "qn_pruned": 436725,
+   "qn_combined": 436725,
+   "qoy_e2e": 498333
+  },
+  "hphoto01": {
+   "ex15": 81147,
+   "ex15_nosplit": 101257,
+   "ex15_norow": 85143,
+   "ex15_nolong": 119878,
+   "ex15_plain": 197379,
+   "qn_pruned": 73747,
+   "qn_combined": 73747,
+   "qoy_e2e": 74142
+  },
+  "win02": {
+   "ex15": 65375,
+   "ex15_nosplit": 84040,
+   "ex15_norow": 66863,
+   "ex15_nolong": 72325,
+   "ex15_plain": 95717,
+   "qn_pruned": 63886,
+   "qn_combined": 63886,
+   "qoy_e2e": 76138
+  },
+  "win08": {
+   "ex15": 34211,
+   "ex15_nosplit": 44226,
+   "ex15_norow": 38449,
+   "ex15_nolong": 48874,
+   "ex15_plain": 74731,
+   "qn_pruned": 32338,
+   "qn_combined": 32338,
+   "qoy_e2e": 51024
+  },
+  "hgame11": {
+   "ex15": 1124507,
+   "ex15_nosplit": 1183361,
+   "ex15_norow": 1124147,
+   "ex15_nolong": 1124515,
+   "ex15_plain": 1183009,
+   "qn_pruned": 1005948,
+   "qn_combined": 1005948,
+   "qoy_e2e": 1141586
+  },
+  "r8screen07": {
+   "ex15": 890412,
+   "ex15_nosplit": 961692,
+   "ex15_norow": 890141,
+   "ex15_nolong": 890413,
+   "ex15_plain": 961423,
+   "qn_pruned": 775838,
+   "qn_combined": 775838,
+   "qoy_e2e": 949370
+  },
+  "uic000": {
+   "ex15": 58110,
+   "ex15_nosplit": 89522,
+   "ex15_norow": 63374,
+   "ex15_nolong": 74820,
+   "ex15_plain": 120114,
+   "qn_pruned": 53820,
+   "qn_combined": 53820,
+   "qoy_e2e": 77957
+  },
+  "auto_cam02_f00": {
+   "ex15": 1473478,
+   "ex15_nosplit": 1507932,
+   "ex15_norow": 1473094,
+   "ex15_nolong": 1484085,
+   "ex15_plain": 1518155,
+   "qn_pruned": 1360865,
+   "qn_combined": 1360865,
+   "qoy_e2e": 1807738
+  },
+  "uic024": {
+   "ex15": 63389,
+   "ex15_nosplit": 104362,
+   "ex15_norow": 65090,
+   "ex15_nolong": 86342,
+   "ex15_plain": 136278,
+   "qn_pruned": 59863,
+   "qn_combined": 59863,
+   "qoy_e2e": 81840
+  },
+  "game01": {
+   "ex15": 1972869,
+   "ex15_nosplit": 2034928,
+   "ex15_norow": 1972138,
+   "ex15_nolong": 1973009,
+   "ex15_plain": 2034336,
+   "qn_pruned": 1703445,
+   "qn_combined": 1703445,
+   "qoy_e2e": 2309005
+  },
+  "r8photo08": {
+   "ex15": 1278857,
+   "ex15_nosplit": 1296166,
+   "ex15_norow": 1278537,
+   "ex15_nolong": 1278857,
+   "ex15_plain": 1295846,
+   "qn_pruned": 1208212,
+   "qn_combined": 1208212,
+   "qoy_e2e": 1393843
+  },
+  "auto_cam02_f05": {
+   "ex15": 1191563,
+   "ex15_nosplit": 1216596,
+   "ex15_norow": 1191179,
+   "ex15_nolong": 1201757,
+   "ex15_plain": 1226406,
+   "qn_pruned": 1115631,
+   "qn_combined": 1115631,
+   "qoy_e2e": 1541582
+  },
+  "auto_cam03_f00": {
+   "ex15": 2516714,
+   "ex15_nosplit": 2551511,
+   "ex15_norow": 2516330,
+   "ex15_nolong": 2518776,
+   "ex15_plain": 2553189,
+   "qn_pruned": 2372254,
+   "qn_combined": 2372254,
+   "qoy_e2e": 3006487
+  },
+  "hgame07": {
+   "ex15": 806630,
+   "ex15_nosplit": 916802,
+   "ex15_norow": 806270,
+   "ex15_nolong": 831401,
+   "ex15_plain": 941213,
+   "qn_pruned": 708715,
+   "qn_combined": 708715,
+   "qoy_e2e": 871930
+  },
+  "game11": {
+   "ex15": 1907175,
+   "ex15_nosplit": 2009581,
+   "ex15_norow": 1906679,
+   "ex15_nolong": 1908512,
+   "ex15_plain": 2010422,
+   "qn_pruned": 1725751,
+   "qn_combined": 1725751,
+   "qoy_e2e": 2130317
+  },
+  "r8photo23": {
+   "ex15": 2639268,
+   "ex15_nosplit": 2677343,
+   "ex15_norow": 2638684,
+   "ex15_nolong": 2658407,
+   "ex15_plain": 2695898,
+   "qn_pruned": 2298179,
+   "qn_combined": 2298179,
+   "qoy_e2e": 3549737
+  },
+  "photo08": {
+   "ex15": 5662638,
+   "ex15_nosplit": 5756289,
+   "ex15_norow": 5662142,
+   "ex15_nolong": 5662642,
+   "ex15_plain": 5755797,
+   "qn_pruned": 5299595,
+   "qn_combined": 5299595,
+   "qoy_e2e": 5925906
+  },
+  "hscreen07": {
+   "ex15": 161145,
+   "ex15_nosplit": 220513,
+   "ex15_norow": 165447,
+   "ex15_nolong": 176205,
+   "ex15_plain": 276512,
+   "qn_pruned": 156432,
+   "qn_combined": 156432,
+   "qoy_e2e": 205365
+  },
+  "r8screen05": {
+   "ex15": 1745343,
+   "ex15_nosplit": 1871042,
+   "ex15_norow": 1745085,
+   "ex15_nolong": 1746152,
+   "ex15_plain": 1871593,
+   "qn_pruned": 1534585,
+   "qn_combined": 1534585,
+   "qoy_e2e": 1800473
+  },
+  "uic002": {
+   "ex15": 66176,
+   "ex15_nosplit": 98007,
+   "ex15_norow": 70248,
+   "ex15_nolong": 86195,
+   "ex15_plain": 127061,
+   "qn_pruned": 61487,
+   "qn_combined": 61487,
+   "qoy_e2e": 116286
+  },
+  "uic053": {
+   "ex15": 211993,
+   "ex15_nosplit": 226883,
+   "ex15_norow": 211793,
+   "ex15_nolong": 219340,
+   "ex15_plain": 234030,
+   "qn_pruned": 199872,
+   "qn_combined": 199872,
+   "qoy_e2e": 292936
+  },
+  "r9v00": {
+   "ex15": 117212,
+   "ex15_nosplit": 135958,
+   "ex15_norow": 122964,
+   "ex15_nolong": 121562,
+   "ex15_plain": 149965,
+   "qn_pruned": 109597,
+   "qn_combined": 109597,
+   "qoy_e2e": 135374
+  },
+  "r9v11": {
+   "ex15": 4846109,
+   "ex15_nosplit": 5053850,
+   "ex15_norow": 4845569,
+   "ex15_nolong": 4850978,
+   "ex15_plain": 5058179,
+   "qn_pruned": 4242774,
+   "qn_combined": 4242774,
+   "qoy_e2e": 4924880
+  },
+  "win14": {
+   "ex15": 133998,
+   "ex15_nosplit": 138707,
+   "ex15_norow": 137981,
+   "ex15_nolong": 176689,
+   "ex15_plain": 204279,
+   "qn_pruned": 124762,
+   "qn_combined": 124762,
+   "qoy_e2e": 177475
+  },
+  "win03": {
+   "ex15": 579199,
+   "ex15_nosplit": 629510,
+   "ex15_norow": 579019,
+   "ex15_nolong": 580124,
+   "ex15_plain": 630254,
+   "qn_pruned": 520328,
+   "qn_combined": 520328,
+   "qoy_e2e": 609473
+  }
+ }
+}

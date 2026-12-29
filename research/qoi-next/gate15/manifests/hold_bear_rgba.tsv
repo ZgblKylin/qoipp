@@ -1,0 +1,2 @@
+id	layout	stratum	category	gate_category	width	height	raw_path	raw_bytes	raw_sha256
+r13n00	rgba32	bear/r13n00	character_sheet	character_sheet_holdout	1024	2048	bin/qoi-next-research/build-alpha14/raw/r13n00/rgba32.raw	8388608	7f9f19c60c41811376b3bd0b6fe36e4fc72c119cd57d2c25c5d51391164efded

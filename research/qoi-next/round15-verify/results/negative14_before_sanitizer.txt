@@ -1,0 +1,2 @@
+bin/qoi-next-research/build-verify15/neg14/tests/negative14.c:63:47: runtime error: shift exponent 32 is too large for 32-bit type 'unsigned int'
+exit=1

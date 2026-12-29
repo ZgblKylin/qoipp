@@ -1,0 +1,228 @@
+{
+  "ok": true,
+  "eng15_sha256": "99c5481323a0f891865e1d5fdfab05e89f00f207311f1f49b8a735be2bdfec36",
+  "ref_sha256": "fb08f73331a53f7501de76fbb7b6da90c7cc20dab1a40450253e7e896ba7917f",
+  "ref15_sha256": "18cbf01be6021396558c3ecb756147f65ef03cca50276882e0f1b57c9dbbc295",
+  "sets": [
+    {
+      "set": "strat",
+      "fmt": "rgb",
+      "items": 12,
+      "labels": [
+        "ref",
+        "ref15",
+        "pruned",
+        "packed",
+        "bitio",
+        "exact",
+        "color",
+        "combined",
+        "eng"
+      ],
+      "verify_rows": 108,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    },
+    {
+      "set": "strat",
+      "fmt": "rgba",
+      "items": 32,
+      "labels": [
+        "ref",
+        "ref15",
+        "pruned",
+        "packed",
+        "bitio",
+        "exact",
+        "color",
+        "combined",
+        "eng"
+      ],
+      "verify_rows": 288,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    },
+    {
+      "set": "strat",
+      "fmt": "i420",
+      "items": 25,
+      "labels": [
+        "ref",
+        "ref15",
+        "pruned",
+        "packed",
+        "bitio",
+        "exact",
+        "color",
+        "combined",
+        "eng"
+      ],
+      "verify_rows": 225,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    },
+    {
+      "set": "strat",
+      "fmt": "yuva",
+      "items": 32,
+      "labels": [
+        "ref",
+        "ref15",
+        "pruned",
+        "packed",
+        "bitio",
+        "exact",
+        "color",
+        "combined",
+        "eng"
+      ],
+      "verify_rows": 288,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    },
+    {
+      "set": "new4",
+      "fmt": "rgba",
+      "items": 4,
+      "labels": [
+        "ref",
+        "ref15",
+        "eng"
+      ],
+      "verify_rows": 12,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    },
+    {
+      "set": "new4",
+      "fmt": "i420",
+      "items": 4,
+      "labels": [
+        "ref",
+        "ref15",
+        "eng"
+      ],
+      "verify_rows": 12,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    },
+    {
+      "set": "new4",
+      "fmt": "yuva",
+      "items": 4,
+      "labels": [
+        "ref",
+        "ref15",
+        "eng"
+      ],
+      "verify_rows": 12,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    },
+    {
+      "set": "bear",
+      "fmt": "rgba",
+      "items": 1,
+      "labels": [
+        "ref",
+        "ref15",
+        "eng"
+      ],
+      "verify_rows": 3,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    },
+    {
+      "set": "bear",
+      "fmt": "i420",
+      "items": 1,
+      "labels": [
+        "ref",
+        "ref15",
+        "eng"
+      ],
+      "verify_rows": 3,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    },
+    {
+      "set": "bear",
+      "fmt": "yuva",
+      "items": 1,
+      "labels": [
+        "ref",
+        "ref15",
+        "eng"
+      ],
+      "verify_rows": 3,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    },
+    {
+      "set": "full",
+      "fmt": "rgb",
+      "items": 59,
+      "labels": [
+        "ref",
+        "ref15",
+        "eng"
+      ],
+      "verify_rows": 177,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    },
+    {
+      "set": "full",
+      "fmt": "rgba",
+      "items": 148,
+      "labels": [
+        "ref",
+        "ref15",
+        "eng"
+      ],
+      "verify_rows": 444,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    },
+    {
+      "set": "full",
+      "fmt": "i420",
+      "items": 320,
+      "labels": [
+        "ref",
+        "ref15",
+        "eng"
+      ],
+      "verify_rows": 960,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    },
+    {
+      "set": "full",
+      "fmt": "yuva",
+      "items": 119,
+      "labels": [
+        "ref",
+        "ref15",
+        "eng"
+      ],
+      "verify_rows": 357,
+      "derive_failures": 0,
+      "stream_mismatches": [],
+      "stream_bytes_ref": null
+    }
+  ]
+}

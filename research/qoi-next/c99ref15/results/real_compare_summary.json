@@ -1,0 +1,48 @@
+{
+  "task": "c99ref15",
+  "compared_to": "research/qoi-next/c99ref14/qoi_next.h (fresh build)",
+  "note": "old-layout actual streams only; no timing; details in ignored build-ref15/real_compare/",
+  "suites": {
+    "rgb": {
+      "tested": 59,
+      "bytes_equal_ref14": 59,
+      "old_stream_meta_ok": 59,
+      "migrated_eq_candidate": 59,
+      "total_bytes": 373122995
+    },
+    "rgba": {
+      "tested": 148,
+      "bytes_equal_ref14": 148,
+      "recorded_sha_bytes_ok": 148,
+      "total_bytes": 40251951
+    },
+    "i420": {
+      "tested": 306,
+      "bytes_equal_ref14": 306,
+      "ref15_decode_candidate_ok": 306,
+      "ref14_decode_candidate_ok": 306,
+      "ref15_decode_ref14_stream_ok": 306,
+      "total_bytes": 600714542
+    },
+    "video": {
+      "tested": 14,
+      "bytes_equal_ref14": 14,
+      "ref15_decode_candidate_ok": 14,
+      "ref14_decode_candidate_ok": 14,
+      "ref15_decode_ref14_stream_ok": 14,
+      "total_bytes": 18207565
+    },
+    "yuva": {
+      "tested": 119,
+      "bytes_equal_ref14": 119,
+      "recorded_sha_bytes_ok": 119,
+      "total_bytes": 21851087
+    }
+  },
+  "totals": {
+    "old_actual_tested": 646,
+    "old_actual_expected": 646,
+    "all_bytes_equal_ref14": true,
+    "all_decode_ok": true
+  }
+}

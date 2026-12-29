@@ -1,0 +1,17 @@
+id	layout	stratum	category	gate_category	width	height	raw_path	raw_bytes	raw_sha256
+real_ui_card_paused	rgba32	old45/ui_card_alpha	ui_card_alpha	ui_system	414	260	bin/qoi-next-research/build-alpha9/round3_alpha_rebuild/real_ui_card_paused/rgba32.raw	430560	6eefc7a5219c138efd9a11b02c8ecee501a22a3daa4b40f8cf17ee23779d0535
+r10a59	rgba32	new74/new_ui_logo	new_ui_logo	ui_system	160	90	bin/qoi-next-research/build-round10-newdata/raw/r10a59/rgba32.raw	57600	70ee044acb0db725a9955a9dc8053626a63726806604254dced2d21ade0f40de
+r10a60	rgba32	new74/new_ui_logo	new_ui_logo	ui_system	330	330	bin/qoi-next-research/build-round10-newdata/raw/r10a60/rgba32.raw	435600	5f7e8c110a7254cf43ed0c8dbd2c6d4ed7a6117d4d77b0e2e98844a125f939f2
+r10u00	rgba32	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1080	1080	bin/qoi-next-research/build-round10-newdata/raw/r10u00/rgba32.raw	4665600	4160f17757e0af846e67c83332eeafe9a51bfe739a03a7fdb84165cea23f552b
+r10u01	rgba32	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1116	540	bin/qoi-next-research/build-round10-newdata/raw/r10u01/rgba32.raw	2410560	b976360767a5fbd3759b7efa3d161b518ed836748edfe7ed854679e513f751e8
+r10u02	rgba32	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1080	1080	bin/qoi-next-research/build-round10-newdata/raw/r10u02/rgba32.raw	4665600	ed20093b1e70ac2220b8e0be7dc5291ad70d92fa98593512cdda6a3348f87eaf
+r10u03	rgba32	new74/new_sysui_fresh	new_sysui_fresh	ui_system	620	300	bin/qoi-next-research/build-round10-newdata/raw/r10u03/rgba32.raw	744000	f01500878a62029cefa944de0a924472d8f308a40f937c469c0a2059c1e4af1a
+r10u04	rgba32	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1240	600	bin/qoi-next-research/build-round10-newdata/raw/r10u04/rgba32.raw	2976000	053508f28d9aaf651550e3489bed280b2e0a68584c071f17469126bdfe71d1dc
+r10u05	rgba32	new74/new_sysui_fresh	new_sysui_fresh	ui_system	2480	1200	bin/qoi-next-research/build-round10-newdata/raw/r10u05/rgba32.raw	11904000	a3be47e33866d6a0d00a91738136530b3bb365f12afb276726d5fc9448b3a1b6
+r10u06	rgba32	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1240	600	bin/qoi-next-research/build-round10-newdata/raw/r10u06/rgba32.raw	2976000	834a67babe663ea81d7bf4fd7ab7fb43eb3f227e5c38334d70c7559b6a113d21
+r10u07	rgba32	new74/new_sysui_fresh	new_sysui_fresh	ui_system	2480	1200	bin/qoi-next-research/build-round10-newdata/raw/r10u07/rgba32.raw	11904000	618ec086016132f6e570000efbb485e9dd59fea41f3514df09be45866bfb4d5e
+r10u08	rgba32	new74/new_sysui_fresh	new_sysui_fresh	ui_system	620	300	bin/qoi-next-research/build-round10-newdata/raw/r10u08/rgba32.raw	744000	2ca725b6974caf589a87c7c25dd3395a17c6340e5eca17baf635525650764a1a
+r10u09	rgba32	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1240	600	bin/qoi-next-research/build-round10-newdata/raw/r10u09/rgba32.raw	2976000	8ebeaac8ded62d4d2fbe75ba4e2a57fc8a8790044a0ac41307a4200fd71ceae1
+r10u10	rgba32	new74/new_sysui_fresh	new_sysui_fresh	ui_system	620	300	bin/qoi-next-research/build-round10-newdata/raw/r10u10/rgba32.raw	744000	db76d80f4cb4ed3cb46ac48c393124cf8196bd32766c502d04f6d60d65f06056
+r10u11	rgba32	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1240	600	bin/qoi-next-research/build-round10-newdata/raw/r10u11/rgba32.raw	2976000	699f4fefe2f5611c62ad67177c325f171bce678a52d2c4b9d4fcd60f38b0c19c
+r10u12	rgba32	new74/new_sysui_fresh	new_sysui_fresh	ui_system	620	300	bin/qoi-next-research/build-round10-newdata/raw/r10u12/rgba32.raw	744000	bfcbf0a14b0aa669feb2dfa5716c7d0f1c643706febc82c4da4b37bf51ee8b6e

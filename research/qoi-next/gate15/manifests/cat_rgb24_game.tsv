@@ -1,0 +1,17 @@
+id	layout	stratum	category	gate_category	width	height	raw_path	raw_bytes	raw_sha256
+r8game00	rgb24	full/game	game	game	3440	1440	bin/qoi-next-research/data/round8/raw/games/r8game00_rgb24.raw	14860800	8ce3873eda870b93277ee0a62ff1ab13f37f0d10062c77d97c926db91de22518
+r8game01	rgb24	full/game	game	game	2560	1440	bin/qoi-next-research/data/round8/raw/games/r8game01_rgb24.raw	11059200	6c3a97bdfb7f1c203799d545662e8f998328b182aa5e30f7eb4a2796af97b99b
+r8game02	rgb24	full/game	game	game	3840	2400	bin/qoi-next-research/data/round8/raw/games/r8game02_rgb24.raw	27648000	f175d1b6b9c16e7e76e69d3a650bb76165429cb53b56a7f124da761bbb2aa880
+r8game03	rgb24	full/game	game	game	3150	1350	bin/qoi-next-research/data/round8/raw/games/r8game03_rgb24.raw	12757500	4124bd5e6d9b722dd7294f01e4e77d6bc624f48aecefb9ac8a47c1d7c44260c4
+r8game04	rgb24	full/game	game	game	2560	1440	bin/qoi-next-research/data/round8/raw/games/r8game04_rgb24.raw	11059200	7c5a5383f043baf059163c6cd55e7c8b3735f6f7d958459eab38a25aac1d67f8
+r8game05	rgb24	full/game	game	game	3440	1440	bin/qoi-next-research/data/round8/raw/games/r8game05_rgb24.raw	14860800	284f26f3bb3a5cbf39c0c6c5bd3b623520a63b8e765f4fcabf34a5ec5d0e23a1
+r8game06	rgb24	full/game	game	game	3840	2400	bin/qoi-next-research/data/round8/raw/games/r8game06_rgb24.raw	27648000	1872d786eae2c9033b3343ef89bfad3dd66c933e76a13da6ab316f131f83939a
+r8game07	rgb24	full/game	game	game	2560	1440	bin/qoi-next-research/data/round8/raw/games/r8game07_rgb24.raw	11059200	2783df1419512ba3225dbffaa4721ab9b850eef6aad4f5f25d3100455fbbfe76
+r8game08	rgb24	full/game	game	game	3440	1440	bin/qoi-next-research/data/round8/raw/games/r8game08_rgb24.raw	14860800	707ebea05d0b432c31e5071770edb39017c788670836003370d210e2446c251d
+r8game09	rgb24	full/game	game	game	3840	1824	bin/qoi-next-research/data/round8/raw/games/r8game09_rgb24.raw	21012480	bd2c48cea8a5d1aa4a111a000f1fcafe3a3351631c4ca62fd510e5bbf04f46be
+r8game10	rgb24	full/game	game	game	3549	1702	bin/qoi-next-research/data/round8/raw/games/r8game10_rgb24.raw	18121194	49184b95113c7248274dead0d7691623b535ccbf2c7c668bd359955eab1f0a64
+r8game11	rgb24	full/game	game	game	3541	1698	bin/qoi-next-research/data/round8/raw/games/r8game11_rgb24.raw	18037854	e67f87351f98bc70317aff345a32f1e64888838fe2717af1441bf68554bcdcfc
+r8game12	rgb24	full/game	game	game	3840	2160	bin/qoi-next-research/data/round8/raw/games/r8game12_rgb24.raw	24883200	5cbf23df6a0a39b34540a872aac0628bf5049070bb9aed2e6459af70a3767fd3
+r8game13	rgb24	full/game	game	game	3840	2160	bin/qoi-next-research/data/round8/raw/games/r8game13_rgb24.raw	24883200	c9154854cb779217a02098312949b7883a9c33af3307c59135f773d65e13dc19
+r8game14	rgb24	full/game	game	game	3840	2160	bin/qoi-next-research/data/round8/raw/games/r8game14_rgb24.raw	24883200	67f15acad9ab7f47bab39a19945081e3fdce3f0b370ef75582aaa4618d539646
+r8game15	rgb24	full/game	game	game	3840	2160	bin/qoi-next-research/data/round8/raw/games/r8game15_rgb24.raw	24883200	f7958e0ba6a091ca55cf133807d25adbf2198874b24576f791b0f838ecf00a6e

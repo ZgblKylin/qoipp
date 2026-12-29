@@ -1,0 +1,80 @@
+{
+  "task": "task-83 (eng15)",
+  "tree": "tree-21b19fe07dab03c8",
+  "frozen_header": {
+    "path": "research/qoi-next/eng15/qoi_next.h",
+    "sha256": "c9612a5a612ce68060e02a6bb4fe038a0e52eb3f5f05020f6fb4485f9c75e721",
+    "bytes": 64554,
+    "counted_lines": 1362,
+    "physical_lines": 1418,
+    "budget": "engineering header, not counted toward the 800-line C99 reference budget"
+  },
+  "verified_build": {
+    "header_sha256": "99c5481323a0f891865e1d5fdfab05e89f00f207311f1f49b8a735be2bdfec36",
+    "plugin_so_sha256": "6e93f790e222ddcf9afbc4faf4ebf93bb375783c56ba50c2411d3216ddbf3768",
+    "note": "full verification ran on the 99c54813 build; final header differs only by removing const from the 2-D array parameter of qn_gw_put (C99 -Wpedantic fix); rebuilt plugin .so is byte-identical to the verified build"
+  },
+  "sources": {
+    "combined": "78ae99267bd7a1fd09bee108e9ec0063d6c040b07e57afcb05e2c2e87655db5a",
+    "c99ref14": "fb08f73331a53f7501de76fbb7b6da90c7cc20dab1a40450253e7e896ba7917f",
+    "c99ref15": "18cbf01be6021396558c3ecb756147f65ef03cca50276882e0f1b57c9dbbc295"
+  },
+  "crc": "256-entry static const table from review-rate14/combined (read-only); c99ref15's 32-entry table NOT adopted",
+  "validation": {
+    "c_suites": {
+      "geom13_reuse": 10592,
+      "negative14": 4498,
+      "failalloc": 347,
+      "o2": "all pass",
+      "asan_ubsan": "all pass exit=0",
+      "compile_flags": "-std=c99 -O2/-O1 -Wall -Wextra -Wshadow -Wpedantic -Werror (+ -fsanitize=address,undefined -fno-sanitize-recover=all)"
+    },
+    "equivalence": {
+      "strat": {
+        "items": 101,
+        "labels": [
+          "ref",
+          "ref15",
+          "pruned",
+          "packed",
+          "bitio",
+          "exact",
+          "color",
+          "combined",
+          "eng"
+        ],
+        "stream_mismatches": 0
+      },
+      "new4": {
+        "items": 12,
+        "labels": [
+          "ref",
+          "ref15",
+          "eng"
+        ],
+        "stream_mismatches": 0
+      },
+      "bear": {
+        "items": 3,
+        "labels": [
+          "ref",
+          "ref15",
+          "eng"
+        ],
+        "stream_mismatches": 0
+      },
+      "full": {
+        "items": 646,
+        "labels": [
+          "ref",
+          "ref15",
+          "eng"
+        ],
+        "stream_mismatches": 0
+      },
+      "result": "EQUIV_OK"
+    },
+    "r8win00": "stream 1,076,600 B identical to ref; own+cross decode OK",
+    "gate15_independent": "1995 verify rows; own roundtrip 665/665 each for ref15/eng15; ref/eng byte differences 0; applicable to final header since plugin .so is byte-identical"
+  }
+}

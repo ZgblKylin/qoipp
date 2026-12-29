@@ -1,0 +1,61 @@
+{
+  "all_ok": true,
+  "sets": {
+    "rgb_full59": {
+      "layout": "rgb",
+      "items": 59,
+      "raw_bytes": 1161307146,
+      "sha_ok": 59,
+      "bad": []
+    },
+    "rgba_full148": {
+      "layout": "rgba",
+      "items": 148,
+      "raw_bytes": 318129564,
+      "sha_ok": 148,
+      "bad": []
+    },
+    "i420_full320": {
+      "layout": "i420",
+      "items": 320,
+      "raw_bytes": 2078679780,
+      "sha_ok": 320,
+      "bad": []
+    },
+    "yuva_full119": {
+      "layout": "yuva",
+      "items": 119,
+      "raw_bytes": 187906340,
+      "sha_ok": 119,
+      "bad": []
+    },
+    "rgb_strat": {
+      "layout": "rgb",
+      "items": 12,
+      "raw_bytes": 203866488,
+      "sha_ok": 12,
+      "bad": []
+    },
+    "rgba_strat": {
+      "layout": "rgba",
+      "items": 32,
+      "raw_bytes": 51220004,
+      "sha_ok": 32,
+      "bad": []
+    },
+    "i420_strat": {
+      "layout": "i420",
+      "items": 25,
+      "raw_bytes": 95595682,
+      "sha_ok": 25,
+      "bad": []
+    },
+    "yuva_strat": {
+      "layout": "yuva",
+      "items": 32,
+      "raw_bytes": 52126010,
+      "sha_ok": 32,
+      "bad": []
+    }
+  }
+}

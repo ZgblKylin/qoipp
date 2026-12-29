@@ -1,0 +1,18 @@
+{
+  "cpu": 10,
+  "kind": "screening, non-exclusive, NOT acceptance timing",
+  "sample": "main: 5 samples, target_ms 90, warmup_ms 40, seed 1495; strat: 3 samples, same target/warmup/seed",
+  "main_csv_mtime_utc_note": "main CSVs written 2026-12-29 04:09 (+08:00); run killed by tool timeout after last main CSV (summary rebuilt from CSVs afterwards)",
+  "strat_start": "2026-12-29 04:11:24 +08:00",
+  "strat_end": "2026-12-29 04:14:11 +08:00",
+  "loadavg_observed": [
+    "3.25 3.48 3.39 (before)",
+    "3.04 3.38 3.37 (after main, during)",
+    "2.76 3.16 3.29 (after strat)"
+  ],
+  "other_cpu_users_observed": "other agents' drivers on logical CPUs 6/8/9 (ps: driver 83.8% PSR9, driver 82.8% PSR8, perf_driver 76.3% PSR6)",
+  "hw_counters": "perf_event_open instructions/cycles available=1 (hw_ok=1 all rows)",
+  "driver": "research/qoi-next/perf14/perf_driver.cpp (sha256 b55ec7893f3948430488b8d0dec185fb167983f30e4fab542fbff5f540fc70bf)",
+  "plugin_build": "gcc -std=c99 -O2 -Wall -Wextra -Wshadow -Werror -fPIC -shared -DP14_NO_INTO -I<header> -I research/qoi-next/perf14/plugins research/qoi-next/perf14/plugins/perf_qn_plugin.c; qoi/qoy e2e plugins same as perf14",
+  "note": "non-exclusive short window; gate15 final quiet window is the authoritative acceptance timing"
+}

@@ -1,0 +1,17 @@
+id	layout	stratum	category	gate_category	width	height	raw_path	raw_bytes	raw_sha256
+real_ui_card_paused	yuva420p	old45/ui_card_alpha	ui_card_alpha	ui_system	414	260	bin/qoi-next-research/build-alpha9/round3_alpha_rebuild/real_ui_card_paused/yuva420p.raw	269100	914870025ae8a76c301e858dfc186db4895416e3e14bd1259feca20a4d1b81de
+r10a59	yuva420p	new74/new_ui_logo	new_ui_logo	ui_system	160	90	bin/qoi-next-research/build-round10-newdata/raw/r10a59/yuva420p.raw	36000	59e8d2c439a71d3ef7b7ae76f6754edf203722372318f966eb6bf9638c47ca9e
+r10a60	yuva420p	new74/new_ui_logo	new_ui_logo	ui_system	330	330	bin/qoi-next-research/build-round10-newdata/raw/r10a60/yuva420p.raw	272250	375809c5c9e61a4e22d6fe737e1ed92ae136b606cc85c2a6b902e02b1d9c1818
+r10u00	yuva420p	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1080	1080	bin/qoi-next-research/build-round10-newdata/raw/r10u00/yuva420p.raw	2916000	e7ea6d84b1f8be5a0cdf17cf5123e0dc2b24664f85d4f59bc196fb7ebd86efd8
+r10u01	yuva420p	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1116	540	bin/qoi-next-research/build-round10-newdata/raw/r10u01/yuva420p.raw	1506600	4fcc1837b0d8ab851ca40df617a383c2a739d233e7301218982d0d604303045c
+r10u02	yuva420p	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1080	1080	bin/qoi-next-research/build-round10-newdata/raw/r10u02/yuva420p.raw	2916000	325eb79d0ed9c915406b2aa640fbaf6a7c9755e98cf975e37859e13d356c890f
+r10u03	yuva420p	new74/new_sysui_fresh	new_sysui_fresh	ui_system	620	300	bin/qoi-next-research/build-round10-newdata/raw/r10u03/yuva420p.raw	465000	8167c4de8b40e2f5b858bf6d8d0c635c0307712f843961990746aad1d9e3a2e7
+r10u04	yuva420p	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1240	600	bin/qoi-next-research/build-round10-newdata/raw/r10u04/yuva420p.raw	1860000	fd855a305cfd5a01b36cada7838a83c0b45f77ffb1796a794f42d698c8967408
+r10u05	yuva420p	new74/new_sysui_fresh	new_sysui_fresh	ui_system	2480	1200	bin/qoi-next-research/build-round10-newdata/raw/r10u05/yuva420p.raw	7440000	27473c5e4aede11dee4d9bd3bf778b0e9a36b178ece5b5b1111d43ebc5ba8208
+r10u06	yuva420p	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1240	600	bin/qoi-next-research/build-round10-newdata/raw/r10u06/yuva420p.raw	1860000	07f9012c713ba8730da4de273bf1b774a9b448facee3da8ec544f997a390c12d
+r10u07	yuva420p	new74/new_sysui_fresh	new_sysui_fresh	ui_system	2480	1200	bin/qoi-next-research/build-round10-newdata/raw/r10u07/yuva420p.raw	7440000	d7a2735168942704a10dcebeffb76c5e2f4feac5caae75f1899d9f64d8155862
+r10u08	yuva420p	new74/new_sysui_fresh	new_sysui_fresh	ui_system	620	300	bin/qoi-next-research/build-round10-newdata/raw/r10u08/yuva420p.raw	465000	637bdac9056c8969e8e4820512956715d50c73672051011dd4870f97c3981c49
+r10u09	yuva420p	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1240	600	bin/qoi-next-research/build-round10-newdata/raw/r10u09/yuva420p.raw	1860000	a4f8307b08a6bd874e977844c67fcae86af2ba2a5ef9665a3032fe9cce778bd6
+r10u10	yuva420p	new74/new_sysui_fresh	new_sysui_fresh	ui_system	620	300	bin/qoi-next-research/build-round10-newdata/raw/r10u10/yuva420p.raw	465000	dd95662ba7707ca969b41f5bd10c1d6a732f9e44095c6f0488c044c0bc8a6057
+r10u11	yuva420p	new74/new_sysui_fresh	new_sysui_fresh	ui_system	1240	600	bin/qoi-next-research/build-round10-newdata/raw/r10u11/yuva420p.raw	1860000	785c0e7081b090ac4894171077aba0035230fc0d280839813083d7bab3458bf0
+r10u12	yuva420p	new74/new_sysui_fresh	new_sysui_fresh	ui_system	620	300	bin/qoi-next-research/build-round10-newdata/raw/r10u12/yuva420p.raw	465000	f03917a7bad2abf88063983fd43ac515409c5cd649b7d292a3b31578d50f4578

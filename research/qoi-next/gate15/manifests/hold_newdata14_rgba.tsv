@@ -1,0 +1,9 @@
+id	layout	stratum	category	gate_category	width	height	raw_path	raw_bytes	raw_sha256
+r14n00	rgba32	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	1899	1425	bin/qoi-next-research/build-gate15/raw/newdata14/r14n00/rgba32.raw	10824300	4d39b12c8ddbcddb851d211665b7244e60bf43ba2bbc7fbcef8635162d10e2cc
+r14n01	rgba32	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	1753	2567	bin/qoi-next-research/build-gate15/raw/newdata14/r14n01/rgba32.raw	17999804	1600fe7a0fe1a7afef2cc77ba8af80e4b93fac7f7e0ddf88f6d0a420f85e1de6
+r14n02	rgba32	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	1811	1334	bin/qoi-next-research/build-gate15/raw/newdata14/r14n02/rgba32.raw	9663496	f14c1e15889f455dd66a116bb69cad853ae7bede6a373f6fef05b893fbd1fc9e
+r14n03	rgba32	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	3500	3500	bin/qoi-next-research/build-gate15/raw/newdata14/r14n03/rgba32.raw	49000000	98306f303fdd788d9be2edffaddc73c7a9e308142e0afa27d2bb6d38230ac51a
+r14n04	rgba32	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	2180	1619	bin/qoi-next-research/build-gate15/raw/newdata14/r14n04/rgba32.raw	14117680	a958be46302c6b90bd10c0a36a7859a5330907066845befa49dc4cdf9ad95a84
+r14n05	rgba32	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	2700	1800	bin/qoi-next-research/build-gate15/raw/newdata14/r14n05/rgba32.raw	19440000	304fce57b42ce732a4d56e3916ef79a24b0e7f062bc67c77c4e47dc4db9ef212
+r14n06	rgba32	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	2001	2782	bin/qoi-next-research/build-gate15/raw/newdata14/r14n06/rgba32.raw	22267128	83f157a5e549051586f90ad896da1ccd32dd4010fb79b165b1df21b7dda655f5
+r14n07	rgba32	newdata14/natural_cutout	natural_cutout	natural_cutout_holdout	3025	1664	bin/qoi-next-research/build-gate15/raw/newdata14/r14n07/rgba32.raw	20134400	20a861e490216ed7b69cd2a100fbc896e728b40f8cf45e9fd00ee3ff029d363d

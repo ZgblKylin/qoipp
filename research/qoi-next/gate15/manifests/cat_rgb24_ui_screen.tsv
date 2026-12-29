@@ -1,0 +1,17 @@
+id	layout	stratum	category	gate_category	width	height	raw_path	raw_bytes	raw_sha256
+r8screen00	rgb24	full/ui_screen	ui_screen	ui_screen	3439	1439	bin/qoi-next-research/data/round8/raw/screens/r8screen00_rgb24.raw	14846163	c24a4b02f74908e5c0176ce7d2d7f87c4c75410f38966eb50cb54dc3498bd43e
+r8screen01	rgb24	full/ui_screen	ui_screen	ui_screen	3439	1436	bin/qoi-next-research/data/round8/raw/screens/r8screen01_rgb24.raw	14815212	d15d8716a954ed6a1c317a1145594be50e7b5db74a2aaf0ba946d1d211d75b64
+r8screen02	rgb24	full/ui_screen	ui_screen	ui_screen	1920	1439	bin/qoi-next-research/data/round8/raw/screens/r8screen02_rgb24.raw	8288640	e1e426ca8b4e39e62b7a97c3be91bac738120f84912ac9c9ce02b4fa18fb4de4
+r8screen03	rgb24	full/ui_screen	ui_screen	ui_screen	675	673	bin/qoi-next-research/data/round8/raw/screens/r8screen03_rgb24.raw	1362825	486bf1ec52118612ebde01819ab460e677da974c23f70b285f92d7b643f14d03
+r8screen04	rgb24	full/ui_screen	ui_screen	ui_screen	650	1221	bin/qoi-next-research/data/round8/raw/screens/r8screen04_rgb24.raw	2380950	0fc14ef7494aefc787bb38af082ddd48bf12b36a593ade16719656b95530177b
+r8screen05	rgb24	full/ui_screen	ui_screen	ui_screen	2458	1032	bin/qoi-next-research/data/round8/raw/screens/r8screen05_rgb24.raw	7609968	b27d8b3d375b2079593cb0f82af604227dea06afb4591ae641d36b2627c5d5aa
+r8screen06	rgb24	full/ui_screen	ui_screen	ui_screen	768	767	bin/qoi-next-research/data/round8/raw/screens/r8screen06_rgb24.raw	1767168	73e95466d4fafa5f6e67e3aa5b8cc606e6fa828b13b3661ca225ed2084a24c98
+r8screen07	rgb24	full/ui_screen	ui_screen	ui_screen	1294	1082	bin/qoi-next-research/data/round8/raw/screens/r8screen07_rgb24.raw	4200324	080533b66aa4ed7a3b3f7e9f4773d07d16b1cc048a6c2bb9932d3be23bfa0348
+r8screen08	rgb24	full/ui_screen	ui_screen	ui_screen	3840	2400	bin/qoi-next-research/data/round8/raw/screens/r8screen08_rgb24.raw	27648000	fa54be8aa53912f1f008bdb7732a41cfb492844d0e720eb4d993cee370c296a5
+r8screen09	rgb24	full/ui_screen	ui_screen	ui_screen	3840	2400	bin/qoi-next-research/data/round8/raw/screens/r8screen09_rgb24.raw	27648000	ffad1df77622f0725ff84f73edc0ddd29699c573d71836c8ca61af50b7dfa819
+r8screen10	rgb24	full/ui_screen	ui_screen	ui_screen	3840	2400	bin/qoi-next-research/data/round8/raw/screens/r8screen10_rgb24.raw	27648000	9884bf5b971cea24337c7af3d1216b5864df18fd5449967850ec1cc725ca2c4d
+r8screen11	rgb24	full/ui_screen	ui_screen	ui_screen	3840	2400	bin/qoi-next-research/data/round8/raw/screens/r8screen11_rgb24.raw	27648000	6dfcc59ffadd80545ab8c2fb445db23038a5afd55007efd0c5706115996393e3
+r8screen12	rgb24	full/ui_screen	ui_screen	ui_screen	3840	2400	bin/qoi-next-research/data/round8/raw/screens/r8screen12_rgb24.raw	27648000	beeb2dc2ebde30e07ae7292c32f5321c63cb4db1acce5b02b3c6cce38a27af7e
+r8screen13	rgb24	full/ui_screen	ui_screen	ui_screen	3840	2400	bin/qoi-next-research/data/round8/raw/screens/r8screen13_rgb24.raw	27648000	0221046d6156bc01e334c9181940194bcf1b8638d6ffda7d5ae06b827d3e662c
+r8screen14	rgb24	full/ui_screen	ui_screen	ui_screen	3840	2400	bin/qoi-next-research/data/round8/raw/screens/r8screen14_rgb24.raw	27648000	98fb35c10caef00f2a25ec0818992507a6451114b5564728c4022e764283a3e4
+r8screen15	rgb24	full/ui_screen	ui_screen	ui_screen	3840	2400	bin/qoi-next-research/data/round8/raw/screens/r8screen15_rgb24.raw	27648000	06451bd32d48d2f6a0246865df45edee1f496bbaea5b7391b8922ababd66fffc

@@ -1,0 +1,48 @@
+qoi_next.h: 800 counted lines (non-blank, non-comment), 850 physical lines
+  module api_declarations         35
+  module bit_crc_buffers          66
+  module color_rgb_rgba          274
+  module planar_flags7_rowrun    305
+  module qnc2_container_api      120
+  total counted 800; physical minus counted = 50 blank/comment lines
+  functions of qoi_next.h:
+    qn_rd32                       3  (lines 62-63)
+    qn_wr32                       3  (lines 65-66)
+    qn_crc32                     18  (lines 68-86)
+    qn_grow                      14  (lines 88-101)
+    qn_put                       11  (lines 103-112)
+    qn_get                       15  (lines 114-129)
+    qn_width_val                  4  (lines 131-133)
+    qn_zz                         1  (lines 135-134)
+    qn_unzz                       2  (lines 136-137)
+    qn_pack                       3  (lines 139-140)
+    qn_hash                       3  (lines 142-143)
+    qn_slot                       4  (lines 145-147)
+    qn_init                       6  (lines 149-153)
+    qn_note                       9  (lines 155-163)
+    qn_code                      49  (lines 165-213)
+    qn_gpix                      59  (lines 215-276)
+    qn_run_put                    5  (lines 278-281)
+    qn_rgb_put                   68  (lines 283-350)
+    qn_rgb_get                   62  (lines 352-415)
+    qn_plan                      22  (lines 417-437)
+    qn_gh_put                    21  (lines 439-458)
+    qn_gh_get                    31  (lines 460-492)
+    qn_gamma_k                    5  (lines 494-498)
+    qn_gamma_put                  5  (lines 500-503)
+    qn_gamma_get                 15  (lines 505-519)
+    qn_gap                       15  (lines 521-534)
+    qn_gap_get                   23  (lines 536-557)
+    qn_zero_run                   9  (lines 559-566)
+    qn_block                     24  (lines 568-590)
+    qn_row_put                   18  (lines 592-608)
+    qn_row_get                   36  (lines 610-645)
+    qn_rowrun_flush               6  (lines 647-651)
+    qn_yuv_put                   32  (lines 653-683)
+    qn_yuv_get                   43  (lines 685-729)
+    qn_raw_size                   9  (lines 731-738)
+    qn_leb_put                    6  (lines 740-744)
+    qn_leb_get                   17  (lines 746-761)
+    qoi_next_parse_header        22  (lines 763-783)
+    qoi_next_encode              31  (lines 785-814)
+    qoi_next_decode              34  (lines 816-849)

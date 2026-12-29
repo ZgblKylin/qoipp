@@ -1,0 +1,9 @@
+master-all selfcheck
+result_dir=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/bench-rounds/results/master-all
+verify_rows=380 all_status_ok=True labels=18/18
+verify_layouts_per_label_ok=True
+stream_sizes_rows=380
+raw_samples_rows=728 jobs=104 hw_ok_rows=728/728 cpu6_rows=728/728 seed_ok_rows=728/728 target_ms_120_rows=728/728
+dataset_items=29 raw_bytes=64503286 layout_items={i420:8, rgb24:7, rgba32:7, yuva420p:7}
+driver=measurement_done_count=1 line=measurement done: rows=728 jobs=104 rounds=7 target_ms=120 warmup_ms=150 seed=20261229 cpu=6 hw_ok_samples=728
+errors=0

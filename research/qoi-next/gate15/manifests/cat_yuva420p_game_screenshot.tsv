@@ -1,0 +1,3 @@
+id	layout	stratum	category	gate_category	width	height	raw_path	raw_bytes	raw_sha256
+r8game09	yuva420p	old45/round8_alpha	round8_alpha	game_screenshot	3840	1824	bin/qoi-next-research/build-alpha9/round8_alpha/r8game09/yuva420p.raw	17510400	f58b031d822f79480821ba4e8f36cca675a0fe0656a1d5a77bc0a02758b03dcf
+r8game11	yuva420p	old45/round8_alpha	round8_alpha	game_screenshot	3541	1698	bin/qoi-next-research/build-alpha9/round8_alpha/r8game11/yuva420p.raw	15032394	6ba38a6c4856a445dd2cba310e9b603acc5890d9cb24840602013d191619da97

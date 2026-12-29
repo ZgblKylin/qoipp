@@ -1,0 +1,7 @@
+{
+ "schema": "qoi-next-gate15-raw-audit-v1",
+ "unique_raw_files": 665,
+ "rows": 1311,
+ "failures": [],
+ "pass": true
+}

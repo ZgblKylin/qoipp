@@ -1,0 +1,15 @@
+id	layout	stratum	category	gate_category	width	height	raw_path	raw_bytes	raw_sha256
+r9v00	i420	full/video	video	video	842	1050	bin/qoi-next-research/data/round9/video/r9v00_i420.raw	1326150	85eb311737e592fc1e875e35d2cc18615075575627e85e4d224c930e7944071c
+r9v01	i420	full/video	video	video	842	1050	bin/qoi-next-research/data/round9/video/r9v01_i420.raw	1326150	1e9c2b031393d586e4e7f5b31337133c81944425374ad90cc4aa05cdf37845d4
+r9v02	i420	full/video	video	video	842	1050	bin/qoi-next-research/data/round9/video/r9v02_i420.raw	1326150	dc04f0bf1f2462f42310b56fe23a40df4e8c3ba746338cd5065aa8994334305b
+r9v03	i420	full/video	video	video	842	1050	bin/qoi-next-research/data/round9/video/r9v03_i420.raw	1326150	0f3a0617ef9f9d516edbedf06d5546dc2d9fc76edcaf59984459d2542e49ac70
+r9v04	i420	full/video	video	video	842	1050	bin/qoi-next-research/data/round9/video/r9v04_i420.raw	1326150	dd70b9b11ef05c436e2335d2206a6dd571e96dc2621d5c5b3ffe945bea2f4983
+r9v05	i420	full/video	video	video	842	1050	bin/qoi-next-research/data/round9/video/r9v05_i420.raw	1326150	6e159b81b267810dbf34ec1937000561088bd39f1e5d815a7c33d16a95c8d027
+r9v06	i420	full/video	video	video	842	1050	bin/qoi-next-research/data/round9/video/r9v06_i420.raw	1326150	6386b49ca25f1b764181fd75ae4d3aeb6aebe17777b73794d138caefafbf4353
+r9v07	i420	full/video	video	video	842	1050	bin/qoi-next-research/data/round9/video/r9v07_i420.raw	1326150	0267211e39fa7a87cc89822d01a9dc89ddefce816a5f6bb6cd90917f26ca54e5
+r9v08	i420	full/video	video	video	3840	2160	bin/qoi-next-research/data/round9/video/r9v08_i420.raw	12441600	dcc01645778f7053f01ac3d5c11e4a28da578070e30b94bf9fc646e37b234cb0
+r9v09	i420	full/video	video	video	3840	2160	bin/qoi-next-research/data/round9/video/r9v09_i420.raw	12441600	672b7322b13feba8dcf49186a35e545a81b8646523547c15036c90ad5b2fdbd7
+r9v10	i420	full/video	video	video	3840	2160	bin/qoi-next-research/data/round9/video/r9v10_i420.raw	12441600	45f1cb9429748c3b96197c098cea8d23875e6fccec142a5e4e11ec9ba53b243a
+r9v11	i420	full/video	video	video	3840	2160	bin/qoi-next-research/data/round9/video/r9v11_i420.raw	12441600	573ab58ddc9f26fefc63e9fc7b909484e90a6717a780464e0e10813b1b32adb9
+r9v12	i420	full/video	video	video	3840	2160	bin/qoi-next-research/data/round9/video/r9v12_i420.raw	12441600	a7f1839de27433433ceabbb45cacb43e161cfa5b1a6aec34dbaeae263b0802cd
+r9v13	i420	full/video	video	video	3840	2160	bin/qoi-next-research/data/round9/video/r9v13_i420.raw	12441600	639e86c9701d8d4c133d1bfb71cf51f0500fbecd7948f3bcbcd29621205870b5

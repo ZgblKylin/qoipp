@@ -60,7 +60,7 @@ static int encode_raw(unsigned fmt, uint32_t w, uint32_t h, int pat,
 typedef struct { uint8_t b[8192]; size_t bits; } BW;
 static void bp(BW *w, uint32_t v, int n) {
     for (int i = 0; i < n; i++) {
-        if (w->bits < sizeof w->b * 8u && ((v >> i) & 1u)) w->b[w->bits >> 3] |= (uint8_t)(1u << (w->bits & 7u));
+        if (i < 32 && w->bits < sizeof w->b * 8u && ((v >> i) & 1u)) w->b[w->bits >> 3] |= (uint8_t)(1u << (w->bits & 7u));
         w->bits++;
     }
 }

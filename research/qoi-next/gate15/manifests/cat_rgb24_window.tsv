@@ -1,0 +1,4 @@
+id	layout	stratum	category	gate_category	width	height	raw_path	raw_bytes	raw_sha256
+r8win00	rgb24	full/window	window	window	1282	721	bin/qoi-next-research/data/round8/raw/windows/r8win00_rgb24.raw	2772966	bf5d9830ab75f9effc043c5b30593a681e5c6e54235f47a90c0ba04622aa14ee
+r8win01	rgb24	full/window	window	window	2058	833	bin/qoi-next-research/data/round8/raw/windows/r8win01_rgb24.raw	5142942	8962637c8d4a9f28ddfd0ae2efdfda546bf3499fe9bfcd6466df074b5b3f1a9a
+r8win02	rgb24	full/window	window	window	2058	833	bin/qoi-next-research/data/round8/raw/windows/r8win02_rgb24.raw	5142942	9bbe0d874f87209c03e7f1eb007a1f4d165444e66d5a43447221b364c314266b

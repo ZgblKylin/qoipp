@@ -1,0 +1,49 @@
+{
+  "screen_i420_full_decode": {
+    "meta": {
+      "tag": "screen_i420_full_decode",
+      "set": "i420_full320",
+      "out_csv": "bin/qoi-next-research/build-fastpath15/screening_i420_full_decode.csv",
+      "extra": "samples=1 target_ms=1 warmup_ms=0 seed=1518 cpu=8 public --no-verify; labels pruned,bitio,exact; single-round non-exclusive screening"
+    },
+    "rows": 3
+  },
+  "screen_i420_full_encode": {
+    "meta": {
+      "tag": "screen_i420_full_encode",
+      "set": "i420_full320",
+      "out_csv": "bin/qoi-next-research/build-fastpath15/screening_i420_full_encode.csv",
+      "extra": "samples=1 target_ms=1 warmup_ms=0 seed=1518 cpu=$CPU public --no-verify; single-round non-exclusive screening",
+      "recorded_utc": "2026-12-28T20:12:42Z"
+    },
+    "rows": 4
+  },
+  "screen_i420_strat": {
+    "meta": {
+      "tag": "screen_i420_strat",
+      "set": "i420_strat",
+      "out_csv": "bin/qoi-next-research/build-fastpath15/screening_i420_strat.csv",
+      "extra": "samples=3 target_ms=60 warmup_ms=50 seed=1515 cpu=8 public; non-exclusive screening",
+      "recorded_utc": "2026-12-28T20:06:32Z"
+    },
+    "rows": 42
+  },
+  "screen_i420_strat2": {
+    "meta": {
+      "tag": "screen_i420_strat2",
+      "set": "i420_strat",
+      "out_csv": "bin/qoi-next-research/build-fastpath15/screening_i420_strat2.csv",
+      "extra": "samples=3 target_ms=60 warmup_ms=50 seed=1525 cpu=8 public --no-verify; labels incl fpyuv/fpyuv_c4; non-exclusive screening"
+    },
+    "rows": 42
+  },
+  "screen_yuva_strat": {
+    "meta": {
+      "tag": "screen_yuva_strat",
+      "set": "yuva_strat",
+      "out_csv": "bin/qoi-next-research/build-fastpath15/screening_yuva_strat.csv",
+      "extra": "samples=3 target_ms=60 warmup_ms=50 seed=1526 cpu=8 public --no-verify; labels incl fpyuv/fpyuv_c4; non-exclusive screening"
+    },
+    "rows": 42
+  }
+}

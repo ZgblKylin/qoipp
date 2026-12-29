@@ -1,0 +1,11 @@
+task: c99ref15
+reference binary: bin/qoi-next-research/build-ref15/qnref15 (compiled from research/qoi-next/c99ref15/qnref.c + qoi_next.h)
+QN_REF14_BIN=bin/qoi-next-research/build-ref15/qnref15
+crosscheck cases 896 ok 896 errors 0 (8 formats x 112)
+targeted row cases 12 / 12
+examples 15 / 15
+total_checked 908 total_ok 908 errors []
+check_examples.py negative/boundary self-checks: passed (returncode 0 via crosscheck_ref.py)
+examples.json after run identical to research/qoi-next/qnc2-spec14/examples.json
+outputs in ignored bin/qoi-next-research/build-ref15/spec_crosscheck/ (crosscheck_results.json, crosscheck_stdout.txt)
+exit=0

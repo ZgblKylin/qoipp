@@ -1,0 +1,426 @@
+{
+  "bear_i420": {
+    "ref": {
+      "items": 1,
+      "bytes": 203325,
+      "own_ok": 1,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 1,
+      "bytes": 203325,
+      "own_ok": 1,
+      "cross_ok": 0
+    },
+    "eng": {
+      "items": 1,
+      "bytes": 203325,
+      "own_ok": 1,
+      "cross_ok": 1
+    }
+  },
+  "bear_rgba": {
+    "ref": {
+      "items": 1,
+      "bytes": 242357,
+      "own_ok": 1,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 1,
+      "bytes": 242357,
+      "own_ok": 1,
+      "cross_ok": 0
+    },
+    "eng": {
+      "items": 1,
+      "bytes": 242357,
+      "own_ok": 1,
+      "cross_ok": 1
+    }
+  },
+  "bear_yuva": {
+    "ref": {
+      "items": 1,
+      "bytes": 262061,
+      "own_ok": 1,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 1,
+      "bytes": 262061,
+      "own_ok": 1,
+      "cross_ok": 0
+    },
+    "eng": {
+      "items": 1,
+      "bytes": 262061,
+      "own_ok": 1,
+      "cross_ok": 1
+    }
+  },
+  "full_i420": {
+    "ref": {
+      "items": 320,
+      "bytes": 618922107,
+      "own_ok": 320,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 320,
+      "bytes": 618922107,
+      "own_ok": 320,
+      "cross_ok": 0
+    },
+    "eng": {
+      "items": 320,
+      "bytes": 618922107,
+      "own_ok": 320,
+      "cross_ok": 320
+    }
+  },
+  "full_rgb": {
+    "ref": {
+      "items": 59,
+      "bytes": 373122995,
+      "own_ok": 59,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 59,
+      "bytes": 373122995,
+      "own_ok": 59,
+      "cross_ok": 0
+    },
+    "eng": {
+      "items": 59,
+      "bytes": 373122995,
+      "own_ok": 59,
+      "cross_ok": 59
+    }
+  },
+  "full_rgba": {
+    "ref": {
+      "items": 148,
+      "bytes": 40251951,
+      "own_ok": 148,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 148,
+      "bytes": 40251951,
+      "own_ok": 148,
+      "cross_ok": 0
+    },
+    "eng": {
+      "items": 148,
+      "bytes": 40251951,
+      "own_ok": 148,
+      "cross_ok": 148
+    }
+  },
+  "full_yuva": {
+    "ref": {
+      "items": 119,
+      "bytes": 21851087,
+      "own_ok": 119,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 119,
+      "bytes": 21851087,
+      "own_ok": 119,
+      "cross_ok": 0
+    },
+    "eng": {
+      "items": 119,
+      "bytes": 21851087,
+      "own_ok": 119,
+      "cross_ok": 119
+    }
+  },
+  "new4_i420": {
+    "ref": {
+      "items": 4,
+      "bytes": 511741,
+      "own_ok": 4,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 4,
+      "bytes": 511741,
+      "own_ok": 4,
+      "cross_ok": 0
+    },
+    "eng": {
+      "items": 4,
+      "bytes": 511741,
+      "own_ok": 4,
+      "cross_ok": 4
+    }
+  },
+  "new4_rgba": {
+    "ref": {
+      "items": 4,
+      "bytes": 1455071,
+      "own_ok": 4,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 4,
+      "bytes": 1455071,
+      "own_ok": 4,
+      "cross_ok": 0
+    },
+    "eng": {
+      "items": 4,
+      "bytes": 1455071,
+      "own_ok": 4,
+      "cross_ok": 4
+    }
+  },
+  "new4_yuva": {
+    "ref": {
+      "items": 4,
+      "bytes": 699393,
+      "own_ok": 4,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 4,
+      "bytes": 699393,
+      "own_ok": 4,
+      "cross_ok": 0
+    },
+    "eng": {
+      "items": 4,
+      "bytes": 699393,
+      "own_ok": 4,
+      "cross_ok": 4
+    }
+  },
+  "strat_i420": {
+    "ref": {
+      "items": 25,
+      "bytes": 27244649,
+      "own_ok": 25,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 25,
+      "bytes": 27244649,
+      "own_ok": 25,
+      "cross_ok": 0
+    },
+    "pruned": {
+      "items": 25,
+      "bytes": 27244649,
+      "own_ok": 25,
+      "cross_ok": 25
+    },
+    "packed": {
+      "items": 25,
+      "bytes": 27244649,
+      "own_ok": 25,
+      "cross_ok": 25
+    },
+    "bitio": {
+      "items": 25,
+      "bytes": 27244649,
+      "own_ok": 25,
+      "cross_ok": 25
+    },
+    "exact": {
+      "items": 25,
+      "bytes": 27244649,
+      "own_ok": 25,
+      "cross_ok": 25
+    },
+    "color": {
+      "items": 25,
+      "bytes": 27244649,
+      "own_ok": 25,
+      "cross_ok": 25
+    },
+    "combined": {
+      "items": 25,
+      "bytes": 27244649,
+      "own_ok": 25,
+      "cross_ok": 25
+    },
+    "eng": {
+      "items": 25,
+      "bytes": 27244649,
+      "own_ok": 25,
+      "cross_ok": 25
+    }
+  },
+  "strat_rgb": {
+    "ref": {
+      "items": 12,
+      "bytes": 56112513,
+      "own_ok": 12,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 12,
+      "bytes": 56112513,
+      "own_ok": 12,
+      "cross_ok": 0
+    },
+    "pruned": {
+      "items": 12,
+      "bytes": 56112513,
+      "own_ok": 12,
+      "cross_ok": 12
+    },
+    "packed": {
+      "items": 12,
+      "bytes": 56112513,
+      "own_ok": 12,
+      "cross_ok": 12
+    },
+    "bitio": {
+      "items": 12,
+      "bytes": 56112513,
+      "own_ok": 12,
+      "cross_ok": 12
+    },
+    "exact": {
+      "items": 12,
+      "bytes": 56112513,
+      "own_ok": 12,
+      "cross_ok": 12
+    },
+    "color": {
+      "items": 12,
+      "bytes": 56112513,
+      "own_ok": 12,
+      "cross_ok": 12
+    },
+    "combined": {
+      "items": 12,
+      "bytes": 56112513,
+      "own_ok": 12,
+      "cross_ok": 12
+    },
+    "eng": {
+      "items": 12,
+      "bytes": 56112513,
+      "own_ok": 12,
+      "cross_ok": 12
+    }
+  },
+  "strat_rgba": {
+    "ref": {
+      "items": 32,
+      "bytes": 3541551,
+      "own_ok": 32,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 32,
+      "bytes": 3541551,
+      "own_ok": 32,
+      "cross_ok": 0
+    },
+    "pruned": {
+      "items": 32,
+      "bytes": 3541551,
+      "own_ok": 32,
+      "cross_ok": 32
+    },
+    "packed": {
+      "items": 32,
+      "bytes": 3541551,
+      "own_ok": 32,
+      "cross_ok": 32
+    },
+    "bitio": {
+      "items": 32,
+      "bytes": 3541551,
+      "own_ok": 32,
+      "cross_ok": 32
+    },
+    "exact": {
+      "items": 32,
+      "bytes": 3541551,
+      "own_ok": 32,
+      "cross_ok": 32
+    },
+    "color": {
+      "items": 32,
+      "bytes": 3541551,
+      "own_ok": 32,
+      "cross_ok": 32
+    },
+    "combined": {
+      "items": 32,
+      "bytes": 3541551,
+      "own_ok": 32,
+      "cross_ok": 32
+    },
+    "eng": {
+      "items": 32,
+      "bytes": 3541551,
+      "own_ok": 32,
+      "cross_ok": 32
+    }
+  },
+  "strat_yuva": {
+    "ref": {
+      "items": 32,
+      "bytes": 3951939,
+      "own_ok": 32,
+      "cross_ok": 0
+    },
+    "ref15": {
+      "items": 32,
+      "bytes": 3951939,
+      "own_ok": 32,
+      "cross_ok": 0
+    },
+    "pruned": {
+      "items": 32,
+      "bytes": 3951939,
+      "own_ok": 32,
+      "cross_ok": 32
+    },
+    "packed": {
+      "items": 32,
+      "bytes": 3951939,
+      "own_ok": 32,
+      "cross_ok": 32
+    },
+    "bitio": {
+      "items": 32,
+      "bytes": 3951939,
+      "own_ok": 32,
+      "cross_ok": 32
+    },
+    "exact": {
+      "items": 32,
+      "bytes": 3951939,
+      "own_ok": 32,
+      "cross_ok": 32
+    },
+    "color": {
+      "items": 32,
+      "bytes": 3951939,
+      "own_ok": 32,
+      "cross_ok": 32
+    },
+    "combined": {
+      "items": 32,
+      "bytes": 3951939,
+      "own_ok": 32,
+      "cross_ok": 32
+    },
+    "eng": {
+      "items": 32,
+      "bytes": 3951939,
+      "own_ok": 32,
+      "cross_ok": 32
+    }
+  }
+}

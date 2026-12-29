@@ -1,0 +1,4 @@
+label,plugin_name,item,width,height,fmt,raw_bytes,prepared_bytes,stream_bytes,own_public_ok,own_prealloc_ok,cross_decode_ok,dump_path
+ref,ref,r13n00,1024,2048,rgba32,8388608,8388608,242357,1,-1,0,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/ref/r13n00.stream
+ref15,ref15,r13n00,1024,2048,rgba32,8388608,8388608,242357,1,-1,0,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/ref15/r13n00.stream
+eng,eng,r13n00,1024,2048,rgba32,8388608,8388608,242357,1,-1,1,/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-eng15/equiv_tmp/eng/r13n00.stream

@@ -1,0 +1,214 @@
+{
+  "items": 16,
+  "problems": [],
+  "results": [
+    {
+      "id": "real_icon_ignore",
+      "s2b_bits_recomputed": 2786.0,
+      "s2b_bytes_recomputed": 348.25,
+      "recorded_bits": 2786.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 1295.0,
+        "U": 229.0,
+        "V": 218.0,
+        "A": 1044.0
+      }
+    },
+    {
+      "id": "real_icon_ribbon",
+      "s2b_bits_recomputed": 27448.0,
+      "s2b_bytes_recomputed": 3431.0,
+      "recorded_bits": 27448.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 11731.0,
+        "U": 2786.0,
+        "V": 2670.0,
+        "A": 10261.0
+      }
+    },
+    {
+      "id": "real_icon_family",
+      "s2b_bits_recomputed": 19126.0,
+      "s2b_bytes_recomputed": 2390.75,
+      "recorded_bits": 19126.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 8424.0,
+        "U": 1694.0,
+        "V": 1637.0,
+        "A": 7371.0
+      }
+    },
+    {
+      "id": "syn_icon_antialiased",
+      "s2b_bits_recomputed": 40335.0,
+      "s2b_bytes_recomputed": 5041.875,
+      "recorded_bits": 40335.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 21839.0,
+        "U": 5558.0,
+        "V": 6185.0,
+        "A": 6753.0
+      }
+    },
+    {
+      "id": "r10a31",
+      "s2b_bits_recomputed": 1886.0,
+      "s2b_bytes_recomputed": 235.75,
+      "recorded_bits": 1886.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 372.0,
+        "U": 33.0,
+        "V": 33.0,
+        "A": 1448.0
+      }
+    },
+    {
+      "id": "r10a33",
+      "s2b_bits_recomputed": 3644.0,
+      "s2b_bytes_recomputed": 455.5,
+      "recorded_bits": 3644.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 1458.0,
+        "U": 265.0,
+        "V": 265.0,
+        "A": 1656.0
+      }
+    },
+    {
+      "id": "r10a37",
+      "s2b_bits_recomputed": 2023.0,
+      "s2b_bytes_recomputed": 252.875,
+      "recorded_bits": 2023.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 487.0,
+        "U": 57.0,
+        "V": 57.0,
+        "A": 1422.0
+      }
+    },
+    {
+      "id": "r10a41",
+      "s2b_bits_recomputed": 3598.0,
+      "s2b_bytes_recomputed": 449.75,
+      "recorded_bits": 3598.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 1410.0,
+        "U": 265.0,
+        "V": 266.0,
+        "A": 1657.0
+      }
+    },
+    {
+      "id": "r10a42",
+      "s2b_bits_recomputed": 2240.0,
+      "s2b_bytes_recomputed": 280.0,
+      "recorded_bits": 2240.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 655.0,
+        "U": 34.0,
+        "V": 34.0,
+        "A": 1517.0
+      }
+    },
+    {
+      "id": "r10a44",
+      "s2b_bits_recomputed": 1857.0,
+      "s2b_bytes_recomputed": 232.125,
+      "recorded_bits": 1857.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 414.0,
+        "U": 51.0,
+        "V": 51.0,
+        "A": 1341.0
+      }
+    },
+    {
+      "id": "r10a52",
+      "s2b_bits_recomputed": 3765.0,
+      "s2b_bytes_recomputed": 470.625,
+      "recorded_bits": 3765.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 1596.0,
+        "U": 244.0,
+        "V": 244.0,
+        "A": 1681.0
+      }
+    },
+    {
+      "id": "r10a54",
+      "s2b_bits_recomputed": 4609.0,
+      "s2b_bytes_recomputed": 576.125,
+      "recorded_bits": 4609.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 1985.0,
+        "U": 303.0,
+        "V": 303.0,
+        "A": 2018.0
+      }
+    },
+    {
+      "id": "r10u07",
+      "s2b_bits_recomputed": 14682.0,
+      "s2b_bytes_recomputed": 1835.25,
+      "recorded_bits": 14682.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 0.0,
+        "U": 0.0,
+        "V": 0.0,
+        "A": 14682.0
+      }
+    },
+    {
+      "id": "r11a12",
+      "s2b_bits_recomputed": 4984.0,
+      "s2b_bytes_recomputed": 623.0,
+      "recorded_bits": 4984.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 2609.0,
+        "U": 621.0,
+        "V": 639.0,
+        "A": 1115.0
+      }
+    },
+    {
+      "id": "r11a10",
+      "s2b_bits_recomputed": 1297.0,
+      "s2b_bytes_recomputed": 162.125,
+      "recorded_bits": 1297.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 629.0,
+        "U": 0.0,
+        "V": 36.0,
+        "A": 632.0
+      }
+    },
+    {
+      "id": "r13n00",
+      "s2b_bits_recomputed": 259541.0,
+      "s2b_bytes_recomputed": 32442.625,
+      "recorded_bits": 259541.0,
+      "ok": true,
+      "per_plane_bits": {
+        "Y": 92639.0,
+        "U": 33914.0,
+        "V": 34013.0,
+        "A": 98975.0
+      }
+    }
+  ]
+}

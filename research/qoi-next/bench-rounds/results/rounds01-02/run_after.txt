@@ -1,0 +1,5 @@
+time_utc=2026-12-28T18:35:46Z
+time_local=2026-12-29T02:35:46+08:00
+loadavg=3.21 1.86 1.04 5/743 395987
+uptime_seconds=165579.66
+out_dir=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/bench-rounds/results/rounds01-02

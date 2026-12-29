@@ -1,0 +1,8 @@
+id	layout	stratum	category	width	height	raw_path	raw_bytes	raw_sha256
+real_icon_answer	yuva420p	ui_icon	ui_icon_line	96	96	bin/qoi-next-research/build-alpha9/round3_alpha_rebuild/real_icon_answer/yuva420p.raw	23040	4845f2a7bf9388608af8bc7ef63ec04ecbc24aa1702b14ad27766b3140e623d1
+r9a04	yuva420p	tiny_alpha	r9_alpha	30	30	bin/qoi-next-research/data/round9/alpha/r9a04/yuva420p.raw	2250	327dbf52760f58914af781f4ce40f89619593149479cd27cf008884863cc04e3
+r9a13	yuva420p	r9_alpha	r9_alpha	256	256	bin/qoi-next-research/data/round9/alpha/r9a13/yuva420p.raw	163840	b86ea18754b4b47a9134291994c75be19328521fe1a3eb254cd6ca85175fc8c3
+r10a00	yuva420p	char_expr	new_char_expressions	608	920	bin/qoi-next-research/build-round10-newdata/raw/r10a00/yuva420p.raw	1398400	b98cc48a5d8496eaf6979ae4ff64ec25ef6668dfe1682e09717b2555cc797ae6
+r10a29	yuva420p	reaction_small	new_reaction_small	120	120	bin/qoi-next-research/build-round10-newdata/raw/r10a29/yuva420p.raw	36000	add34b6686703497ad3a6f3e72dff097d5949aff61538c9eea559821e7899437
+r10u00	yuva420p	sysui_1080	new_sysui_fresh	1080	1080	bin/qoi-next-research/build-round10-newdata/raw/r10u00/yuva420p.raw	2916000	e7ea6d84b1f8be5a0cdf17cf5123e0dc2b24664f85d4f59bc196fb7ebd86efd8
+r10u05	yuva420p	sysui_2480	new_sysui_fresh	2480	1200	bin/qoi-next-research/build-round10-newdata/raw/r10u05/yuva420p.raw	7440000	27473c5e4aede11dee4d9bd3bf778b0e9a36b178ece5b5b1111d43ebc5ba8208

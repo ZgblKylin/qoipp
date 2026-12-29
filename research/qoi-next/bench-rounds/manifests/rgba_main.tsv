@@ -1,0 +1,8 @@
+id	layout	stratum	category	width	height	raw_path	raw_bytes	raw_sha256
+real_icon_answer	rgba32	ui_icon	ui_icon_line	96	96	bin/qoi-next-research/build-alpha9/round3_alpha_rebuild/real_icon_answer/rgba32.raw	36864	4fd6a116944472db0db8a5a2bb7b9f7bc5e2e71b382f22744a79dfe92690b50d
+r9a04	rgba32	tiny_alpha	r9_alpha	30	30	bin/qoi-next-research/data/round9/alpha/r9a04/rgba32.raw	3600	3188c52293f92293970ee3f292f5d0980d6b5a4ec5e9c414afc0f9f767473840
+r9a13	rgba32	r9_alpha	r9_alpha	256	256	bin/qoi-next-research/data/round9/alpha/r9a13/rgba32.raw	262144	c2b2727eaa114bf087f7f6dff974bcf3a21646e80b7f3d1cc8c42ed1e62a8f8d
+r10a00	rgba32	char_expr	new_char_expressions	608	920	bin/qoi-next-research/build-round10-newdata/raw/r10a00/rgba32.raw	2237440	6807dd445daea9d650e230d2bd7d4324e2f879c974b7a603c6652c85e755f564
+r10a29	rgba32	reaction_small	new_reaction_small	120	120	bin/qoi-next-research/build-round10-newdata/raw/r10a29/rgba32.raw	57600	c0cbad8f654c8872ee1afb8c6663e041e12ff2adad222c38e56f22fe21b7daca
+r10u00	rgba32	sysui_1080	new_sysui_fresh	1080	1080	bin/qoi-next-research/build-round10-newdata/raw/r10u00/rgba32.raw	4665600	4160f17757e0af846e67c83332eeafe9a51bfe739a03a7fdb84165cea23f552b
+r11a03	rgba32	app_graphics	thousands	1000	768	bin/qoi-next-research/build-round11-newdata/raw/r11a03/rgba32.raw	3072000	3b03afd90b382e44706634ba8f1856bbcf270051d06ce653ff78eccde4e7ac5d

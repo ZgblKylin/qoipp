@@ -1,0 +1,316 @@
+--- a/bin/qoi-next-research/review-rate14/combined/qoi_next.h
++++ b/research/qoi-next/eng15/qoi_next.h
+@@ -123,6 +122,0 @@
+-static int qn_raw(QnBW *w, const uint8_t *p, size_t n) {
+-    if (!qn_grow(w, n)) return 0;
+-    memcpy(w->p + w->n, p, n);
+-    w->n += n;
+-    return 1;
+-}
+@@ -315,0 +310,45 @@
++static unsigned qn_pop8(unsigned x) {
++    x = x - ((x >> 1) & 0x55u);
++    x = (x & 0x33u) + ((x >> 2) & 0x33u);
++    return (x + (x >> 4)) & 15u;
++}
++/* Emit a GW record (0 prefix, 3-bit widths, z fields) in one bit-writer pass. */
++static void qn_gw_put(QnBW *w, unsigned z[4][8], const int ww[4], int nc) {
++    unsigned h, bits;
++    uint64_t a, v;
++    uint8_t *ptr;
++    int j, k;
++    if (w->err || !qn_grow(w, 48)) return;
++    h = w->have + 1;
++    a = w->acc;
++    for (j = 0; j < nc; ++j) {
++        a |= (uint64_t)(ww[j] ? (unsigned)ww[j] - 1u : 0u) << h;
++        h += 3;
++    }
++    ptr = w->p + w->n;
++    for (k = 0; k < 8; ++k) {
++        v = 0; bits = 0;
++        for (j = 0; j < nc; ++j) { v |= (uint64_t)z[j][k] << bits; bits += (unsigned)ww[j]; }
++        if (bits) {
++            if (h + bits > 64u) {
++                unsigned adv = h >> 3;
++                memcpy(ptr, &a, 8);
++                ptr += adv;
++                a >>= adv * 8u;
++                h &= 7u;
++            }
++            a |= v << h;
++            h += bits;
++            if (h >= 56) {
++                memcpy(ptr, &a, 8);
++                ptr += 7;
++                a >>= 56;
++                h -= 56;
++            }
++        }
++    }
++    memcpy(ptr, &a, 8);
++    w->n = (size_t)(ptr - w->p) + (h >> 3);
++    w->acc = a >> (h & ~7u);
++    w->have = h & 7u;
++}
+@@ -358 +397 @@
+-            uint32_t maskCost = 11;
++            uint32_t pv0[8];
+@@ -362 +400,0 @@
+-                uint32_t v;
+@@ -368,5 +406,5 @@
+-                v = qn_pack(ch, rr, gg, bb, aa);
+-                if (v == st.prev) continue;
+-                mask |= 1u << k;
+-                qc[k] = qn_code(&st, ch, v, &qb[k]);
+-                maskCost += qb[k];
++                pv0[k] = qn_pack(ch, rr, gg, bb, aa);
++            }
++            {
++                uint32_t pv = st.prev;
++                for (int k = 0; k < 8; k++) if (pv0[k] != pv) { mask |= 1u << k; pv = pv0[k]; }
+@@ -379,9 +417,3 @@
+-            if (cg <= maskCost) {
+-                qn_put(w, 0, 1);
+-                for (int j = 0; j < nc; j++) qn_put(w, (uint32_t)(ww[j] ? ww[j] - 1 : 0), 3);
+-                for (int k=0;k<8;k++) {
+-                    uint64_t v=0;
+-                    int bits=0;
+-                    for (int j=0;j<nc;++j) {v|=(uint64_t)z[j][k]<<bits; bits+=ww[j];}
+-                    qn_put(w,v,bits);
+-                }
++            if (cg <= 11u + 8u * qn_pop8(mask)) {
++                for (int k = 0; k < 8; k++) qn_note(&st, ch, pv0[k]);
++                qn_gw_put(w, z, ww, nc);
+@@ -389,2 +421,11 @@
+-                qn_put(w, 3, 3); qn_put(w, mask, 8);
+-                for (int k = 0; k < 8; k++) if ((mask >> k) & 1u) qn_put(w, qc[k], (int)qb[k]);
++                uint32_t maskCost = 11;
++                for (int k = 0; k < 8; k++) if ((mask >> k) & 1u) {
++                    qc[k] = qn_code(&st, ch, pv0[k], &qb[k]);
++                    maskCost += qb[k];
++                }
++                if (cg <= maskCost) {
++                    qn_gw_put(w, z, ww, nc);
++                } else {
++                    qn_put(w, 3, 3); qn_put(w, mask, 8);
++                    for (int k = 0; k < 8; k++) if ((mask >> k) & 1u) qn_put(w, qc[k], (int)qb[k]);
++                }
+@@ -447 +488 @@
+-            uint32_t maskCost = 11;
++            uint32_t pv0[8];
+@@ -451 +491,0 @@
+-                uint32_t v;
+@@ -457,5 +497,5 @@
+-                v = qn_pack(ch, rr, gg, bb, aa);
+-                if (v == st.prev) continue;
+-                mask |= 1u << k;
+-                qc[k] = qn_code(&st, ch, v, &qb[k]);
+-                maskCost += qb[k];
++                pv0[k] = qn_pack(ch, rr, gg, bb, aa);
++            }
++            {
++                uint32_t pv = st.prev;
++                for (int k = 0; k < 8; k++) if (pv0[k] != pv) { mask |= 1u << k; pv = pv0[k]; }
+@@ -468,9 +508,3 @@
+-            if (cg <= maskCost) {
+-                qn_put(w, 0, 1);
+-                for (int j = 0; j < nc; j++) qn_put(w, (uint32_t)(ww[j] ? ww[j] - 1 : 0), 3);
+-                for (int k=0;k<8;k++) {
+-                    uint64_t v=0;
+-                    int bits=0;
+-                    for (int j=0;j<nc;++j) {v|=(uint64_t)z[j][k]<<bits; bits+=ww[j];}
+-                    qn_put(w,v,bits);
+-                }
++            if (cg <= 11u + 8u * qn_pop8(mask)) {
++                for (int k = 0; k < 8; k++) qn_note(&st, ch, pv0[k]);
++                qn_gw_put(w, z, ww, nc);
+@@ -478,2 +512,11 @@
+-                qn_put(w, 3, 3); qn_put(w, mask, 8);
+-                for (int k = 0; k < 8; k++) if ((mask >> k) & 1u) qn_put(w, qc[k], (int)qb[k]);
++                uint32_t maskCost = 11;
++                for (int k = 0; k < 8; k++) if ((mask >> k) & 1u) {
++                    qc[k] = qn_code(&st, ch, pv0[k], &qb[k]);
++                    maskCost += qb[k];
++                }
++                if (cg <= maskCost) {
++                    qn_gw_put(w, z, ww, nc);
++                } else {
++                    qn_put(w, 3, 3); qn_put(w, mask, 8);
++                    for (int k = 0; k < 8; k++) if ((mask >> k) & 1u) qn_put(w, qc[k], (int)qb[k]);
++                }
+@@ -515,0 +559,7 @@
++                if (br->pos <= br->bits && br->bits - br->pos >= 16u) {
++                    uint32_t pv = ((uint32_t)br->d[br->pos >> 3] | ((uint32_t)br->d[(br->pos >> 3) + 1u] << 8)) >> (br->pos & 7u);
++                    if (!(pv & 1u)) { br->pos += 1u; break; }
++                    if (!(pv & 2u)) { mode = RUN; br->pos += 2u; break; }
++                    if (!(pv & 4u)) { mode = MASK; br->pos += 3u; break; }
++                    mode = COPY; br->pos += 3u; break;
++                }
+@@ -547,0 +598,26 @@
++            if (mode == GW) {
++                int total=widths[0]+widths[1]+widths[2]+widths[3];
++                if (total && br->pos <= br->bits && br->bits - br->pos >= (uint64_t)total * 8u + 64u) {
++                    uint64_t pos = br->pos, a = 0;
++                    unsigned have = 0;
++                    uint32_t msk = total == 32 ? 0xFFFFFFFFu : ((1u << total) - 1u);
++                    for (uint32_t k = 0; k < n; k++, p += ch) {
++                        if (have < (unsigned)total) {
++                            unsigned sh = (unsigned)(pos & 7u);
++                            memcpy(&a, br->d + (pos >> 3), 8);
++                            a >>= sh;
++                            have = 64u - sh;
++                        }
++                        bits = (uint32_t)a & msk;
++                        a >>= total; have -= (unsigned)total; pos += (uint64_t)total;
++                        int d[4] = {0};
++                        for (int j = 0; j < ch; j++) { d[j] = qn_unzz(bits & ((1u << widths[j]) - 1u)); bits >>= widths[j]; }
++                        d[0] += d[1]; d[2] += d[1];
++                        for (int j = 0; j < ch; j++) p[j] = (uint8_t)(d[j] + (left == width && !k ? 0 : p[j - ch]));
++                        qn_note(&st, ch, qn_pack(ch, p[0], p[1], p[2], ch == 4 ? p[3] : 255u));
++                    }
++                    br->pos = pos;
++                    left -= n;
++                    continue;
++                }
++            }
+@@ -587,0 +664,7 @@
++                if (br->pos <= br->bits && br->bits - br->pos >= 16u) {
++                    uint32_t pv = ((uint32_t)br->d[br->pos >> 3] | ((uint32_t)br->d[(br->pos >> 3) + 1u] << 8)) >> (br->pos & 7u);
++                    if (!(pv & 1u)) { br->pos += 1u; break; }
++                    if (!(pv & 2u)) { mode = RUN; br->pos += 2u; break; }
++                    if (!(pv & 4u)) { mode = MASK; br->pos += 3u; break; }
++                    mode = COPY; br->pos += 3u; break;
++                }
+@@ -619,0 +703,26 @@
++            if (mode == GW) {
++                int total=widths[0]+widths[1]+widths[2]+widths[3];
++                if (total && br->pos <= br->bits && br->bits - br->pos >= (uint64_t)total * 8u + 64u) {
++                    uint64_t pos = br->pos, a = 0;
++                    unsigned have = 0;
++                    uint32_t msk = total == 32 ? 0xFFFFFFFFu : ((1u << total) - 1u);
++                    for (uint32_t k = 0; k < n; k++, p += ch) {
++                        if (have < (unsigned)total) {
++                            unsigned sh = (unsigned)(pos & 7u);
++                            memcpy(&a, br->d + (pos >> 3), 8);
++                            a >>= sh;
++                            have = 64u - sh;
++                        }
++                        bits = (uint32_t)a & msk;
++                        a >>= total; have -= (unsigned)total; pos += (uint64_t)total;
++                        int d[4] = {0};
++                        for (int j = 0; j < ch; j++) { d[j] = qn_unzz(bits & ((1u << widths[j]) - 1u)); bits >>= widths[j]; }
++                        d[0] += d[1]; d[2] += d[1];
++                        for (int j = 0; j < ch; j++) p[j] = (uint8_t)(d[j] + (left == width && !k ? 0 : p[j - ch]));
++                        qn_note(&st, ch, qn_pack(ch, p[0], p[1], p[2], ch == 4 ? p[3] : 255u));
++                    }
++                    br->pos = pos;
++                    left -= n;
++                    continue;
++                }
++            }
+@@ -848,0 +958,31 @@
++    if (tag < 8) {
++        unsigned k = (unsigned)qn_wtab[tag];
++        if (!k) {
++            for (int i = 0; i < n; ++i) {
++                int val = up ? (int)up[x + (uint32_t)i] : prev;
++                cur[x + (uint32_t)i] = (uint8_t)val;
++                if (!up) prev = val;
++            }
++        } else {
++            int i = 0;
++            unsigned mask = (1u << k) - 1u;
++            while (i < n) {
++                uint64_t a;
++                unsigned sh = (unsigned)(pos & 7u);
++                memcpy(&a, br->d + (pos >> 3), 8);
++                a >>= sh;
++                int m = (int)((64u - sh) / k);
++                if (m > n - i) m = n - i;
++                for (int j = 0; j < m; ++j) {
++                    unsigned v = (unsigned)a & mask; a >>= k;
++                    int val = (up ? (int)up[x + (uint32_t)(i + j)] : prev) + qn_unzz(v);
++                    cur[x + (uint32_t)(i + j)] = (uint8_t)val;
++                    if (!up) prev = val;
++                }
++                pos += (uint64_t)m * k;
++                i += m;
++            }
++        }
++        br->pos = pos;
++        return 1;
++    }
+@@ -972,10 +1112,17 @@
+-        for (int i = 0; i < n; i++) uu[i] = (uint8_t)qn_zz((unsigned)((int)cur[x + (uint32_t)i] - (int)up[x + (uint32_t)i]));
+-        pu = qn_plan(uu, n);
+-        useup = pu.bits + 5 < lp.bits;
+-        best = (unsigned)(useup ? pu.bits + 5 : lp.bits);
+-        if (gap8) {
+-            QN_STAT(4);
+-            if (10u + 9u * pu.nz < best) {
+-                gu = qn_gap(NULL, uu, n); have_gu = 1; QN_STAT(6);
+-                pred_up = have_gl ? (int)(gu < gl) : 1;
+-            } else QN_STAT(5);
++        if (!memcmp(cur + x, up + x, (size_t)n)) {
++            pu.tag = 0; pu.bits = 4; pu.nz = 0;
++            useup = 9 < lp.bits;
++            best = (unsigned)(useup ? 9 : lp.bits);
++            QN_STAT(4); QN_STAT(5);
++        } else {
++            for (int i = 0; i < n; i++) uu[i] = (uint8_t)qn_zz((unsigned)((int)cur[x + (uint32_t)i] - (int)up[x + (uint32_t)i]));
++            pu = qn_plan(uu, n);
++            useup = pu.bits + 5 < lp.bits;
++            best = (unsigned)(useup ? pu.bits + 5 : lp.bits);
++            if (gap8) {
++                QN_STAT(4);
++                if (10u + 9u * pu.nz < best) {
++                    gu = qn_gap(NULL, uu, n); have_gu = 1; QN_STAT(6);
++                    pred_up = have_gl ? (int)(gu < gl) : 1;
++                } else QN_STAT(5);
++            }
+@@ -1055,0 +1203,12 @@
++static int qn_all_same(const uint8_t *p, uint32_t n) {
++    uint64_t w = 0x0101010101010101ull * (uint64_t)p[0];
++    uint32_t i = 1;
++    while (i + 8u <= n) {
++        uint64_t v;
++        memcpy(&v, p + i, 8);
++        if (v != w) return 0;
++        i += 8u;
++    }
++    while (i < n) { if (p[i] != p[0]) return 0; i++; }
++    return 1;
++}
+@@ -1072 +1231 @@
+-            uint32_t kind = 0, v = 0, i;
++            uint32_t kind = 0, v = 0;
+@@ -1078,2 +1237 @@
+-                for (i = 1; i < pw; i++) if (cur[i] != cur[0]) break;
+-                if (i == pw) { kind = 2; v = cur[0]; }
++                if (qn_all_same(cur, pw)) { kind = 2; v = cur[0]; }
+@@ -1151 +1309 @@
+-        uint8_t b = (uint8_t)(v & 127u);
++        qn_put(w, (v & 127u) | (v >= 128u ? 128u : 0u), 8);
+@@ -1153,2 +1310,0 @@
+-        if (v) b = (uint8_t)(b | 128u);
+-        qn_raw(w, &b, 1);
+@@ -1197,2 +1353 @@
+-    QnBW w;
+-    uint8_t lf, tail[4];
++    QnBW w = {0};
+@@ -1207,4 +1362,4 @@
+-    lf = qn_fmts[d->format].flags;
+-    memset(&w, 0, sizeof w);
+-    qn_raw(&w, (const uint8_t *)"QNC2", 4);
+-    qn_raw(&w, &lf, 1);
++    if (!qn_grow(&w, 5)) goto bad;
++    memcpy(w.p, "QNC2", 4);
++    w.p[4] = qn_fmts[d->format].flags;
++    w.n = 5;
+@@ -1220,2 +1375,3 @@
+-    qn_wr32(tail, qn_crc32(w.p, w.n));
+-    if (!qn_raw(&w, tail, 4)) goto bad;
++    if (!qn_grow(&w, 4)) goto bad;
++    qn_wr32(w.p + w.n, qn_crc32(w.p, w.n));
++    w.n += 4;

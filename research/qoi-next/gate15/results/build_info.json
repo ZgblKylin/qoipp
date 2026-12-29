@@ -1,0 +1,59 @@
+{
+ "schema": "qoi-next-gate15-build-info-v1",
+ "built_at": "2026-12-29T04:11:29+08:00",
+ "note": "BUILD ONLY. This is NOT a gate result. Final timing requires lead GO + quiet window.",
+ "reference": {
+  "dir": "research/qoi-next/c99ref15",
+  "label": "ref15",
+  "sha256": "18cbf01be6021396558c3ecb756147f65ef03cca50276882e0f1b57c9dbbc295",
+  "budget_counted_lines": 800
+ },
+ "engineering": {
+  "dir": "research/qoi-next/eng15",
+  "label": "eng15",
+  "sha256": "c9612a5a612ce68060e02a6bb4fe038a0e52eb3f5f05020f6fb4485f9c75e721",
+  "available": true,
+  "budget_counted_lines": null
+ },
+ "upstream": {
+  "qoi_c": {
+   "header": "third_party/qoi.h",
+   "sha256": "34e75142624c233469a08a2b30e5549cce07f03c6b44bb0d4b74f06fcacf12ac"
+  },
+  "qoy_e2e": {
+   "header": "third_party/qoy.h",
+   "sha256": "be5bd3225fc4670ed5f3436895cc3793b718024932bfd84fd8f3b8b6e1ebdb53"
+  },
+  "lz4_fast": {
+   "note": "system liblz4, independent record only"
+  }
+ },
+ "driver": {
+  "source": "research/qoi-next/perf14/perf_driver.cpp",
+  "sha256": "0704431459b26eac2430ea097a1ca8f310e465590b2d08a1915525a40f16aad6",
+  "binary": "bin/qoi-next-research/build-gate15/perf_driver"
+ },
+ "plugin_sources": {
+  "perf_qn_plugin.c": "0c84b9ddad5be37b28ef5d3b19cd2ce5a33317bee59fb54644c684ae538d224a",
+  "perf_qoi_plugin.c": "2c3cbd43671773d431f02fc4aefadb83d2477f1a14fc43c2b7f2fbc22ff0eb0a",
+  "perf_qoy_plugin.c": "c1d556a649f0cc182c9b8c3330645b123731d8b56b88a895d550c1d672ce46d8",
+  "perf_lz4_plugin.c": "c6490691d5f75ad4534cf45c8a6405ac0b8ff21dbf4759d06c3c6473cd49690a",
+  "perf_plugin.h": "c907edfa84740e4396f7273e48bb63b769fad107f60e585ff172b8d92e627ba2"
+ },
+ "plugins": {
+  "eng15.so": "b1c27779ed4996966d62e8b0ffc9ef43c89d1e168532b456692c37eee0231781",
+  "lz4_fast.so": "fd85f82a63280ad62e3494d2d802e1d8c397420386142b8de9d0360d5dca7707",
+  "qoi_c.so": "7f67becf775d0bf15d4067d5682f7c76a56f12044481e4322452b6d2318b2975",
+  "qoy_e2e.so": "979012cc6a6ea0582d29978273e350c7bf17bc5b4c4f25f6ed215fd929fcd90e",
+  "ref15.so": "30eb3924636342c4a636867f07892239c91ea9646709bb5fc4d7bd3f9b05c102"
+ },
+ "flag_probes": {
+  "flag_probe_eng15": "321cc7c684a39cf58f456e16ab40b01df9264ae230ba988848fb7e95fbd42874",
+  "flag_probe_ref15": "b65a5d345227f5f4aee2f75f0698b5fca452bd48b37a9c04aea04df34c67d7c7"
+ },
+ "cflags": "driver g++ -O2 -std=c++14; plugins gcc -O2 -std=c99; no -march=native, no SIMD; public API only",
+ "toolchain": {
+  "gcc": "gcc (GCC) 16.2.1 20260810",
+  "g++": "g++ (GCC) 16.2.1 20260810"
+ }
+}

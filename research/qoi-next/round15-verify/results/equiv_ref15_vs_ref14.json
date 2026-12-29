@@ -1,0 +1,46 @@
+{
+  "candidate_label": "ref14",
+  "candidate_lib": "bin/qoi-next-research/build-verify15/lib_ref14.so",
+  "reference_lib": "bin/qoi-next-research/build-verify15/lib_ref15.so",
+  "items": 675,
+  "groups": {
+    "fixed29/rgb": {
+      "total": 7,
+      "ok": 7
+    },
+    "fixed29/rgba": {
+      "total": 7,
+      "ok": 7
+    },
+    "fixed29/i420": {
+      "total": 8,
+      "ok": 8
+    },
+    "fixed29/yuva": {
+      "total": 7,
+      "ok": 7
+    },
+    "old646/rgb": {
+      "total": 59,
+      "ok": 59
+    },
+    "old646/rgba": {
+      "total": 148,
+      "ok": 148
+    },
+    "old646/i420": {
+      "total": 306,
+      "ok": 306
+    },
+    "old646/video": {
+      "total": 14,
+      "ok": 14
+    },
+    "old646/yuva": {
+      "total": 119,
+      "ok": 119
+    }
+  },
+  "fails": [],
+  "elapsed_s": 325.34
+}

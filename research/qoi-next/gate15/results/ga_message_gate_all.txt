@@ -1,0 +1,3 @@
+GA! Lead 正式发出 gate15 最终静默窗口 GO（2026-12-29T04:19+08:00 左右，Asia/Shanghai）。
+允许运行全部 39 suites（--window all）。前提确认：fastpath15 已报告 screening done 且无 CPU 任务；eng15 已冻结 c9612a5a…；ref15 已冻结 18cbf01b…；exp15 已取消复测；WSL 当前无重进程。
+要求：先 check_quiet 记录 before 并核对候选/插件 SHA，然后立即执行 run_gate.py --go --ga-message-file <本文件> --window all --tag gate_all（同轮 ref15+eng15+上游+LZ4 仅 overall；n=3 及 CI 跨阈值 +5 规则），结束后 check_quiet/analyze/写 REPORT 并通知 verify15 审计。若发现外部重负载污染立即暂停报告 lead。预计 30–50min 窗口。
