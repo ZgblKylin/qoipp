@@ -1,5 +1,6 @@
 /bin/
 /build/
 /build-*/
+__pycache__/
 qoipp_bench_results.json
 qoypp_bench_results.json

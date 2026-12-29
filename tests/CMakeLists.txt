@@ -1,6 +1,13 @@
 # Support library shared by all test executables: test runner, reference qoi.h wrapper, data helpers.
 enable_language(C)
 
+add_executable(qoi_next_test qoi_next_test.c qoi_next_impl.c)
+target_link_libraries(qoi_next_test PRIVATE qoi_next)
+set_target_properties(qoi_next_test PROPERTIES C_STANDARD 99 C_EXTENSIONS OFF)
+add_test(NAME qoi_next.reference COMMAND qoi_next_test "${CMAKE_CURRENT_BINARY_DIR}/qoi-next-test.qn")
+set_tests_properties(qoi_next.reference PROPERTIES LABELS "quick" TIMEOUT 180)
+
+
 add_library(qoypp_test_ref STATIC
   support/qoy_reference.c
 )

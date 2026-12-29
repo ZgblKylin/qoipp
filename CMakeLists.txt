@@ -29,6 +29,11 @@ add_library(qoipp::qoipp ALIAS qoipp)
 target_include_directories(qoipp INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_compile_features(qoipp INTERFACE cxx_std_14)
 
+add_library(qoi_next INTERFACE)
+add_library(qoipp::qoi_next ALIAS qoi_next)
+target_include_directories(qoi_next INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_compile_features(qoi_next INTERFACE c_std_99)
+
 if(QOIPP_BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests)
