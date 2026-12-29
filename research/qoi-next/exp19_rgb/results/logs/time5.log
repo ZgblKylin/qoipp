@@ -1,0 +1,14 @@
+[time5] rgb_strat (CPU11, 5x120ms, seed 1607) load=1.39 1.60 1.08 1/785 569682
+   qoi_plus     encode MB/s=  428.28 instr/B= 16.68 cyc/B= 9.12 hw_ok=True vs_qoi=1.076 vs_exp18=1.024
+   qoi_plus     decode MB/s=  651.80 instr/B= 10.87 cyc/B= 6.19 hw_ok=True vs_qoi=1.201 vs_exp18=1.237
+   qoi_plus18   encode MB/s=  415.97 instr/B= 17.45 cyc/B= 9.51 hw_ok=True vs_qoi=1.047 vs_exp18=-
+   qoi_plus18   decode MB/s=  518.16 instr/B= 11.80 cyc/B= 7.64 hw_ok=True vs_qoi=0.958 vs_exp18=-
+   qoi_c        encode MB/s=  397.16 instr/B= 18.31 cyc/B= 9.75 hw_ok=True vs_qoi=- vs_exp18=0.955
+   qoi_c        decode MB/s=  562.23 instr/B= 12.77 cyc/B= 7.31 hw_ok=True vs_qoi=- vs_exp18=1.044
+[time5] rgba_strat (CPU11, 5x120ms, seed 1607) load=1.34 1.57 1.09 1/785 569725
+   qoi_plus     encode MB/s= 1883.35 instr/B=  4.15 cyc/B= 2.16 hw_ok=True vs_qoi=1.869 vs_exp18=1.023
+   qoi_plus     decode MB/s= 2363.03 instr/B=  2.67 cyc/B= 1.74 hw_ok=True vs_qoi=1.484 vs_exp18=1.212
+   qoi_plus18   encode MB/s= 1794.48 instr/B=  4.30 cyc/B= 2.29 hw_ok=True vs_qoi=1.868 vs_exp18=-
+   qoi_plus18   decode MB/s= 2003.63 instr/B=  2.93 cyc/B= 2.03 hw_ok=True vs_qoi=1.235 vs_exp18=-
+   qoi_c        encode MB/s= 1007.61 instr/B=  9.48 cyc/B= 4.09 hw_ok=True vs_qoi=- vs_exp18=0.535
+   qoi_c        decode MB/s= 1618.87 instr/B=  5.29 cyc/B= 2.52 hw_ok=True vs_qoi=- vs_exp18=0.810

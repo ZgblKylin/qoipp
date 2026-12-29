@@ -1,0 +1,10 @@
+SCREENING (NON-FINAL) i420_strat loadavg 1.87 1.37 0.81 1/791 568325 -> 1.96 1.39 0.82 2/792 568400
+label        op       MB/s   instr/B cyc/B  hw_ok
+qoy_e2e      encode   390.81    19.33  10.26  True
+qoy_e2e      decode   486.00    17.00   7.75  True
+ref16        encode   288.12    31.47  13.58  True
+ref16        decode   588.89    16.27   6.81  True
+exp19yuv     encode   437.00    18.23   9.42  True
+exp19yuv     decode   717.39    10.78   5.40  True
+paired MB/s i420_strat encode: exp19yuv/qoy_e2e = 1.118x  instr 18.23 vs 19.33
+paired MB/s i420_strat decode: exp19yuv/qoy_e2e = 1.476x  instr 10.78 vs 17.00

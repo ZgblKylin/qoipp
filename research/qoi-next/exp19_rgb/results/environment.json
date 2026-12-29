@@ -1,0 +1,16 @@
+{
+ "time": "2026-12-30T04:26:41+0800",
+ "uname": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.44",
+ "gcc": [
+  "gcc (GCC) 16.2.1 20260810"
+ ],
+ "cpu_model": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+ "nproc": "16",
+ "loadavg_before": "1.39 1.60 1.08 1/785 569670",
+ "other_driver": "",
+ "header_sha256": "e6dc7c2772562679c0917b35c08516bcdee229f88d92d0f9e29cf35dc619048c",
+ "exp18_header_sha256": "4fcc12aac93ef1bbf953484602bbbac72970e70026def4081e1eb35dc329dfc9",
+ "plugin_sha256": "05d7290523225de2d631b66c51e7f6dfa3477646a95c446cae49b2800c8e6c2c",
+ "tests_sha256": "7260205fd3501cfee411ef98e2c7a3435abe4643bbbcb7a3d89685c77e57cc4b",
+ "loadavg_after": "1.39 1.60 1.08 1/785 569680"
+}

@@ -1,0 +1,13 @@
+manifest,label,op,rounds,mbps_median,instr_per_B_median,cycles_per_B_median,hw_ok,paired_mbps_vs_qoi,paired_mbps_vs_exp18
+rgb_strat,qoi_plus,encode,5,428.2774,16.6829,9.1174,1,1.07607,1.02396
+rgb_strat,qoi_plus,decode,5,651.8033,10.8674,6.1921,1,1.20117,1.23666
+rgb_strat,qoi_plus18,encode,5,415.9656,17.4463,9.5077,1,1.04736,0.0
+rgb_strat,qoi_plus18,decode,5,518.162,11.8041,7.6375,1,0.95821,0.0
+rgb_strat,qoi_c,encode,5,397.1575,18.3112,9.7532,1,0.0,0.95478
+rgb_strat,qoi_c,decode,5,562.2306,12.7707,7.3053,1,0.0,1.04361
+rgba_strat,qoi_plus,encode,5,1883.3501,4.1474,2.1586,1,1.86913,1.02311
+rgba_strat,qoi_plus,decode,5,2363.0277,2.6657,1.7442,1,1.48388,1.21238
+rgba_strat,qoi_plus18,encode,5,1794.4831,4.3,2.2937,1,1.86813,0.0
+rgba_strat,qoi_plus18,decode,5,2003.6303,2.9265,2.0314,1,1.23469,0.0
+rgba_strat,qoi_c,encode,5,1007.608,9.4759,4.0856,1,0.0,0.53529
+rgba_strat,qoi_c,decode,5,1618.8665,5.292,2.5198,1,0.0,0.80992

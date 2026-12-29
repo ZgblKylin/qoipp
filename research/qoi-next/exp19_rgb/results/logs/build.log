@@ -1,0 +1,9 @@
+[build] root=/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next cc=gcc (GCC) 16.2.1 20260810
+[build] tests O2+strict OK
+checks=84578 failures=0
+checks=83636 failures=0
+checks=84578 failures=0
+checks=83636 failures=0
+[build] aarch64 strict compile OK (aarch64-linux-gnu-gcc (GCC) 16.2.0)
+[build] plugins + perf_driver OK
+[build] done

@@ -1,0 +1,9 @@
+[bytes] rgb_full59   items= 59 diffs=0 ref=399878127 main=399878127 diffg=398993995 (-0.221%) diffg_w/t/w=45/1/13
+[bytes] rgb_strat    items= 12 diffs=0 ref=57400706 main=57400706 diffg=57053948 (-0.604%) diffg_w/t/w=8/0/4
+[bytes] rgba_full148 items=148 diffs=0 ref=41389261 main=41389261 diffg=41325717 (-0.153%) diffg_w/t/w=85/47/16
+[bytes] rgba_strat   items= 32 diffs=0 ref=3593152 main=3593152 diffg=3587236 (-0.165%) diffg_w/t/w=15/13/4
+[bytes] bear_rgba    items=  1 diffs=0 ref=245956 main=245956 diffg=245904 (-0.021%) diffg_w/t/w=1/0/0
+[bytes] new4_rgba    items=  4 diffs=0 ref=1610472 main=1610472 diffg=1612497 (+0.126%) diffg_w/t/w=2/0/2
+[bytes] TOTAL rgb  items= 71 diffs=0 ref=457278833 main=457278833 diffg=456047943 (-0.269%) diffg_w/t/w=53/1/17
+[bytes] TOTAL rgba items=185 diffs=0 ref=46838841 main=46838841 diffg=46771354 (-0.144%) diffg_w/t/w=103/60/22
+[bytes] ALL items=256 diffs=0 ref=504117674 main=504117674; diffg=502819297 (-0.258%); r10a50={'ref_bytes': 21740, 'main_bytes': 21740, 'diffg_bytes': 21542, 'diffg_delta': -198, 'main_equal': True}
