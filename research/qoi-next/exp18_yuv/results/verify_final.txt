@@ -1,0 +1,44 @@
+[i420_full320] rc=0 46.4s
+[i420_strat] rc=0 2.0s
+[yuva_full119] rc=0 3.2s
+[yuva_strat] rc=0 0.8s
+[new4_i420] rc=0 0.1s
+[new4_yuva] rc=0 0.1s
+[bear_i420] rc=0 0.1s
+[bear_yuva] rc=0 0.1s
+[rgb_full59] rc=0 25.9s
+[rgb_strat] rc=0 4.0s
+[rgba_full148] rc=0 5.1s
+[rgba_strat] rc=0 0.7s
+[new4_rgba] rc=0 0.1s
+[bear_rgba] rc=0 0.1s
+{
+ "items_total": 762,
+ "yuv_items": 506,
+ "failures": [],
+ "totals": {
+  "exp18yuv_bytes": 711093871,
+  "ref16_bytes": 1162703497,
+  "qoy_e2e_bytes": 851656896,
+  "qoi_c_bytes": 575752625
+ },
+ "yuv_vs_ref16_delta": -6211336,
+ "yuv_vs_ref16_pct": -0.8659,
+ "all762_vs_ref16_delta": -6211336,
+ "all762_vs_ref16_pct": -0.5342,
+ "all762_vs_upstream_pct": -18.9797
+}
+i420_full320   items=320 exp18=   655441582 ref16=   661237201 base=   782840259 wins=320 ties=0 losses=0
+i420_strat     items= 25 exp18=    28652379 ref16=    28923970 base=    33749197 wins=25 ties=0 losses=0
+yuva_full119   items=119 exp18=    21660011 ref16=    21773939 base=    27562904 wins=111 ties=0 losses=8
+yuva_strat     items= 32 exp18=     3693466 ref16=     3703203 base=     5573189 wins=28 ties=0 losses=4
+new4_i420      items=  4 exp18=      535261 ref16=      543596 base=      644203 wins=4 ties=0 losses=0
+new4_yuva      items=  4 exp18=      721118 ref16=      732874 base=      887706 wins=4 ties=0 losses=0
+bear_i420      items=  1 exp18=      168873 ref16=      169039 base=      170480 wins=1 ties=0 losses=0
+bear_yuva      items=  1 exp18=      221181 ref16=      221385 base=      228958 wins=1 ties=0 losses=0
+rgb_full59     items= 59 exp18=           0 ref16=   346103237 base=   445288855 wins=59 ties=0 losses=0
+rgb_strat      items= 12 exp18=           0 ref16=    52609167 base=    67372146 wins=12 ties=0 losses=0
+rgba_full148   items=148 exp18=           0 ref16=    41422246 base=    54569269 wins=148 ties=0 losses=0
+rgba_strat     items= 32 exp18=           0 ref16=     3585520 base=     5891328 wins=32 ties=0 losses=0
+new4_rgba      items=  4 exp18=           0 ref16=     1413031 base=     2343840 wins=4 ties=0 losses=0
+bear_rgba      items=  1 exp18=           0 ref16=      265089 base=      287187 wins=1 ties=0 losses=0

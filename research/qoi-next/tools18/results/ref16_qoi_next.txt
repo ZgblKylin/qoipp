@@ -1,0 +1,27 @@
+== research/qoi-next/c99ref16/qoi_next.h ==
+  physical lines : 772
+  counted lines  : 724  (non-blank, non-comment; limit 800)
+  bytes          : 65726  (limit 45056 = 44*1024)
+  semicolons     : 1306  (limit 800)
+  line width     : max=346, >120=181 (limit 10), >140=125 (limit 0)
+  comma chains   : 0 statement(s), 0 top-level comma operator(s)
+  packing audit  : 274 line(s) with 2+ statement semicolons, 172 with 3+; hidden extra statements if one per line = 683 (comma clauses 0 + extra semicolon-packed 683)
+  module set     : ref17_five_module
+    module api_declarations         33
+    module swar_block_codec        162
+    module rgb_rgba                265
+    module yuv_planar              213
+    module container_api            51
+  >=3 semicolon lines: 54,75,76,79,82,84,107,108,111,116,121,123,124,127,129,130,132,133,135,138,139,140,142,150,151,153,154,158,159,166
+  >120 line numbers (first 30): 71,74,75,79,82,84,100,103,104,105,108,114,115,116,117,121,123,129,138,139,140,142,150,151,153,154,158,165,168,171
+  >140 line numbers (first 30): 71,74,75,79,84,105,108,114,115,116,117,121,123,129,139,140,142,150,151,153,154,158,189,196,202,204,205,214,218,228
+  hard checks:
+    [PASS] counted lines <= 800                       724 (limit 800)
+    [FAIL] semicolons <= 800                          1306 (limit 800)
+    [FAIL] file bytes <= 44*1024                      65726 (limit 45056)
+    [PASS] zero comma-chained statements              0 (limit 0)
+    [FAIL] lines > 140 chars == 0                     125 (limit 0)
+    [FAIL] lines > 120 chars <= 10                    181 (limit 10)
+    [FAIL] lines with >=3 statements/semicolons == 0  172 (limit 0)
+  RESULT: FAIL (5/7 checks failed)
+EXIT=1

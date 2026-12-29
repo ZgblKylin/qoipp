@@ -1,0 +1,117 @@
+{
+ "note": "AVG vs AVG-Edge; predictor is a format-fixed build variant (QOI_PLUS_EDGE=0/1), not signaled in the stream",
+ "bytes": {
+  "rgb": {
+   "items": 71,
+   "avg_total": 457278833,
+   "edge_total": 456443011,
+   "avg_vs_qoi_pct": -10.8029,
+   "edge_vs_qoi_pct": -10.9659,
+   "avg_wins": 71,
+   "edge_wins": 71,
+   "edge_minus_avg": -835822,
+   "edge_pct_vs_avg": -0.1828
+  },
+  "rgba": {
+   "items": 185,
+   "avg_total": 46838841,
+   "edge_total": 46760930,
+   "avg_vs_qoi_pct": -25.7606,
+   "edge_vs_qoi_pct": -25.8841,
+   "avg_wins": 184,
+   "edge_wins": 185,
+   "edge_minus_avg": -77911,
+   "edge_pct_vs_avg": -0.1663
+  }
+ },
+ "timing": {
+  "rgb_strat": {
+   "qoi_c": {
+    "encode": {
+     "mbps_median": 404.217977,
+     "instr_per_B_median": 18.311226811343314,
+     "cycles_per_B_median": 9.741843078201258,
+     "ratio_vs_qoi_paired": null
+    },
+    "decode": {
+     "mbps_median": 540.588131,
+     "instr_per_B_median": 12.770700395839457,
+     "cycles_per_B_median": 7.366446470594029,
+     "ratio_vs_qoi_paired": null
+    }
+   },
+   "qoi_plus_avg": {
+    "encode": {
+     "mbps_median": 407.756137,
+     "instr_per_B_median": 17.446285835855473,
+     "cycles_per_B_median": 9.543045554402251,
+     "ratio_vs_qoi_paired": 1.0233795343173557
+    },
+    "decode": {
+     "mbps_median": 526.141689,
+     "instr_per_B_median": 11.804074252753106,
+     "cycles_per_B_median": 7.644291341301764,
+     "ratio_vs_qoi_paired": 0.9732764351054538
+    }
+   },
+   "qoi_plus_edge": {
+    "encode": {
+     "mbps_median": 406.053862,
+     "instr_per_B_median": 20.466734199099953,
+     "cycles_per_B_median": 9.6215598073186,
+     "ratio_vs_qoi_paired": 1.0185065607368045
+    },
+    "decode": {
+     "mbps_median": 473.113144,
+     "instr_per_B_median": 13.819179942904594,
+     "cycles_per_B_median": 8.642779861886863,
+     "ratio_vs_qoi_paired": 0.8737006583508976
+    }
+   }
+  },
+  "rgba_strat": {
+   "qoi_c": {
+    "encode": {
+     "mbps_median": 995.093579,
+     "instr_per_B_median": 9.475855136598584,
+     "cycles_per_B_median": 4.094457938738154,
+     "ratio_vs_qoi_paired": null
+    },
+    "decode": {
+     "mbps_median": 1567.824921,
+     "instr_per_B_median": 5.29202052255469,
+     "cycles_per_B_median": 2.5238320819602693,
+     "ratio_vs_qoi_paired": null
+    }
+   },
+   "qoi_plus_avg": {
+    "encode": {
+     "mbps_median": 1837.860351,
+     "instr_per_B_median": 4.300041483792152,
+     "cycles_per_B_median": 2.2821722674341585,
+     "ratio_vs_qoi_paired": 1.8729438500275937
+    },
+    "decode": {
+     "mbps_median": 1999.159042,
+     "instr_per_B_median": 2.9265178015214524,
+     "cycles_per_B_median": 2.024600569144821,
+     "ratio_vs_qoi_paired": 1.3267941397820273
+    }
+   },
+   "qoi_plus_edge": {
+    "encode": {
+     "mbps_median": 1490.354422,
+     "instr_per_B_median": 4.716482991033478,
+     "cycles_per_B_median": 2.6895691313625565,
+     "ratio_vs_qoi_paired": 1.5471609730887432
+    },
+    "decode": {
+     "mbps_median": 1848.130185,
+     "instr_per_B_median": 3.1156199636376445,
+     "cycles_per_B_median": 2.1208507975386595,
+     "ratio_vs_qoi_paired": 1.1787860750556345
+    }
+   }
+  }
+ }
+}

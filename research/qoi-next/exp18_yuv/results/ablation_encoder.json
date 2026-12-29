@@ -1,0 +1,277 @@
+{
+ "base": {
+  "delta_bytes": 0,
+  "changed_items": 0,
+  "top": []
+ },
+ "fullesc": {
+  "delta_bytes": -55159,
+  "changed_items": 137,
+  "top": [
+   {
+    "manifest": "yuva_full119",
+    "item": "r9a01",
+    "base": 1638466,
+    "variant": 1632306,
+    "delta": -6160
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "r9a02",
+    "base": 1798479,
+    "variant": 1794530,
+    "delta": -3949
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "r8screen05",
+    "base": 1708264,
+    "variant": 1704928,
+    "delta": -3336
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "r9a03",
+    "base": 1180236,
+    "variant": 1177831,
+    "delta": -2405
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "r9a00",
+    "base": 1264837,
+    "variant": 1262490,
+    "delta": -2347
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "real_icon_icecream",
+    "base": 161811,
+    "variant": 159667,
+    "delta": -2144
+   },
+   {
+    "manifest": "yuva_strat",
+    "item": "real_icon_icecream",
+    "base": 161811,
+    "variant": 159667,
+    "delta": -2144
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "hgame07",
+    "base": 674390,
+    "variant": 672331,
+    "delta": -2059
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "r9v11",
+    "base": 4585112,
+    "variant": 4583255,
+    "delta": -1857
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "r8win00",
+    "base": 536290,
+    "variant": 534440,
+    "delta": -1850
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "win03",
+    "base": 556946,
+    "variant": 555156,
+    "delta": -1790
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "r8screen07",
+    "base": 868089,
+    "variant": 866418,
+    "delta": -1671
+   }
+  ]
+ },
+ "fullpred": {
+  "delta_bytes": -191637,
+  "changed_items": 174,
+  "top": [
+   {
+    "manifest": "yuva_full119",
+    "item": "r8game11",
+    "base": 2321962,
+    "variant": 2300330,
+    "delta": -21632
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "r8game09",
+    "base": 1771610,
+    "variant": 1750231,
+    "delta": -21379
+   },
+   {
+    "manifest": "yuva_strat",
+    "item": "r8game09",
+    "base": 1771610,
+    "variant": 1750231,
+    "delta": -21379
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "r8photo23",
+    "base": 2287218,
+    "variant": 2271307,
+    "delta": -15911
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "r9v11",
+    "base": 4585112,
+    "variant": 4571224,
+    "delta": -13888
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "auto_cam02_f05",
+    "base": 1107697,
+    "variant": 1101212,
+    "delta": -6485
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "hgame07",
+    "base": 674390,
+    "variant": 669730,
+    "delta": -4660
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "r9a02",
+    "base": 1798479,
+    "variant": 1794681,
+    "delta": -3798
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "syn_alpha_radial",
+    "base": 172476,
+    "variant": 168982,
+    "delta": -3494
+   },
+   {
+    "manifest": "yuva_strat",
+    "item": "syn_alpha_radial",
+    "base": 172476,
+    "variant": 168982,
+    "delta": -3494
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "game11",
+    "base": 1835876,
+    "variant": 1832414,
+    "delta": -3462
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "r9a00",
+    "base": 1264837,
+    "variant": 1261544,
+    "delta": -3293
+   }
+  ]
+ },
+ "fullboth": {
+  "delta_bytes": -247991,
+  "changed_items": 174,
+  "top": [
+   {
+    "manifest": "yuva_full119",
+    "item": "r8game11",
+    "base": 2321962,
+    "variant": 2298779,
+    "delta": -23183
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "r8game09",
+    "base": 1771610,
+    "variant": 1749989,
+    "delta": -21621
+   },
+   {
+    "manifest": "yuva_strat",
+    "item": "r8game09",
+    "base": 1771610,
+    "variant": 1749989,
+    "delta": -21621
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "r8photo23",
+    "base": 2287218,
+    "variant": 2271292,
+    "delta": -15926
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "r9v11",
+    "base": 4585112,
+    "variant": 4569288,
+    "delta": -15824
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "r9a01",
+    "base": 1638466,
+    "variant": 1628924,
+    "delta": -9542
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "r9a02",
+    "base": 1798479,
+    "variant": 1790648,
+    "delta": -7831
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "hgame07",
+    "base": 674390,
+    "variant": 667689,
+    "delta": -6701
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "auto_cam02_f05",
+    "base": 1107697,
+    "variant": 1101106,
+    "delta": -6591
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "r9a00",
+    "base": 1264837,
+    "variant": 1259135,
+    "delta": -5702
+   },
+   {
+    "manifest": "i420_strat",
+    "item": "r8screen05",
+    "base": 1708264,
+    "variant": 1702578,
+    "delta": -5686
+   },
+   {
+    "manifest": "yuva_full119",
+    "item": "r9a03",
+    "base": 1180236,
+    "variant": 1174661,
+    "delta": -5575
+   }
+  ]
+ }
+}

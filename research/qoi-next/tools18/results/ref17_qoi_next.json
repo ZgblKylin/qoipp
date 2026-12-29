@@ -1,0 +1,428 @@
+{
+  "file": "research/qoi-next/c99ref17/qoi_next.h",
+  "bytes": 66502,
+  "physical_lines": 1189,
+  "counted_lines": 1172,
+  "blank_or_comment_lines": 17,
+  "modules": {
+    "api_declarations": 63,
+    "swar_block_codec": 269,
+    "rgb_rgba": 465,
+    "yuv_planar": 314,
+    "container_api": 61
+  },
+  "module_set": "ref17_five_module",
+  "semicolons": 945,
+  "max_line_chars": 126,
+  "lines_over_120": 1,
+  "lines_over_140": 0,
+  "over120_line_numbers": [
+    647
+  ],
+  "over140_line_numbers": [],
+  "comma_chain_statements": 169,
+  "comma_chain_commas": 281,
+  "lines_with_2plus_semicolon_statements": 85,
+  "semicolon_packed_extra_statements": 85,
+  "hidden_extra_statements_if_one_per_line": 366,
+  "comma_violations": [
+    {
+      "line": 77,
+      "start_line": 77,
+      "end_line": 77,
+      "commas": 3,
+      "excerpt": "p[0] = (uint8_t)v, p[1] = (uint8_t)(v >> 8), p[2] = (uint8_t)(v >> 16), p[3] = (uint8_t)(v >> 24);"
+    },
+    {
+      "line": 84,
+      "start_line": 84,
+      "end_line": 84,
+      "commas": 6,
+      "excerpt": "b[0] = 'Q', b[1] = 'N', b[2] = 'C', b[3] = '3', b[4] = (uint8_t)flag, b[5] = 0, qn_wr32le(b + 6, w);"
+    },
+    {
+      "line": 87,
+      "start_line": 87,
+      "end_line": 87,
+      "commas": 2,
+      "excerpt": "r = QN_ADD8(r, r << 8), r = QN_ADD8(r, r << 16), r = QN_ADD8(r, r << 32);"
+    },
+    {
+      "line": 91,
+      "start_line": 91,
+      "end_line": 91,
+      "commas": 2,
+      "excerpt": "z |= z >> 32, z |= z >> 16, z |= z >> 8;"
+    },
+    {
+      "line": 94,
+      "start_line": 94,
+      "end_line": 94,
+      "commas": 1,
+      "excerpt": "x &= ((1ull << w) - 1ull) * QN_ONE, x = (x & 0x00ff00ff00ff00ffull) | ((x & 0xff00ff00ff00ff00ull) >> (8u - w));"
+    },
+    {
+      "line": 110,
+      "start_line": 110,
+      "end_line": 110,
+      "commas": 1,
+      "excerpt": "*lo = qn_ld64(p), *hi = qn_ld64(p + 8);"
+    },
+    {
+      "line": 114,
+      "start_line": 114,
+      "end_line": 114,
+      "commas": 3,
+      "excerpt": "memset(b, 0, sizeof b), memcpy(b, p, n), *lo = qn_ld64(b), *hi = qn_ld64(b + 8);"
+    },
+    {
+      "line": 117,
+      "start_line": 117,
+      "end_line": 117,
+      "commas": 1,
+      "excerpt": "qn_st64(p, lo), qn_st64(p + 8, hi);"
+    },
+    {
+      "line": 121,
+      "start_line": 121,
+      "end_line": 121,
+      "commas": 2,
+      "excerpt": "qn_st64(b, lo), qn_st64(b + 8, hi), memcpy(p, b, n);"
+    },
+    {
+      "line": 124,
+      "start_line": 124,
+      "end_line": 124,
+      "commas": 1,
+      "excerpt": "*s0 = a, *s1 = QN_ADD8(qn_prefix8(d1), (a >> 56) * QN_ONE);"
+    },
+    {
+      "line": 134,
+      "start_line": 134,
+      "end_line": 134,
+      "commas": 4,
+      "excerpt": "pl->lo = lo, pl->hi = hi, pl->tag = 0, pl->w = 0, pl->cost = 0;"
+    },
+    {
+      "line": 139,
+      "start_line": 139,
+      "end_line": 139,
+      "commas": 1,
+      "excerpt": "pl->tag = 13, pl->cost = 1;"
+    },
+    {
+      "line": 141,
+      "start_line": 141,
+      "end_line": 141,
+      "commas": 2,
+      "excerpt": "w = qn_width(lo, hi), best = n == 16u ? 2u * w : (n * w + 7u) / 8u, tag = w;"
+    },
+    {
+      "line": 143,
+      "start_line": 143,
+      "end_line": 143,
+      "commas": 1,
+      "excerpt": "pl->tag = 9, pl->cost = 1;"
+    },
+    {
+      "line": 145,
+      "start_line": 145,
+      "end_line": 145,
+      "commas": 1,
+      "excerpt": "if (w <= 4u && (cs = chunks + ((c + 1u) >> 1)) < best) best = cs, tag = 10;"
+    },
+    {
+      "line": 146,
+      "start_line": 146,
+      "end_line": 146,
+      "commas": 1,
+      "excerpt": "if (c == 2u && 3u < best) best = 3, tag = 12;"
+    },
+    {
+      "line": 147,
+      "start_line": 147,
+      "end_line": 147,
+      "commas": 1,
+      "excerpt": "if ((cs = chunks + c) < best) best = cs, tag = 11;"
+    },
+    {
+      "line": 150,
+      "start_line": 150,
+      "end_line": 150,
+      "commas": 1,
+      "excerpt": "if ((cs = qn_esc_cost(lo, hi, n, 2u)) < best) best = cs, tag = 13;"
+    },
+    {
+      "line": 151,
+      "start_line": 151,
+      "end_line": 151,
+      "commas": 1,
+      "excerpt": "if (w > 4u && (cs = qn_esc_cost(lo, hi, n, 4u)) < best) best = cs, tag = 14;"
+    },
+    {
+      "line": 152,
+      "start_line": 152,
+      "end_line": 152,
+      "commas": 1,
+      "excerpt": "if (w >= 4u && (cs = qn_esc_cost(lo, hi, n, 3u)) < best) best = cs, tag = 15;"
+    },
+    {
+      "line": 154,
+      "start_line": 154,
+      "end_line": 154,
+      "commas": 1,
+      "excerpt": "if ((cs = qn_esc_cost(lo, hi, n, 2u)) < best) best = cs, tag = 13;"
+    },
+    {
+      "line": 155,
+      "start_line": 155,
+      "end_line": 155,
+      "commas": 1,
+      "excerpt": "if (w == 4u && (cs = qn_esc_cost(lo, hi, n, 3u)) < best) best = cs, tag = 15;"
+    },
+    {
+      "line": 158,
+      "start_line": 158,
+      "end_line": 158,
+      "commas": 1,
+      "excerpt": "if ((cs = qn_esc_cost(lo, hi, n, 4u)) < best) best = cs, tag = 14;"
+    },
+    {
+      "line": 159,
+      "start_line": 159,
+      "end_line": 159,
+      "commas": 1,
+      "excerpt": "if ((cs = qn_esc_cost(lo, hi, n, 3u)) < best) best = cs, tag = 15;"
+    },
+    {
+      "line": 160,
+      "start_line": 160,
+      "end_line": 160,
+      "commas": 1,
+      "excerpt": "else if (w >= 7u && c >= 4u && (cs = qn_esc_cost(lo, hi, n, 4u)) < best) best = cs, tag = 14;"
+    },
+    {
+      "line": 161,
+      "start_line": 161,
+      "end_line": 161,
+      "commas": 1,
+      "excerpt": "pl->tag = (uint8_t)tag, pl->cost = (uint8_t)best;"
+    },
+    {
+      "line": 168,
+      "start_line": 168,
+      "end_line": 168,
+      "commas": 1,
+      "excerpt": "qn_st64(p, qn_pack8(u0, w)), qn_st64(p + w, qn_pack8(u1, w));"
+    },
+    {
+      "line": 170,
+      "start_line": 170,
+      "end_line": 170,
+      "commas": 2,
+      "excerpt": "nb = (n * w + 7u) / 8u, u0 &= QN_LOMASK(n), u1 &= QN_HIMASK(n);"
+    },
+    {
+      "line": 171,
+      "start_line": 171,
+      "end_line": 171,
+      "commas": 2,
+      "excerpt": "qn_st64(t, qn_pack8(u0, w)), qn_st64(t + w, qn_pack8(u1, w)), memcpy(p, t, nb);"
+    },
+    {
+      "line": 175,
+      "start_line": 175,
+      "end_line": 175,
+      "commas": 1,
+      "excerpt": "qn_st64(b, lo), qn_st64(b + 8, hi);"
+    },
+    {
+      "line": 180,
+      "start_line": 180,
+      "end_line": 180,
+      "commas": 1,
+      "excerpt": "bm &= bm - 1u, p1 = qn_ctz16(bm);"
+    },
+    {
+      "line": 181,
+      "start_line": 181,
+      "end_line": 181,
+      "commas": 2,
+      "excerpt": "p[0] = (uint8_t)((p0 & 15u) | ((p1 & 15u) << 4)), p[1] = b[p0], p[2] = b[p1];"
+    },
+    {
+      "line": 204,
+      "start_line": 204,
+      "end_line": 204,
+      "commas": 1,
+      "excerpt": "u0 = (u0 & ~m0) | ((uint64_t)esc * QN_ONE & m0), u1 = (u1 & ~m1) | ((uint64_t)esc * QN_ONE & m1);"
+    },
+    {
+      "line": 206,
+      "start_line": 206,
+      "end_line": 206,
+      "commas": 2,
+      "excerpt": "qn_st64(p, qn_pack8(u0, k)), qn_st64(p + k, qn_pack8(u1, k)), p += 2u * k;"
+    },
+    {
+      "line": 208,
+      "start_line": 208,
+      "end_line": 208,
+      "commas": 2,
+      "excerpt": "nb = (n * k + 7u) / 8u, u0 &= QN_LOMASK(n), u1 &= QN_HIMASK(n);"
+    },
+    {
+      "line": 209,
+      "start_line": 209,
+      "end_line": 209,
+      "commas": 3,
+      "excerpt": "qn_st64(t, qn_pack8(u0, k)), qn_st64(t + k, qn_pack8(u1, k)), memcpy(p, t, nb), p += nb;"
+    },
+    {
+      "line": 211,
+      "start_line": 211,
+      "end_line": 211,
+      "commas": 1,
+      "excerpt": "bm &= bm - 1u, *p++ = b[pos];"
+    },
+    {
+      "line": 233,
+      "start_line": 233,
+      "end_line": 233,
+      "commas": 2,
+      "excerpt": "dv = (k & 1u) ? (cur >> 4) : (cur & 15u), dv = (dv & 8u) ? (dv | 0xF0u) : dv, k++;"
+    },
+    {
+      "line": 239,
+      "start_line": 239,
+      "end_line": 239,
+      "commas": 2,
+      "excerpt": "byte = p[0], p0 = byte & 15u, p1 = byte >> 4;"
+    },
+    {
+      "line": 241,
+      "start_line": 241,
+      "end_line": 241,
+      "commas": 2,
+      "excerpt": "b[p0] = p[1], b[p1] = p[2], p += 3;"
+    },
+    {
+      "line": 250,
+      "start_line": 250,
+      "end_line": 250,
+      "commas": 3,
+      "excerpt": "memcpy(c, p, nb), p += nb, u0 = qn_unpack8(qn_ld64(c), k), u1 = qn_unpack8(qn_ld64(c + k), k);"
+    },
+    {
+      "line": 251,
+      "start_line": 251,
+      "end_line": 251,
+      "commas": 2,
+      "excerpt": "g0 = QN_GE(u0, esc), g1 = QN_GE(u1, esc), bm = qn_compact(g0) | (qn_compact(g1) << 8);"
+    },
+    {
+      "line": 252,
+      "start_line": 252,
+      "end_line": 252,
+      "commas": 1,
+      "excerpt": "u0 = QN_SUB8(u0, (uint64_t)bias * QN_ONE), u1 = QN_SUB8(u1, (uint64_t)bias * QN_ONE);"
+    },
+    {
+      "line": 260,
+      "start_line": 260,
+      "end_line": 260,
+      "commas": 2,
+      "excerpt": "*lo = u0, *hi = u1, *pp = p;"
+    },
+    {
+      "line": 262,
+      "start_line": 262,
+      "end_line": 262,
+      "commas": 2,
+      "excerpt": "*lo = qn_ld64(b), *hi = qn_ld64(b + 8), *pp = p;"
+    },
+    {
+      "line": 268,
+      "start_line": 268,
+      "end_line": 268,
+      "commas": 1,
+      "excerpt": "*o0 = pred ? up0 : (uint64_t)prev * QN_ONE, *o1 = pred ? up1 : *o0;"
+    },
+    {
+      "line": 273,
+      "start_line": 273,
+      "end_line": 273,
+      "commas": 3,
+      "excerpt": "byte = *p++, pos = byte & 15u, dv = byte >> 4, sh = (pos & 7u) * 8u;"
+    },
+    {
+      "line": 278,
+      "start_line": 278,
+      "end_line": 278,
+      "commas": 1,
+      "excerpt": "if (pos < 8u) *o0 = QN_ADD8(up0, d), *o1 = up1;"
+    },
+    {
+      "line": 279,
+      "start_line": 279,
+      "end_line": 279,
+      "commas": 1,
+      "excerpt": "else *o0 = up0, *o1 = QN_ADD8(up1, d);"
+    },
+    {
+      "line": 283,
+      "start_line": 283,
+      "end_line": 283,
+      "commas": 1,
+      "excerpt": "*o0 = (a & m) | (b & ~m), *o1 = b;"
+    }
+  ],
+  "comma_violations_total": 169,
+  "comma_violations_truncated": true,
+  "lines_with_3plus_semicolons": [],
+  "checks": {
+    "counted_lines_le_800": {
+      "label": "counted lines <= 800",
+      "value": 1172,
+      "limit": 800,
+      "pass": false
+    },
+    "semicolons_le_800": {
+      "label": "semicolons <= 800",
+      "value": 945,
+      "limit": 800,
+      "pass": false
+    },
+    "bytes_le_44kib": {
+      "label": "file bytes <= 44*1024",
+      "value": 66502,
+      "limit": 45056,
+      "pass": false
+    },
+    "comma_chain_statements_eq_0": {
+      "label": "zero comma-chained statements",
+      "value": 169,
+      "limit": 0,
+      "pass": false
+    },
+    "lines_over_140_eq_0": {
+      "label": "lines > 140 chars == 0",
+      "value": 0,
+      "limit": 0,
+      "pass": true
+    },
+    "lines_over_120_le_10": {
+      "label": "lines > 120 chars <= 10",
+      "value": 1,
+      "limit": 10,
+      "pass": true
+    },
+    "three_plus_semicolon_lines_eq_0": {
+      "label": "lines with >=3 statements/semicolons == 0",
+      "value": 0,
+      "limit": 0,
+      "pass": true
+    }
+  },
+  "hard_pass": false
+}

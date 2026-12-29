@@ -1,0 +1,113 @@
+{
+ "tag": "yuva_strat",
+ "manifest": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/perf14/manifests/yuva_strat.tsv",
+ "format": "yuva",
+ "samples": 3,
+ "target_ms": 80,
+ "warmup_ms": 20,
+ "seed": 1607,
+ "cpu": 9,
+ "start": "2026-12-30T03:41:51+0800",
+ "loadavg_before": "1.78 1.59 1.17 2/788 562218",
+ "elapsed_s": 3.31,
+ "loadavg_after": "1.78 1.59 1.17 2/788 562255",
+ "data": {
+  "qoy_e2e": {
+   "encode": {
+    "rounds": 3,
+    "mbps_median": 759.741962,
+    "instr_per_B_median": 12.251422974825811,
+    "cycles_per_B_median": 5.3840659298496085,
+    "mbps_all": [
+     777.706478,
+     759.741962,
+     718.488894
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   },
+   "decode": {
+    "rounds": 3,
+    "mbps_median": 838.539578,
+    "instr_per_B_median": 9.504094366708674,
+    "cycles_per_B_median": 5.061988631011658,
+    "mbps_all": [
+     874.833072,
+     838.539578,
+     807.489797
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   }
+  },
+  "ref16": {
+   "encode": {
+    "rounds": 3,
+    "mbps_median": 701.508028,
+    "instr_per_B_median": 12.124394798297434,
+    "cycles_per_B_median": 5.66481066745757,
+    "mbps_all": [
+     745.697534,
+     701.508028,
+     685.318945
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   },
+   "decode": {
+    "rounds": 3,
+    "mbps_median": 1213.453299,
+    "instr_per_B_median": 6.811046337519407,
+    "cycles_per_B_median": 3.241132037537498,
+    "mbps_all": [
+     1207.127763,
+     1213.453299,
+     1393.968457
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   }
+  },
+  "exp18yuv": {
+   "encode": {
+    "rounds": 3,
+    "mbps_median": 898.066245,
+    "instr_per_B_median": 9.355152552439751,
+    "cycles_per_B_median": 4.59246119163926,
+    "mbps_all": [
+     898.066245,
+     811.664226,
+     911.860606
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   },
+   "decode": {
+    "rounds": 3,
+    "mbps_median": 1643.344466,
+    "instr_per_B_median": 4.488852724388458,
+    "cycles_per_B_median": 2.5616265532952425,
+    "mbps_all": [
+     1730.530785,
+     1631.764505,
+     1643.344466
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   }
+  }
+ },
+ "note": "SHORT SCREENING, NOT FINAL; CPU-pinned public API"
+}

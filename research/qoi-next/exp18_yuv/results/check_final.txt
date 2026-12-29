@@ -1,0 +1,4 @@
+tests_san exit=0 SUMMARY checks=3820 failures=0
+real_san_yuv67 exit=0 SUMMARY items=67 failures=0 stream_bytes=33992278
+real_san_rgb49 exit=0 SUMMARY items=49 failures=0 stream_bytes=57872807
+real_o2_yuv exit=0 SUMMARY items=506 failures=0 stream_bytes=711093871

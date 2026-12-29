@@ -1,0 +1,18 @@
+== research/qoi-next/exp18_rgb/qoi_plus.h ==
+  physical lines : 361
+  counted lines  : 339  (non-blank, non-comment; limit 800)
+  bytes          : 14072  (limit 45056 = 44*1024)
+  semicolons     : 203  (limit 800)
+  line width     : max=126, >120=2 (limit 10), >140=0 (limit 0)
+  comma chains   : 0 statement(s), 0 top-level comma operator(s)
+  packing audit  : 0 line(s) with 2+ statement semicolons, 0 with 3+; hidden extra statements if one per line = 0 (comma clauses 0 + extra semicolon-packed 0)
+  >120 line numbers (first 30): 10,162
+  hard checks:
+    [PASS] counted lines <= 800                       339 (limit 800)
+    [PASS] semicolons <= 800                          203 (limit 800)
+    [PASS] file bytes <= 44*1024                      14072 (limit 45056)
+    [PASS] zero comma-chained statements              0 (limit 0)
+    [PASS] lines > 140 chars == 0                     0 (limit 0)
+    [PASS] lines > 120 chars <= 10                    2 (limit 10)
+    [PASS] lines with >=3 statements/semicolons == 0  0 (limit 0)
+  RESULT: PASS (0/7 checks failed)

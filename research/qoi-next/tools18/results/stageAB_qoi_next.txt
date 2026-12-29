@@ -1,0 +1,78 @@
+== research/qoi-next/c99ref17/results/qoi_next_stageAB.h ==
+  physical lines : 1665
+  counted lines  : 1648  (non-blank, non-comment; limit 800)
+  bytes          : 73220  (limit 45056 = 44*1024)
+  semicolons     : 1019  (limit 800)
+  line width     : max=261, >120=40 (limit 10), >140=11 (limit 0)
+  comma chains   : 183 statement(s), 305 top-level comma operator(s)
+  packing audit  : 0 line(s) with 2+ statement semicolons, 0 with 3+; hidden extra statements if one per line = 305 (comma clauses 305 + extra semicolon-packed 0)
+  module set     : ref17_five_module
+    module api_declarations         65
+    module swar_block_codec        460
+    module rgb_rgba                630
+    module yuv_planar              419
+    module container_api            74
+  >120 line numbers (first 30): 261,301,307,318,341,387,447,486,538,563,566,573,600,614,713,740,741,784,798,895,928,954,980,988,1079,1121,1128,1175,1180,1185
+  >140 line numbers (first 30): 387,713,784,798,980,1175,1185,1231,1389,1420,1442
+  comma-chain violations (showing 50 of 183):
+    line 82   [line 82, 3 comma(s)]: p[0] = (uint8_t)v, p[1] = (uint8_t)(v >> 8), p[2] = (uint8_t)(v >> 16), p[3] = (uint8_t)(v >> 24);
+    line 96   [line 96, 6 comma(s)]: b[0] = 'Q', b[1] = 'N', b[2] = 'C', b[3] = '3', b[4] = (uint8_t)flag, b[5] = 0, qn_wr32le(b + 6, w);
+    line 101  [line 101, 2 comma(s)]: r = QN_ADD8(r, r << 8), r = QN_ADD8(r, r << 16), r = QN_ADD8(r, r << 32);
+    line 107  [line 107, 2 comma(s)]: z |= z >> 32, z |= z >> 16, z |= z >> 8;
+    line 112  [line 112, 1 comma(s)]: x &= ((1ull << w) - 1ull) * QN_ONE, x = (x & 0x00ff00ff00ff00ffull) | ((x & 0xff00ff00ff00ff00ull) >> (8u - w));
+    line 140  [line 140, 1 comma(s)]: *lo = qn_ld64(p), *hi = qn_ld64(p + 8);
+    line 145  [line 145, 3 comma(s)]: memset(b, 0, sizeof b), memcpy(b, p, n), *lo = qn_ld64(b), *hi = qn_ld64(b + 8);
+    line 151  [line 151, 1 comma(s)]: qn_st64(p, lo), qn_st64(p + 8, hi);
+    line 156  [line 156, 2 comma(s)]: qn_st64(b, lo), qn_st64(b + 8, hi), memcpy(p, b, n);
+    line 162  [line 162, 1 comma(s)]: *s0 = a, *s1 = QN_ADD8(qn_prefix8(d1), (a >> 56) * QN_ONE);
+    line 179  [line 179, 4 comma(s)]: pl->lo = lo, pl->hi = hi, pl->tag = 0, pl->w = 0, pl->cost = 0;
+    line 185  [line 185, 1 comma(s)]: pl->tag = 13, pl->cost = 1;
+    line 189  [line 189, 2 comma(s)]: w = qn_width(lo, hi), best = n == 16u ? 2u * w : (n * w + 7u) / 8u, tag = w;
+    line 192  [line 192, 1 comma(s)]: pl->tag = 9, pl->cost = 1;
+    line 198  [line 198, 1 comma(s)]: best = cs, tag = 10u;
+    line 202  [line 202, 1 comma(s)]: best = 3u, tag = 12u;
+    line 206  [line 206, 1 comma(s)]: best = cs, tag = 11u;
+    line 211  [line 211, 1 comma(s)]: best = cs, tag = 13u;
+    line 216  [line 216, 1 comma(s)]: best = cs, tag = 14u;
+    line 222  [line 222, 1 comma(s)]: best = cs, tag = 15u;
+    line 239  [line 239, 1 comma(s)]: qn_st64(p, qn_pack8(u0, w)), qn_st64(p + w, qn_pack8(u1, w));
+    line 242  [line 242, 2 comma(s)]: nb = (n * w + 7u) / 8u, u0 &= QN_LOMASK(n), u1 &= QN_HIMASK(n);
+    line 245  [line 245, 2 comma(s)]: qn_st64(t, qn_pack8(u0, w)), qn_st64(t + w, qn_pack8(u1, w)), memcpy(p, t, nb);
+    line 251  [line 251, 1 comma(s)]: qn_st64(b, lo), qn_st64(b + 8, hi);
+    line 261  [line 261, 3 comma(s)]: bm &= bm - 1u, p1 = qn_ctz16(bm), p[0] = (uint8_t)((p0 & 15u) | ((p1 & 15u) << 4)), p[1] = b[p0];
+    line 274  [line 274, 1 comma(s)]: m &= m - 1u, dv = b[pos] & 15u;
+    line 284  [line 284, 1 comma(s)]: m &= m - 1u, *p++ = b[pos];
+    line 301  [line 301, 1 comma(s)]: u0 = (u0 & ~m0) | ((uint64_t)esc * QN_ONE & m0), u1 = (u1 & ~m1) | ((uint64_t)esc * QN_ONE & m1);
+    line 304  [line 304, 2 comma(s)]: qn_st64(p, qn_pack8(u0, k)), qn_st64(p + k, qn_pack8(u1, k)), p += 2u * k;
+    line 307  [line 307, 3 comma(s)]: nb = (n * k + 7u) / 8u, u0 &= QN_LOMASK(n), u1 &= QN_HIMASK(n), qn_st64(t, qn_pack8(u0, k));
+    line 308  [line 308, 2 comma(s)]: qn_st64(t + k, qn_pack8(u1, k)), memcpy(p, t, nb), p += nb;
+    line 312  [line 312, 1 comma(s)]: bm &= bm - 1u, *p++ = b[pos];
+    line 341  [line 341, 2 comma(s)]: dv = (k & 1u) ? (cur >> 4) : (cur & 15u), b[pos] = (uint8_t)((dv & 8u) ? (dv | 0xF0u) : dv), k++;
+    line 354  [line 354, 2 comma(s)]: byte = p[0], p0 = byte & 15u, p1 = byte >> 4;
+    line 356  [line 356, 2 comma(s)]: b[p0] = p[1], b[p1] = p[2], p += 3;
+    line 368  [line 368, 3 comma(s)]: memcpy(c, p, nb), p += nb, u0 = qn_unpack8(qn_ld64(c), k), u1 = qn_unpack8(qn_ld64(c + k), k);
+    line 369  [line 369, 2 comma(s)]: g0 = QN_GE(u0, esc), g1 = QN_GE(u1, esc), bm = qn_compact(g0) | (qn_compact(g1) << 8);
+    line 370  [line 370, 1 comma(s)]: u0 = QN_SUB8(u0, (uint64_t)bias * QN_ONE), u1 = QN_SUB8(u1, (uint64_t)bias * QN_ONE);
+    line 376  [line 376, 1 comma(s)]: sh = (pos & 7u) * 8u, m = 0xFFull << sh;
+    line 381  [line 381, 2 comma(s)]: *lo = u0, *hi = u1, *pp = p;
+    line 384  [line 384, 2 comma(s)]: *lo = qn_ld64(b), *hi = qn_ld64(b + 8), *pp = p;
+    line 392  [line 392, 1 comma(s)]: *o0 = up0, *o1 = up1;
+    line 394  [line 394, 1 comma(s)]: *o0 = (uint64_t)prev * QN_ONE, *o1 = *o0;
+    line 401  [line 401, 1 comma(s)]: byte = *p++, pos = byte & 15u;
+    line 411  [line 411, 1 comma(s)]: *o0 = QN_ADD8(up0, d0), *o1 = QN_ADD8(up1, d1);
+    line 421  [line 421, 1 comma(s)]: *o0 = v0, *o1 = v1;
+    line 437  [line 437, 1 comma(s)]: memcpy(t, p, 2u * w), v = qn_ld64(t);
+    line 439  [line 439, 1 comma(s)]: c0 = qn_unpack8(v, w), c1 = qn_unpack8(v >> (8u * w), w);
+    line 444  [line 444, 1 comma(s)]: v0 = qn_ld64(p), v1 = qn_ld64(p + w);
+    line 447  [line 447, 3 comma(s)]: memset(t, 0, sizeof t), memcpy(t, p, 2u * w), v0 = qn_ld64(t), v1 = qn_ld64(t + w);
+    ... 133 more (see --json for the capped list)
+  hard checks:
+    [FAIL] counted lines <= 800                       1648 (limit 800)
+    [FAIL] semicolons <= 800                          1019 (limit 800)
+    [FAIL] file bytes <= 44*1024                      73220 (limit 45056)
+    [FAIL] zero comma-chained statements              183 (limit 0)
+    [FAIL] lines > 140 chars == 0                     11 (limit 0)
+    [FAIL] lines > 120 chars <= 10                    40 (limit 10)
+    [PASS] lines with >=3 statements/semicolons == 0  0 (limit 0)
+  RESULT: FAIL (6/7 checks failed)
+EXIT=1

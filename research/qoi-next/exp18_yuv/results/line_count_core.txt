@@ -1,0 +1,17 @@
+== research/qoi-next/exp18_yuv/qoi_yuv.h ==
+  physical lines : 1134
+  counted lines  : 1102  (non-blank, non-comment; limit 800)
+  bytes          : 43870  (limit 45056 = 44*1024)
+  semicolons     : 742  (limit 800)
+  line width     : max=120, >120=0 (limit 10), >140=0 (limit 0)
+  comma chains   : 0 statement(s), 0 top-level comma operator(s)
+  packing audit  : 0 line(s) with 2+ statement semicolons, 0 with 3+; hidden extra statements if one per line = 0 (comma clauses 0 + extra semicolon-packed 0)
+  hard checks:
+    [FAIL] counted lines <= 800                       1102 (limit 800)
+    [PASS] semicolons <= 800                          742 (limit 800)
+    [PASS] file bytes <= 44*1024                      43870 (limit 45056)
+    [PASS] zero comma-chained statements              0 (limit 0)
+    [PASS] lines > 140 chars == 0                     0 (limit 0)
+    [PASS] lines > 120 chars <= 10                    0 (limit 10)
+    [PASS] lines with >=3 statements/semicolons == 0  0 (limit 0)
+  RESULT: FAIL (1/7 checks failed)

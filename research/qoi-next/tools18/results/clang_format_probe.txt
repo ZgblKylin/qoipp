@@ -1,0 +1,37 @@
+# clang-format probe and --clang-format fallback evidence (2026-12-30)
+Platform: Windows Python 3.10.11; WSL default distro (Arch Linux, kernel 6.18.58.1-microsoft-standard-WSL2)
+Windows shutil.which("clang-format") = None
+$ wsl.exe bash -lc which clang-format
+  exit=1
+  stdout=''
+  stderr='which: no clang-format in (/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:/home/chongfei/.local/share/pnpm/bin)'
+$ wsl.exe bash -lc command -v clang-format
+  exit=1
+  stdout=''
+  stderr=''
+$ wsl.exe bash -lc clang-format --version
+  exit=127
+  stdout=''
+  stderr='bash: line 1: clang-format: command not found'
+$ wsl.exe bash -lc ls /usr/lib/llvm-*/bin/clang-format 2>/dev/null
+  exit=2
+  stdout=''
+  stderr=''
+$ wsl.exe bash -lc clang-format --style=LLVM
+  exit=127
+  formatted_bytes=0
+  stderr='bash: line 1: clang-format: command not found'
+
+probe_clang_format() = {"requested": true, "available": false, "runner": null, "path": null, "version": null, "note": "WSL: clang-format not found (which/command -v exit 1); static checks used"}
+
+--- count_lines18.py --clang-format --json on c99ref16/qoi_next.h ---
+exit=1 hard_pass=False audited=original source (clang-format unavailable/failed)
+clang_format={"requested": true, "available": false, "runner": null, "path": null, "version": null, "note": "WSL: clang-format not found (which/command -v exit 1); static checks used", "formatted_in_temp": false}
+checks:
+  counted_lines_le_800: value=724 pass=True
+  semicolons_le_800: value=1306 pass=False
+  bytes_le_44kib: value=65726 pass=False
+  comma_chain_statements_eq_0: value=0 pass=True
+  lines_over_140_eq_0: value=125 pass=False
+  lines_over_120_le_10: value=181 pass=False
+  three_plus_semicolon_lines_eq_0: value=172 pass=False

@@ -1,0 +1,29 @@
+test_braces_in_statements (research.qoi-next.tools18.test_count_lines18.CommaChainTests) ... ok
+test_false_cases (research.qoi-next.tools18.test_count_lines18.CommaChainTests) ... ok
+test_multiline_statement (research.qoi-next.tools18.test_count_lines18.CommaChainTests) ... ok
+test_parenthesized_comma_operator_is_documented_limitation (research.qoi-next.tools18.test_count_lines18.CommaChainTests) ... ok
+test_statement_and_comma_counts (research.qoi-next.tools18.test_count_lines18.CommaChainTests) ... ok
+test_true_cases (research.qoi-next.tools18.test_count_lines18.CommaChainTests) ... ok
+test_comment_removal_does_not_merge_tokens (research.qoi-next.tools18.test_count_lines18.CommentAndCountTests) ... ok
+test_counted_lines_rule (research.qoi-next.tools18.test_count_lines18.CommentAndCountTests) ... ok
+test_semicolons_ignore_literals (research.qoi-next.tools18.test_count_lines18.CommentAndCountTests) ... ok
+test_strip_comments_preserves_length_and_lines (research.qoi-next.tools18.test_count_lines18.CommentAndCountTests) ... ok
+test_available_formatter_audits_temp_copy (research.qoi-next.tools18.test_count_lines18.FormatModeTests) ... ok
+test_formatter_failure_falls_back_to_original (research.qoi-next.tools18.test_count_lines18.FormatModeTests) ... ok
+test_comma_chain_fails_gate (research.qoi-next.tools18.test_count_lines18.ModuleAndGateTests) ... ok
+test_json_caps_excerpts_at_50 (research.qoi-next.tools18.test_count_lines18.ModuleAndGateTests) ... ok
+test_module_markers (research.qoi-next.tools18.test_count_lines18.ModuleAndGateTests) ... ok
+test_passing_fixture_hits_every_gate (research.qoi-next.tools18.test_count_lines18.ModuleAndGateTests) ... ok
+test_unavailable_clang_format_falls_back_to_static (research.qoi-next.tools18.test_count_lines18.ModuleAndGateTests) ... ok
+test_ref16 (research.qoi-next.tools18.test_count_lines18.Ref16RegressionTests) ... ok
+test_ref17 (research.qoi-next.tools18.test_count_lines18.Ref17RegressionTests) ... ok
+test_for_header_semicolons_are_not_statements (research.qoi-next.tools18.test_count_lines18.SemicolonLineTests) ... ok
+test_globals_count_for_semicolon_lines (research.qoi-next.tools18.test_count_lines18.SemicolonLineTests) ... ok
+test_three_statements_on_one_line (research.qoi-next.tools18.test_count_lines18.SemicolonLineTests) ... ok
+test_two_statements_on_one_line_allowed_but_counted (research.qoi-next.tools18.test_count_lines18.SemicolonLineTests) ... ok
+test_stageab (research.qoi-next.tools18.test_count_lines18.StageABRegressionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.381s
+
+OK

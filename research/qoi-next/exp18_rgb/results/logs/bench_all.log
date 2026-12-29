@@ -1,0 +1,58 @@
+[verify] rgb_full59 items=59 raw=1161307146 failures=0
+   qoi_c           total= 445288855 vs_qoi=       +0 (+0.000%) wins=0/59 ties=59 worse=0
+   qoi_plus_avg    total= 399878127 vs_qoi=-45410728 (-10.198%) wins=59/59 ties=0 worse=0
+   qoi_plus_edge   total= 399137340 vs_qoi=-46151515 (-10.364%) wins=59/59 ties=0 worse=0
+   qoi_plus        total= 399878127 vs_qoi=-45410728 (-10.198%) wins=59/59 ties=0 worse=0
+[verify] rgb_strat items=12 raw=203866488 failures=0
+   qoi_c           total=  67372146 vs_qoi=       +0 (+0.000%) wins=0/12 ties=12 worse=0
+   qoi_plus_avg    total=  57400706 vs_qoi= -9971440 (-14.800%) wins=12/12 ties=0 worse=0
+   qoi_plus_edge   total=  57305671 vs_qoi=-10066475 (-14.942%) wins=12/12 ties=0 worse=0
+   qoi_plus        total=  57400706 vs_qoi= -9971440 (-14.800%) wins=12/12 ties=0 worse=0
+[verify] rgba_full148 items=148 raw=318129564 failures=0
+   qoi_c           total=  54569269 vs_qoi=       +0 (+0.000%) wins=0/148 ties=148 worse=0
+   qoi_plus_avg    total=  41389261 vs_qoi=-13180008 (-24.153%) wins=147/148 ties=0 worse=1
+   qoi_plus_edge   total=  41326829 vs_qoi=-13242440 (-24.267%) wins=148/148 ties=0 worse=0
+   qoi_plus        total=  41389261 vs_qoi=-13180008 (-24.153%) wins=147/148 ties=0 worse=1
+[verify] rgba_strat items=32 raw=51220004 failures=0
+   qoi_c           total=   5891328 vs_qoi=       +0 (+0.000%) wins=0/32 ties=32 worse=0
+   qoi_plus_avg    total=   3593152 vs_qoi= -2298176 (-39.010%) wins=32/32 ties=0 worse=0
+   qoi_plus_edge   total=   3585042 vs_qoi= -2306286 (-39.147%) wins=32/32 ties=0 worse=0
+   qoi_plus        total=   3593152 vs_qoi= -2298176 (-39.010%) wins=32/32 ties=0 worse=0
+[verify] bear_rgba items=1 raw=8388608 failures=0
+   qoi_c           total=    287187 vs_qoi=       +0 (+0.000%) wins=0/1 ties=1 worse=0
+   qoi_plus_avg    total=    245956 vs_qoi=   -41231 (-14.357%) wins=1/1 ties=0 worse=0
+   qoi_plus_edge   total=    241043 vs_qoi=   -46144 (-16.068%) wins=1/1 ties=0 worse=0
+   qoi_plus        total=    245956 vs_qoi=   -41231 (-14.357%) wins=1/1 ties=0 worse=0
+[verify] new4_rgba items=4 raw=4724304 failures=0
+   qoi_c           total=   2343840 vs_qoi=       +0 (+0.000%) wins=0/4 ties=4 worse=0
+   qoi_plus_avg    total=   1610472 vs_qoi=  -733368 (-31.289%) wins=4/4 ties=0 worse=0
+   qoi_plus_edge   total=   1608016 vs_qoi=  -735824 (-31.394%) wins=4/4 ties=0 worse=0
+   qoi_plus        total=   1610472 vs_qoi=  -733368 (-31.289%) wins=4/4 ties=0 worse=0
+[verify] TOTAL rgb items=71 raw=1365173634
+   qoi_c           total= 512661001 vs_qoi=        +0 (+0.000%) wins=0/71 ties=71 worse=0
+   qoi_plus_avg    total= 457278833 vs_qoi= -55382168 (-10.803%) wins=71/71 ties=0 worse=0
+   qoi_plus_edge   total= 456443011 vs_qoi= -56217990 (-10.966%) wins=71/71 ties=0 worse=0
+   qoi_plus        total= 457278833 vs_qoi= -55382168 (-10.803%) wins=71/71 ties=0 worse=0
+[verify] TOTAL rgba items=185 raw=382462480
+   qoi_c           total=  63091624 vs_qoi=        +0 (+0.000%) wins=0/185 ties=185 worse=0
+   qoi_plus_avg    total=  46838841 vs_qoi= -16252783 (-25.761%) wins=184/185 ties=0 worse=1
+   qoi_plus_edge   total=  46760930 vs_qoi= -16330694 (-25.884%) wins=185/185 ties=0 worse=0
+   qoi_plus        total=  46838841 vs_qoi= -16252783 (-25.761%) wins=184/185 ties=0 worse=1
+[time] rgb_strat (CPU11, 3x80ms, seed 1607)
+   qoi_plus_edge   encode MB/s=  406.05 instr/B=  20.47 cyc/B=  9.62 hw_ok=True paired=1.019
+   qoi_plus_edge   decode MB/s=  473.11 instr/B=  13.82 cyc/B=  8.64 hw_ok=True paired=0.874
+   qoi_plus_avg    encode MB/s=  407.76 instr/B=  17.45 cyc/B=  9.54 hw_ok=True paired=1.023
+   qoi_plus_avg    decode MB/s=  526.14 instr/B=  11.80 cyc/B=  7.64 hw_ok=True paired=0.973
+   qoi_c           encode MB/s=  404.22 instr/B=  18.31 cyc/B=  9.74 hw_ok=True paired=-
+   qoi_c           decode MB/s=  540.59 instr/B=  12.77 cyc/B=  7.37 hw_ok=True paired=-
+   qoi_plus        encode MB/s=  423.67 instr/B=  17.45 cyc/B=  9.52 hw_ok=True paired=1.024
+   qoi_plus        decode MB/s=  516.97 instr/B=  11.80 cyc/B=  7.81 hw_ok=True paired=0.952
+[time] rgba_strat (CPU11, 3x80ms, seed 1607)
+   qoi_plus_edge   encode MB/s= 1490.35 instr/B=   4.72 cyc/B=  2.69 hw_ok=True paired=1.547
+   qoi_plus_edge   decode MB/s= 1848.13 instr/B=   3.12 cyc/B=  2.12 hw_ok=True paired=1.179
+   qoi_plus_avg    encode MB/s= 1837.86 instr/B=   4.30 cyc/B=  2.28 hw_ok=True paired=1.873
+   qoi_plus_avg    decode MB/s= 1999.16 instr/B=   2.93 cyc/B=  2.02 hw_ok=True paired=1.327
+   qoi_c           encode MB/s=  995.09 instr/B=   9.48 cyc/B=  4.09 hw_ok=True paired=-
+   qoi_c           decode MB/s= 1567.82 instr/B=   5.29 cyc/B=  2.52 hw_ok=True paired=-
+   qoi_plus        encode MB/s= 1806.77 instr/B=   4.30 cyc/B=  2.29 hw_ok=True paired=1.810
+   qoi_plus        decode MB/s= 1907.56 instr/B=   2.93 cyc/B=  2.07 hw_ok=True paired=1.273

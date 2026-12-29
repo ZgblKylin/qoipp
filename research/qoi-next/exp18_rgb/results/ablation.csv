@@ -1,0 +1,15 @@
+kind,group,label,op,items,avg_total,edge_total,avg_vs_qoi_pct,edge_vs_qoi_pct,avg_wins,edge_wins,edge_minus_avg,edge_pct_vs_avg,mbps_median,instr_per_B_median,cycles_per_B_median,ratio_vs_qoi_paired
+bytes,rgb,,,71,457278833,456443011,-10.8029,-10.9659,71,71,-835822,-0.1828,,,,
+bytes,rgba,,,185,46838841,46760930,-25.7606,-25.8841,184,185,-77911,-0.1663,,,,
+timing,rgb_strat,qoi_c,encode,,,,,,,,,,404.217977,18.311226811343314,9.741843078201258,
+timing,rgb_strat,qoi_c,decode,,,,,,,,,,540.588131,12.770700395839457,7.366446470594029,
+timing,rgb_strat,qoi_plus_avg,encode,,,,,,,,,,407.756137,17.446285835855473,9.543045554402251,1.0233795343173557
+timing,rgb_strat,qoi_plus_avg,decode,,,,,,,,,,526.141689,11.804074252753106,7.644291341301764,0.9732764351054538
+timing,rgb_strat,qoi_plus_edge,encode,,,,,,,,,,406.053862,20.466734199099953,9.6215598073186,1.0185065607368045
+timing,rgb_strat,qoi_plus_edge,decode,,,,,,,,,,473.113144,13.819179942904594,8.642779861886863,0.8737006583508976
+timing,rgba_strat,qoi_c,encode,,,,,,,,,,995.093579,9.475855136598584,4.094457938738154,
+timing,rgba_strat,qoi_c,decode,,,,,,,,,,1567.824921,5.29202052255469,2.5238320819602693,
+timing,rgba_strat,qoi_plus_avg,encode,,,,,,,,,,1837.860351,4.300041483792152,2.2821722674341585,1.8729438500275937
+timing,rgba_strat,qoi_plus_avg,decode,,,,,,,,,,1999.159042,2.9265178015214524,2.024600569144821,1.3267941397820273
+timing,rgba_strat,qoi_plus_edge,encode,,,,,,,,,,1490.354422,4.716482991033478,2.6895691313625565,1.5471609730887432
+timing,rgba_strat,qoi_plus_edge,decode,,,,,,,,,,1848.130185,3.1156199636376445,2.1208507975386595,1.1787860750556345

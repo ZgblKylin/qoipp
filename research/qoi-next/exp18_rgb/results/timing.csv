@@ -1,0 +1,17 @@
+manifest,label,op,rounds,mbps_median,instr_per_B_median,cycles_per_B_median,hw_ok,cpus,paired_mbps_vs_qoi,instr_ratio_vs_qoi
+rgb_strat,qoi_plus_edge,encode,3,406.0539,20.4667,9.6216,1,11,1.01851,1.11772
+rgb_strat,qoi_plus_edge,decode,3,473.1131,13.8192,8.6428,1,11,0.8737,1.0821
+rgb_strat,qoi_plus_avg,encode,3,407.7561,17.4463,9.543,1,11,1.02338,0.95276
+rgb_strat,qoi_plus_avg,decode,3,526.1417,11.8041,7.6443,1,11,0.97328,0.92431
+rgb_strat,qoi_c,encode,3,404.218,18.3112,9.7418,1,11,,0.0
+rgb_strat,qoi_c,decode,3,540.5881,12.7707,7.3664,1,11,,0.0
+rgb_strat,qoi_plus,encode,3,423.6711,17.4463,9.5169,1,11,1.02385,0.95276
+rgb_strat,qoi_plus,decode,3,516.9708,11.8041,7.8103,1,11,0.95191,0.92431
+rgba_strat,qoi_plus_edge,encode,3,1490.3544,4.7165,2.6896,1,11,1.54716,0.49774
+rgba_strat,qoi_plus_edge,decode,3,1848.1302,3.1156,2.1209,1,11,1.17879,0.58874
+rgba_strat,qoi_plus_avg,encode,3,1837.8604,4.3,2.2822,1,11,1.87294,0.45379
+rgba_strat,qoi_plus_avg,decode,3,1999.159,2.9265,2.0246,1,11,1.32679,0.55301
+rgba_strat,qoi_c,encode,3,995.0936,9.4759,4.0945,1,11,,0.0
+rgba_strat,qoi_c,decode,3,1567.8249,5.292,2.5238,1,11,,0.0
+rgba_strat,qoi_plus,encode,3,1806.7743,4.3,2.2936,1,11,1.80985,0.45379
+rgba_strat,qoi_plus,decode,3,1907.5606,2.9265,2.0652,1,11,1.27253,0.55301
