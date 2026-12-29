@@ -35,7 +35,10 @@ python3 benchmark/next/report.py "$b/all.csv" category layout family all --check
 
 `versions.sh` 从指定提交读取参考头文件，在单独的 C99 翻译单元重命名其外部符号。两份参考实现各自解码本版的码流，和上游同进程轮换测试。开发过程中不要用两轮分开跑出的单项最好值计算提速。
 
+同时编入两个 QOI Next 版本时，每次采样执行两遍。第二遍互换新旧版本的执行位置和编解码缓冲区，下一次采样从互换后的顺序开始。每个版本在两个位置上各执行一次，每次都先编码再解码。上游和可选的 LZ4 也执行两遍。先按实现分别平均这两遍的耗时，再取多次采样的中位数。单版本基准仍每次只执行一遍。
+
 ```sh
+previous=609a47d
 bash benchmark/next/versions.sh "$previous" "$b/pair"
 taskset -c 6 "$b/pair" 5 < "$b/all.list" > "$b/pair.csv"
 python3 benchmark/next/report.py "$b/pair.csv" family layout all --check --tolerance 0
@@ -49,7 +52,7 @@ python3 benchmark/next/report.py "$b/pair.csv" family layout all --check --toler
 
 ```powershell
 $env:CC = 'clang'
-bash benchmark/next/versions.sh b0bf867 bin/pair.exe
+bash benchmark/next/versions.sh 609a47d bin/pair.exe
 python benchmark/next/corpus.py > bin/all.list
 ./benchmark/next/pinned.ps1 -Program bin/pair.exe -List bin/all.list -Cpu 12 -Samples 5 > bin/pair.csv
 python benchmark/next/report.py bin/pair.csv family layout all --check --tolerance 0

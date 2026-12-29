@@ -194,9 +194,11 @@ static void measure(const char *id, const char *group, layout l,
         {.id = next, .name = "next"},
 #endif
     };
-    int count = sizeof runs / sizeof runs[0];
+    int count = sizeof runs / sizeof runs[0], passes = 1;
+    run *slots[sizeof runs / sizeof runs[0]];
     for (int i = 0; i < count; i++) {
         run *r = runs+i;
+        slots[i] = r;
         r->src = src;
         r->size = size;
         if (r->id == upstream && l.fmt >= 128) {
@@ -217,18 +219,38 @@ static void measure(const char *id, const char *group, layout l,
         }
 #endif
     }
+#if defined(HAVE_PREVIOUS) && defined(HAVE_NEXT)
+    /* The two QOI Next versions have identical input and buffer bounds.
+     * Alternate AB/BA and BA/AB between samples. Each version gets the
+     * same two schedule positions and buffers before taking medians. */
+    check(runs[count-2].id == previous && runs[count-1].id == next &&
+          runs[count-2].bound == runs[count-1].bound, "matched pair");
+    passes = 2;
+#endif
     int loops = (int)(262144 / size) + 1;
     for (int k = 0; k < samples; k++) {
-        for (int j = 0; j < count; j++) {
-            run *r = runs + (j+k)%count;
-            double a = now();
-            for (int i = 0; i < loops; i++)
-                check(encode(r, w, h, l) == r->len, "unstable size");
-            double b = now();
-            for (int i = 0; i < loops; i++) check(decode(r, l), "decode");
-            double c = now();
-            r->enc[k] = (b-a)*1e9/loops;
-            r->dec[k] = (c-b)*1e9/loops;
+        for (int pass = 0; pass < passes; pass++) {
+            if (pass) {
+                run *a = slots[count-2], *b = slots[count-1];
+                byte *encoded = a->encoded, *decoded = a->decoded;
+                a->encoded = b->encoded;
+                a->decoded = b->decoded;
+                b->encoded = encoded;
+                b->decoded = decoded;
+                slots[count-2] = b;
+                slots[count-1] = a;
+            }
+            for (int j = 0; j < count; j++) {
+                run *r = slots[(j+k)%count];
+                double a = now();
+                for (int i = 0; i < loops; i++)
+                    check(encode(r, w, h, l) == r->len, "unstable size");
+                double b = now();
+                for (int i = 0; i < loops; i++) check(decode(r, l), "decode");
+                double c = now();
+                r->enc[k] += (b-a)*1e9/(loops*passes);
+                r->dec[k] += (c-b)*1e9/(loops*passes);
+            }
         }
     }
     for (int i = 0; i < count; i++) {
