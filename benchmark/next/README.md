@@ -1,6 +1,6 @@
 # QOI Next 对比方法
 
-[第三轮 C99 结果](results/r3.md)包含 Windows 和 Linux 的同场对比、独立样本及压缩率与速度之间的取舍。
+[第四轮结果](results/r4.md)比较 v2 自适应预测与[第三轮 C99](results/r3.md)，包括跨平台实图、同函数对照和独立的 HIP 验证。两版码流互不兼容。
 
 在仓库根目录运行。需要 C99 编译器、Python 3 和 CMake。合成数据生成器复用仓库的 C++14 测试代码，编解码均由 C 编译器编译。POSIX 使用单调时钟，Windows 使用 QueryPerformanceCounter。WSL 下建议把 CMake 构建目录放在 Linux 文件系统，避免挂载盘不支持更改文件权限。
 
