@@ -7,6 +7,29 @@ set_target_properties(qoi_next_test PROPERTIES C_STANDARD 99 C_EXTENSIONS OFF)
 add_test(NAME qoi_next.reference COMMAND qoi_next_test "${CMAKE_CURRENT_BINARY_DIR}/qoi-next-test.qn")
 set_tests_properties(qoi_next.reference PROPERTIES LABELS "quick" TIMEOUT 180)
 
+option(QOI_NEXT_TEST_SIMD "Check AVX2 or AArch64 NEON against the C99 reference" OFF)
+option(QOI_NEXT_TEST_CUDA "Build and run the QOI Next CUDA interoperability test" OFF)
+if(QOI_NEXT_TEST_SIMD)
+  target_sources(qoi_next_test PRIVATE qoi_next_vector.c)
+  target_compile_definitions(qoi_next_test PRIVATE QOI_NEXT_TEST_SIMD)
+  if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(AMD64|amd64|x86_64|i.86)$")
+    if(MSVC)
+      set_source_files_properties(qoi_next_vector.c PROPERTIES COMPILE_OPTIONS "/arch:AVX2")
+    else()
+      set_source_files_properties(qoi_next_vector.c PROPERTIES COMPILE_OPTIONS "-mavx2")
+    endif()
+  endif()
+endif()
+
+if(QOI_NEXT_TEST_CUDA)
+  enable_language(CUDA)
+  add_executable(qoi_next_cuda_test qoi_next_cuda.cu)
+  target_include_directories(qoi_next_cuda_test PRIVATE "${PROJECT_SOURCE_DIR}/include")
+  set_target_properties(qoi_next_cuda_test PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
+  add_test(NAME qoi_next.cuda COMMAND qoi_next_cuda_test)
+  set_tests_properties(qoi_next.cuda PROPERTIES LABELS "gpu" TIMEOUT 240)
+endif()
+
 
 add_library(qoypp_test_ref STATIC
   support/qoy_reference.c

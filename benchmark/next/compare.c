@@ -197,6 +197,12 @@ static void measure(const char *id, const char *group, layout l,
         r->len = encode(r, w, h, l);
         check(r->len > 0 && r->len <= r->bound && decode(r, l), path);
         check(!memcmp(r->src, r->decoded, r->size), r->name);
+#ifdef CHECK_IDENTICAL
+        if (r->id == next) {
+            check(i && runs[i-1].id == previous && r->len == runs[i-1].len &&
+                  !memcmp(r->encoded, runs[i-1].encoded, r->len), path);
+        }
+#endif
     }
     int loops = (int)(262144 / size) + 1;
     for (int k = 0; k < samples; k++) {

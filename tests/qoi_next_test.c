@@ -4,6 +4,11 @@
 #include <string.h>
 #include "qoi_next.h"
 
+#ifdef QOI_NEXT_TEST_SIMD
+size_t vector_encode_into(void *, size_t, const void *, size_t, const qoi_next_desc *);
+int vector_decode_into(void *, size_t, const void *, size_t, qoi_next_desc *, int);
+#endif
+
 #define CHECK(x) do { if (!(x)) { \
     fprintf(stderr, "%s:%d: %s\n", __FILE__, __LINE__, #x); exit(1); \
 } } while (0)
@@ -141,6 +146,12 @@ static void layouts(unsigned w, unsigned h, unsigned pattern) {
             CHECK(qoi_next_bound(&d) == cap);
             CHECK(qoi_next_encode_into(wire+1, len, alt, size, &d) == len);
             CHECK(!memcmp(wire+1, encoded, len));
+#ifdef QOI_NEXT_TEST_SIMD
+            CHECK(vector_decode_into(decoded+1, size, wire+1, len, &result, (int)f));
+            CHECK(!memcmp(decoded+1, alt, size));
+            CHECK(vector_encode_into(wire+1, len, alt, size, &d) == len);
+            CHECK(!memcmp(wire+1, encoded, len));
+#endif
             CHECK(wire[0] == 0xdb && wire[len+1] == 0xdb);
             CHECK(qoi_next_decode_into(decoded+1, size, wire+1, len, &result, (int)f));
             CHECK(result.format == f && result.width == w && result.height == h);
@@ -214,6 +225,12 @@ static void mutations(void) {
         memcpy(trim, wire, len);
         CHECK(qoi_next_decode_into(out, n, trim, len, &r, d.format));
         CHECK(!memcmp(src, out, n));
+#ifdef QOI_NEXT_TEST_SIMD
+        CHECK(vector_encode_into(wire, cap, src, n, &d) == len);
+        CHECK(!memcmp(trim, wire, len));
+        CHECK(vector_decode_into(out, n, trim, len, &r, d.format));
+        CHECK(!memcmp(src, out, n));
+#endif
         size_t step = i < 20 ? 1 : len;
         for (size_t j = len; j > 0; j -= step) {
             byte *shortbuf = buffer(j);
@@ -227,7 +244,12 @@ static void mutations(void) {
             size_t p = random32()%len;
             byte save = trim[p];
             trim[p] ^= (byte)(1u << (random32()%8));
-            (void)qoi_next_decode_into(out, n, trim, len, &r, d.format);
+            int valid = qoi_next_decode_into(out, n, trim, len, &r, d.format);
+#ifdef QOI_NEXT_TEST_SIMD
+            CHECK(valid == vector_decode_into(out, n, trim, len, &r, d.format));
+#else
+            (void)valid;
+#endif
             trim[p] = save;
         }
         free(trim);

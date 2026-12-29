@@ -59,6 +59,10 @@ typedef uint8_t qn_byte;
 typedef uint64_t qn_word;
 enum { QN_W = 256, QN_H = 64, QN_HEADER = 16 };
 
+#ifdef QOI_NEXT_SIMD
+#include "qoi_next_simd.h"
+#endif
+
 typedef struct {
     unsigned w, h, start, step; /* step 0 denotes the packed 2x2 luma grid */
 } qn_plane;
@@ -166,6 +170,10 @@ static const qn_byte *qn_gather(const qn_byte *src, qn_byte *row, const qn_plane
         for (i = 0; i < n; i++) row[i] = (qn_byte)(src[i*p->step] - g[i*p->step]);
     } else if (p->step == 1) {
         return src;
+#ifdef QN_VECTOR
+    } else if (p->step == 2) {
+        qn_vtake2(row, src, n);
+#endif
     } else if (p->step) {
         for (i = 0; i < n; i++) row[i] = src[i*p->step];
     } else {
@@ -246,20 +254,28 @@ static unsigned qn_bits(qn_word z) {
 #define QN_PAIRS UINT64_C(0x00ff00ff00ff00ff)
 #define QN_QUADS UINT64_C(0x0000ffff0000ffff)
 static void qn_pack(qn_byte *dst, qn_word x, unsigned k) {
+#ifdef QN_BMI2
+    qn_store(dst, _pext_u64(x, QN_ONES*((1u<<k)-1)));
+#else
     unsigned s = 8-k;
     x = (x & QN_PAIRS) | ((x & ~QN_PAIRS) >> s);
     x = (x & QN_QUADS) | ((x & ~QN_QUADS) >> (2*s));
     x = (uint32_t)x | ((x & UINT64_C(0xffffffff00000000)) >> (4*s));
     qn_store(dst, x);
+#endif
 }
 
 static qn_word qn_unpack(const qn_byte *src, unsigned k) {
+#ifdef QN_BMI2
+    return _pdep_u64(qn_load(src), QN_ONES*((1u<<k)-1));
+#else
     unsigned s = 8-k;
     qn_word x = qn_load(src);
     x = (uint32_t)x | ((x << (4*s)) & UINT64_C(0xffffffff00000000));
     x = (x & QN_QUADS) | ((x << (2*s)) & ~QN_QUADS);
     x = (x & QN_PAIRS) | ((x << s) & ~QN_PAIRS);
     return x & (QN_ONES * ((1u << k)-1));
+#endif
 }
 
 /* Flag each nonzero byte, then collect eight flags into one byte. */
@@ -274,11 +290,15 @@ static unsigned qn_mask(qn_word f) {
 /* Tag 9 repeats one byte. Tags 10..15 carry a mask and 1..6 values. */
 static unsigned qn_sparse(qn_byte *p, qn_word z, qn_word f, unsigned count) {
     p[0] = (qn_byte)qn_mask(f);
+#ifdef QN_BMI2
+    qn_store(p+1, _pext_u64(z, f*255));
+#else
     unsigned n = 1;
     for (unsigned i = 0; i < 8; i++, z >>= 8) {
         p[n] = (qn_byte)z;
         n += p[n] != 0;
     }
+#endif
     return count+9;
 }
 
@@ -301,6 +321,10 @@ static unsigned qn_len(unsigned tag) {
 static qn_word qn_get(const qn_byte *p, unsigned tag, unsigned *bad) {
     if (tag <= 8) return qn_unpack(p, tag);
     if (tag == 9) return p[0]*QN_ONES;
+#ifdef QN_BMI2
+    *bad |= (unsigned)_mm_popcnt_u32(p[0])+9 != tag;
+    return _pdep_u64(qn_load(p+1), _pdep_u64(p[0], QN_ONES)*255);
+#else
     unsigned mask = *p++, n = 0;
     qn_word x = 0;
     for (unsigned i = 0; i < 8; i++, mask >>= 1) {
@@ -309,6 +333,7 @@ static qn_word qn_get(const qn_byte *p, unsigned tag, unsigned *bad) {
     }
     *bad |= n+9 != tag;
     return x;
+#endif
 }
 
 enum { QN_RAW = 65, QN_FILL, QN_PACKED, QN_MASK };
@@ -318,10 +343,14 @@ static unsigned qn_encode_row(qn_byte *out, const qn_byte *row,
     qn_byte *data = out + 1 + blocks, *p = data;
     unsigned zeros = 0;
     qn_byte residual[QN_W];
+#ifdef QN_VECTOR
+    qn_vdelta(residual, row, up, blocks*16);
+#else
     for (i = 0; i < blocks*16; i++) {
         qn_byte v = (qn_byte)(row[i] - up[i]);
         residual[i] = (qn_byte)((v+v) ^ (0u - (v >> 7)));
     }
+#endif
     for (i = 0; i < blocks; i++) {
         unsigned j = i*16;
         qn_word x = qn_load(residual+j);
@@ -331,6 +360,12 @@ static unsigned qn_encode_row(qn_byte *out, const qn_byte *row,
             zeros++;
             continue;
         }
+#ifdef QN_PACK32
+        if (i+1 < blocks && qn_vpack32(residual+j, out+1+i, &p)) {
+            i++;
+            continue;
+        }
+#endif
         unsigned a = qn_put(p, x, qn_bits(x));
         p += qn_len(a);
         unsigned b = qn_put(p, y, qn_bits(y));
@@ -407,6 +442,15 @@ static unsigned qn_decode_row(qn_byte *row, const qn_byte *up, unsigned n,
     } else if (src[0] != QN_PACKED) return 0;
     for (i = 0; i < blocks; i++) {
         unsigned j = i*16, a = t[i]&15, b = t[i]>>4;
+#ifdef QN_VECTOR
+        if (i+1 < blocks && a <= 8 && b <= 8 && (t[i+1]&15) <= 8 && t[i+1] <= 0x88) {
+            unsigned c = t[i+1]&15, d = t[i+1]>>4;
+            qn_vrestore32(row+j, up+j, p, a, b, c, d);
+            p += a+b+c+d;
+            i++;
+            continue;
+        }
+#endif
         if (!t[i]) {
             memcpy(row+j, up+j, 16);
         } else if (a <= 8 && b <= 8) {
