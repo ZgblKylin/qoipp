@@ -366,5 +366,5 @@ python3 -B research/qoi-next/tools18/count_lines18.py research/qoi-next/exp19_rg
 
 - 第 19 轮**尚未提交**；本报告写作时 HEAD 为 `84dc53b` `docs: record eighteenth-round commit reference`（第 18 轮内容提交为 `ee984b4`）。工作树 `feat-qoi-next` 当前为：`docs/qoi-next-validation-19.md` 与 `research/qoi-next/{round19,exp19_rgb,exp19_yuv}` 未跟踪，`research/qoi-next/README.md` 已修改未暂存；按约定未执行 `git add`/`commit`/`stage`。
 - 按本轮约定，提交将包含本报告、`research/qoi-next/README.md` 更新与 `research/qoi-next/{round19,exp19_rgb,exp19_yuv}`。
-- **§Commit：待 lead 补记。**
+- **§Commit：`fda9cc8`** `docs: add nineteenth-round 8/8 scalar speed proof and constraint boundary`（76 files changed, 12,203 insertions(+), 2 deletions(-)）；提交内容为本报告、`research/qoi-next/README.md` 更新与 `research/qoi-next/{round19,exp19_rgb,exp19_yuv}`。另有补提交记录本 hash。
 - 未改写历史、未修改或删除 `bin/data/`、`third_party/`、`c99ref15/`、`c99ref16/`、`exp18_rgb/`、`exp18_yuv/`、`tools18/`；本轮新增仅上述三个调研目录、本报告与 README 更新。
