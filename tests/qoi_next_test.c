@@ -317,6 +317,23 @@ static void gradient_vector(void) {
     }
 }
 
+static void gradient_limit(void) {
+    /* A full row of -1 deltas over white reaches 256*255+255 in the
+     * final 16-bit lane. The one-bit default supplies all 32 octets. */
+    byte wire[61] = {
+        'q','o','i','n',2,0,0,0, 0,1,0,0, 2,0,0,0, 61,0,0,0,
+        66,255,0,0, 128+69,0,0
+    };
+    byte rgb[2*256*3];
+    qoi_next_desc d;
+    memset(wire+27, 255, 32);
+    CHECK(qoi_next_decode_into(rgb, sizeof rgb, wire, sizeof wire, &d, 0));
+    for (unsigned i = 0; i < 256*3; i++) {
+        CHECK(rgb[i] == 255);
+        CHECK(rgb[256*3+i] == (byte)(254-i/3));
+    }
+}
+
 static void gradient_choice(void) {
     /* A constant vertical delta of 37 needs only one gradient residual.
      * The remaining octets of G and both colour differences are zero. */
@@ -385,6 +402,7 @@ int main(int argc, char **argv) {
     initial_run();
     compact_tags();
     gradient_vector();
+    gradient_limit();
     gradient_choice();
     vectors();
     mutations();

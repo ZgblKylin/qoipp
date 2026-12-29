@@ -353,13 +353,14 @@ static unsigned qn_encode_row(qn_byte **record, const qn_byte *row,
                               const qn_byte *up, unsigned n, int change) {
     unsigned i, blocks = (n+15)/16, mask = 0, count = 0, zeros = 0;
     qn_byte *out = *record, *data = out + 1 + blocks, *p = data;
-    qn_byte residual[QN_W], pred[QN_W];
-    /* GRAD codes first differences of the vertical deltas. The previous
-     * delta is zero at the left edge, also on the virtual zero row. */
+    qn_byte residual[QN_W], vertical[QN_W+1];
+    /* GRAD differences adjacent vertical deltas. Prepend a zero so both
+     * passes process entire groups of 16, including the left edge. */
     if (change) {
-        pred[0] = up[0];
-        for (i = 1; i < blocks*16; i++) pred[i] = (qn_byte)(up[i]+row[i-1]-up[i-1]);
-        up = pred;
+        for (i = 0; i < blocks*16; i++) vertical[i+1] = (qn_byte)(row[i]-up[i]);
+        vertical[0] = 0;
+        up = vertical;
+        row = vertical+1;
     }
 #ifdef QN_VECTOR
     qn_vdelta(residual, row, up, blocks*16);
@@ -376,7 +377,8 @@ static unsigned qn_encode_row(qn_byte **record, const qn_byte *row,
      * worthwhile. Otherwise pack just the widths. */
     qn_word special = 0;
     if (blocks == 16) for (i = 32; i < QN_W; i += 64)
-        special |= (qn_read32(residual+i) == qn_read32(residual+i+4)) | (qn_load(residual+i) & (QN_ONES*224));
+        special |= (qn_read32(residual+i) == qn_read32(residual+i+4)) |
+                   (qn_load(residual+i) & (QN_ONES*224));
     if (blocks == 16 && !special) {
         for (i = 0; i < 16; i++) {
             qn_word x = qn_load(residual+16*i), y = qn_load(residual+16*i+8);
@@ -388,8 +390,7 @@ static unsigned qn_encode_row(qn_byte **record, const qn_byte *row,
         }
     } else for (i = 0; i < blocks; i++) {
         unsigned j = i*16;
-        qn_word x = qn_load(residual+j);
-        qn_word y = qn_load(residual+j+8);
+        qn_word x = qn_load(residual+j), y = qn_load(residual+j+8);
         if (!(x|y)) {
             out[1+i] = 0;
             zeros++;
@@ -721,15 +722,16 @@ static size_t qn_encode_tile(qn_byte *dst, size_t cap, const qn_byte *src,
     return pos;
 }
 
-/* Prefix sums of adjacent pairs in four 16-bit lanes. At most 256
- * unsigned bytes contribute, so the largest sum is 65280. Subtract each
- * second byte to recover the intervening prefix. Keep just the low bytes. */
-static qn_word qn_prefix(qn_word d, unsigned *carry) {
+/* Prefix sums of adjacent pairs in four 16-bit lanes. Subtract the second
+ * byte to recover the even prefix. Adding the upper row still fits in each
+ * lane (256*255 + 255 = 65535). Only the low byte of each result survives. */
+static qn_word qn_prefix(qn_word d, qn_word up, unsigned *carry) {
     qn_word b = (d>>8) & QN_PAIRS;
     qn_word sums = ((d&QN_PAIRS)+b)*(QN_ONES & QN_PAIRS);
     qn_word v = sums + (QN_ONES & QN_PAIRS)*(*carry);
     *carry += (unsigned)(sums>>48);
-    return ((v-b)&QN_PAIRS) | ((v<<8)&~QN_PAIRS);
+    qn_word even = v-b+(up&QN_PAIRS), odd = v+((up>>8)&QN_PAIRS);
+    return (even&QN_PAIRS) | ((odd&QN_PAIRS)<<8);
 }
 
 static int qn_decode_tile(qn_byte *dst, const qn_byte *src, size_t len,
@@ -772,10 +774,8 @@ static int qn_decode_tile(qn_byte *dst, const qn_byte *src, size_t len,
                     if (!size || size > len-pos) return 0;
                     if (src[pos]&128) {
                         unsigned left = 0;
-                        for (unsigned j = 0; j < w; j += 8) {
-                            qn_word d = qn_prefix(qn_load(r+j), &left);
-                            qn_store(r+j, qn_add(d, qn_load(u+j)));
-                        }
+                        for (unsigned j = 0; j < w; j += 8)
+                            qn_store(r+j, qn_prefix(qn_load(r+j), qn_load(u+j), &left));
                     }
                     pos += size;
                 }
