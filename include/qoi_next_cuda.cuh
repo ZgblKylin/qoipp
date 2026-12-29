@@ -153,8 +153,8 @@ __device__ inline unsigned encode_row(byte *dst, word x, word up, unsigned n,
     word flags = ((((z & ~QN_HIGH) + ~QN_HIGH) | z) & QN_HIGH) >> 7;
     unsigned mask = unsigned((flags*0x0102040810204080ull)>>56);
     unsigned blocks = (w+15)/16;
-    bool dense = blocks == 16 &&
-        __all_sync(full, (lane&3) != 2 || unsigned(z) != unsigned(z>>32));
+    bool dense = blocks == 16 && __all_sync(full, (lane&7) != 4 ||
+        (unsigned(z) != unsigned(z>>32) && !(z & (QN_ONES*224))));
     word payload;
     unsigned tag = pack(z, fold(z), mask, dense, payload);
     unsigned len = length(tag), end = scan(len, lane);

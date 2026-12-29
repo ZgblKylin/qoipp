@@ -371,13 +371,13 @@ static unsigned qn_encode_row(qn_byte **record, const qn_byte *row,
 #endif
     /* Only the first padded sample can depend on a real left neighbour. */
     if (n&15) residual[n] = 0;
-    /* Probe one octet per 32 samples. Repeated halves (including zero)
-     * make sparse and repeat tags worth testing. Otherwise pack widths
-     * directly and choose the default from the sampled tags alone. */
-    unsigned flat = 0;
-    if (blocks == 16) for (i = 16; i < QN_W; i += 32)
-        flat |= qn_read32(residual+i) == qn_read32(residual+i+4);
-    if (blocks == 16 && !flat) {
+    /* Probe one octet per 64 samples. Equal halves (including zero) or
+     * a residual wider than five bits can make repeat or sparse tags
+     * worthwhile. Otherwise pack just the widths. */
+    qn_word special = 0;
+    if (blocks == 16) for (i = 32; i < QN_W; i += 64)
+        special |= (qn_read32(residual+i) == qn_read32(residual+i+4)) | (qn_load(residual+i) & (QN_ONES*224));
+    if (blocks == 16 && !special) {
         for (i = 0; i < 16; i++) {
             qn_word x = qn_load(residual+16*i), y = qn_load(residual+16*i+8);
             unsigned a = qn_bits(x), b = qn_bits(y);
