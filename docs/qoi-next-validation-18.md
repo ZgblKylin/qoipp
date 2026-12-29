@@ -340,5 +340,5 @@ python3 -B research/qoi-next/exp18_yuv/ablate_encoder.py
 
 - 第 18 轮**尚未提交**；本报告写作时 HEAD 为 `8ee268a` `docs: record seventeenth-round commit reference`（第 17 轮内容提交为 `6775567`）。工作树 `feat-qoi-next` 中 `research/qoi-next/{round18,exp18_rgb,exp18_yuv,tools18}` 为未跟踪目录，README 与本报告为待提交改动；按约定未执行 `git add`/`commit`/`stage`。
 - 按本轮约定，提交将包含本报告、`research/qoi-next/README.md` 更新与 `research/qoi-next/{round18,exp18_rgb,exp18_yuv,tools18}`。
-- **§Commit：待 lead 补记**（第 18 轮提交散文与 SHA 尚未产生）。
+- **§Commit：`ee984b4`** `docs: add eighteenth-round QOI-Plus RGB, lean YUV fast core and line-budget boundary analysis`（81 files changed, 12,164 insertions(+), 2 deletions(-)）；提交内容为本报告、`research/qoi-next/README.md` 更新与 `research/qoi-next/{round18,exp18_rgb,exp18_yuv,tools18}`。另有补提交记录本 hash。
 - 未改写历史、未修改或删除 `bin/data/`、`third_party/`、`c99ref15/`、`c99ref16/`、`c99ref17/`；本轮新增仅上述四个调研目录、本报告与 README 更新。
