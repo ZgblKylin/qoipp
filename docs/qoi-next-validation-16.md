@@ -287,4 +287,6 @@ bash research/qoi-next/round16-verify/step5_all_verify.sh
 
 ## 12. Git 状态
 
-本轮尚未执行 `git add`/`commit`；工作树以 `4c15dd0` 为基线，当前有 8 个未跟踪目录 `research/qoi-next/{round16,exp16_yuv,exp16_rgb,exp16_port,wide16,c99ref16,qnc3-spec16,round16-verify}`。提交时将包含本报告、`research/qoi-next/README.md` 的第 16 轮索引更新，以及上述 8 个目录。提交后将记录于本节（或由 lead 补记 commit hash）；本节不预填哈希。
+- 本轮已按用户授权提交：**`a3ec920`** `docs: add sixteenth-round QNC3 prototype, four-layout reference and cross-acceptance`（308 files changed, 74,274 insertions(+), 2 deletions(-)）。提交内容：本报告、`research/qoi-next/README.md` 第 16 轮索引更新，以及 `research/qoi-next/{round16,exp16_yuv,exp16_rgb,exp16_port,wide16,c99ref16,qnc3-spec16,round16-verify}` 八个目录。
+- 提交后工作树干净（`git status --porcelain` 为空）；小型构建物、原始流与计时样本留在 ignored `bin/qoi-next-research/build-exp16-*/`、`build-ref16/`、`build-spec16/`、`build-verify16/` 等目录，不纳入版本控制。
+- 约束与流程提交：`2d1991e`；此前用户暂存的第 15 轮资料提交：`4c15dd0`；本轮基线 HEAD 为 `4c15dd0`。未使用 `git add -f`、未改写历史、未删除或修改 `bin/data/`。
