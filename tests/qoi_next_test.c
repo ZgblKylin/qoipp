@@ -259,6 +259,33 @@ static void mutations(void) {
     }
 }
 
+static void initial_run(void) {
+    /* Each plane can copy its virtual zero row for the full tile height. */
+    qoi_next_desc d = {16,64,QOI_NEXT_I444,0}, result;
+    byte planes[16*64*3] = {0}, decoded[sizeof planes], wire[16+3*4+3];
+    CHECK(qoi_next_encode_into(wire, sizeof wire, planes, sizeof planes, &d) == sizeof wire);
+    CHECK(wire[28] == 64 && wire[29] == 64 && wire[30] == 64);
+    memset(decoded, 0xdb, sizeof decoded);
+    CHECK(qoi_next_decode_into(decoded, sizeof decoded, wire, sizeof wire, &result, 0));
+    CHECK(!memcmp(decoded, planes, sizeof planes));
+}
+
+static void compact_tags(void) {
+    /* The first and middle pairs need 8 bits. The other 14 all need 3.
+     * Only the two exceptions should appear between the mask and payload. */
+    qoi_next_desc d = {256,1,QOI_NEXT_RGB,0}, result;
+    byte rgb[256*3], decoded[sizeof rgb], wire[20 + 5 + 2*16 + 14*6 + 2];
+    const byte prefix[] = {71,1,1,0x88,0x88};
+    for (unsigned i = 0; i < 256; i++) {
+        byte v = (i & 1) ? 0 : (i%128 < 16 ? 100 : 3);
+        memset(rgb+3*i, v, 3);
+    }
+    CHECK(qoi_next_encode_into(wire, sizeof wire, rgb, sizeof rgb, &d) == sizeof wire);
+    CHECK(!memcmp(wire+20, prefix, sizeof prefix));
+    CHECK(qoi_next_decode_into(decoded, sizeof decoded, wire, sizeof wire, &result, 0));
+    CHECK(!memcmp(decoded, rgb, sizeof rgb));
+}
+
 static void vectors(void) {
     /* Complete 2x1 RGB stream with one packed G row, constant R-G and zero B-G. */
     byte stream[] = {
@@ -303,6 +330,8 @@ int main(int argc, char **argv) {
         for (unsigned j = 0; j < 6; j++) layouts(widths[i], 1+(i+j)%6, j);
     for (unsigned j = 0; j < 6; j++) layouts(258, 62+j, j);
     failures();
+    initial_run();
+    compact_tags();
     vectors();
     mutations();
 #ifndef QOI_NEXT_NO_STDIO

@@ -170,9 +170,11 @@ static const qn_byte *qn_gather(const qn_byte *src, qn_byte *row, const qn_plane
         for (i = 0; i < n; i++) row[i] = (qn_byte)(src[i*p->step] - g[i*p->step]);
     } else if (p->step == 1) {
         return src;
-#ifdef QN_VECTOR
     } else if (p->step == 2) {
+#ifdef QN_VECTOR
         qn_vtake2(row, src, n);
+#else
+        for (i = 0; i < n; i++) row[i] = src[2*i];
 #endif
     } else if (p->step) {
         for (i = 0; i < n; i++) row[i] = src[i*p->step];
@@ -192,6 +194,8 @@ static void qn_scatter(qn_byte *dst, const qn_byte *row, const qn_plane *p,
         for (i = 0; i < n; i++) dst[i*p->step] = (qn_byte)(row[i] + g[i*p->step]);
     } else if (p->step == 1) {
         memcpy(dst, row, n);
+    } else if (p->step == 2) {
+        for (i = 0; i < n; i++) dst[2*i] = row[i];
     } else if (p->step) {
         for (i = 0; i < n; i++) dst[i*p->step] = row[i];
     } else {
@@ -213,23 +217,35 @@ static qn_word qn_load(const qn_byte *p) {
     return x;
 }
 
+/* Write a little-endian word to scratch at a variable offset. Compilers
+ * can coalesce these bytes without a checked memcpy call per octet. */
+static void qn_store_scratch(qn_byte *p, qn_word x) {
+    const uint16_t one = 1;
+    const qn_byte *b = (const qn_byte *)&x;
+    for (unsigned i = 0; i < 8; i++) p[i] = b[*(const qn_byte *)&one ? i : 7-i];
+}
+
 static void qn_store(qn_byte *p, qn_word x) {
     const uint16_t one = 1;
     if (*(const qn_byte *)&one) memcpy(p, &x, 8);
-    else {
-        qn_write32(p, (uint32_t)x);
-        qn_write32(p+4, (uint32_t)(x>>32));
-    }
+    else qn_store_scratch(p, x);
+}
+
+static qn_word qn_sub(qn_word x, qn_word y) {
+    return ((x | QN_HIGH) - (y & ~QN_HIGH)) ^ ((x ^ ~y) & QN_HIGH);
 }
 
 static qn_word qn_delta(qn_word x, qn_word y) {
-    qn_word d = ((x | QN_HIGH) - (y & ~QN_HIGH)) ^ ((x ^ ~y) & QN_HIGH);
+    qn_word d = qn_sub(x, y);
     return ((d & ~QN_HIGH) << 1) ^ (((d & QN_HIGH) >> 7)*255);
 }
 
-static qn_word qn_restore(qn_word z, qn_word y) {
-    qn_word d = ((z >> 1) & ~QN_HIGH) ^ ((z & QN_ONES)*255);
+static qn_word qn_add(qn_word d, qn_word y) {
     return ((d & ~QN_HIGH) + (y & ~QN_HIGH)) ^ ((d ^ y) & QN_HIGH);
+}
+
+static qn_word qn_restore(qn_word z, qn_word y) {
+    return qn_add(((z >> 1) & ~QN_HIGH) ^ ((z & QN_ONES)*255), y);
 }
 
 static unsigned qn_bits(qn_word z) {
@@ -255,13 +271,12 @@ static unsigned qn_bits(qn_word z) {
 #define QN_QUADS UINT64_C(0x0000ffff0000ffff)
 static void qn_pack(qn_byte *dst, qn_word x, unsigned k) {
 #ifdef QN_BMI2
-    qn_store(dst, _pext_u64(x, QN_ONES*((1u<<k)-1)));
+    qn_store_scratch(dst, _pext_u64(x, QN_ONES*((1u<<k)-1)));
 #else
-    unsigned s = 8-k;
-    x = (x & QN_PAIRS) | ((x & ~QN_PAIRS) >> s);
-    x = (x & QN_QUADS) | ((x & ~QN_QUADS) >> (2*s));
-    x = (uint32_t)x | ((x & UINT64_C(0xffffffff00000000)) >> (4*s));
-    qn_store(dst, x);
+    x = (x & QN_PAIRS) | (((x >> 8) & QN_PAIRS) << k);
+    x = (x & QN_QUADS) | (((x >> 16) & QN_QUADS) << (2*k));
+    x = (uint32_t)x | ((x >> 32) << (4*k));
+    qn_store_scratch(dst, x);
 #endif
 }
 
@@ -269,12 +284,13 @@ static qn_word qn_unpack(const qn_byte *src, unsigned k) {
 #ifdef QN_BMI2
     return _pdep_u64(qn_load(src), QN_ONES*((1u<<k)-1));
 #else
-    unsigned s = 8-k;
     qn_word x = qn_load(src);
-    x = (uint32_t)x | ((x << (4*s)) & UINT64_C(0xffffffff00000000));
-    x = (x & QN_QUADS) | ((x << (2*s)) & ~QN_QUADS);
-    x = (x & QN_PAIRS) | ((x << s) & ~QN_PAIRS);
-    return x & (QN_ONES * ((1u << k)-1));
+    x = (uint32_t)x | (x >> (4*k) << 32);
+    x = (x & QN_QUADS) | (((x >> (2*k)) & QN_QUADS) << 16);
+    x = (x & QN_PAIRS) | (((x >> k) & QN_PAIRS) << 8);
+    static const qn_word masks[] = {0, QN_ONES, QN_ONES*3, QN_ONES*7, QN_ONES*15,
+                                    QN_ONES*31, QN_ONES*63, QN_ONES*127, QN_ONES*255};
+    return x & masks[k];
 #endif
 }
 
@@ -291,22 +307,22 @@ static unsigned qn_mask(qn_word f) {
 static unsigned qn_sparse(qn_byte *p, qn_word z, qn_word f, unsigned count) {
     p[0] = (qn_byte)qn_mask(f);
 #ifdef QN_BMI2
-    qn_store(p+1, _pext_u64(z, f*255));
+    qn_store_scratch(p+1, _pext_u64(z, f*255));
 #else
-    unsigned n = 1;
-    for (unsigned i = 0; i < 8; i++, z >>= 8) {
-        p[n] = (qn_byte)z;
-        n += p[n] != 0;
-    }
+    /* Multiplication gives the prefix counts. A zero writes the same
+     * scratch slot as the next nonzero byte, or unused space at the end. */
+    qn_word slots = (f*QN_ONES) << 8;
+    for (unsigned i = 0; i < 8; i++, slots >>= 8, z >>= 8)
+        p[1 + (qn_byte)slots] = (qn_byte)z;
 #endif
     return count+9;
 }
 
-static inline unsigned qn_put(qn_byte *p, qn_word z, unsigned k) {
+static inline unsigned qn_put(qn_byte *p, qn_word z) {
     qn_word f = qn_flags(z);
-    unsigned count = (unsigned)((f*QN_ONES) >> 56);
+    unsigned k = qn_bits(z), count = (unsigned)((f*QN_ONES) >> 56);
     if (count+1 < k) return qn_sparse(p, z, f, count);
-    if (z == (qn_byte)z*QN_ONES && k > 1) {
+    if (z == ((z >> 8) | (z << 56)) && k > 1) {
         p[0] = (qn_byte)z;
         return 9;
     }
@@ -328,7 +344,7 @@ static qn_word qn_get(const qn_byte *p, unsigned tag, unsigned *bad) {
     unsigned mask = *p++, n = 0;
     qn_word x = 0;
     for (unsigned i = 0; i < 8; i++, mask >>= 1) {
-        x |= (qn_word)((mask&1) ? p[n] : 0) << (i*8);
+        x |= (qn_word)(p[n] & (0u-(mask&1))) << (i*8);
         n += mask&1;
     }
     *bad |= n+9 != tag;
@@ -337,10 +353,11 @@ static qn_word qn_get(const qn_byte *p, unsigned tag, unsigned *bad) {
 }
 
 enum { QN_RAW = 65, QN_FILL, QN_PACKED, QN_MASK };
-static unsigned qn_encode_row(qn_byte *out, const qn_byte *row,
+/* Slide *record within the scratch buffer. Zero requests a literal row. */
+static unsigned qn_encode_row(qn_byte **record, const qn_byte *row,
                               const qn_byte *up, unsigned n) {
     unsigned i, blocks = (n+15)/16, mask = 0, count = 0;
-    qn_byte *data = out + 1 + blocks, *p = data;
+    qn_byte *out = *record, *data = out + 1 + blocks, *p = data;
     unsigned zeros = 0;
     qn_byte residual[QN_W];
 #ifdef QN_VECTOR
@@ -366,44 +383,50 @@ static unsigned qn_encode_row(qn_byte *out, const qn_byte *row,
             continue;
         }
 #endif
-        unsigned a = qn_put(p, x, qn_bits(x));
+        unsigned a = qn_put(p, x);
         p += qn_len(a);
-        unsigned b = qn_put(p, y, qn_bits(y));
+        unsigned b = qn_put(p, y);
         p += qn_len(b);
         out[1+i] = (qn_byte)(a | b<<4);
     }
     /* Omit repeated tag pairs only when the two-byte bitmap pays off. */
     unsigned base = zeros >= 3 || (out[1]&15) > 8 ? 0 : out[1]&15;
     if (blocks == 16) {
-        qn_word repeated = base*17*QN_ONES;
-        qn_word lo = qn_flags(qn_load(out+1) ^ repeated);
-        qn_word hi = qn_flags(qn_load(out+9) ^ repeated);
-        mask = qn_mask(lo) | qn_mask(hi)<<8;
+        qn_word x = qn_load(out+1), y = qn_load(out+9);
+        /* Try a second width from the middle, or the first quarter on
+         * a tie. Keep the original choice unless we can omit more tags. */
+        unsigned alt = out[9]&15;
+        if (alt == base) alt = out[5]&15;
+        if (alt > 8) alt = 0;
+        qn_word rep = base*17*QN_ONES, other = alt*17*QN_ONES;
+        qn_word lo = qn_flags(x ^ rep), hi = qn_flags(y ^ rep);
+        qn_word a = qn_flags(x ^ other), b = qn_flags(y ^ other);
+        unsigned changed = (unsigned)(((a+b)*QN_ONES) >> 56);
         count = (unsigned)(((lo+hi)*QN_ONES) >> 56);
-    } else for (i = 0; i < blocks; i++) {
-        mask |= (unsigned)(out[1+i] != base*17) << i;
-        count += out[1+i] != base*17;
+        int better = changed < count;
+        mask = qn_mask(better ? a : lo) | qn_mask(better ? b : hi)<<8;
+        base = better ? alt : base;
+        count = better ? changed : count;
+    } else for (i = blocks; i; i--) {
+        unsigned take = out[i] != base*17;
+        mask = mask*2 + take;
+        count += take;
     }
     out[0] = QN_PACKED;
     if (count+2 < blocks) {
-        qn_byte *tag = out+1;
-        for (i = 0; i < blocks; i++) {
-            *tag = out[1+i];
-            tag += *tag != base*17;
+        /* Compact tags backwards against the payload without moving it. */
+        qn_byte *tag = data;
+        for (i = blocks; i; i--) {
+            tag[-1] = out[i];
+            tag -= tag[-1] != base*17;
         }
-        memmove(out+3, out+1, count);
+        out = *record = tag-3;
         out[0] = (qn_byte)(QN_MASK + base);
         out[1] = (qn_byte)mask;
         out[2] = (qn_byte)(mask>>8);
-        memmove(out+3+count, data, (size_t)(p-data));
-        p -= blocks-count-2;
     }
-    if ((unsigned)(p-out) > n) {
-        out[0] = QN_RAW;
-        memcpy(out+1, row, n);
-        return n+1;
-    }
-    return (unsigned)(p-out);
+    unsigned bytes = (unsigned)(p-out);
+    return bytes <= n ? bytes : 0;
 }
 
 static unsigned qn_decode_row(qn_byte *row, const qn_byte *up, unsigned n,
@@ -411,21 +434,22 @@ static unsigned qn_decode_row(qn_byte *row, const qn_byte *up, unsigned n,
     qn_byte tmp[QN_W+32], tags[QN_W/16];
     unsigned i, blocks = (n+15)/16, bad = 0;
     const qn_byte *t, *p;
-    /* At most 19 tag bytes, 256 payload bytes and eight lookahead bytes.
-     * Keep all speculative reads inside the tile even for malformed tags.
-     * The caller checks consumed bytes before committing this row. */
-    if (len < sizeof tmp) {
-        memset(tmp, 0, sizeof tmp);
-        memcpy(tmp, src, len);
-        src = tmp;
-    }
     if (src[0] == QN_RAW) {
+        if (len <= n) return 0;
         memcpy(row, src+1, n);
         return n+1;
     }
     if (src[0] == QN_FILL) {
+        if (len < 2) return 0;
         memset(row, src[1], n);
         return 2;
+    }
+    /* At most 19 tag bytes, 256 payload bytes and eight lookahead bytes.
+     * Keep lookahead within this tile. The caller checks consumed bytes. */
+    if (len < sizeof tmp) {
+        memcpy(tmp, src, len);
+        memset(tmp+len, 0, sizeof tmp-len);
+        src = tmp;
     }
     t = src+1;
     p = t+blocks;
@@ -433,9 +457,10 @@ static unsigned qn_decode_row(qn_byte *row, const qn_byte *up, unsigned n,
         unsigned mask = src[1] | src[2]<<8;
         if (mask >> blocks) return 0;
         p = src+3;
-        for (i = 0; i < blocks; i++) {
-            unsigned take = (mask >> i) & 1;
-            tags[i] = take ? *p : (qn_byte)((src[0]-QN_MASK)*17);
+        unsigned base = (src[0]-QN_MASK)*17;
+        for (i = 0; i < blocks; i++, mask >>= 1) {
+            unsigned take = mask & 1;
+            tags[i] = (qn_byte)(base ^ ((*p ^ base) & (0u-take)));
             p += take;
         }
         t = tags;
@@ -454,9 +479,10 @@ static unsigned qn_decode_row(qn_byte *row, const qn_byte *up, unsigned n,
         if (!t[i]) {
             memcpy(row+j, up+j, 16);
         } else if (a <= 8 && b <= 8) {
-            qn_store(row+j, qn_restore(qn_unpack(p, a), qn_load(up+j)));
-            qn_store(row+j+8, qn_restore(qn_unpack(p+a, b), qn_load(up+j+8)));
+            qn_word x = qn_unpack(p, a), y = qn_unpack(p+a, b);
             p += a+b;
+            qn_store(row+j, qn_restore(x, qn_load(up+j)));
+            qn_store(row+j+8, qn_restore(y, qn_load(up+j+8)));
         } else {
             unsigned na = qn_len(a), nb = qn_len(b);
             qn_store(row+j, qn_restore(qn_get(p, a, &bad), qn_load(up+j)));
@@ -478,23 +504,69 @@ static int qn_noisy(const qn_byte *s, const qn_byte *up) {
 
 typedef qn_byte qn_row[QN_W];
 
-/* Packed RGB can be split and recombined in one pass over a row. */
+/* In eight RGB triples, take every third byte from three 64-bit words.
+ * Channel c of pixel i lands at (3*i+c) mod 8. Rotate away c first.
+ * The permutation 3*i mod 8 is its own inverse (swap 1/3, 2/6, 5/7). */
+static qn_word qn_thirds(qn_word x, qn_word y, qn_word z) {
+    const qn_word m = UINT64_C(0x00ff0000ff0000ff);
+    return (x & m) | (y & (m<<8)) | (z & (m<<16));
+}
+
+static qn_word qn_order(qn_word x) {
+    const qn_word m = UINT64_C(0x000000ff000000ff);
+    return (x & m) | ((x >> 16) & (m << 8)) | ((x & (m << 8)) << 16) |
+           (((x >> 32) | (x << 32)) & (m << 16));
+}
+
 static void qn_rgb_in(qn_row *row, const qn_byte *s, unsigned n, unsigned ch) {
-    unsigned i;
-    for (i = 0; i < n; i++, s += ch) {
-        row[0][i] = s[1];
-        row[1][i] = (qn_byte)(s[0] - s[1]);
-        row[2][i] = (qn_byte)(s[2] - s[1]);
-        if (ch == 4) row[3][i] = s[3];
+    unsigned i = 0;
+    /* Load a complete RGBA pixel. RGB24 tails below use only three bytes. */
+    if (ch == 4) {
+        for (; i < n; i++, s += 4) {
+            uint32_t v = qn_read32(s);
+            qn_byte g = (qn_byte)(v >> 8);
+            row[0][i] = g;
+            row[1][i] = (qn_byte)(v - g);
+            row[2][i] = (qn_byte)((v >> 16) - g);
+            row[3][i] = (qn_byte)(v >> 24);
+        }
+        return;
+    }
+    for (; i+8 <= n; i += 8, s += 24) {
+        qn_word x = qn_load(s), y = qn_load(s+8), z = qn_load(s+16);
+        qn_word r = qn_thirds(x, y, z), g = qn_thirds(z, x, y), b = qn_thirds(y, z, x);
+        g = (g >> 8) | (g << 56);
+        b = (b >> 16) | (b << 48);
+        qn_store_scratch(row[0]+i, qn_order(g));
+        qn_store_scratch(row[1]+i, qn_order(qn_sub(r, g)));
+        qn_store_scratch(row[2]+i, qn_order(qn_sub(b, g)));
+    }
+    for (; i < n; i++, s += 3) {
+        qn_byte g = s[1];
+        row[0][i] = g;
+        row[1][i] = (qn_byte)(s[0] - g);
+        row[2][i] = (qn_byte)(s[2] - g);
     }
 }
 
 static void qn_rgb_out(qn_byte *s, qn_row *row, unsigned n, unsigned ch) {
-    unsigned i;
-    for (i = 0; i < n; i++, s += ch) {
-        s[1] = row[0][i];
-        s[0] = (qn_byte)(row[1][i] + s[1]);
-        s[2] = (qn_byte)(row[2][i] + s[1]);
+    unsigned i = 0;
+    if (ch == 3) for (; i+8 <= n; i += 8, s += 24) {
+        qn_word g = qn_load(row[0]+i);
+        qn_word r = qn_order(qn_add(qn_load(row[1]+i), g));
+        qn_word b = qn_order(qn_add(qn_load(row[2]+i), g));
+        g = qn_order(g);
+        g = (g << 8) | (g >> 56);
+        b = (b << 16) | (b >> 48);
+        qn_store(s, qn_thirds(r, g, b));
+        qn_store(s+8, qn_thirds(b, r, g));
+        qn_store(s+16, qn_thirds(g, b, r));
+    }
+    for (; i < n; i++, s += ch) {
+        qn_byte g = row[0][i];
+        s[0] = (qn_byte)(row[1][i] + g);
+        s[1] = g;
+        s[2] = (qn_byte)(row[2][i] + g);
         if (ch == 4) s[3] = row[3][i];
     }
 }
@@ -502,6 +574,10 @@ static void qn_rgb_out(qn_byte *s, qn_row *row, unsigned n, unsigned ch) {
 static int qn_rgb_direct(const qn_plane *p, unsigned ch) {
     return ch > 1 && p[0].step == ch && p[0].start == 1 && !p[1].start &&
            p[2].start == 2;
+}
+
+static int qn_same(const qn_byte *a, const qn_byte *b, unsigned n) {
+    return (n < 8 || qn_load(a) == qn_load(b)) && !memcmp(a, b, n);
 }
 
 static size_t qn_encode_tile(qn_byte *dst, size_t cap, const qn_byte *src,
@@ -517,10 +593,11 @@ static size_t qn_encode_tile(qn_byte *dst, size_t cap, const qn_byte *src,
         int same = 1;
         const qn_byte *input = src + (direct ? p->start+(y+i)*p->w+x : 0);
         if (direct) {
-            same = i && !memcmp(input, input-p->w, w);
+            same = qn_same(input, i ? input-p->w : up[0], w);
         } else if (packed) {
             const qn_byte *s = src + ((y+i)*p->w+x)*ch;
-            same = i && !memcmp(s, s-p->w*ch, w*ch);
+            const qn_byte *prev = i ? s-p->w*ch : (const qn_byte *)&buf[1];
+            same = qn_same(s, prev, w*ch);
             if (!same) qn_rgb_in(row, s, w, ch);
         } else {
             for (c = 0; c < ch; c++) {
@@ -530,7 +607,8 @@ static size_t qn_encode_tile(qn_byte *dst, size_t cap, const qn_byte *src,
                 if (memcmp(row[c], up[c], w)) same = 0;
             }
         }
-        if (same && i) {
+        /* A run at the top of the tile copies the virtual zero row. */
+        if (same) {
             if (!run) {
                 if (pos == cap) return 0;
                 pos++;
@@ -541,13 +619,12 @@ static size_t qn_encode_tile(qn_byte *dst, size_t cap, const qn_byte *src,
         run = 0;
         for (c = 0; c < ch; c++) {
             unsigned size;
+            qn_byte *record = tmp;
             const qn_byte *s = direct ? input : row[c];
             const qn_byte *u = direct && i ? input-p->w : up[c];
             if (raw[c] && w == QN_W && s[0] != s[w-1] && qn_noisy(s, u)) {
-                tmp[0] = QN_RAW;
-                memcpy(tmp+1, s, w);
-                size = w+1;
-            } else if (ch > 1 && !memcmp(s, up[c], w)) {
+                size = 0;
+            } else if (ch > 1 && qn_same(s, up[c], w)) {
                 tmp[0] = 0;
                 size = 1;
             } else if (s[0] == s[w-1] && !memcmp(s, s+1, w-1)) {
@@ -557,12 +634,19 @@ static size_t qn_encode_tile(qn_byte *dst, size_t cap, const qn_byte *src,
             } else {
                 /* Use LEFT on the first row of a tile, then UP. */
                 if (!i) memcpy(up[c]+1, s, w-1);
-                size = qn_encode_row(tmp, s, u, w);
+                size = qn_encode_row(&record, s, u, w);
             }
-            raw[c] = tmp[0] == QN_RAW;
-            if (cap-pos < size) return 0;
-            memcpy(dst+pos, tmp, size);
-            pos += size;
+            raw[c] = size == 0;
+            if (size) {
+                if (cap-pos < size) return 0;
+                memcpy(dst+pos, record, size);
+                pos += size;
+            } else {
+                if (cap-pos <= w) return 0;
+                dst[pos++] = QN_RAW;
+                memcpy(dst+pos, s, w);
+                pos += w;
+            }
         }
         up = row;
         row = row == buf[0] ? buf[1] : buf[0];
@@ -575,6 +659,8 @@ static int qn_decode_tile(qn_byte *dst, const qn_byte *src, size_t len,
                           unsigned x, unsigned y, unsigned w, unsigned h) {
     qn_row buf[2][4] = {{{0}}}, *up = buf[1];
     int packed = qn_rgb_direct(p, ch);
+    /* A partial last block needs room for 16 samples in scratch. */
+    int direct = ch == 1 && p->step == 1 && !(w&15);
     size_t pos = 0;
     unsigned i = 0, c;
     while (i < h) {
@@ -583,10 +669,11 @@ static int qn_decode_tile(qn_byte *dst, const qn_byte *src, size_t len,
         if (src[pos] && src[pos] < QN_RAW) {
             copies = src[pos++];
             if (copies > h-i) return 0;
-            if (packed && i) {
-                qn_byte *s = dst + ((y+i)*p->w+x)*ch;
+            if (packed || direct) {
+                qn_byte *s = dst + ((y+i)*p->w+x)*ch + (direct ? p->start : 0);
+                const qn_byte *prev = i ? s-p->w*ch : (const qn_byte *)&buf[1];
                 while (copies--) {
-                    memcpy(s, s-p->w*ch, w*ch);
+                    memcpy(s, prev, w*ch);
                     if (++i < h) s += p->w*ch;
                 }
                 continue;
@@ -595,22 +682,31 @@ static int qn_decode_tile(qn_byte *dst, const qn_byte *src, size_t len,
             qn_row *row = up == buf[0] ? buf[1] : buf[0];
             for (c = 0; c < ch; c++) {
                 if (pos == len) return 0;
+                qn_byte *r = direct ? dst+p->start+(y+i)*p->w+x : row[c];
+                const qn_byte *u = direct && i ? r-p->w : up[c];
                 if (src[pos] == 0) {
-                    memcpy(row[c], up[c], w);
+                    memcpy(r, u, w);
                     pos++;
                 } else {
-                    unsigned size = qn_decode_row(row[c], up[c], w, src+pos, len-pos);
+                    unsigned size = qn_decode_row(r, u, w, src+pos, len-pos);
                     if (!size || size > len-pos) return 0;
                     if (!i && src[pos] >= QN_PACKED)
-                        for (unsigned j = 1; j < w; j++) row[c][j] += row[c][j-1];
+                        for (unsigned j = 1; j < w; j++) r[j] += r[j-1];
                     pos += size;
                 }
+            }
+            if (direct) {
+                i++;
+                continue;
             }
             up = row;
         }
         do {
-            if (packed) qn_rgb_out(dst+((y+i)*p->w+x)*ch, up, w, ch);
-            else for (c = 0; c < ch; c++) {
+            if (packed) {
+                qn_byte *s = dst+((y+i)*p->w+x)*ch;
+                if (ch == 4) qn_rgb_out(s, up, w, 4);
+                else qn_rgb_out(s, up, w, 3);
+            } else for (c = 0; c < ch; c++) {
                 const qn_plane *g = c == 1 || c == 2 ? p : NULL;
                 qn_scatter(dst, up[c], p+c, g, x, y+i, w);
             }

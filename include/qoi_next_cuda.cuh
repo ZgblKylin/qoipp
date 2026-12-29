@@ -135,6 +135,19 @@ __device__ inline unsigned encode_row(byte *dst, word x, word up, unsigned n,
     if (zeros >= 3 || base > 8) base = 0;
     unsigned present = __ballot_sync(full, lane < blocks && pair != base*17);
     unsigned count = __popc(present);
+    if (blocks == 16) {
+        /* Match the reference encoder's second candidate and tie break. */
+        unsigned alt = __shfl_sync(full, tag, 16);
+        unsigned quarter = __shfl_sync(full, tag, 8);
+        if (alt == base) alt = quarter;
+        if (alt > 8) alt = 0;
+        unsigned other = __ballot_sync(full, lane < blocks && pair != alt*17);
+        if (__popc(other) < count) {
+            base = alt;
+            present = other;
+            count = __popc(other);
+        }
+    }
     bool compact = count+2 < blocks;
     unsigned head = compact ? 3+count : 1+blocks;
     if (literal || head+total > w) {
@@ -168,7 +181,7 @@ __global__ void compress(qn_image im, const byte *pixels, byte *temp, byte *fram
     word previous[4] = {}, current[4] = {};
     bool raw[4] = {};
     for (unsigned y = 0; y < t.h; y++) {
-        bool same = y != 0;
+        bool same = true; /* previous starts at the virtual zero row. */
         for (unsigned c = 0; c < t.channels; c++) {
             word x = 0;
             for (unsigned j = 0; j < n; j++) {
