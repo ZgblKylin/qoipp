@@ -1,0 +1,7 @@
+run_info: {"tag": "time_yuva_strat", "manifest": "research/qoi-next/perf14/manifests/yuva_strat.tsv", "format": "yuva", "samples": 3, "target_ms": 80, "warmup_ms": 20, "seed": 1607, "cpu": 7, "start": "2026-12-30T03:00:37+0800", "loadavg_before": "1.06 2.06 1.66 1/785 553555", "other_perf_driver": "", "elapsed_s": 2.39, "loadavg_after": "1.05 2.04 1.66 1/784 553560", "end": "2026-12-30T03:00:40+0800"}
+SCREENING timing (NON-FINAL, short rounds): yuva_strat
+label                          op       MB/s   instr/B cyc/B
+qnc3                           encode    756.39    11.90   5.54
+qnc3                           decode   1233.22     5.98   3.24
+qoy_e2e                        encode    781.95    12.25   5.38
+qoy_e2e                        decode    808.89     9.50   5.20

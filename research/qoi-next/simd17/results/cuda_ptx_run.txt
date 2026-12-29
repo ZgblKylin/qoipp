@@ -1,0 +1,4 @@
+GPU=NVIDIA GeForce RTX 2080 Ti driver=13050 PTX=qn_cuda_smoke_clang.ptx (12093 B)
+kernel qn_left_prefix16: out=8a ba 0f 89 28 ec d5 e3 16 6e eb 8d 54 40 51 87 da 5a ff c9 b8 cc 05 63 e6 8e 5b 4d 64 a0 01 87
+expected:                8a ba 0f 89 28 ec d5 e3 16 6e eb 8d 54 40 51 87 da 5a ff c9 b8 cc 05 63 e6 8e 5b 4d 64 a0 01 87
+qn_left_prefix16 mismatches=0 -> PASS

@@ -1,0 +1,16 @@
+qoi_next.h: 1172 counted lines (non-blank, non-comment), 1189 physical lines
+  module api_declarations         63
+  module swar_block_codec        269
+  module rgb_rgba                465
+  module yuv_planar              314
+  module container_api            61
+  total counted 1172; physical minus counted = 17 blank/comment lines
+  line width: max=126, >120=1, >140=0
+  semicolons: total=945; lines with >=3 semicolons=0
+  >120 line numbers: 647
+  check counted <= 800                             FAIL
+  check counted <= 755 (target)                    FAIL
+  check >120ch lines <= 10                         PASS
+  check max line <= 140                            PASS
+  check semicolons <= 850                          FAIL
+  check no line with >=3 statements/semicolons     PASS

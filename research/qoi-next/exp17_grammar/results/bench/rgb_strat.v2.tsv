@@ -1,0 +1,13 @@
+id	layout	stratum	category	width	height	raw_bytes	qn_ok	qn_bytes	up_name	up_ok	up_bytes
+r8screen07	rgb24	strat/ui_screen	ui_screen	1294	1082	4200324	1	1949900	qoi	1	2192897
+r8screen08	rgb24	strat/ui_screen	ui_screen	3840	2400	27648000	1	887630	qoi	1	1085359
+r8photo07	rgb24	strat/photo	photo	3648	2736	29942784	1	9594378	qoi	1	13812178
+r8photo08	rgb24	strat/photo	photo	1024	1280	3932160	1	2438932	qoi	1	3439717
+r8game09	rgb24	strat/game	game	3840	1824	21012480	1	3856190	qoi	1	4694532
+r8game00	rgb24	strat/game	game	3440	1440	14860800	1	7031836	qoi	1	7912860
+r8photo23	rgb24	strat/photo	photo	4160	2336	29153280	1	3413957	qoi	1	5841980
+r8photo01	rgb24	strat/photo	photo	3648	2736	29942784	1	16286288	qoi	1	20958687
+r8screen10	rgb24	strat/ui_screen	ui_screen	3840	2400	27648000	1	1323164	qoi	1	1630953
+r8screen05	rgb24	strat/ui_screen	ui_screen	2458	1032	7609968	1	3770253	qoi	1	4195711
+r8win01	rgb24	strat/window	window	2058	833	5142942	1	220870	qoi	1	393276
+r8win00	rgb24	strat/window	window	1282	721	2772966	1	1049792	qoi	1	1213996

@@ -1,0 +1,94 @@
+{
+ "tag": "yuva_full119",
+ "items": 119,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 21898669,
+   "sha256_of_sizes": "b6e4584d2810ae21e91434284f50bbb7f7040fc21acb9f92518350e969da22e2"
+  },
+  "qoy_e2e": {
+   "total_stream_bytes": 27562904,
+   "sha256_of_sizes": "09ea2c28167e692cf0e01ce20d75942d23e0cc263645ab96f735425bb21fafdd"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoy_e2e",
+   "vs_base_total_delta": -5664235,
+   "vs_base_total": 27562904,
+   "vs_base_pct": -20.55,
+   "vs_base_strict_smaller": 108,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [
+    {
+     "item": "r10a52",
+     "qnc3": 9284,
+     "base": 8629,
+     "delta": 655
+    },
+    {
+     "item": "r10a44",
+     "qnc3": 12722,
+     "base": 12196,
+     "delta": 526
+    },
+    {
+     "item": "r10a37",
+     "qnc3": 11309,
+     "base": 10876,
+     "delta": 433
+    },
+    {
+     "item": "r10a42",
+     "qnc3": 13546,
+     "base": 13244,
+     "delta": 302
+    },
+    {
+     "item": "r10a41",
+     "qnc3": 8560,
+     "base": 8264,
+     "delta": 296
+    },
+    {
+     "item": "real_icon_family",
+     "qnc3": 16074,
+     "base": 15913,
+     "delta": 161
+    },
+    {
+     "item": "r10a33",
+     "qnc3": 8530,
+     "base": 8392,
+     "delta": 138
+    },
+    {
+     "item": "r10a43",
+     "qnc3": 11697,
+     "base": 11605,
+     "delta": 92
+    },
+    {
+     "item": "r10a31",
+     "qnc3": 12164,
+     "base": 12083,
+     "delta": 81
+    },
+    {
+     "item": "r10a55",
+     "qnc3": 10569,
+     "base": 10519,
+     "delta": 50
+    },
+    {
+     "item": "r10a53",
+     "qnc3": 11070,
+     "base": 11023,
+     "delta": 47
+    }
+   ],
+   "vs_base_not_smaller_count": 11
+  }
+ }
+}

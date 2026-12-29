@@ -1,0 +1,64 @@
+{
+ "tag": "rgba_strat",
+ "items": 32,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 3754932,
+   "sha256_of_sizes": "73b553a587731b30c580207a30fdabd4462e4367494b6dde5136f7718f3bbd19"
+  },
+  "qoi_c": {
+   "total_stream_bytes": 5891328,
+   "sha256_of_sizes": "ab156b2569b0cf10753bab353fa12dd0c8a921e1cb2c69bae025e92be5e84534"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoi_c",
+   "vs_base_total_delta": -2136396,
+   "vs_base_total": 5891328,
+   "vs_base_pct": -36.263,
+   "vs_base_strict_smaller": 26,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [
+    {
+     "item": "r10a06",
+     "qnc3": 303315,
+     "base": 297287,
+     "delta": 6028
+    },
+    {
+     "item": "r10a12",
+     "qnc3": 303803,
+     "base": 298088,
+     "delta": 5715
+    },
+    {
+     "item": "r10a00",
+     "qnc3": 314059,
+     "base": 308599,
+     "delta": 5460
+    },
+    {
+     "item": "syn_sprite_flat",
+     "qnc3": 25056,
+     "base": 21201,
+     "delta": 3855
+    },
+    {
+     "item": "r9a13",
+     "qnc3": 8414,
+     "base": 7571,
+     "delta": 843
+    },
+    {
+     "item": "r11a24",
+     "qnc3": 2133,
+     "base": 1616,
+     "delta": 517
+    }
+   ],
+   "vs_base_not_smaller_count": 6
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "tag": "rgb_full59",
+ "items": 59,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 357563930,
+   "sha256_of_sizes": "d01853c053209465e67b156a4d0c71975faecd1ca806de0718fa6dda6f59479b"
+  },
+  "qoi_c": {
+   "total_stream_bytes": 445288855,
+   "sha256_of_sizes": "3a330049584d69d3bca25418ba5e4e436f33e00106648d74257a807bf6488e36"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoi_c",
+   "vs_base_total_delta": -87724925,
+   "vs_base_total": 445288855,
+   "vs_base_pct": -19.701,
+   "vs_base_strict_smaller": 58,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [
+    {
+     "item": "r8screen08",
+     "qnc3": 1098461,
+     "base": 1085359,
+     "delta": 13102
+    }
+   ],
+   "vs_base_not_smaller_count": 1
+  }
+ }
+}

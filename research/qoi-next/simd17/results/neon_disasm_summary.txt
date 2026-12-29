@@ -1,0 +1,206 @@
+NEON disassembly audit (aarch64-linux-gnu-objdump -d test_equiv_neon)
+symbol                            total neon_insns
+qn_fixed_pack_neon                   61          9
+qn_fixed_unpack_neon                 67         29
+qn_half_emit_neon                    69          4
+qn_half_get_neon                     83          5
+qn_left_recon_neon                   15         13
+qn_left_residual_neon                 6          5
+qn_neon_pack                         40         22
+qn_neon_unpack                       43         23
+qn_rgb_forward_neon                   8          6
+qn_rgb_inverse_neon                   8          6
+qn_rgba_forward_neon                  8          7
+qn_rgba_inverse_neon                  8          7
+qn_up_recon_neon                      8          4
+qn_up_residual_neon                   8          4
+TOTAL functions=14 insns=432 neon_insns=144
+
+-- qn_fixed_pack_neon --
+  40dd0c: stp	x29, x30, [sp, #-128]!
+  40dd10: mov	x29, sp
+  40dd14: stp	x21, x22, [sp, #32]
+  40dd18: mov	x21, x0
+  40dd1c: sub	w0, w3, #0x1
+  40dd20: stp	x19, x20, [sp, #16]
+  40dd24: mov	w20, #0x1                   	// #1
+  40dd28: lsl	w0, w20, w0
+  40dd2c: mov	w19, w3
+  40dd30: dup	v31.16b, w0
+  40dd34: cmp	w2, #0x10
+  40dd38: b.eq	40ddc8 <qn_fixed_pack_neon+0xbc>  // b.none
+  40dd3c: mul	w0, w2, w3
+  40dd40: mov	w2, w2
+  40dd44: str	q31, [sp, #64]
+  40dd48: and	w3, w0, #0x7
+  40dd4c: add	w22, w0, #0x7
+  40dd50: add	x0, sp, #0x58
+  40dd54: str	w3, [sp, #60]
+  40dd58: stp	xzr, xzr, [sp, #88]
+  40dd5c: bl	4002a0 <.plt+0x10>
+  40dd60: mov	w0, w19
+  40dd64: ldr	q31, [sp, #64]
+  40dd68: lsr	w22, w22, #3
+  40dd6c: ldur	q0, [sp, #88]
+  40dd70: add	v0.16b, v0.16b, v31.16b
+  40dd74: bl	40dbc0 <qn_neon_pack>
+  40dd78: str	d0, [sp, #104]
+  40dd7c: mov	d0, v0.d[1]
+  40dd80: add	x1, sp, #0x68
+  40dd84: ldr	w3, [sp, #60]
+  40dd88: str	d0, [x1, w19, uxtw]
+  40dd8c: cbnz	w3, 40ddac <qn_fixed_pack_neon+0xa0>
+  40dd90: and	x2, x22, #0x1fffffff
+  40dd94: mov	x0, x21
+  40dd98: bl	4002a0 <.plt+0x10>
+  40dd9c: ldp	x19, x20, [sp, #16]
+  40dda0: ldp	x21, x22, [sp, #32]
+  40dda4: ldp	x29, x30, [sp], #128
+  40dda8: ret
+  40ddac: sub	w0, w22, #0x1
+  40ddb0: lsl	w20, w20, w3
+  40ddb4: sub	w20, w20, #0x1
+  40ddb8: ldrb	w2, [x1, w0, uxtw]
+  40ddbc: and	w20, w20, w2
+  40ddc0: strb	w20, [x1, w0, uxtw]
+  40ddc4: b	40dd90 <qn_fixed_pack_neon+0x84>
+  40ddc8: ldr	q0, [x1]
+  40ddcc: mov	w0, w3
+  40ddd0: add	v0.16b, v0.16b, v31.16b
+  40ddd4: bl	40dbc0 <qn_neon_pack>
+  40ddd8: str	d0, [x21]
+  40dddc: mov	d0, v0.d[1]
+  40dde0: str	d0, [x21, w3, uxtw]
+  40dde4: ldp	x19, x20, [sp, #16]
+  40dde8: ldp	x21, x22, [sp, #32]
+  40ddec: ldp	x29, x30, [sp], #128
+  40ddf0: ret
+  40ddf4: nop
+  40ddf8: nop
+  40ddfc: nop
+
+-- qn_fixed_unpack_neon --
+  40de00: stp	x29, x30, [sp, #-96]!
+  40de04: mov	w4, w2
+  40de08: sub	w2, w3, #0x1
+  40de0c: mov	x29, sp
+  40de10: str	x19, [sp, #16]
+  40de14: mov	x19, x0
+  40de18: mov	w0, #0x1                   	// #1
+  40de1c: lsl	w0, w0, w2
+  40de20: dup	v31.16b, w0
+  40de24: cmp	w4, #0x10
+  40de28: b.ne	40de5c <qn_fixed_unpack_neon+0x5c>  // b.any
+  40de2c: ldr	d30, [x1, w3, uxtw]
+  40de30: mov	w0, w3
+  40de34: ldr	d0, [x1]
+  40de38: str	q31, [sp, #32]
+  40de3c: uzp1	v0.2d, v0.2d, v30.2d
+  40de40: bl	40dc60 <qn_neon_unpack>
+  40de44: ldr	q31, [sp, #32]
+  40de48: sub	v0.16b, v0.16b, v31.16b
+  40de4c: str	q0, [x19]
+  40de50: ldr	x19, [sp, #16]
+  40de54: ldp	x29, x30, [sp], #96
+  40de58: ret
+  40de5c: mul	w2, w4, w3
+  40de60: add	x0, sp, #0x50
+  40de64: str	w4, [sp, #32]
+  40de68: add	w2, w2, #0x7
+  40de6c: str	w3, [sp, #60]
+  40de70: str	q31, [sp, #64]
+  40de74: lsr	w2, w2, #3
+  40de78: stp	xzr, xzr, [sp, #80]
+  40de7c: bl	4002a0 <.plt+0x10>
+  40de80: ldr	w3, [sp, #60]
+  40de84: ldr	d0, [sp, #80]
+  40de88: ldr	d30, [x0, w3, uxtw]
+  40de8c: mov	w0, w3
+  40de90: uzp1	v0.2d, v0.2d, v30.2d
+  40de94: bl	40dc60 <qn_neon_unpack>
+  40de98: ldr	q31, [sp, #64]
+  40de9c: ldr	w4, [sp, #32]
+  40dea0: sub	v0.16b, v0.16b, v31.16b
+  40dea4: cmp	w4, #0xf
+  40dea8: b.hi	40de4c <qn_fixed_unpack_neon+0x4c>  // b.pmore
+  40deac: adrp	x1, 46a000 <__PRETTY_FUNCTION__.1+0x238>
+  40deb0: add	x0, x1, #0x9d0
+  40deb4: dup	v31.4s, w4
+  40deb8: ldr	q30, [x1, #2512]
+  40debc: ldp	q28, q29, [x0, #16]
+  40dec0: movi	v27.4s, #0x1
+  40dec4: cmhi	v30.4s, v31.4s, v30.4s
+  40dec8: cmhi	v28.4s, v31.4s, v28.4s
+  40decc: cmhi	v29.4s, v31.4s, v29.4s
+  40ded0: and	v30.16b, v30.16b, v27.16b
+  40ded4: and	v28.16b, v28.16b, v27.16b
+  40ded8: and	v29.16b, v29.16b, v27.16b
+  40dedc: uzp1	v30.8h, v30.8h, v28.8h
+  40dee0: ldr	q28, [x0, #48]
+  40dee4: cmhi	v31.4s, v31.4s, v28.4s
+  40dee8: and	v31.16b, v31.16b, v27.16b
+  40deec: uzp1	v31.8h, v29.8h, v31.8h
+  40def0: uzp1	v31.16b, v30.16b, v31.16b
+  40def4: neg	v31.16b, v31.16b
+  40def8: and	v0.16b, v0.16b, v31.16b
+  40defc: str	q0, [x19]
+  40df00: ldr	x19, [sp, #16]
+  40df04: ldp	x29, x30, [sp], #96
+  40df08: ret
+
+-- qn_left_recon_neon --
+  40e184: ldr	q2, [x1]
+  40e188: dup	v31.16b, w2
+  40e18c: movi	v30.4s, #0x0
+  40e190: ext	v1.16b, v30.16b, v2.16b, #15
+  40e194: add	v1.16b, v1.16b, v2.16b
+  40e198: ext	v0.16b, v30.16b, v1.16b, #14
+  40e19c: add	v0.16b, v0.16b, v1.16b
+  40e1a0: ext	v29.16b, v30.16b, v0.16b, #12
+  40e1a4: add	v29.16b, v29.16b, v0.16b
+  40e1a8: ext	v30.16b, v30.16b, v29.16b, #8
+  40e1ac: add	v31.16b, v31.16b, v29.16b
+  40e1b0: add	v31.16b, v30.16b, v31.16b
+  40e1b4: str	q31, [x0]
+  40e1b8: ret
+  40e1bc: nop
+
+-- qn_rgb_forward_neon --
+  40e200: ld3	{v29.16b-v31.16b}, [x3]
+  40e204: sub	v29.16b, v29.16b, v30.16b
+  40e208: str	q29, [x0]
+  40e20c: str	q30, [x1]
+  40e210: sub	v30.16b, v31.16b, v30.16b
+  40e214: str	q30, [x2]
+  40e218: ret
+  40e21c: nop
+
+-- qn_rgb_inverse_neon --
+  40e220: ldr	q30, [x2]
+  40e224: ldr	q29, [x1]
+  40e228: ldr	q31, [x3]
+  40e22c: add	v29.16b, v29.16b, v30.16b
+  40e230: add	v31.16b, v31.16b, v30.16b
+  40e234: st3	{v29.16b-v31.16b}, [x0]
+  40e238: ret
+  40e23c: nop
+
+-- qn_rgba_forward_neon --
+  40e240: ld4	{v28.16b-v31.16b}, [x4]
+  40e244: sub	v28.16b, v28.16b, v29.16b
+  40e248: str	q28, [x0]
+  40e24c: str	q29, [x1]
+  40e250: sub	v29.16b, v30.16b, v29.16b
+  40e254: str	q29, [x2]
+  40e258: str	q31, [x3]
+  40e25c: ret
+
+-- qn_rgba_inverse_neon --
+  40e260: ldr	q29, [x2]
+  40e264: ldr	q28, [x1]
+  40e268: ldr	q30, [x3]
+  40e26c: ldr	q31, [x4]
+  40e270: add	v28.16b, v28.16b, v29.16b
+  40e274: add	v30.16b, v30.16b, v29.16b
+  40e278: st4	{v28.16b-v31.16b}, [x0]
+  40e27c: ret

@@ -1,0 +1,27 @@
+{
+ "tag": "new4_yuva",
+ "items": 4,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 734522,
+   "sha256_of_sizes": "4a5003f6a6c2ed00f64036c4cd06076188f6966770389b9917566553516269b0"
+  },
+  "qoy_e2e": {
+   "total_stream_bytes": 887706,
+   "sha256_of_sizes": "75ee74811949041ca478d22aa8941cc94aa55bdedb632669dc6e873d0e0b946a"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoy_e2e",
+   "vs_base_total_delta": -153184,
+   "vs_base_total": 887706,
+   "vs_base_pct": -17.256,
+   "vs_base_strict_smaller": 4,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [],
+   "vs_base_not_smaller_count": 0
+  }
+ }
+}

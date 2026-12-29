@@ -1,0 +1,15 @@
+loadavg before run3: 4.13 2.43 1.50 3/813 551974
+QN AVX2 kernel benchmark (SHORT SCREENING, NON-FINAL) blocks: fixed=2048 pix=1024 rounds=7
+affinity: 13 (count=1, running_cpu=13)
+VERIFY_ALL=PASS
+BENCH enc_fixed      scalar_cyc=   27.11 simd_cyc=   12.25 ratio_cyc= 2.214 scalar_ns=  7.531 simd_ns=  3.402 ratio_wall= 2.214 scalar_MBps=  2124.6 simd_MBps=  4703.5
+BENCH dec_fixed      scalar_cyc=   53.36 simd_cyc=   12.52 ratio_cyc= 4.263 scalar_ns= 14.822 simd_ns=  3.477 ratio_wall= 4.263 scalar_MBps=  1079.5 simd_MBps=  4601.5
+BENCH enc_up         scalar_cyc=   32.05 simd_cyc=   16.69 ratio_cyc= 1.920 scalar_ns=  8.903 simd_ns=  4.637 ratio_wall= 1.920 scalar_MBps=  1797.2 simd_MBps=  3450.3
+BENCH dec_up         scalar_cyc=   38.55 simd_cyc=    9.57 ratio_cyc= 4.027 scalar_ns= 10.709 simd_ns=  2.659 ratio_wall= 4.027 scalar_MBps=  1494.1 simd_MBps=  6016.6
+BENCH rgb_fwd        scalar_cyc=   53.84 simd_cyc=    8.76 ratio_cyc= 6.145 scalar_ns= 14.955 simd_ns=  2.434 ratio_wall= 6.145 scalar_MBps=  3209.6 simd_MBps= 19722.2
+BENCH rgb_inv        scalar_cyc=   53.28 simd_cyc=    7.93 ratio_cyc= 6.718 scalar_ns= 14.802 simd_ns=  2.203 ratio_wall= 6.718 scalar_MBps=  3242.9 simd_MBps= 21784.6
+BENCH rgba_fwd       scalar_cyc=   74.43 simd_cyc=    9.35 ratio_cyc= 7.959 scalar_ns= 20.675 simd_ns=  2.598 ratio_wall= 7.959 scalar_MBps=  3095.5 simd_MBps= 24636.0
+BENCH rgba_inv       scalar_cyc=   66.03 simd_cyc=   10.79 ratio_cyc= 6.117 scalar_ns= 18.342 simd_ns=  2.998 ratio_wall= 6.117 scalar_MBps=  3489.3 simd_MBps= 21344.7
+sink=0
+NOTE: SHORT SCREENING (NON-FINAL); single-thread pinned CPU; best-of-7 rounds after 2 warmups.
+loadavg after run3: 4.28 2.49 1.52 3/814 551984

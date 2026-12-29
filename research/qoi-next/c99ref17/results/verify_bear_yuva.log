@@ -1,0 +1,27 @@
+{
+ "tag": "bear_yuva",
+ "items": 1,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 222515,
+   "sha256_of_sizes": "f5c53d485c44b9efea38854f64f416e77abb81e81085999e954065ad29df64ae"
+  },
+  "qoy_e2e": {
+   "total_stream_bytes": 228958,
+   "sha256_of_sizes": "661551663cf2cb05f454b87ce308ce89fd5f2d03f7c394b3c3c93cc6c696f5ae"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoy_e2e",
+   "vs_base_total_delta": -6443,
+   "vs_base_total": 228958,
+   "vs_base_pct": -2.814,
+   "vs_base_strict_smaller": 1,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [],
+   "vs_base_not_smaller_count": 0
+  }
+ }
+}

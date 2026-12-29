@@ -1,0 +1,15 @@
+i420_strat   items=25 raw=95595682 stream=28923970 bad=0
+i420_full320 items=320 raw=2078679780 stream=661237201 bad=0
+yuva_strat   items=32 raw=52126010 stream=3703203 bad=0
+yuva_full119 items=119 raw=187906340 stream=21773939 bad=0
+bear_i420    items=1 raw=3145728 stream=169039 bad=0
+bear_yuva    items=1 raw=5242880 stream=221385 bad=0
+new4_i420    items=4 raw=1771814 stream=543596 bad=0
+new4_yuva    items=4 raw=2952890 stream=732874 bad=0
+rgb_strat    items=12 raw=203866488 stream=52609167 bad=0
+rgb_full59   items=59 raw=1161307146 stream=346103237 bad=0
+rgba_strat   items=32 raw=51220004 stream=3585520 bad=0
+rgba_full148 items=148 raw=318129564 stream=41422246 bad=0
+bear_rgba    items=1 raw=8388608 stream=265089 bad=0
+new4_rgba    items=4 raw=4724304 stream=1413031 bad=0
+TOTAL items=762 raw=4175057238 stream=1162703497 bad=0

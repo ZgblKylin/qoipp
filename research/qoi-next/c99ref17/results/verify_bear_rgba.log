@@ -1,0 +1,27 @@
+{
+ "tag": "bear_rgba",
+ "items": 1,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 274825,
+   "sha256_of_sizes": "95cc1b6ea114fdc004baa6a0f8fbbc033aecb8be63f6251d3fe185f520cd0d1e"
+  },
+  "qoi_c": {
+   "total_stream_bytes": 287187,
+   "sha256_of_sizes": "4ae222a32dd7f0dfb5943fc81046b051e3f8b182fa1fe9c5d3d688d7632fdccf"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoi_c",
+   "vs_base_total_delta": -12362,
+   "vs_base_total": 287187,
+   "vs_base_pct": -4.305,
+   "vs_base_strict_smaller": 1,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [],
+   "vs_base_not_smaller_count": 0
+  }
+ }
+}

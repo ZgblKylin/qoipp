@@ -1,0 +1,9 @@
+qn_plan                    19 ->   24 (+5)
+qn_emit                    34 ->   40 (+6)
+qn_get_block               46 ->   60 (+14)
+qn_enc_alpha               29 ->   42 (+13)
+qn_yuv_encode              62 ->   90 (+28)
+qn_dec_alpha               32 ->   28 (-4)
+qn_yuv_decode              63 ->   90 (+27)
+qn_dec_a_slots              0 ->   13 (+13)
+sum of function deltas: +102

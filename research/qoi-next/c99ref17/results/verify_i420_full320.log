@@ -1,0 +1,34 @@
+{
+ "tag": "i420_full320",
+ "items": 320,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 662356955,
+   "sha256_of_sizes": "aa86613973f021c87c8bd8c6804028c6d7749dabfa8e16f224ffda825a113291"
+  },
+  "qoy_e2e": {
+   "total_stream_bytes": 782840259,
+   "sha256_of_sizes": "6cf574591924307e8c9252333db2359077a5536970c1b81cf526a5dd2412da37"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoy_e2e",
+   "vs_base_total_delta": -120483304,
+   "vs_base_total": 782840259,
+   "vs_base_pct": -15.391,
+   "vs_base_strict_smaller": 319,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [
+    {
+     "item": "hphoto01",
+     "qnc3": 74294,
+     "base": 74142,
+     "delta": 152
+    }
+   ],
+   "vs_base_not_smaller_count": 1
+  }
+ }
+}

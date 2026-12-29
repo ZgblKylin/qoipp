@@ -1,0 +1,27 @@
+{
+ "tag": "new4_rgba",
+ "items": 4,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 1434103,
+   "sha256_of_sizes": "acb73f39d464b659c7dfa4553d3f1f2cf27c7d064f0673ea228bfd489c3da50d"
+  },
+  "qoi_c": {
+   "total_stream_bytes": 2343840,
+   "sha256_of_sizes": "53f3b43848e5ada6876ebe5463432e34561279c18c8b6e5bbe08bc7f6317c803"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoi_c",
+   "vs_base_total_delta": -909737,
+   "vs_base_total": 2343840,
+   "vs_base_pct": -38.814,
+   "vs_base_strict_smaller": 4,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [],
+   "vs_base_not_smaller_count": 0
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "tag": "yuva_strat",
+ "items": 32,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 3722852,
+   "sha256_of_sizes": "5aa6e033d56ce7b492a975aa3b9a1ce5fe41c788ef599115ad9e3b276898cb9f"
+  },
+  "qoy_e2e": {
+   "total_stream_bytes": 5573189,
+   "sha256_of_sizes": "bb4df90077154ab7f0918b350ed982eb8dbc99fa97968110dcf3b8341075f42f"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoy_e2e",
+   "vs_base_total_delta": -1850337,
+   "vs_base_total": 5573189,
+   "vs_base_pct": -33.201,
+   "vs_base_strict_smaller": 30,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [
+    {
+     "item": "r10a42",
+     "qnc3": 13546,
+     "base": 13244,
+     "delta": 302
+    },
+    {
+     "item": "real_icon_family",
+     "qnc3": 16074,
+     "base": 15913,
+     "delta": 161
+    }
+   ],
+   "vs_base_not_smaller_count": 2
+  }
+ }
+}

@@ -1,0 +1,7 @@
+run_info: {"tag": "time_i420_strat", "manifest": "research/qoi-next/perf14/manifests/i420_strat.tsv", "format": "i420", "samples": 3, "target_ms": 80, "warmup_ms": 20, "seed": 1607, "cpu": 7, "start": "2026-12-30T03:00:32+0800", "loadavg_before": "1.06 2.08 1.67 1/787 553521", "other_perf_driver": "", "elapsed_s": 5.47, "loadavg_after": "1.06 2.06 1.66 1/787 553534", "end": "2026-12-30T03:00:37+0800"}
+SCREENING timing (NON-FINAL, short rounds): i420_strat
+label                          op       MB/s   instr/B cyc/B
+qnc3                           encode    306.86    31.06  12.91
+qnc3                           decode    558.65    15.13   7.30
+qoy_e2e                        encode    388.55    19.33  10.74
+qoy_e2e                        decode    478.90    17.00   8.62

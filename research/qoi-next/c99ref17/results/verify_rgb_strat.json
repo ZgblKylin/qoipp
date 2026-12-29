@@ -1,0 +1,87 @@
+{
+ "tag": "rgb_strat",
+ "manifest": "research/qoi-next/perf14/manifests/rgb_strat.tsv",
+ "format": "rgb24",
+ "items": 12,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 54461178,
+   "sha256_of_sizes": "744b41d1308625e7a8065487269a4b75d16ae62621dc662a5c5cad502e8bc6fe"
+  },
+  "qoi_c": {
+   "total_stream_bytes": 67372146,
+   "sha256_of_sizes": "0e5489336ee9d041bbc6efc1f15baf654f37dbd1224e829bc28af03bb0308554"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoi_c",
+   "vs_base_total_delta": -12910968,
+   "vs_base_total": 67372146,
+   "vs_base_pct": -19.164,
+   "vs_base_strict_smaller": 11,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [
+    {
+     "item": "r8screen08",
+     "qnc3": 1098461,
+     "base": 1085359,
+     "delta": 13102
+    }
+   ],
+   "vs_base_not_smaller_count": 1
+  }
+ },
+ "note": "bytes via perf14 perf_driver public encode; qoy_e2e=third_party/qoy.h, qoi_c=third_party/qoi.h",
+ "per_item": {
+  "r8game00": {
+   "qnc3": 7268787,
+   "qoi_c": 7912860
+  },
+  "r8game09": {
+   "qnc3": 4219367,
+   "qoi_c": 4694532
+  },
+  "r8photo01": {
+   "qnc3": 16857661,
+   "qoi_c": 20958687
+  },
+  "r8photo07": {
+   "qnc3": 10076743,
+   "qoi_c": 13812178
+  },
+  "r8photo08": {
+   "qnc3": 2556076,
+   "qoi_c": 3439717
+  },
+  "r8photo23": {
+   "qnc3": 3735108,
+   "qoi_c": 5841980
+  },
+  "r8screen05": {
+   "qnc3": 3915211,
+   "qoi_c": 4195711
+  },
+  "r8screen07": {
+   "qnc3": 2018583,
+   "qoi_c": 2192897
+  },
+  "r8screen08": {
+   "qnc3": 1098461,
+   "qoi_c": 1085359
+  },
+  "r8screen10": {
+   "qnc3": 1376541,
+   "qoi_c": 1630953
+  },
+  "r8win00": {
+   "qnc3": 1104016,
+   "qoi_c": 1213996
+  },
+  "r8win01": {
+   "qnc3": 234624,
+   "qoi_c": 393276
+  }
+ }
+}

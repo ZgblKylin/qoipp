@@ -1,0 +1,197 @@
+{
+ "tag": "rgba_strat",
+ "manifest": "research/qoi-next/perf14/manifests/rgba_strat.tsv",
+ "format": "rgba32",
+ "items": 32,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 3754932,
+   "sha256_of_sizes": "73b553a587731b30c580207a30fdabd4462e4367494b6dde5136f7718f3bbd19"
+  },
+  "qoi_c": {
+   "total_stream_bytes": 5891328,
+   "sha256_of_sizes": "ab156b2569b0cf10753bab353fa12dd0c8a921e1cb2c69bae025e92be5e84534"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoi_c",
+   "vs_base_total_delta": -2136396,
+   "vs_base_total": 5891328,
+   "vs_base_pct": -36.263,
+   "vs_base_strict_smaller": 26,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [
+    {
+     "item": "r10a06",
+     "qnc3": 303315,
+     "base": 297287,
+     "delta": 6028
+    },
+    {
+     "item": "r10a12",
+     "qnc3": 303803,
+     "base": 298088,
+     "delta": 5715
+    },
+    {
+     "item": "r10a00",
+     "qnc3": 314059,
+     "base": 308599,
+     "delta": 5460
+    },
+    {
+     "item": "syn_sprite_flat",
+     "qnc3": 25056,
+     "base": 21201,
+     "delta": 3855
+    },
+    {
+     "item": "r9a13",
+     "qnc3": 8414,
+     "base": 7571,
+     "delta": 843
+    },
+    {
+     "item": "r11a24",
+     "qnc3": 2133,
+     "base": 1616,
+     "delta": 517
+    }
+   ],
+   "vs_base_not_smaller_count": 6
+  }
+ },
+ "note": "bytes via perf14 perf_driver public encode; qoy_e2e=third_party/qoy.h, qoi_c=third_party/qoi.h",
+ "per_item": {
+  "r10a00": {
+   "qnc3": 314059,
+   "qoi_c": 308599
+  },
+  "r10a06": {
+   "qnc3": 303315,
+   "qoi_c": 297287
+  },
+  "r10a12": {
+   "qnc3": 303803,
+   "qoi_c": 298088
+  },
+  "r10a28": {
+   "qnc3": 444411,
+   "qoi_c": 520119
+  },
+  "r10a29": {
+   "qnc3": 21818,
+   "qoi_c": 23487
+  },
+  "r10u00": {
+   "qnc3": 35189,
+   "qoi_c": 40106
+  },
+  "r10u07": {
+   "qnc3": 7620,
+   "qoi_c": 52527
+  },
+  "r11a00": {
+   "qnc3": 60296,
+   "qoi_c": 79221
+  },
+  "r11a01": {
+   "qnc3": 5746,
+   "qoi_c": 6267
+  },
+  "r11a02": {
+   "qnc3": 28318,
+   "qoi_c": 31594
+  },
+  "r11a03": {
+   "qnc3": 31299,
+   "qoi_c": 131663
+  },
+  "r11a09": {
+   "qnc3": 105442,
+   "qoi_c": 105674
+  },
+  "r11a14": {
+   "qnc3": 57613,
+   "qoi_c": 58839
+  },
+  "r11a19": {
+   "qnc3": 446,
+   "qoi_c": 3011
+  },
+  "r11a22": {
+   "qnc3": 1492,
+   "qoi_c": 5947
+  },
+  "r11a24": {
+   "qnc3": 2133,
+   "qoi_c": 1616
+  },
+  "r12n00": {
+   "qnc3": 21978,
+   "qoi_c": 27386
+  },
+  "r12n01": {
+   "qnc3": 121889,
+   "qoi_c": 219724
+  },
+  "r12n02": {
+   "qnc3": 671921,
+   "qoi_c": 1231682
+  },
+  "r9a04": {
+   "qnc3": 984,
+   "qoi_c": 1054
+  },
+  "r9a05": {
+   "qnc3": 642,
+   "qoi_c": 721
+  },
+  "r9a12": {
+   "qnc3": 12128,
+   "qoi_c": 17496
+  },
+  "r9a13": {
+   "qnc3": 8414,
+   "qoi_c": 7571
+  },
+  "real_icon_answer": {
+   "qnc3": 2633,
+   "qoi_c": 2994
+  },
+  "real_icon_icecream": {
+   "qnc3": 333193,
+   "qoi_c": 379861
+  },
+  "syn_alpha_radial": {
+   "qnc3": 316086,
+   "qoi_c": 978682
+  },
+  "syn_alpha_ramp": {
+   "qnc3": 394712,
+   "qoi_c": 891522
+  },
+  "syn_flat_semitransparent": {
+   "qnc3": 56,
+   "qoi_c": 1085
+  },
+  "syn_flat_transparent": {
+   "qnc3": 45,
+   "qoi_c": 1081
+  },
+  "syn_icon_antialiased": {
+   "qnc3": 36731,
+   "qoi_c": 41286
+  },
+  "syn_sprite_flat": {
+   "qnc3": 25056,
+   "qoi_c": 21201
+  },
+  "syn_text_strip_aa": {
+   "qnc3": 85464,
+   "qoi_c": 103937
+  }
+ }
+}

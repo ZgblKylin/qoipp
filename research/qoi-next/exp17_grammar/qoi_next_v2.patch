@@ -1,0 +1,344 @@
+--- a/research/qoi-next/c99ref16/qoi_next.h
++++ b/research/qoi-next/exp17_grammar/qoi_next_v2.h
+@@ -9,8 +9,10 @@
+  * Shared residual block (n<=16 samples, byte aligned, offset-binary, 4-bit tag):
+  *   0 zero | 1..8 fixed width w (ceil(n*w/8) B) | 9 SPARSE1 (1 B: pos|d nibbles)
+  *   10 SPARSE-SMALL (ceil(n/8) B bitmap + 4-bit residuals) | 11 SPARSE8 (bitmap + bytes)
+- *   12 SPARSE2 (3 B: pos0|pos1, d0, d1) | 13 ESCAPE2 (base k=2 + exception bytes)
+- *   14 ESCAPE4 (base k=4 + exception bytes) | 15 ESCAPE3 (base k=3 + exception bytes)
++ *   12 HALF_FIXED (n>8 only; 1 B w0|(w1<<4), w0,w1<=8; first 8 samples w0 B, last
++ *      n-8 samples ceil((n-8)*w1/8) B; w=0 means that half is zero)
++ *   13 ESCAPE2 (base k=2 + exception bytes) | 14 ESCAPE4 (base k=4 + exception bytes)
++ *   15 ESCAPE3 (base k=3 + exception bytes)
+  *   RGB/RGBA reuse the unused escape tags: 13 = CONST (1 B constant residual), 14/15 reject.
+  * Residuals d = s - pred (mod 256), pred = LEFT (previous sample; raster prev at block
+  * start) or UP (sample above); fixed width stores d + 2^(w-1). Bitmap bits and packed
+@@ -20,11 +22,15 @@
+  * YUV macro group 32x2 = 4 Y + 1 U + 1 V blocks (+4 full-res A blocks for YUVA):
+  *   kind 00 normal: 4 B header = 2b kind + 6 x 5b fields (pred | tag<<1); YUVA A unchanged.
+  *   kind 01 zero-run: [2b 01][dir][count5], count 31 + ext byte; cross-row coalesced.
+- *   kind 10 short group: [2b 10][yconst][a_changed][yup][3b 0]; yconst => 6 bytes;
+- *        yup => copy UP; else LEFT-zero; a_changed => A subheader.
++ *   kind 10 short group: [2b 10][yconst][a_changed][yup][3b sub]; sub=0: yconst => 6 bytes,
++ *        yup => copy UP, else LEFT-zero; sub=1/2 sparse group (yconst=yup=0, a_changed
++ *        unchanged): sub=1 => 1 B pair idx(3b,0..5)|f(5b), sub=2 => 2 B pairs with
++ *        idx0<idx1; idx maps to Y0,Y1,Y2,Y3,U,V, unselected blocks fill LEFT-zero.
+  *   kind 11 (YUVA only) normal YUV blocks + A subheader.
+- *   A subheader: 0=UP-zero; 1=CONST(value); 2=4x5b A fields (3 B); 3=4b mask + k(1..2)
+- *   5b fields (2 B); unset slots fill LEFT.
++ *   A subheader: am=0: 1 B single-slot quick code (slot=(a0>>2)&3, code4=a0>>4;
++ *       qn_am0_tab maps code4 = pred*8 + {FIXED w1..w4, SPARSE1, SPARSE-SMALL, SPARSE8,
++ *       HALF_FIXED}), other slots LEFT; am=1: 0x01 UP-zero, 0x05 CONST+1 B; am=2: 4x5b
++ *       A fields (3 B); am=3: 4b mask + k(1..2) 5b fields (2 B); unset slots fill LEFT.
+  * RGB/RGBA macro group 16x1 = 3 colour blocks (R-G,G,B-G) (+ A block for RGBA):
+  *   00 normal: 2 B [2b 00][pred][t0][t1][t2][0]; RGBA alpha implicit prev.
+  *   01/10 LEFT/UP zero-run: [2b kind][6b count], count 63 + ext byte; cross-row.
+@@ -69,6 +75,8 @@
+ static const uint8_t qn_flags[4] = {0x00, 0x24, 0x01, 0x15};
+ static const uint8_t qn_bl[16] = {0, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4};
+ static const uint8_t qn_ctz_tab[32] = {0, 1, 28, 2, 29, 14, 24, 3, 30, 22, 20, 15, 25, 17, 4, 8, 31, 27, 13, 23, 21, 19, 16, 7, 26, 12, 18, 6, 11, 5, 10, 9};
++/* am=0 single-slot quick code: idx = pred*8 + mode; mode=FIXED w1..w4, SPARSE1, SPARSE-SMALL, SPARSE8, HALF_FIXED. */
++static const uint8_t qn_am0_tab[16] = {2, 4, 6, 8, 18, 20, 22, 24, 3, 5, 7, 9, 19, 21, 23, 25};
+ 
+ /* ---- shared 64-bit SWAR helpers and 16-sample block codec ---- */
+ static uint32_t qn_rd32le(const uint8_t *p) { return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24); }
+@@ -131,7 +139,11 @@
+     c = qn_sum_msb(qn_nzmask(lo)) + qn_sum_msb(qn_nzmask(hi));
+     if (c == 1u && w <= 4u) { pl->tag = 9; pl->cost = 1; return; }
+     if (w <= 4u) { unsigned cs = (n + 7u) / 8u + ((c + 1u) >> 1); if (cs < best) { best = cs; tag = 10; } }
+-    if (c == 2u && 3u < best) { best = 3u; tag = 12; }
++    if (n > 8u) {
++        unsigned w0 = lo ? qn_width(lo, 0) : 0u, w1 = (hi & qn_himask(n)) ? qn_width(hi & qn_himask(n), 0) : 0u;
++        unsigned cs = 1u + w0 + (w1 ? ((n - 8u) * w1 + 7u) / 8u : 0u);
++        if (cs < best) { best = cs; tag = 12; pl->w = (uint8_t)(w0 | (w1 << 4)); }
++    }
+     { unsigned cs = (n + 7u) / 8u + c; if (cs < best) { best = cs; tag = 11; } }
+     if (esc && (n != 16u || (w <= 4u ? (w >= 3u && c > 6u) : (c >= 4u)))) {
+         uint64_t u0 = qn_add8(lo, 2u * QN_ONE), u1 = qn_add8(hi, 2u * QN_ONE); unsigned cs;
+@@ -139,7 +151,8 @@
+         if (w > 4u) { u0 = qn_add8(lo, 8u * QN_ONE); u1 = qn_add8(hi, 8u * QN_ONE); cs = (4u * n + 7u) / 8u + qn_sum_msb(qn_ge(u0, 15u)) + qn_sum_msb(qn_ge(u1, 15u)); if (cs < best) { best = cs; tag = 14; } }
+         if (w >= 4u) { u0 = qn_add8(lo, 4u * QN_ONE); u1 = qn_add8(hi, 4u * QN_ONE); cs = (3u * n + 7u) / 8u + qn_sum_msb(qn_ge(u0, 7u)) + qn_sum_msb(qn_ge(u1, 7u)); if (cs < best) { best = cs; tag = 15; } }
+     }
+-    pl->tag = (uint8_t)tag; pl->cost = (uint8_t)best; pl->w = (uint8_t)(tag <= 8u ? w : (tag == 13u ? 2u : (tag == 14u ? 4u : (tag == 15u ? 3u : 0u))));
++    pl->tag = (uint8_t)tag; pl->cost = (uint8_t)best;
++    if (tag != 12u) pl->w = (uint8_t)(tag <= 8u ? w : (tag == 13u ? 2u : (tag == 14u ? 4u : (tag == 15u ? 3u : 0u))));
+ }
+ static uint8_t *qn_emit(uint8_t *p, const QnPlan *pl, unsigned n, int rgb) {
+     uint64_t lo = pl->lo, hi = pl->hi;
+@@ -151,7 +164,13 @@
+         { uint8_t tmp[16] = {0}; unsigned nb = (n * w + 7u) / 8u; for (i = 0; i < n; i++) tmp[i] = (uint8_t)(qn_byte(lo, hi, i) + bias); qn_pack_bits(p, tmp, n, w); return p + nb; }
+     }
+     if (tag == 9u) { unsigned pos = qn_ctz16(qn_compact_msb(qn_nzmask(lo)) | (qn_compact_msb(qn_nzmask(hi)) << 8)); *p++ = (uint8_t)((pos & 15u) | ((qn_byte(lo, hi, pos) & 15u) << 4)); return p; }
+-    if (tag == 12u) { unsigned bm = qn_compact_msb(qn_nzmask(lo)) | (qn_compact_msb(qn_nzmask(hi)) << 8), p0 = qn_ctz16(bm); bm &= bm - 1u; p[0] = (uint8_t)((p0 & 15u) | ((qn_ctz16(bm) & 15u) << 4)); p[1] = (uint8_t)qn_byte(lo, hi, p0); p[2] = (uint8_t)qn_byte(lo, hi, qn_ctz16(bm)); return p + 3; }
++    if (tag == 12u) {
++        unsigned w0 = w & 15u, w1 = w >> 4, m = n - 8u, nb = (m * w1 + 7u) / 8u;
++        *p++ = (uint8_t)(w0 | (w1 << 4));
++        if (w0) { uint8_t t[8]; qn_st64(t, qn_pack8(qn_add8(lo, (uint64_t)(1u << (w0 - 1u)) * QN_ONE), w0)); memcpy(p, t, w0); p += w0; }
++        if (w1) { uint64_t v = qn_pack8(qn_add8(hi, (uint64_t)(1u << (w1 - 1u)) * QN_ONE), w1); for (i = 0; i < nb; i++) p[i] = (uint8_t)(v >> (8u * i)); p += nb; }
++        return p;
++    }
+     if (tag == 10u || tag == 11u) {
+         unsigned bm = qn_compact_msb(qn_nzmask(lo)) | (qn_compact_msb(qn_nzmask(hi)) << 8), k = 0, cur = 0, m = bm;
+         for (i = 0; i < chunks; i++) { p[i] = (uint8_t)(bm >> (8u * i)); } p += chunks;
+@@ -201,7 +220,21 @@
+         if (!bm || (bm >> n) != 0u) { return 0; } m = bm;
+         if (tag == 10u) { unsigned k = 0, cur = 0; while (m) { unsigned pos = qn_ctz16(m), dv; m &= m - 1u; if ((k & 1u) == 0u) { if (p >= end) return 0; cur = *p++; } dv = (k & 1u) ? (cur >> 4) : (cur & 15u); qn_putb(&a, &b, pos, (dv & 8u) ? (dv | 0xF0u) : dv); k++; } }
+         else while (m) { unsigned pos = qn_ctz16(m); m &= m - 1u; if (p >= end) return 0; qn_putb(&a, &b, pos, *p++); }
+-    } else if (tag == 12u) { unsigned byte, p0, p1; if ((size_t)(end - p) < 3u) return 0; byte = p[0]; p0 = byte & 15u; p1 = byte >> 4; if (p1 <= p0 || p1 >= n) return 0; qn_putb(&a, &b, p0, p[1]); qn_putb(&a, &b, p1, p[2]); p += 3; }
++    } else if (tag == 12u) {
++        unsigned byte, w0, w1, m = n - 8u, nb; uint64_t c0 = 0, c1 = 0;
++        if (n <= 8u || p >= end) return 0;
++        byte = *p++; w0 = byte & 15u; w1 = byte >> 4;
++        if (w0 > 8u || w1 > 8u) return 0;
++        nb = (m * w1 + 7u) / 8u;
++        if ((size_t)(end - p) < (size_t)w0 + nb) return 0;
++        for (i = 0; i < w0; i++) c0 |= (uint64_t)p[i] << (8u * i);
++        p += w0;
++        for (i = 0; i < nb; i++) c1 |= (uint64_t)p[i] << (8u * i);
++        p += nb;
++        a = w0 ? qn_sub8(qn_unpack8(c0, w0), (uint64_t)(1u << (w0 - 1u)) * QN_ONE) : 0ull;
++        b = w1 ? qn_sub8(qn_unpack8(c1, w1), (uint64_t)(1u << (w1 - 1u)) * QN_ONE) : 0ull;
++        a &= qn_lomask(n); b &= qn_himask(n);
++    }
+     else if (tag == 13u && rgb) { unsigned v; if (p >= end) return 0; v = *p++; *pp = p; *lo = (uint64_t)v * QN_ONE & qn_lomask(n); *hi = (uint64_t)v * QN_ONE & qn_himask(n); return 1; }
+     else {
+         unsigned k = tag == 13u ? 2u : (tag == 14u ? 4u : 3u), bias = 1u << (k - 1u), esc = (1u << k) - 1u, bm;
+@@ -386,7 +419,7 @@
+             for (c = 0; c < 3; c++) qn_plan(&pl[c], pred ? du0[c] : dl0[c], pred ? du1[c] : dl1[c], n, 0);
+             if (nch == 4 && !alpha_const) { qn_plan(&pl[3], apred ? du0[3] : dl0[3], apred ? du1[3] : dl1[3], n, 0); base_cost = 4u + pl[0].cost + pl[1].cost + pl[2].cost + pl[3].cost; }
+             else base_cost = 2u + pl[0].cost + pl[1].cost + pl[2].cost;
+-            rqrun_next = rq_open ? rq_run : 0u; rqlen = qn_region_build(p, n, nch, prev, (const uint8_t (*)[4])cache, rqcache, rqbuf, &rqrun_next); rqc = (unsigned)rqlen + (rq_open ? 0u : 2u);
++            rqrun_next = rq_open ? rq_run : 0u; rqlen = qn_region_build(p, n, nch, prev, (const uint8_t (*)[4])cache, rqcache, rqbuf, &rqrun_next); rqc = (unsigned)rqlen + (rq_open ? 0u : 2u) + (rqrun_next ? 1u : 0u);
+             if (rqc <= base_cost + 1u) {
+                 if (!rq_open) { *dst++ = 0x13u; rq_count_pos = dst; *dst++ = 0; rq_open = 1; rq_count = 0; rq_run = 0; }
+                 memcpy(dst, rqbuf, (size_t)rqlen); dst += rqlen; rq_count++; rq_run = rqrun_next; memcpy(cache, rqcache, sizeof cache);
+@@ -510,16 +543,29 @@
+ }
+ static void qn_enc_alpha(uint8_t **pp, const uint8_t *ar0, const uint8_t *ar1, unsigned pa0, unsigned pa1, uint32_t n0, uint32_t n1, uint32_t pw, uint32_t rows, uint32_t w, int have_up) {
+     uint8_t *p = *pp;
+-    if (have_up && qn_eqn(ar0, ar0 - w, pw) && (rows == 1u || qn_eqn(ar1, ar0, pw))) *p++ = 0;
+-    else if (qn_alleq(ar0, pw, ar0[0]) && (rows == 1u || qn_alleq(ar1, pw, ar0[0]))) { *p++ = 1; *p++ = ar0[0]; }
++    if (have_up && qn_eqn(ar0, ar0 - w, pw) && (rows == 1u || qn_eqn(ar1, ar0, pw))) *p++ = 1;
++    else if (qn_alleq(ar0, pw, ar0[0]) && (rows == 1u || qn_alleq(ar1, pw, ar0[0]))) { *p++ = 5; *p++ = ar0[0]; }
+     else {
+-        unsigned mask = 0, k;
++        unsigned mask = 0, k, slot;
+         if (!qn_alleq(ar0, n0, pa0)) mask |= 1u;
+         if (n1 && !qn_alleq(ar0 + 16, n1, (unsigned)ar0[15])) mask |= 2u;
+         if (rows == 2u && !qn_alleq(ar1, n0, pa1)) mask |= 4u;
+         if (rows == 2u && n1 && !qn_alleq(ar1 + 16, n1, (unsigned)ar1[15])) mask |= 8u;
+         k = (mask & 1u) + ((mask >> 1) & 1u) + ((mask >> 2) & 1u) + ((mask >> 3) & 1u);
+-        if (k >= 1u && k <= 2u) {
++        if (k == 1u) {
++            uint8_t tmp[32], *tp = tmp; const uint8_t *bx, *bup; uint32_t af; unsigned bn, bprev, pred, tag, code;
++            for (slot = 0; slot < 4u; slot++) if (mask & (1u << slot)) break;
++            if (slot == 0u) { bx = ar0; bn = n0; bprev = pa0; bup = have_up ? ar0 - w : 0; }
++            else if (slot == 1u) { bx = ar0 + 16; bn = n1; bprev = (unsigned)ar0[15]; bup = (have_up && n1) ? ar0 - w + 16 : 0; }
++            else if (slot == 2u) { bx = ar1; bn = n0; bprev = pa1; bup = have_up ? ar0 : 0; }
++            else { bx = ar1 + 16; bn = n1; bprev = (unsigned)ar1[15]; bup = (have_up && n1) ? ar0 + 16 : 0; }
++            qn_enc_block(&tp, &af, bx, bn, bprev, bup, 1);
++            pred = af & 1u; tag = af >> 1;
++            if (tag >= 1u && tag <= 4u) code = tag - 1u; else if (tag >= 9u && tag <= 12u) code = tag - 5u; else code = 9u;
++            if (code < 8u) *p++ = (uint8_t)(((code + 8u * pred) << 4) | (slot << 2));
++            else { uint32_t ah = 3u | (mask << 2) | (af << 6); *p++ = (uint8_t)ah; *p++ = (uint8_t)(ah >> 8); }
++            memcpy(p, tmp, (size_t)(tp - tmp)); p += tp - tmp;
++        } else if (k == 2u) {
+             uint8_t *sp = p; uint32_t ah = 3u | (mask << 2), af; unsigned j = 0; p += 2;
+             if (mask & 1u) { qn_enc_block(&p, &af, ar0, n0, pa0, have_up ? ar0 - w : 0, 1); ah |= af << (6u + 5u * j); j++; }
+             if (mask & 2u) { qn_enc_block(&p, &af, ar0 + 16, n1, (unsigned)ar0[15], (have_up && n1) ? ar0 - w + 16 : 0, 1); ah |= af << (6u + 5u * j); j++; }
+@@ -555,10 +601,10 @@
+             const uint8_t *ar0 = yuva ? A + (size_t)y0 * W + x0 : yr0, *ar1 = (yuva && rows == 2u) ? ar0 + W : ar0;
+             unsigned py0 = (gx || y0) ? yr0[-1] : 0u, py1 = (gx && rows == 2u) ? yr1[-1] : 0u, pu = (gx || gy) ? ur[-1] : 0u, pv = (gx || gy) ? vr[-1] : 0u;
+             unsigned pa0 = (yuva && (gx || y0)) ? ar0[-1] : 0u, pa1 = (yuva && gx && rows == 2u) ? ar1[-1] : 0u;
+-            int lz_yuv, a_left = 1, lz, uz_yuv, uz, yconst = 0, yup = 0;
++            int lz_yuv, a_left, lz, uz_yuv, uz, yconst = 0, yup = 0;
+             lz_yuv = qn_alleq(yr0, pw, py0) && (rows == 1u || qn_alleq(yr1, pw, py1)) && qn_alleq(ur, nc, pu) && qn_alleq(vr, nc, pv);
+-            lz = lz_yuv;
+-            if (lz_yuv && yuva) { a_left = qn_alleq(ar0, pw, pa0) && (rows == 1u || qn_alleq(ar1, pw, pa1)); lz = a_left; }
++            a_left = !yuva || (qn_alleq(ar0, pw, pa0) && (rows == 1u || qn_alleq(ar1, pw, pa1)));
++            lz = lz_yuv && a_left;
+             uz_yuv = 0;
+             if (gy > 0 && (!lz || rkind == 2)) uz_yuv = qn_eqn(yr0, yr0 - W, pw) && (rows == 1u || qn_eqn(yr1, yr0, pw)) && qn_eqn(ur, ur - cw, nc) && qn_eqn(vr, vr - cw, nc);
+             uz = uz_yuv;
+@@ -574,25 +620,53 @@
+                 if (ok) ok = qn_alleq(ur, nc, ur[0]) && qn_alleq(vr, nc, vr[0]);
+                 yconst = ok;
+             }
+-            if (lz_yuv || yconst || yup) {
+-                unsigned achg; uint8_t *p2 = p;
+-                if (yuva && !lz_yuv) a_left = qn_alleq(ar0, pw, pa0) && (rows == 1u || qn_alleq(ar1, pw, pa1));
+-                achg = (yuva && !a_left) ? 1u : 0u;
+-                *p2++ = (uint8_t)(2u | ((unsigned)yconst << 2) | (achg << 3) | ((unsigned)yup << 4));
+-                if (yconst) { *p2++ = yr0[0]; *p2++ = n1 ? yr0[16] : 0u; *p2++ = rows == 2u ? yr1[0] : 0u; *p2++ = (rows == 2u && n1) ? yr1[16] : 0u; *p2++ = ur[0]; *p2++ = vr[0]; }
+-                if (achg) qn_enc_alpha(&p2, ar0, ar1, pa0, pa1, n0, n1, pw, rows, W, have_up);
+-                p = p2; continue;
+-            }
+             {
+-                uint8_t *hp = p; uint32_t hdr = 0, f; unsigned kind = 0; p += 4;
+-                qn_enc_block(&p, &f, yr0, n0, py0, have_up ? yr0 - W : 0, 1); hdr |= f << 2;
+-                qn_enc_block(&p, &f, n1 ? yr0 + 16 : yr0, n1, n1 ? yr0[15] : py0, (have_up && n1) ? yr0 - W + 16 : 0, 1); hdr |= f << 7;
+-                qn_enc_block(&p, &f, rows == 2u ? yr1 : yr0, rows == 2u ? n0 : 0u, py1, (have_up && rows == 2u) ? yr0 : 0, 1); hdr |= f << 12;
+-                qn_enc_block(&p, &f, (rows == 2u && n1) ? yr1 + 16 : (rows == 2u ? yr1 : yr0), rows == 2u ? n1 : 0u, (rows == 2u && n1) ? yr1[15] : py1, (have_up && rows == 2u && n1) ? yr0 + 16 : 0, 1); hdr |= f << 17;
+-                qn_enc_block(&p, &f, ur, nc, pu, have_up ? ur - cw : 0, 1); hdr |= f << 22;
+-                qn_enc_block(&p, &f, vr, nc, pv, have_up ? vr - cw : 0, 1); hdr |= f << 27;
+-                if (yuva && !(qn_alleq(ar0, pw, pa0) && (rows == 1u || qn_alleq(ar1, pw, pa1)))) { qn_enc_alpha(&p, ar0, ar1, pa0, pa1, n0, n1, pw, rows, W, have_up); kind = 3; }
+-                hdr |= kind; qn_wr32le(hp, hdr);
++                unsigned achg = (yuva && !a_left) ? 1u : 0u;
++                if (lz_yuv || yup) {
++                    uint8_t *p2 = p;
++                    *p2++ = (uint8_t)(2u | (achg << 3) | ((unsigned)yup << 4));
++                    if (achg) qn_enc_alpha(&p2, ar0, ar1, pa0, pa1, n0, n1, pw, rows, W, have_up);
++                    p = p2; continue;
++                }
++                {
++                    uint8_t blk[6][32], *bp; uint32_t bfld[6]; unsigned blen[6], bn[6], bprev[6], ns = 0, sc, c;
++                    const uint8_t *bptr[6], *bup[6];
++                    bptr[0] = yr0; bn[0] = n0; bprev[0] = py0; bup[0] = have_up ? yr0 - W : 0;
++                    bptr[1] = n1 ? yr0 + 16 : yr0; bn[1] = n1; bprev[1] = n1 ? (unsigned)yr0[15] : py0; bup[1] = (have_up && n1) ? yr0 - W + 16 : 0;
++                    bptr[2] = rows == 2u ? yr1 : yr0; bn[2] = rows == 2u ? n0 : 0u; bprev[2] = py1; bup[2] = (have_up && rows == 2u) ? yr0 : 0;
++                    bptr[3] = (rows == 2u && n1) ? yr1 + 16 : (rows == 2u ? yr1 : yr0); bn[3] = rows == 2u ? n1 : 0u; bprev[3] = (rows == 2u && n1) ? (unsigned)yr1[15] : py1; bup[3] = (have_up && rows == 2u && n1) ? yr0 + 16 : 0;
++                    bptr[4] = ur; bn[4] = nc; bprev[4] = pu; bup[4] = have_up ? ur - cw : 0;
++                    bptr[5] = vr; bn[5] = nc; bprev[5] = pv; bup[5] = have_up ? vr - cw : 0;
++                    for (c = 0; c < 6u; c++) {
++                        if (qn_alleq(bptr[c], bn[c], bprev[c])) { bfld[c] = 0; blen[c] = 0; }
++                        else { bp = blk[c]; qn_enc_block(&bp, &bfld[c], bptr[c], bn[c], bprev[c], bup[c], 1); blen[c] = (unsigned)(bp - blk[c]); }
++                        if (bfld[c]) ns++;
++                    }
++                    sc = 1u + ns;
++                    for (c = 0; c < 6u; c++) if (bfld[c]) sc += blen[c];
++                    if (yconst) {
++                        if (!(ns >= 1u && ns <= 2u && sc < 7u)) {
++                            uint8_t *p2 = p;
++                            *p2++ = (uint8_t)(2u | 4u | (achg << 3));
++                            *p2++ = yr0[0]; *p2++ = n1 ? yr0[16] : 0u; *p2++ = rows == 2u ? yr1[0] : 0u; *p2++ = (rows == 2u && n1) ? yr1[16] : 0u; *p2++ = ur[0]; *p2++ = vr[0];
++                            if (achg) qn_enc_alpha(&p2, ar0, ar1, pa0, pa1, n0, n1, pw, rows, W, have_up);
++                            p = p2; continue;
++                        }
++                    }
++                    if (ns >= 1u && ns <= 2u) {
++                        *p++ = (uint8_t)(2u | (achg << 3) | (ns << 5));
++                        for (c = 0; c < 6u; c++) if (bfld[c]) *p++ = (uint8_t)(c | (bfld[c] << 3));
++                        for (c = 0; c < 6u; c++) if (bfld[c]) { memcpy(p, blk[c], blen[c]); p += blen[c]; }
++                        if (achg) qn_enc_alpha(&p, ar0, ar1, pa0, pa1, n0, n1, pw, rows, W, have_up);
++                        continue;
++                    }
++                    {
++                        uint8_t *hp = p; uint32_t hdr = 0; unsigned kind = 0; p += 4;
++                        for (c = 0; c < 6u; c++) { memcpy(p, blk[c], blen[c]); p += blen[c]; hdr |= bfld[c] << (2u + 5u * c); }
++                        if (achg) { qn_enc_alpha(&p, ar0, ar1, pa0, pa1, n0, n1, pw, rows, W, have_up); kind = 3u; }
++                        hdr |= kind; qn_wr32le(hp, hdr);
++                    }
++                }
+             }
+         }
+     }
+@@ -621,13 +695,30 @@
+     if (pred) { if (!up) return 0; qn_load_n(up, n, &u0, &u1); qn_recon_up(d0, d1, u0, u1, &s0, &s1); } else qn_recon_left(d0, d1, prev, &s0, &s1);
+     qn_store_n(dst, n, s0, s1); return 1;
+ }
++static int qn_dec_a_slots(const uint8_t **pp, const uint8_t *end, uint8_t *ar0, uint8_t *ar1, uint32_t n0, uint32_t n1, uint32_t rows, uint32_t gx, int have_up, uint32_t w, unsigned pa0, unsigned pa1, unsigned mask, unsigned f0, unsigned f1) {
++    const uint8_t *p = *pp; unsigned slot, j = 0;
++    for (slot = 0; slot < 4u; slot++) {
++        uint8_t *dst; uint32_t nn; unsigned pv, fld = 0; const uint8_t *up;
++        if (mask & (1u << slot)) { fld = j ? f1 : f0; j++; }
++        if (slot == 0u) { dst = ar0; nn = n0; pv = pa0; up = have_up ? ar0 - w : 0; }
++        else if (slot == 1u) { dst = n1 ? ar0 + 16 : ar0; nn = n1; pv = n1 ? (unsigned)ar0[15] : 0u; up = (have_up && n1) ? ar0 - w + 16 : 0; }
++        else if (slot == 2u) { dst = rows == 2u ? ar1 : ar0; nn = rows == 2u ? n0 : 0u; pv = (rows == 2u && gx) ? pa1 : 0u; up = have_up ? ar0 : 0; }
++        else { dst = (rows == 2u && n1) ? ar1 + 16 : (rows == 2u ? ar1 : ar0); nn = rows == 2u ? n1 : 0u; pv = (rows == 2u && n1) ? (unsigned)ar1[15] : 0u; up = (have_up && rows == 2u && n1) ? ar0 + 16 : 0; }
++        if (!qn_dec_yuv_block(&p, end, fld, dst, nn, pv, up)) return 0;
++    }
++    *pp = p; return 1;
++}
+ static int qn_dec_alpha(const uint8_t **pp, const uint8_t *end, uint8_t *ar0, uint8_t *ar1, uint32_t n0, uint32_t n1, uint32_t pw, uint32_t rows, uint32_t gx, int have_up, uint32_t w, unsigned pa0, unsigned pa1) {
+     const uint8_t *p = *pp; unsigned a0, am;
+     if (p >= end) return 0;
+     a0 = *p++; am = a0 & 3u;
+-    if (am == 0u) { if (a0 != 0u || !have_up) return 0; memcpy(ar0, ar0 - w, pw); if (rows == 2u) memcpy(ar1, ar0, pw); }
+-    else if (am == 1u) { unsigned av; if (a0 != 1u || p >= end) return 0; av = *p++; memset(ar0, (int)av, pw); if (rows == 2u) memset(ar1, (int)av, pw); }
+-    else if (am == 2u) {
++    if (am == 0u) {
++        if (!qn_dec_a_slots(&p, end, ar0, ar1, n0, n1, rows, gx, have_up, w, pa0, pa1, 1u << ((a0 >> 2) & 3u), qn_am0_tab[a0 >> 4], 0u)) return 0;
++    } else if (am == 1u) {
++        if (a0 == 1u) { if (!have_up) return 0; memcpy(ar0, ar0 - w, pw); if (rows == 2u) memcpy(ar1, ar0, pw); }
++        else if (a0 == 5u) { unsigned av; if (p >= end) return 0; av = *p++; memset(ar0, (int)av, pw); if (rows == 2u) memset(ar1, (int)av, pw); }
++        else return 0;
++    } else if (am == 2u) {
+         uint32_t ah; uint8_t *as1, *as2, *as3;
+         if ((size_t)(end - p) < 2u) return 0;
+         ah = a0 | ((uint32_t)p[0] << 8) | ((uint32_t)p[1] << 16); p += 2;
+@@ -637,19 +728,11 @@
+         if (!qn_dec_yuv_block(&p, end, (ah >> 12) & 31u, as2, rows == 2u ? n0 : 0u, (rows == 2u && gx) ? pa1 : 0u, have_up ? ar0 : 0)) return 0;
+         if (!qn_dec_yuv_block(&p, end, (ah >> 17) & 31u, as3, rows == 2u ? n1 : 0u, (rows == 2u && n1) ? (unsigned)ar1[15] : 0u, (have_up && rows == 2u && n1) ? ar0 + 16 : 0)) return 0;
+     } else {
+-        unsigned mask = a0 >> 2, k, j = 0, slot; uint32_t ah;
++        unsigned mask = (a0 >> 2) & 15u, k; uint32_t ah;
+         k = (mask & 1u) + ((mask >> 1) & 1u) + ((mask >> 2) & 1u) + ((mask >> 3) & 1u);
+         if (mask == 0u || k > 2u || p >= end) return 0;
+         ah = a0 | ((uint32_t)*p++ << 8);
+-        for (slot = 0; slot < 4u; slot++) {
+-            uint8_t *dst; uint32_t nn, fld = 0; unsigned pv; const uint8_t *up;
+-            if (mask & (1u << slot)) { fld = (ah >> (6u + 5u * j)) & 31u; j++; }
+-            if (slot == 0u) { dst = ar0; nn = n0; pv = pa0; up = have_up ? ar0 - w : 0; }
+-            else if (slot == 1u) { dst = n1 ? ar0 + 16 : ar0; nn = n1; pv = n1 ? (unsigned)ar0[15] : 0u; up = (have_up && n1) ? ar0 - w + 16 : 0; }
+-            else if (slot == 2u) { dst = rows == 2u ? ar1 : ar0; nn = rows == 2u ? n0 : 0u; pv = (rows == 2u && gx) ? pa1 : 0u; up = have_up ? ar0 : 0; }
+-            else { dst = (rows == 2u && n1) ? ar1 + 16 : (rows == 2u ? ar1 : ar0); nn = rows == 2u ? n1 : 0u; pv = (rows == 2u && n1) ? (unsigned)ar1[15] : 0u; up = (have_up && rows == 2u && n1) ? ar0 + 16 : 0; }
+-            if (!qn_dec_yuv_block(&p, end, fld, dst, nn, pv, up)) return 0;
+-        }
++        if (!qn_dec_a_slots(&p, end, ar0, ar1, n0, n1, rows, gx, have_up, w, pa0, pa1, mask, (ah >> 6) & 31u, (ah >> 11) & 31u)) return 0;
+     }
+     *pp = p; return 1;
+ }
+@@ -676,16 +759,43 @@
+                 continue;
+             }
+             if (kind == 2u) {
+-                unsigned yconst = (tok >> 2) & 1u, achg = (tok >> 3) & 1u, yup = (tok >> 4) & 1u;
+-                if ((tok & 0xE0u) || (achg && !yuva) || (yup && (yconst || gy == 0u))) return QOI_NEXT_ERR_GRAMMAR;
+-                if (yconst) {
+-                    const uint8_t *q;
+-                    if ((size_t)(end - p) < 6u) return QOI_NEXT_ERR_GRAMMAR;
+-                    q = p; memset(yr0, q[0], n0); if (n1) memset(yr0 + 16, q[1], n1);
+-                    if (rows == 2u) { memset(yr1, q[2], n0); if (n1) memset(yr1 + 16, q[3], n1); }
+-                    memset(ur, q[4], nc); memset(vr, q[5], nc); p += 6;
+-                } else if (yup) { memcpy(yr0, yr0 - W, pw); if (rows == 2u) memcpy(yr1, yr0, pw); memcpy(ur, ur - cw, nc); memcpy(vr, vr - cw, nc); }
+-                else { memset(yr0, (gx || y0) ? yr0[-1] : 0, pw); if (rows == 2u) memset(yr1, gx ? yr1[-1] : 0, pw); memset(ur, (gx || gy) ? ur[-1] : 0, nc); memset(vr, (gx || gy) ? vr[-1] : 0, nc); }
++                unsigned yconst = (tok >> 2) & 1u, achg = (tok >> 3) & 1u, yup = (tok >> 4) & 1u, sub = tok >> 5;
++                if ((achg && !yuva) || sub >= 3u) return QOI_NEXT_ERR_GRAMMAR;
++                if (sub != 0u) {
++                    uint8_t *bd[6]; unsigned bn[6], idx[2], fld[2], j = 0, s; const uint8_t *bu[6];
++                    if (yconst || yup || (size_t)(end - p) < sub) return QOI_NEXT_ERR_GRAMMAR;
++                    idx[0] = p[0] & 7u; fld[0] = p[0] >> 3;
++                    if (sub == 2u) { idx[1] = p[1] & 7u; fld[1] = p[1] >> 3; }
++                    p += sub;
++                    if (idx[0] > 5u || (sub == 2u && (idx[1] > 5u || idx[0] >= idx[1]))) return QOI_NEXT_ERR_GRAMMAR;
++                    bd[0] = yr0; bn[0] = n0; bu[0] = have_up ? yr0 - W : 0;
++                    bd[1] = n1 ? yr0 + 16 : yr0; bn[1] = n1; bu[1] = (have_up && n1) ? yr0 - W + 16 : 0;
++                    bd[2] = rows == 2u ? yr1 : yr0; bn[2] = rows == 2u ? n0 : 0u; bu[2] = have_up ? yr0 : 0;
++                    bd[3] = (rows == 2u && n1) ? yr1 + 16 : (rows == 2u ? yr1 : yr0); bn[3] = rows == 2u ? n1 : 0u; bu[3] = (have_up && rows == 2u && n1) ? yr0 + 16 : 0;
++                    bd[4] = ur; bn[4] = nc; bu[4] = have_up ? ur - cw : 0;
++                    bd[5] = vr; bn[5] = nc; bu[5] = have_up ? vr - cw : 0;
++                    for (s = 0; s < 6u; s++) {
++                        uint32_t f = 0; unsigned pv;
++                        if (j < sub && idx[j] == s) { f = fld[j]; j++; }
++                        if (s == 0u) pv = (gx || y0) ? (unsigned)yr0[-1] : 0u;
++                        else if (s == 1u) pv = n1 ? (unsigned)yr0[15] : 0u;
++                        else if (s == 2u) pv = (rows == 2u && gx) ? (unsigned)yr1[-1] : 0u;
++                        else if (s == 3u) pv = (rows == 2u && n1) ? (unsigned)yr1[15] : 0u;
++                        else if (s == 4u) pv = (gx || gy) ? (unsigned)ur[-1] : 0u;
++                        else pv = (gx || gy) ? (unsigned)vr[-1] : 0u;
++                        if (!qn_dec_yuv_block(&p, end, f, bd[s], bn[s], pv, bu[s])) return QOI_NEXT_ERR_GRAMMAR;
++                    }
++                } else {
++                    if (yup && (yconst || gy == 0u)) return QOI_NEXT_ERR_GRAMMAR;
++                    if (yconst) {
++                        const uint8_t *q;
++                        if ((size_t)(end - p) < 6u) return QOI_NEXT_ERR_GRAMMAR;
++                        q = p; memset(yr0, q[0], n0); if (n1) memset(yr0 + 16, q[1], n1);
++                        if (rows == 2u) { memset(yr1, q[2], n0); if (n1) memset(yr1 + 16, q[3], n1); }
++                        memset(ur, q[4], nc); memset(vr, q[5], nc); p += 6;
++                    } else if (yup) { memcpy(yr0, yr0 - W, pw); if (rows == 2u) memcpy(yr1, yr0, pw); memcpy(ur, ur - cw, nc); memcpy(vr, vr - cw, nc); }
++                    else { memset(yr0, (gx || y0) ? yr0[-1] : 0, pw); if (rows == 2u) memset(yr1, gx ? yr1[-1] : 0, pw); memset(ur, (gx || gy) ? ur[-1] : 0, nc); memset(vr, (gx || gy) ? vr[-1] : 0, nc); }
++                }
+                 if (yuva) {
+                     unsigned pa0 = (gx || y0) ? ar0[-1] : 0u, pa1 = (gx && rows == 2u) ? ar1[-1] : 0u;
+                     if (achg) { if (!qn_dec_alpha(&p, end, ar0, ar1, n0, n1, pw, rows, gx, have_up, W, pa0, pa1)) return QOI_NEXT_ERR_GRAMMAR; }

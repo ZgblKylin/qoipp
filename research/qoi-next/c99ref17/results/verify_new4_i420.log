@@ -1,0 +1,27 @@
+{
+ "tag": "new4_i420",
+ "items": 4,
+ "failures": [],
+ "labels": {
+  "qnc3": {
+   "total_stream_bytes": 544772,
+   "sha256_of_sizes": "4b5b509420c48d8641d4410d6d90f908b422cd83b51b6cb898b34939c465493a"
+  },
+  "qoy_e2e": {
+   "total_stream_bytes": 644203,
+   "sha256_of_sizes": "fce37704821bdb5e22edd8a95fc1a37cd5915ef3a4c97dc4e7ef798b264bb2e7"
+  }
+ },
+ "comparisons": {
+  "qnc3": {
+   "base": "qoy_e2e",
+   "vs_base_total_delta": -99431,
+   "vs_base_total": 644203,
+   "vs_base_pct": -15.435,
+   "vs_base_strict_smaller": 4,
+   "vs_base_ties": 0,
+   "vs_base_not_smaller": [],
+   "vs_base_not_smaller_count": 0
+  }
+ }
+}

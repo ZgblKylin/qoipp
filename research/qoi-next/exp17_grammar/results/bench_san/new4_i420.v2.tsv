@@ -1,0 +1,5 @@
+id	layout	stratum	category	width	height	raw_bytes	qn_ok	qn_bytes	up_name	up_ok	up_bytes
+r12n00	i420	new4/qt_leaf_photo_cutouts	qt_leaf_photo_cutouts	110	110	18150	1	9688	-	0	0
+r12n01	i420	new4/qt_photographic_object_cutouts	qt_photographic_object_cutouts	400	301	180800	1	53515	-	0	0
+r12n02	i420	new4/qt3d_solarsystemscope_texture_maps	qt3d_solarsystemscope_texture_maps	1024	512	786432	1	213071	-	0	0
+r12n03	i420	new4/qt3d_nasa_uranus_ring	qt3d_nasa_uranus_ring	1024	512	786432	1	254131	-	0	0

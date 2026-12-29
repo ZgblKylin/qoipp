@@ -1,0 +1,7 @@
+run_info: {"tag": "time_rgba_strat", "manifest": "research/qoi-next/perf14/manifests/rgba_strat.tsv", "format": "rgba32", "samples": 3, "target_ms": 80, "warmup_ms": 20, "seed": 1607, "cpu": 7, "start": "2026-12-30T03:00:53+0800", "loadavg_before": "1.04 2.01 1.65 1/780 553627", "other_perf_driver": "", "elapsed_s": 2.31, "loadavg_after": "1.04 1.99 1.65 1/780 553628", "end": "2026-12-30T03:00:55+0800"}
+SCREENING timing (NON-FINAL, short rounds): rgba_strat
+label                          op       MB/s   instr/B cyc/B
+qnc3                           encode    750.50    13.03   5.59
+qnc3                           decode   1233.97     7.94   3.33
+qoi_c                          encode    890.91     9.48   4.71
+qoi_c                          decode   1439.55     5.29   2.80

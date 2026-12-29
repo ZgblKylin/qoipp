@@ -1,0 +1,29 @@
+CUDA/SIMT byte ablation (14 manifests, 762 items; baseline c99ref16 qoi_next.h)
+baseline total stream bytes: 1162703497
+row-start LEFT=0 (YUV only): delta +54369 B (+0.0047%); changed items 421
+64-row strip reset (hflags=1): delta +6528655 B (+0.5615%); changed items 731
+combined rowzero+strip64: delta +6580377 B (+0.5660%); changed items 744
+roundtrip failures: base=0 rowzero=0 strip64=0 combined=0
+baseline cross-check vs c99ref16 bytes_summary: ALL MATCH
+
+layout     items     base_bytes          rowzero_delta          strip64_delta         combined_delta
+rgb24         71      398712404         +0 (+0.0000%)   +2981621 (+0.7478%)   +2981621 (+0.7478%)
+rgba32       185       46685886         +0 (+0.0000%)    +710898 (+1.5227%)    +710898 (+1.5227%)
+i420         350      690873806     +52940 (+0.0077%)   +2629582 (+0.3806%)   +2679881 (+0.3879%)
+yuva420p     156       26431401      +1429 (+0.0054%)    +206554 (+0.7815%)    +207977 (+0.7869%)
+
+manifest       items   lay           base      rowzero        strip64       rw_pct
+bear_i420          1  i420         169039         +0         +870    +0.0000%
+bear_rgba          1 rgba32         265089         +0        +9173    +0.0000%
+bear_yuva          1 yuva420p         221385         +0        +1074    +0.0000%
+i420_full320     320  i420      661237201     +50270     +2504441    +0.0076%
+i420_strat        25  i420       28923970      +2571      +120752    +0.0089%
+new4_i420          4  i420         543596        +99        +3519    +0.0182%
+new4_rgba          4 rgba32        1413031         +0       +11651    +0.0000%
+new4_yuva          4 yuva420p         732874        +95        +4162    +0.0130%
+rgb_full59        59 rgb24      346103237         +0     +2527286    +0.0000%
+rgb_strat         12 rgb24       52609167         +0      +454335    +0.0000%
+rgba_full148     148 rgba32       41422246         +0      +593385    +0.0000%
+rgba_strat        32 rgba32        3585520         +0       +96689    +0.0000%
+yuva_full119     119 yuva420p       21773939      +1408      +158349    +0.0065%
+yuva_strat        32 yuva420p        3703203        -74       +42969    -0.0020%
