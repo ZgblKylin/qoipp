@@ -305,5 +305,5 @@ bash research/qoi-next/simd17/build.sh
 ## 9. Git 状态
 
 - 第 17 轮**尚未提交**；本报告写作时 HEAD 为 `4d689e7` `docs: record sixteenth-round commit reference`（第 16 轮内容提交为 `a3ec920`）。第 17 轮新增目录目前未跟踪，README 与本报告为待提交改动；按约定，本轮提交将包含本报告、`research/qoi-next/README.md` 更新与 `research/qoi-next/{round17,c99ref17,exp17_grammar,simd17}`。
-- **§Commit：待 lead 补记本轮提交 hash。** 本报告未执行 `git add`、`git commit` 或 `git stage`；`c99ref16/` 已按 §2.6 恢复且当前干净。
+- **§Commit：`6775567`** `docs: add seventeenth-round performance refactor failure, HALF_FIXED ablation and SIMD evidence`（299 files changed, 48,007 insertions(+), 2 deletions(-)）；提交内容为本报告、`research/qoi-next/README.md` 更新与 `research/qoi-next/{round17,c99ref17,exp17_grammar,simd17}`。提交后另有本 commit 记录的补提交。`c99ref16/` 已按 §2.6 恢复且当前干净。
 - 未改写历史、未删除或修改 `bin/data/`、`third_party/`；除 §2.6 已恢复的事故外，本轮未改动 `c99ref15/`、`c99ref16/`。
