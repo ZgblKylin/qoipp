@@ -65,7 +65,7 @@ static inline int qn_vpack32(const qn_byte *src, qn_byte *tags, qn_byte **dst) {
 }
 #endif
 
-/* Zigzag and its inverse work on bytes, including the -128 endpoint. */
+/* Zigzag works on bytes, including the -128 endpoint. */
 static void qn_vdelta(qn_byte *z, const qn_byte *row, const qn_byte *up, unsigned n) {
     unsigned i = 0;
     for (; i+32 <= n; i += 32) {
@@ -79,8 +79,8 @@ static void qn_vdelta(qn_byte *z, const qn_byte *row, const qn_byte *up, unsigne
     }
 }
 
-static inline void qn_vrestore32(qn_byte *row, const qn_byte *up, const qn_byte *p,
-                                 unsigned a, unsigned b, unsigned c, unsigned d) {
+static inline void qn_vunpack32(qn_byte *row, const qn_byte *p,
+                                unsigned a, unsigned b, unsigned c, unsigned d) {
     long long u, v, w, x;
     memcpy(&u, p, 8);
     memcpy(&v, p+a, 8);
@@ -104,10 +104,7 @@ static inline void qn_vrestore32(qn_byte *row, const qn_byte *up, const qn_byte 
     z = _mm256_blendv_epi8(z, _mm256_sllv_epi64(z,s), _mm256_set1_epi16(-256));
     z = _mm256_and_si256(z, mask);
 #endif
-    __m256i sign = _mm256_sub_epi8(_mm256_setzero_si256(),
-                                    _mm256_and_si256(z, _mm256_set1_epi8(1)));
-    __m256i mag = _mm256_and_si256(_mm256_srli_epi16(z, 1), _mm256_set1_epi8(127));
-    qn_vstore(row, _mm256_add_epi8(qn_vload(up), _mm256_xor_si256(sign, mag)));
+    qn_vstore(row, z);
 }
 
 /* Deinterleave a semi-planar plane or the alternating Y bytes of YUYV. */
@@ -136,8 +133,7 @@ static void qn_vdelta(qn_byte *z, const qn_byte *row, const qn_byte *up, unsigne
     }
 }
 
-static inline void qn_vrestore16(qn_byte *row, const qn_byte *up,
-                                 const qn_byte *p, unsigned a, unsigned b) {
+static inline void qn_vunpack16(qn_byte *row, const qn_byte *p, unsigned a, unsigned b) {
     uint64x2_t x = vcombine_u64(vreinterpret_u64_u8(vld1_u8(p)),
                                  vreinterpret_u64_u8(vld1_u8(p+a)));
     int64x2_t k = vcombine_s64(vdup_n_s64(a), vdup_n_s64(b));
@@ -147,16 +143,13 @@ static inline void qn_vrestore16(qn_byte *row, const qn_byte *up,
     x = vbslq_u64(vdupq_n_u64(0xffffffff), x, vshlq_u64(x, vshlq_n_s64(s,2)));
     x = vbslq_u64(vreinterpretq_u64_u32(vdupq_n_u32(65535)), x, vshlq_u64(x, vshlq_n_s64(s,1)));
     x = vbslq_u64(vreinterpretq_u64_u16(vdupq_n_u16(255)), x, vshlq_u64(x,s));
-    uint8x16_t z = vreinterpretq_u8_u64(vandq_u64(x, mask));
-    uint8x16_t sign = vsubq_u8(vdupq_n_u8(0), vandq_u8(z, vdupq_n_u8(1)));
-    uint8x16_t d = veorq_u8(vshrq_n_u8(z, 1), sign);
-    vst1q_u8(row, vaddq_u8(vld1q_u8(up), d));
+    vst1q_u8(row, vreinterpretq_u8_u64(vandq_u64(x, mask)));
 }
 
-static inline void qn_vrestore32(qn_byte *row, const qn_byte *up, const qn_byte *p,
-                                 unsigned a, unsigned b, unsigned c, unsigned d) {
-    qn_vrestore16(row, up, p, a, b);
-    qn_vrestore16(row+16, up+16, p+a+b, c, d);
+static inline void qn_vunpack32(qn_byte *row, const qn_byte *p,
+                                unsigned a, unsigned b, unsigned c, unsigned d) {
+    qn_vunpack16(row, p, a, b);
+    qn_vunpack16(row+16, p+a+b, c, d);
 }
 
 static void qn_vtake2(qn_byte *out, const qn_byte *s, unsigned n) {
