@@ -1,0 +1,183 @@
+{
+ "note": "SHORT SCREENING NOT FINAL; CPU9; public per-call API; 3x80ms; hw counters",
+ "suites": {
+  "i420_strat": {
+   "tag": "i420_strat",
+   "cpu": 9,
+   "samples": 3,
+   "start": "2026-12-30T20:16:29+0800",
+   "loadavg_before": "1.48 1.18 0.68 1/794 685931",
+   "loadavg_after": "1.44 1.17 0.68 1/790 685940",
+   "items_compared": 25,
+   "stream_mismatch": [],
+   "self_failures": [],
+   "data": {
+    "ref21yuv": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 446.61801,
+      "instr_b_median": 18.37566166429986,
+      "cycles_b_median": 9.383198228555973,
+      "mbps_all": [
+       446.61801,
+       430.387262,
+       451.456471
+      ],
+      "hw_ok": true,
+      "cpu": [
+       "9"
+      ]
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 734.19758,
+      "instr_b_median": 10.850741417379082,
+      "cycles_b_median": 5.64938286647717,
+      "mbps_all": [
+       728.986785,
+       734.19758,
+       746.452294
+      ],
+      "hw_ok": true,
+      "cpu": [
+       "9"
+      ]
+     }
+    },
+    "exp23yuv": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 445.260035,
+      "instr_b_median": 18.364349647089707,
+      "cycles_b_median": 9.02280895909085,
+      "mbps_all": [
+       440.448863,
+       445.260035,
+       459.221728
+      ],
+      "hw_ok": true,
+      "cpu": [
+       "9"
+      ]
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 756.37813,
+      "instr_b_median": 10.868859871725169,
+      "cycles_b_median": 5.474184744034778,
+      "mbps_all": [
+       756.37813,
+       765.760332,
+       743.463733
+      ],
+      "hw_ok": true,
+      "cpu": [
+       "9"
+      ]
+     }
+    }
+   },
+   "ratios_exp23_over_ref21": {
+    "encode": {
+     "mbps": 0.9969594262443648,
+     "instr_b": 0.9993844021827998,
+     "cycles_b": 0.961592064807035
+    },
+    "decode": {
+     "mbps": 1.0302106008031244,
+     "instr_b": 1.0016697895239737,
+     "cycles_b": 0.9689880954109167
+    }
+   }
+  },
+  "yuva_strat": {
+   "tag": "yuva_strat",
+   "cpu": 9,
+   "samples": 3,
+   "start": "2026-12-30T20:16:34+0800",
+   "loadavg_before": "1.44 1.17 0.68 1/790 685940",
+   "loadavg_after": "1.44 1.17 0.68 1/790 685949",
+   "items_compared": 32,
+   "stream_mismatch": [],
+   "self_failures": [],
+   "data": {
+    "ref21yuv": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 959.855523,
+      "instr_b_median": 8.17302510781086,
+      "cycles_b_median": 4.366552350736225,
+      "mbps_all": [
+       994.935424,
+       959.855523,
+       847.506428
+      ],
+      "hw_ok": true,
+      "cpu": [
+       "9"
+      ]
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 1563.153475,
+      "instr_b_median": 4.518961084239263,
+      "cycles_b_median": 2.6287516986881085,
+      "mbps_all": [
+       1725.79062,
+       1563.153475,
+       1455.009602
+      ],
+      "hw_ok": true,
+      "cpu": [
+       "9"
+      ]
+     }
+    },
+    "exp23yuv": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 927.687349,
+      "instr_b_median": 8.135154925535256,
+      "cycles_b_median": 4.480791355409708,
+      "mbps_all": [
+       946.108868,
+       892.687129,
+       927.687349
+      ],
+      "hw_ok": true,
+      "cpu": [
+       "9"
+      ]
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 1710.958676,
+      "instr_b_median": 4.504496021595872,
+      "cycles_b_median": 2.4567128515431484,
+      "mbps_all": [
+       1768.956226,
+       1502.773699,
+       1710.958676
+      ],
+      "hw_ok": true,
+      "cpu": [
+       "9"
+      ]
+     }
+    }
+   },
+   "ratios_exp23_over_ref21": {
+    "encode": {
+     "mbps": 0.9664864417308772,
+     "instr_b": 0.9953664424400933,
+     "cycles_b": 1.0261622890320372
+    },
+    "decode": {
+     "mbps": 1.094555783142151,
+     "instr_b": 0.9967990291631764,
+     "cycles_b": 0.9345549268761987
+    }
+   }
+  }
+ }
+}

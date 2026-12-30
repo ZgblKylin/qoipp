@@ -1,0 +1,6 @@
+SUMMARY items=18 bad=0 rt_fail=0 qp_mismatch=0 pixels=20996
+BYTES i420=0 i422=0 qp_i444=0 qp_yuva444p=0
+BYTES i444_32=10652 yuva444p_32=13660 i444_16=11089 yuva444p_16=13691
+CONTAINER i444_32=1720 yuva444p_32=2716 i444_16=1800 yuva444p_16=2788
+BPP i420=0.0000 i422=0.0000 qp_i444=0.0000 qp_yuva444p=0.0000 i444_32=4.0587 yuva444p_32=5.2048 i444_16=4.2252 yuva444p_16=5.2166
+WINS i444_32=0 loss=0 i444_16=0 loss=0 yuva_32=0 loss=0 yuva_16=0 loss=0 rgb=0(rgb24 wins 0) rgba=0(rgba32 wins 0)

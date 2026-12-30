@@ -1,0 +1,25 @@
+{
+  "note": "SHORT SCREENING NOT FINAL; exp23/QP core whole-image calls; exp23 14B container header added only in bpp; QP stream includes 12B header; LZ4 raw block level1",
+  "manifest": "bin/qoi-next-research/build-exp23-yuv444/subset_102.csv",
+  "cpu": 9,
+  "samples": 3,
+  "target_ms": 80,
+  "warmup_ms": 20,
+  "loadavg_before": "0.97 0.68 0.34 1/781 684838",
+  "loadavg_after": "0.98 0.69 0.35 2/777 684866",
+  "items": 102,
+  "pixels": 40399915,
+  "raw_bytes_i444": 121199745,
+  "raw_bytes_yuva444p": 161599660,
+  "hw_ok": 1,
+  "configs": {
+    "exp32_i444": {"stream_bytes": 17462750, "bpp": 3.4580, "encode": {"mbps": [730.755, 746.158, 743.783], "instr_b": [10.5769, 10.5769, 10.5769], "cycles_b": [5.6682, 5.5002, 5.4981], "mbps_median": 743.783, "instr_b_median": 10.5769, "cycles_b_median": 5.5002, "hw_ok": 1}, "decode": {"mbps": [1207.603, 1286.707, 1261.145], "instr_b": [6.1121, 6.1121, 6.1121], "cycles_b": [3.4039, 3.1705, 3.0765], "mbps_median": 1261.145, "instr_b_median": 6.1121, "cycles_b_median": 3.1705, "hw_ok": 1}},
+    "exp32_yuva444p": {"stream_bytes": 18191901, "bpp": 3.6024, "encode": {"mbps": [702.477, 710.523, 681.548], "instr_b": [11.5450, 11.5450, 11.5450], "cycles_b": [5.9139, 5.8816, 5.8847], "mbps_median": 702.477, "instr_b_median": 11.5450, "cycles_b_median": 5.8847, "hw_ok": 1}, "decode": {"mbps": [1263.372, 1265.359, 1231.604], "instr_b": [6.5500, 6.5500, 6.5500], "cycles_b": [3.2335, 3.3279, 3.2336], "mbps_median": 1263.372, "instr_b_median": 6.5500, "cycles_b_median": 3.2336, "hw_ok": 1}},
+    "exp16_i444": {"stream_bytes": 18465314, "bpp": 3.6565, "encode": {"mbps": [653.827, 675.291, 687.731], "instr_b": [12.7285, 12.7285, 12.7285], "cycles_b": [6.2832, 6.0901, 5.9536], "mbps_median": 675.291, "instr_b_median": 12.7285, "cycles_b_median": 6.0901, "hw_ok": 1}, "decode": {"mbps": [1317.638, 1328.546, 1155.827], "instr_b": [6.5290, 6.5290, 6.5290], "cycles_b": [3.1381, 3.1568, 3.6018], "mbps_median": 1317.638, "instr_b_median": 6.5290, "cycles_b_median": 3.1568, "hw_ok": 1}},
+    "exp16_yuva444p": {"stream_bytes": 19049492, "bpp": 3.7722, "encode": {"mbps": [505.498, 470.477, 563.629], "instr_b": [13.7723, 13.7723, 13.7723], "cycles_b": [7.5018, 8.4214, 7.3985], "mbps_median": 505.498, "instr_b_median": 13.7723, "cycles_b_median": 7.5018, "hw_ok": 1}, "decode": {"mbps": [846.210, 859.255, 727.926], "instr_b": [6.9957, 6.9957, 6.9957], "cycles_b": [4.3675, 4.4614, 4.8327], "mbps_median": 846.210, "instr_b_median": 6.9957, "cycles_b_median": 4.4614, "hw_ok": 1}},
+    "qp_i444": {"stream_bytes": 18149971, "bpp": 3.5941, "encode": {"mbps": [566.949, 624.851, 606.111], "instr_b": [12.1056, 12.1056, 12.1056], "cycles_b": [6.9237, 6.4553, 6.5852], "mbps_median": 606.111, "instr_b_median": 12.1056, "cycles_b_median": 6.5852, "hw_ok": 1}, "decode": {"mbps": [1068.929, 1043.173, 982.910], "instr_b": [6.2169, 6.2169, 6.2169], "cycles_b": [3.8875, 3.9633, 4.2107], "mbps_median": 1043.173, "instr_b_median": 6.2169, "cycles_b_median": 3.9633, "hw_ok": 1}},
+    "qp_yuva444p": {"stream_bytes": 19156185, "bpp": 3.7933, "encode": {"mbps": [590.602, 572.767, 586.372], "instr_b": [14.2397, 14.2397, 14.2397], "cycles_b": [6.9326, 7.1854, 6.9518], "mbps_median": 586.372, "instr_b_median": 14.2397, "cycles_b_median": 6.9518, "hw_ok": 1}, "decode": {"mbps": [800.685, 782.978, 738.640], "instr_b": [7.6446, 7.6446, 7.6446], "cycles_b": [5.0863, 5.1325, 5.3409], "mbps_median": 782.978, "instr_b_median": 7.6446, "cycles_b_median": 5.1325, "hw_ok": 1}},
+    "lz4_i444": {"stream_bytes": 28632225, "bpp": 5.6698, "encode": {"mbps": [1048.167, 1033.297, 990.534], "instr_b": [4.9880, 4.9880, 4.9880], "cycles_b": [4.0011, 4.0668, 4.1670], "mbps_median": 1033.297, "instr_b_median": 4.9880, "cycles_b_median": 4.0668, "hw_ok": 1}, "decode": {"mbps": [4362.319, 4312.728, 4483.644], "instr_b": [1.7805, 1.7805, 1.7805], "cycles_b": [0.9684, 0.9619, 0.9223], "mbps_median": 4362.319, "instr_b_median": 1.7805, "cycles_b_median": 0.9619, "hw_ok": 1}},
+    "lz4_yuva444p": {"stream_bytes": 29554380, "bpp": 5.8524, "encode": {"mbps": [1013.110, 949.802, 870.681], "instr_b": [5.4031, 5.4031, 5.4031], "cycles_b": [4.1269, 4.3848, 4.7223], "mbps_median": 949.802, "instr_b_median": 5.4031, "cycles_b_median": 4.3848, "hw_ok": 1}, "decode": {"mbps": [3862.868, 3640.981, 3833.846], "instr_b": [1.9151, 1.9151, 1.9151], "cycles_b": [1.0963, 1.1585, 1.0968], "mbps_median": 3833.846, "instr_b_median": 1.9151, "cycles_b_median": 1.0968, "hw_ok": 1}}
+  }
+}

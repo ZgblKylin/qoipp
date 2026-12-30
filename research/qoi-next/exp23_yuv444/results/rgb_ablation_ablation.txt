@@ -1,0 +1,7 @@
+research/qoi-next/perf14/manifests/rgb_full59.tsv items=59 bytes=399878127
+research/qoi-next/perf14/manifests/rgb_strat.tsv items=12 bytes=57400706
+research/qoi-next/perf14/manifests/rgba_full148.tsv items=148 bytes=41389261
+research/qoi-next/perf14/manifests/rgba_strat.tsv items=32 bytes=3593152
+research/qoi-next/perf14/manifests/bear_rgba.tsv items=1 bytes=245956
+research/qoi-next/perf14/manifests/new4_rgba.tsv items=4 bytes=1610472
+TOTAL items=256 bytes=504117674 hash=dd6d7fd4a9e63faa fails=0

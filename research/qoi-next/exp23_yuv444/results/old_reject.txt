@@ -1,0 +1,8 @@
+OK old decoder rejects 0x81 parse=4 decode=4
+OK old decoder rejects 0x95 parse=4 decode=4
+OK old decoder rejects 0x89 parse=4 decode=4
+OK old decoder rejects 0x9D parse=4 decode=4
+OK old decoder accepts 0x01
+OK old decoder accepts 0x15
+OK old decoder accepts 0x41
+OK old decoder accepts 0x55

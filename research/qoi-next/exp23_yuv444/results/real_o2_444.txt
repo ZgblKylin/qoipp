@@ -1,0 +1,15 @@
+processed 50
+processed 100
+processed 150
+processed 200
+processed 250
+processed 300
+processed 350
+processed 400
+SUMMARY items=449 bad=0 rt_fail=0 qp_mismatch=0 pixels=1227064457
+BYTES i420=522141951 i422=627084216 qp_i444=958362300 qp_yuva444p=965086381
+BYTES i444_32=792426931 yuva444p_32=797204094 i444_16=844339687 yuva444p_16=847961643
+CONTAINER i444_32=91380268 yuva444p_32=92221166 i444_16=97437393 yuva444p_16=98093894
+BPP i420=3.4042 i422=4.0884 qp_i444=6.2482 qp_yuva444p=6.2920 i444_32=5.1663 yuva444p_32=5.1975 i444_16=5.5048 yuva444p_16=5.5284
+WINS i444_32=210 loss=239 i444_16=166 loss=283 yuva_32=217 loss=232 yuva_16=172 loss=277 rgb=292(rgb24 wins 160) rgba=157(rgba32 wins 50)
+RC=0
