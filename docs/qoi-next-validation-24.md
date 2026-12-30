@@ -185,4 +185,4 @@
 - 工作树当前：`research/qoi-next/round24/`、`research/qoi-next/exp24_unified_block/` 未跟踪；本报告 `docs/qoi-next-validation-24.md`（新增）与 `research/qoi-next/README.md`（修改）为本任务写入；冻结 E+（release22）逐字节未改，无 tracked 改动。
 - 按约定**未执行 `git add`/`commit`/`stage`**。
 - 提交将包含：本报告、`research/qoi-next/README.md` 更新、`research/qoi-next/{round24,exp24_unified_block}`。
-- **§Commit**：待 lead 补记。
+- **§Commit**：`6981744` `docs: add twenty-fourth-round unified RGB/YUV block-core feasibility study`（79 files changed, 8,680 insertions(+), 2 deletions(-)）；提交内容为本报告、`research/qoi-next/README.md` 更新与 `research/qoi-next/{round24,exp24_unified_block}`。另有补提交记录本 hash。
