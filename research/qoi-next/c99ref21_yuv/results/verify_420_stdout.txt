@@ -1,30 +1,32 @@
-[main/i420_full320] rc=0 87.2s
-[reverse/i420_full320] rc=0 34.7s
-[main/i420_strat] rc=0 3.5s
-[reverse/i420_strat] rc=0 1.6s
+[main/i420_full320] rc=0 98.1s
+[reverse/i420_full320] rc=0 45.4s
+[main/i420_strat] rc=0 3.8s
+[reverse/i420_strat] rc=0 2.0s
 [main/new4_i420] rc=0 0.2s
 [reverse/new4_i420] rc=0 0.1s
 [main/bear_i420] rc=0 0.1s
 [reverse/bear_i420] rc=0 0.1s
-[main/yuva_full119] rc=0 6.3s
-[reverse/yuva_full119] rc=0 2.5s
+[main/yuva_full119] rc=0 6.5s
+[reverse/yuva_full119] rc=0 3.2s
 [main/yuva_strat] rc=0 1.4s
-[reverse/yuva_strat] rc=0 0.7s
+[reverse/yuva_strat] rc=0 0.8s
 [main/new4_yuva] rc=0 0.2s
 [reverse/new4_yuva] rc=0 0.1s
 [main/bear_yuva] rc=0 0.2s
 [reverse/bear_yuva] rc=0 0.1s
-=== 420 verification: 8 YUV manifests / 506 items ===
-i420_full320   items=320 ref21=   657297114 exp19=   657297114 delta=0 diffs=0 qoy=782840259 lz4=1131201503
-i420_strat     items= 25 ref21=    28747082 exp19=    28747082 delta=0 diffs=0 qoy=33749197 lz4=48602273
-new4_i420      items=  4 ref21=      536744 exp19=      536744 delta=0 diffs=0 qoy=644203 lz4=620164
-bear_i420      items=  1 ref21=      169002 exp19=      169002 delta=0 diffs=0 qoy=170480 lz4=179520
-yuva_full119   items=119 ref21=    21705875 exp19=    21705875 delta=0 diffs=0 qoy=27562904 lz4=35591271
-yuva_strat     items= 32 ref21=     3697133 exp19=     3697133 delta=0 diffs=0 qoy=5573189 lz4=6353483
-new4_yuva      items=  4 ref21=      722601 exp19=      722601 delta=0 diffs=0 qoy=887706 lz4=763908
-bear_yuva      items=  1 ref21=      221310 exp19=      221310 delta=0 diffs=0 qoy=228958 lz4=245983
-I420 total: items=350 ref21=686749942 exp19=686749942 delta=0 diffs=0 wins/ties/losses vs QOY3=350/0/0 lz4=1180603460
-YUVA total: items=156 ref21=26346919 exp19=26346919 delta=0 diffs=0 lz4=42954645
-TOTAL: items=506 ref21=713096861 exp19=713096861 delta=0 diffs=0 lz4=1223558105
-stream sha ref21=dad23a7c86992d4ddf2b3b8e947852b659e32d95d674b0c907e907cd7aa9255d exp19=dad23a7c86992d4ddf2b3b8e947852b659e32d95d674b0c907e907cd7aa9255d match=True
+=== 420 verification after QNC4 magic: 8 YUV manifests / 506 items ===
+i420_full320   items=320 ref21=   657297114 exp19=   657297114 delta=0 payload_diffs=0 header_diffs=0 qoy=782840259 lz4=1131201503
+i420_strat     items= 25 ref21=    28747082 exp19=    28747082 delta=0 payload_diffs=0 header_diffs=0 qoy=33749197 lz4=48602273
+new4_i420      items=  4 ref21=      536744 exp19=      536744 delta=0 payload_diffs=0 header_diffs=0 qoy=644203 lz4=620164
+bear_i420      items=  1 ref21=      169002 exp19=      169002 delta=0 payload_diffs=0 header_diffs=0 qoy=170480 lz4=179520
+yuva_full119   items=119 ref21=    21705875 exp19=    21705875 delta=0 payload_diffs=0 header_diffs=0 qoy=27562904 lz4=35591271
+yuva_strat     items= 32 ref21=     3697133 exp19=     3697133 delta=0 payload_diffs=0 header_diffs=0 qoy=5573189 lz4=6353483
+new4_yuva      items=  4 ref21=      722601 exp19=      722601 delta=0 payload_diffs=0 header_diffs=0 qoy=887706 lz4=763908
+bear_yuva      items=  1 ref21=      221310 exp19=      221310 delta=0 payload_diffs=0 header_diffs=0 qoy=228958 lz4=245983
+I420 total: items=350 ref21=686749942 exp19=686749942 delta=0 payload_diffs=0 header_diffs=0 wins/ties/losses vs QOY3=350/0/0 lz4=1180603460
+YUVA total: items=156 ref21=26346919 exp19=26346919 delta=0 payload_diffs=0 header_diffs=0 lz4=42954645
+TOTAL: items=506 ref21=713096861 exp19=713096861 delta=0 payload_diffs=0 header_diffs=0 stream_bytes=713096861 payload_bytes=713094837 lz4=1223558105
+magic: ref21=QNC4 exp19=QNC3 header_ok=True lengths_equal=True
+payload sha ref21=c71bf7ee3389422f38831007e2bd2672d7ef92c32db29c9a675f2150c0a5a010 exp19=c71bf7ee3389422f38831007e2bd2672d7ef92c32db29c9a675f2150c0a5a010 match=True
+stream sha ref21=8c783cac072c56f4833b04f9284a3e5e30cdf27d1bdb7f31f6842cd097463cb5 exp19=dad23a7c86992d4ddf2b3b8e947852b659e32d95d674b0c907e907cd7aa9255d
 cross_decode_failures=0 []

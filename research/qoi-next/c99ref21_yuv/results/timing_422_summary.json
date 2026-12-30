@@ -15,28 +15,28 @@
  },
  "medians_mbps": {
   "i420": {
-   "codec_encode": 631.195,
-   "codec_decode": 988.841,
-   "lz4_encode": 976.144,
-   "lz4_decode": 4066.288
+   "codec_encode": 536.721,
+   "codec_decode": 933.88,
+   "lz4_encode": 879.049,
+   "lz4_decode": 3928.263
   },
   "i422": {
-   "codec_encode": 617.844,
-   "codec_decode": 1067.389,
-   "lz4_encode": 1007.746,
-   "lz4_decode": 4259.005
+   "codec_encode": 593.933,
+   "codec_decode": 972.792,
+   "lz4_encode": 985.589,
+   "lz4_decode": 4247.127
   },
   "yuva420p": {
-   "codec_encode": 892.79,
-   "codec_decode": 1485.662,
-   "lz4_encode": 1374.349,
-   "lz4_decode": 5516.856
+   "codec_encode": 858.213,
+   "codec_decode": 1554.926,
+   "lz4_encode": 1290.033,
+   "lz4_decode": 5825.805
   },
   "yuva422p": {
-   "codec_encode": 845.978,
-   "codec_decode": 1478.593,
-   "lz4_encode": 1384.967,
-   "lz4_decode": 5655.387
+   "codec_encode": 795.08,
+   "codec_decode": 1460.469,
+   "lz4_encode": 1358.904,
+   "lz4_decode": 5511.008
   }
  },
  "stream_bytes_subset": {
@@ -76,12 +76,12 @@
   "yuva422p": 38.74
  },
  "ratios": {
-  "i422_vs_i420_encode": 0.9788,
-  "i422_vs_i420_decode": 1.0794,
-  "yuva422p_vs_yuva420p_encode": 0.9476,
-  "yuva422p_vs_yuva420p_decode": 0.9952,
-  "i422_vs_lz4_encode": 0.6131,
-  "i422_vs_lz4_decode": 0.2506
+  "i422_vs_i420_encode": 1.1066,
+  "i422_vs_i420_decode": 1.0417,
+  "yuva422p_vs_yuva420p_encode": 0.9264,
+  "yuva422p_vs_yuva420p_decode": 0.9393,
+  "i422_vs_lz4_encode": 0.6026,
+  "i422_vs_lz4_decode": 0.229
  },
  "accept_i422_encode_ge_0_85x_i420": true
 }

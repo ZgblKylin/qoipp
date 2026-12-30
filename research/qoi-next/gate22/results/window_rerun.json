@@ -1,0 +1,21 @@
+{
+ "started": "2026-12-30T18:36:31+08:00",
+ "quiet_checks_before": 1,
+ "cpu": 6,
+ "suites_order": [
+  "i420_full320__rerun",
+  "i420_strat__rerun",
+  "rgba_full148__rerun",
+  "rgba_strat__rerun",
+  "yuva_full119__rerun",
+  "yuva_strat__rerun"
+ ],
+ "finished": "2026-12-30T18:46:17+08:00",
+ "quiet_after": {
+  "file": "bin/qoi-next-research/build-gate22/quiet/rerun_window_after_try0_20261230T184617.txt",
+  "load1": 0.24,
+  "cpu6_busy_pct": 1.0,
+  "quiet": true,
+  "foreign_processes": []
+ }
+}

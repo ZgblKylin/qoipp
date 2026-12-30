@@ -1,0 +1,16 @@
+id,layout,scope,category,group,provenance,width,height,raw_bytes,candidate_label,candidate_stream_bytes,upstream_label,upstream_stream_bytes,delta,result,candidate_roundtrip_ok,upstream_roundtrip_ok,conversion_ok
+real_icon_answer,nv12a,conversion_nv12a,ui_icon_line,real_system_asset,alpha9-round3,96,96,23040,ref21yuv,3853,qoy_e2e,4712,-859,win,1,1,1
+real_icon_family,nv12a,conversion_nv12a,ui_icon_color,real_system_asset,alpha9-round3,256,256,163840,ref21yuv,16029,qoy_e2e,15913,116,loss,1,1,1
+real_icon_icecream,nv12a,conversion_nv12a,illustration_alpha,real_system_asset,alpha9-round3,1080,1080,2916000,ref21yuv,162084,qoy_e2e,198239,-36155,win,1,1,1
+real_icon_ignore,nv12a,conversion_nv12a,ui_icon_line,real_system_asset,alpha9-round3,96,96,23040,ref21yuv,4484,qoy_e2e,4707,-223,win,1,1,1
+real_icon_ribbon,nv12a,conversion_nv12a,ui_icon_ribbon,real_system_asset,alpha9-round3,256,256,163840,ref21yuv,12341,qoy_e2e,14250,-1909,win,1,1,1
+real_icon_splash,nv12a,conversion_nv12a,ui_icon_sparse,real_system_asset,alpha9-round3,2480,1200,7440000,ref21yuv,56205,qoy_e2e,80191,-23986,win,1,1,1
+real_icon_tinytile,nv12a,conversion_nv12a,ui_icon_color,real_system_asset,alpha9-round3,284,284,201640,ref21yuv,16088,qoy_e2e,23336,-7248,win,1,1,1
+real_ui_card_paused,nv12a,conversion_nv12a,ui_card_alpha,real_system_asset,alpha9-round3,414,260,269100,ref21yuv,50231,qoy_e2e,54175,-3944,win,1,1,1
+syn_alpha_radial,nv12a,conversion_nv12a,alpha_radial,synthetic,alpha9-round3,768,768,1474560,ref21yuv,172476,qoy_e2e,339462,-166986,win,1,1,1
+syn_alpha_ramp,nv12a,conversion_nv12a,alpha_ramp,synthetic,alpha9-round3,1024,512,1310720,ref21yuv,115073,qoy_e2e,329364,-214291,win,1,1,1
+syn_flat_semitransparent,nv12a,conversion_nv12a,flat_semitransparent,synthetic,alpha9-round3,256,256,163840,ref21yuv,41,qoy_e2e,34,7,loss,1,1,1
+syn_flat_transparent,nv12a,conversion_nv12a,flat_transparent,synthetic,alpha9-round3,256,256,163840,ref21yuv,39,qoy_e2e,34,5,loss,1,1,1
+syn_icon_antialiased,nv12a,conversion_nv12a,antialiased_icon,synthetic,alpha9-round3,512,512,655360,ref21yuv,28387,qoy_e2e,29639,-1252,win,1,1,1
+syn_sprite_flat,nv12a,conversion_nv12a,flat_color_sprites,synthetic,alpha9-round3,512,512,655360,ref21yuv,23139,qoy_e2e,49430,-26291,win,1,1,1
+syn_text_strip_aa,nv12a,conversion_nv12a,antialias_text_transparent,synthetic,alpha9-round3,1536,384,1474560,ref21yuv,95414,qoy_e2e,147705,-52291,win,1,1,1

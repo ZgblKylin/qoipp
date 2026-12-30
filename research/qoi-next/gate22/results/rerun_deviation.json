@@ -1,0 +1,25 @@
+{
+ "recorded_at": "2026-12-30T18:50:00+08:00",
+ "issue": "frozen run_gate22.py rerun used the suite's initial sample count (strat 7, full 5) instead of the pre-registered +5 rounds; strat rerun suites (rgba_strat, i420_strat, yuva_strat) therefore produced 7 rerun rounds (14 merged), exceeding the frozen merged-round cap 12. Full rerun suites produced 5 rerun rounds (10 merged, within cap). 422 not rerun.",
+ "resolution": "Primary analysis applies the frozen rule deterministically: merged total capped at 12 by keeping rerun rounds 0..4 (first 5) for the three strat suites. Full suites keep all 5 rerun rounds (total 10). No thresholds, seeds, statistics, members changed. All raw samples remain in raw_samples/ (uncapped); uncapped 14-round merge preserved in *_final_uncapped14.* as sensitivity.",
+ "kept_rows": {
+  "i420_strat__rerun.csv": {
+   "total_rerun_rows": 56,
+   "kept_rows": 40,
+   "total_rounds_in_file": 7,
+   "kept_rounds": 5
+  },
+  "rgba_strat__rerun.csv": {
+   "total_rerun_rows": 42,
+   "kept_rows": 30,
+   "total_rounds_in_file": 7,
+   "kept_rounds": 5
+  },
+  "yuva_strat__rerun.csv": {
+   "total_rerun_rows": 56,
+   "kept_rows": 40,
+   "total_rounds_in_file": 7,
+   "kept_rounds": 5
+  }
+ }
+}

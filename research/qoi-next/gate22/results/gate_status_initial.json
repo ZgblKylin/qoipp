@@ -1,0 +1,126 @@
+{
+ "phase": "initial",
+ "overall_status": "FAIL_POINT",
+ "suite_status": {
+  "rgb_strat": "PASS",
+  "rgb_full59": "PASS",
+  "rgba_strat": "NEEDS_RERUN",
+  "rgba_full148": "FAIL",
+  "i420_strat": "NEEDS_RERUN",
+  "i420_full320": "FAIL",
+  "yuva_strat": "FAIL",
+  "yuva_full119": "FAIL",
+  "422_subset": "PASS"
+ },
+ "gated_counts": {
+  "PASS": 22,
+  "FAIL_POINT": 5,
+  "FAIL_CI": 0,
+  "CI_CROSS_RETRY": 9,
+  "UNMEASURED": 0,
+  "RECORD": 0
+ },
+ "gated_failures": [
+  {
+   "suite": "rgba_full148",
+   "comparison": "qpu21/qoi_c",
+   "op": "encode",
+   "ratio_median": 1.4404515816491619,
+   "ci_lo": 1.3839365098923966,
+   "ci_hi": 1.5292580271580523,
+   "cmp": ">",
+   "threshold": 1.7,
+   "status": "FAIL_POINT"
+  },
+  {
+   "suite": "rgba_full148",
+   "comparison": "qpu21/qoi_c",
+   "op": "decode",
+   "ratio_median": 1.2645922488053176,
+   "ci_lo": 1.2187092104822024,
+   "ci_hi": 1.3922236113775388,
+   "cmp": ">",
+   "threshold": 1.45,
+   "status": "FAIL_POINT"
+  },
+  {
+   "suite": "i420_full320",
+   "comparison": "ref21yuv/exp19yuv",
+   "op": "decode",
+   "ratio_median": 0.9559488140574374,
+   "ci_lo": 0.9409003799662539,
+   "ci_hi": 0.9597197262500043,
+   "cmp": ">=",
+   "threshold": 0.98,
+   "status": "FAIL_POINT"
+  },
+  {
+   "suite": "yuva_strat",
+   "comparison": "ref21yuv/exp19yuv",
+   "op": "decode",
+   "ratio_median": 0.9707125915071525,
+   "ci_lo": 0.9332619851985544,
+   "ci_hi": 1.038143172399311,
+   "cmp": ">=",
+   "threshold": 0.98,
+   "status": "FAIL_POINT"
+  },
+  {
+   "suite": "yuva_full119",
+   "comparison": "ref21yuv/qoy_e2e",
+   "op": "encode",
+   "ratio_median": 1.0668725769025194,
+   "ci_lo": 1.0274623351663,
+   "ci_hi": 1.129983768997502,
+   "cmp": ">=",
+   "threshold": 1.1,
+   "status": "FAIL_POINT"
+  }
+ ],
+ "needs_rerun": [
+  {
+   "suite": "rgba_strat",
+   "comparison": "qpu21/qoi_plus19:encode"
+  },
+  {
+   "suite": "rgba_full148",
+   "comparison": "qpu21/qoi_plus19:encode"
+  },
+  {
+   "suite": "i420_strat",
+   "comparison": "ref21yuv/exp19yuv:encode"
+  },
+  {
+   "suite": "i420_full320",
+   "comparison": "ref21yuv/qoy_e2e:encode"
+  },
+  {
+   "suite": "i420_full320",
+   "comparison": "ref21yuv/exp19yuv:encode"
+  },
+  {
+   "suite": "yuva_strat",
+   "comparison": "ref21yuv/exp19yuv:encode"
+  },
+  {
+   "suite": "yuva_full119",
+   "comparison": "ref21yuv/qoy_e2e:decode"
+  },
+  {
+   "suite": "yuva_full119",
+   "comparison": "ref21yuv/exp19yuv:encode"
+  },
+  {
+   "suite": "yuva_full119",
+   "comparison": "ref21yuv/exp19yuv:decode"
+  }
+ ],
+ "bootstrap": {
+  "method": "percentile bootstrap of median of paired per-round ratios",
+  "B": 10000,
+  "seed": 20261230,
+  "ci": "nearest-rank: sorted[249]..sorted[9749] of 10000 resampled medians",
+  "zero_sample_removal": false
+ },
+ "note": "final status: all gated units PASS and all required suites measured => PASS; any FAIL_POINT/FAIL_CI => FAIL; any UNMEASURED => INCOMPLETE."
+}

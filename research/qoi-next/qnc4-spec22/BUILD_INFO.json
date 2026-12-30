@@ -1,0 +1,15 @@
+{
+  "markdown_bytes": 20016,
+  "visible_nonspace_chars": 10731,
+  "cjk_chars": 2388,
+  "ascii_tokens": 2077,
+  "word_equiv_cjk_plus_ascii_tokens": 4465,
+  "html_sha256": "c7a9f63994550df7ecde881a3067da9fc27bb690fcbd506ff54743aaa0d617af",
+  "md_sha256": "25ef48005032ec6b09216ded90363d4a7e0aa8196987fc6b9d71a7dca5a735f5",
+  "source_header": "research/qoi-next/c99ref21_yuv/qoi_yuv.h",
+  "source_header_sha256": "553f4bb6d868e0b4013e16e4effb256e24ff257289cf1784df06066c5cf250b3",
+  "pdf_pages": 2,
+  "pdf_page_count_method": "Pages /Count",
+  "pdf_bytes": 561628,
+  "pdf_sha256": "0eb18d0891b85d31b47962eb2c31bab8cbe2148f97ac1f60ab2bf79c026c2dfd"
+}

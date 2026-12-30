@@ -1,0 +1,17 @@
+RUN rgb24 rc 0  SUMMARY layout=rgb24 items=2 raw_bytes=26707050 label=qpu21 stream_bytes=9274934
+SUMMARY layout=rgb24 items=2 raw_bytes=26707050 label=qoi_c stream_bytes=10527401
+RESULT layout=rgb24 items=2 failures=
+  rows 4 ids ['game00', 'game01']
+RUN i420 rc 0  SUMMARY layout=i420 items=2 raw_bytes=24883200 label=ref21yuv stream_bytes=7600795
+SUMMARY layout=i420 items=2 raw_bytes=24883200 label=qoy_e2e stream_bytes=9708325
+RESULT layout=i420 items=2 failures
+  rows 4 ids ['auto_cam00_f00', 'auto_cam00_f01']
+RUN nv12a rc 0  SUMMARY layout=nv12a items=2 raw_bytes=186880 label=ref21yuv stream_bytes=19882
+SUMMARY layout=nv12a items=2 raw_bytes=186880 label=qoy_e2e stream_bytes=20625
+RESULT layout=nv12a items=2 failures=0 el
+  rows 4 ids ['real_icon_answer', 'real_icon_family']
+RUN derived i422 rc 0  SUMMARY layout=i422 items=2 failures=0 raw_bytes=17804700 stream_bytes=5223888 pixels=8902350 elapsed=1s
+  rows 2 ids ['game00__rgb24', 'game01__rgb24']
+RUN derived yuva422p rc 0  SUMMARY layout=yuva422p items=2 failures=0 raw_bytes=26707050 stream_bytes=5228248 pixels=8902350 elapsed=0s
+  rows 2 ids ['game00__rgb24', 'game01__rgb24']
+SAMPLE problems: NONE

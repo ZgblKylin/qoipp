@@ -1,0 +1,76 @@
+PASS summary checks.all_ok
+PASS summary failures empty
+PASS mapping wide16 total 1139
+PASS rgb24 row count 2x292
+PASS rgb24 candidate/upstream ids 292
+PASS rgb24 all roundtrip/conversion ok
+PASS rgb24 candidate total matches summary
+PASS rgb24 upstream total matches summary
+PASS rgb24 wins/losses match summary
+PASS rgb24 per-item CSV rows
+PASS rgba32 row count 2x157
+PASS rgba32 candidate/upstream ids 157
+PASS rgba32 all roundtrip/conversion ok
+PASS rgba32 candidate total matches summary
+PASS rgba32 upstream total matches summary
+PASS rgba32 wins/losses match summary
+PASS rgba32 per-item CSV rows
+PASS i420 row count 2x400
+PASS i420 candidate/upstream ids 400
+PASS i420 all roundtrip/conversion ok
+PASS i420 candidate total matches summary
+PASS i420 upstream total matches summary
+PASS i420 wins/losses match summary
+PASS i420 per-item CSV rows
+PASS yuva420p row count 2x157
+PASS yuva420p candidate/upstream ids 157
+PASS yuva420p all roundtrip/conversion ok
+PASS yuva420p candidate total matches summary
+PASS yuva420p upstream total matches summary
+PASS yuva420p wins/losses match summary
+PASS yuva420p per-item CSV rows
+PASS nv12 row count 2x118
+PASS nv12 candidate/upstream ids 118
+PASS nv12 all roundtrip/conversion ok
+PASS nv12 candidate total matches summary
+PASS nv12 upstream total matches summary
+PASS nv12 wins/losses match summary
+PASS nv12 per-item CSV rows
+PASS nv12a row count 2x15
+PASS nv12a candidate/upstream ids 15
+PASS nv12a all roundtrip/conversion ok
+PASS nv12a candidate total matches summary
+PASS nv12a upstream total matches summary
+PASS nv12a wins/losses match summary
+PASS nv12a per-item CSV rows
+PASS wide total candidate matches
+PASS wide total upstream matches
+PASS wide total wins/losses
+PASS derived i422 rows 449
+PASS derived i422 roundtrip/header/magic ok
+PASS derived i422 flags 0x41
+PASS derived i422 stream total matches summary
+PASS derived i422 raw total matches summary
+PASS derived i422 matches round21 bytes
+PASS derived i422 per-item CSV rows
+PASS derived yuva422p rows 449
+PASS derived yuva422p roundtrip/header/magic ok
+PASS derived yuva422p flags 0x55
+PASS derived yuva422p stream total matches summary
+PASS derived yuva422p raw total matches summary
+PASS derived yuva422p matches round21 bytes
+PASS derived yuva422p per-item CSV rows
+PASS derived total stream 1258944777
+PASS derived total raw 6135384563
+PASS derived total failures 0
+PASS monotonic rows 449
+PASS monotonic sums match summary
+PASS monotonic i444 958362300
+PASS monotonic yuva444p 965086381
+PASS monotonic aggregate strict
+PASS monotonic counts match round21
+PASS wide22_items rows 1139+898
+PASS wide_summary.csv rows 14
+PASS fixed_set_crosscheck all_match
+PASS no loss item counted as failure
+VALIDATION PASS

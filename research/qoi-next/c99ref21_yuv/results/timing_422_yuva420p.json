@@ -10,10 +10,10 @@
   "samples": 3,
   "target_ms": 80,
   "warmup_ms": 20,
-  "loadavg_before": "0.34 0.63 0.87 1/777 646784",
-  "loadavg_after": "0.40 0.64 0.87 1/777 646792",
-  "codec": {"encode_mbps": [897.203, 880.224, 892.790], "decode_mbps": [1485.662, 1438.373, 1492.112]},
-  "lz4_fast": {"encode_mbps": [1374.349, 1429.640, 1347.823], "decode_mbps": [5516.856, 5864.658, 5408.228]},
+  "loadavg_before": "1.08 0.97 0.72 1/777 665291",
+  "loadavg_after": "1.08 0.97 0.72 1/781 665303",
+  "codec": {"encode_mbps": [891.020, 847.836, 858.213], "decode_mbps": [1554.926, 1443.257, 1586.756]},
+  "lz4_fast": {"encode_mbps": [1398.581, 1290.033, 1242.950], "decode_mbps": [5608.879, 5825.805, 6299.111]},
   "note": "SHORT SCREENING NOT FINAL; public API; raw-byte MB/s",
-  "medians": {"codec_encode": 892.790, "codec_decode": 1485.662, "lz4_encode": 1374.349, "lz4_decode": 5516.856}
+  "medians": {"codec_encode": 858.213, "codec_decode": 1554.926, "lz4_encode": 1290.033, "lz4_decode": 5825.805}
 }

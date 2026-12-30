@@ -1,0 +1,18 @@
+{
+ "recorded_at": "2026-12-30T18:19:25+08:00",
+ "file": "research/qoi-next/gate22/run_gate22.py",
+ "frozen_sha256": "652e5f298877c5ec6da5f257134778eb08ae978b1d1794fa2b7d8783b2d20624",
+ "amended_sha256": "5b031a00d3a5d2c3f14a4d9adc08115df13ea3acb1a5479562f82cc2addcc94d",
+ "reason": "Frozen rule requires the quiet snapshot before AND after each run to satisfy loadavg(1m)<0.30 / cpu6 busy<5% / no foreign processes. The first measurement attempt (rgb_strat, attempt1, 18:16:36-18:17:00) was correctly deemed invalid because the immediate post-run snapshot showed loadavg 0.53 — the single-threaded timed run itself raises loadavg(1m). A literal application of the frozen rule requires waiting for our own run's loadavg tail to decay before taking the after snapshot. The runner now waits (up to 24 x 5s) for the quiet criteria after each run and at window end before recording the after snapshot.",
+ "not_changed": [
+  "suites/members",
+  "thresholds",
+  "statistics",
+  "bootstrap seed/B/CI method",
+  "samples/rounds/seeds",
+  "rerun rule",
+  "quiet criteria"
+ ],
+ "invalid_attempt_preserved": "raw_samples/invalid/ (rgb_strat attempt1 raw/verify/sizes)",
+ "note": "PREREGISTRATION.json/md remain as frozen (runner sha field refers to pre-amendment hash); this amendment and results/run_log.jsonl document the implementation fix. No timing result existed at freeze time."
+}

@@ -1,4 +1,4 @@
-/* qoi_yuv.h - QNC3 YUV block core: 4:2:0 (I420/YUVA420P) and 4:2:2 (I422/YUVA422P) share one
+/* qoi_yuv.h - QNC4 YUV block core: 4:2:0 (I420/YUVA420P) and 4:2:2 (I422/YUVA422P) share one
  * 16-sample SWAR block codec through a compile-time sy sampling trait (sy=2 32x2 groups, sy=1
  * 32x1 groups). Tags 0 ZERO | 1..8 FIXED w | 9 SPARSE1 | 10 SPARSE-SMALL | 11 SPARSE8 |
  * 12 SPARSE2 | 13 ESCAPE2 | 14 ESCAPE4 | 15 HALF_FIXED. 4:2:0 normal group header 4 B (kind
@@ -7,7 +7,7 @@
  * cross-row LEFT/UP zero run; kind 10 is the shared short group byte (bit0..1=2, bit4 yup,
  * bit3 achg, bits 2 and 5..7 zero). Alpha subheaders: 4:2:0 four-code (0 UP-copy, 1 CONST,
  * 2 four fields, 3 mask k=1..2); 4:2:2 three-code (0 UP-copy, 1 CONST, 2 two 5-bit fields in
- * 2 B with high 4 bits zero, 3 one-block 1 B = 2b am + 1b slot + 5b field). QNC3 flags bytes:
+ * 2 B with high 4 bits zero, 3 one-block 1 B = 2b am + 1b slot + 5b field). QNC4 flags bytes:
  * 0x01 I420, 0x15 YUVA420P, 0x41 I422, 0x55 YUVA422P. Residuals d = s - pred (mod 256), pred
  * LEFT or UP; FIXED stores d + 2^(w-1). Little-endian host required for 64-bit SWAR; ISO C99. */
 #ifndef QOI_YUV_H
@@ -1344,7 +1344,7 @@ int qoi_next_parse_header(const uint8_t *stream, size_t size, qoi_next_header *h
     int fmt;
     if (!stream || !h) return QOI_NEXT_ERR_ARG;
     if (size < 4u) return QOI_NEXT_ERR_TRUNCATED;
-    if (memcmp(stream, "QNC3", 4) != 0) return QOI_NEXT_ERR_MAGIC;
+    if (memcmp(stream, "QNC4", 4) != 0) return QOI_NEXT_ERR_MAGIC;
     if (size < 14u) return QOI_NEXT_ERR_TRUNCATED;
     if (stream[5] != 0) return QOI_NEXT_ERR_FLAGS;
     fmt = stream[4] == 0x01u ? QOI_NEXT_I420 : stream[4] == 0x15u ? QOI_NEXT_YUVA420P
@@ -1382,7 +1382,7 @@ int qoi_next_encode(const void *pixels, const qoi_next_desc *d, uint8_t **out_st
     if (cap > (uint64_t)SIZE_MAX) return QOI_NEXT_ERR_LIMIT;
     buf = (uint8_t *)malloc((size_t)cap);
     if (!buf) return QOI_NEXT_ERR_CAPACITY;
-    memcpy(buf, "QNC3", 4);
+    memcpy(buf, "QNC4", 4);
     buf[4] = (uint8_t)fl;
     buf[5] = 0;
     qn_wr32(buf + 6, d->width);

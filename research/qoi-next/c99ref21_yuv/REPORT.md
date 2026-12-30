@@ -7,18 +7,31 @@
 - 计时口径：**全部计时均为短筛（非最终）**：短筛 CPU9 绑核、public API、3 轮 × 80 ms、20 ms warmup；**未启动正式静默窗口、无 95% CI**；最终静默 Gate 由 T3 复测。共享机 loadavg 已记录在各 JSON。
 - 状态：**T2 目标达成且未触发止损**：420 的 506 项码流逐字节 diffs=0、双向交叉解码 0 失败、I420 350/350 仍胜 QOY3；I420 短筛编/解 = 1.010×/1.090× exp19；422 的 898 项（449×2）全量回环 0 失败；ASan/UBSan、aarch64 QEMU、simd17 60,612 块对拍全部 0 失败；扩展核 **1382 counted ≤ 1400 止损**（未达 1350 目标，超 32 行，如实报告）。
 
+## 0. 第22轮 QNC4 版本化更新（task-117；最新；覆盖旧魔数/旧 SHA）
+
+- 变更：仅扩展核容器魔数 `QNC3`→`QNC4`：`qoi_yuv.h` 的 `qoi_next_parse_header` 与 `qoi_next_encode` 两处字面量 + 头注释 2 处；语法/载荷/行数不变。`tools18` 复核 **1382 counted / 1425 physical / 916 分号 / 58,033 B / 0 逗号串行 / 0 压行 / >140 行 0 / >120 行 1**（3/7 硬检查 FAIL 同为预算项，无回归，`results/line_count_header.txt` 已重生成）。
+- 新 `qoi_yuv.h` SHA-256：`553f4bb6d868e0b4013e16e4effb256e24ff257289cf1784df06066c5cf250b3`；`tests_c99ref21_yuv.c` 断言流首 `QNC4` 且拒绝旧 `QNC3`（保持 `checks=5950`）；`verify_420.py` 断言 ref21 首 4 字节 `QNC4`、exp19 `QNC3`、比较载荷 `stream[4:]`，并用新增 verify-only 包装插件 `xdec_qnc3.so`/`xdec_qnc4.so` 做双向交叉（只重标首 4 字节，载荷不触碰；方法字符串见 `results/verify_420.json.cross_decode_method`）。
+- 真实复验结果（第22轮，2026-12-30）：
+  - 严格 C99 零告警：x86-64 gcc 16.2.1 与 aarch64-linux-gnu-gcc 16.2.0 的 `-std=c99 -O2 -Wall -Wextra -Wpedantic -Werror` 日志（`results/logs/strict_compile_{x86,aarch64}_{tests,real,plugin}.txt` 及新增 `strict_compile_x86_xdec_qnc3.txt` / `strict_compile_x86_xdec_qnc4.txt`）全部 **0 字节**。
+  - 合成：`tests_c99ref21_yuv` O2 / ASan+UBSan / aarch64 QEMU 均 **checks=5950 failures=0**（`results/tests_o2.txt`、`tests_san.txt`、`tests_aarch64_qemu.txt`）。
+  - 422 派生：全量 **898 项 0 失败**（`results/real_o2_422.txt`：`SUMMARY items=898 failures=0 stream_bytes=1258944777`）；ASan 抽样 **54 项 0 失败**（`real_san_422.txt`：`SUMMARY items=54 failures=0 stream_bytes=108163042`）；aarch64 QEMU 抽样 **24 项 0 失败**（`real_aarch64_qemu_422.txt`：`SUMMARY items=24 failures=0 stream_bytes=14004`）；simd17 AVX2/NEON **60,612 块 failures=0 PASS**（`simd17_equiv_avx2.txt`、`simd17_equiv_neon_qemu.txt`）。
+  - 420 全量 **506 项**：ref21 与 exp19 总字节均 **713,096,861 B**（payload 713,094,837 B）；**payload `stream[4:]` diffs=0**；首 4 字节 ref21=`QNC4`、exp19=`QNC3`（lengths_equal=True、header_diffs=0）；payload 排序流 SHA-256 双方 **`c71bf7ee3389422f38831007e2bd2672d7ef92c32db29c9a675f2150c0a5a010`**；exp19 全流 SHA-256 仍为第21轮的 `dad23a7c86992d4ddf2b3b8e947852b659e32d95d674b0c907e907cd7aa9255d`（证明 exp19 未变），ref21 全流 SHA-256 为 `8c783cac072c56f4833b04f9284a3e5e30cdf27d1bdb7f31f6842cd097463cb5`（仅魔数不同）；双向交叉解码 **0 失败**；I420 350/350 胜 QOY3、ties=0、losses=0 保持。证据：`results/verify_420.json`、`verify_420.txt`、`verify_420_items.csv`、`verify_420_stdout.txt`。
+  - 性能（短筛，非静默）：`check.sh` 顺带重跑了短筛（CPU9、public、3×80 ms、20 ms warmup，共享机 loadavg≈1.08，**非正式静默**，正式 gate22 由 T3 复测）：I420 ref21/exp19 = **0.996× 编 / 0.990× 解**（均 ≥0.98），I420/QOY3 = 1.109×/1.394×；YUVA ref21/exp19 = 0.973×/1.006×，YUVA/QOY4 = 1.166×/2.163×；422 102 项子集 I422/I420 = 1.1066×/1.0417×，YUVA422P/YUVA420P = 0.9264×/0.9393×（`accept_i422_encode_ge_0_85x_i420=true`）；`results/timing_*.json/.txt` 已更新为第22轮值；§5.1/§9 表格仍为第21轮历史值（仅作对照，以新 JSON 与 gate22 为准）。`monotonic444` 重跑 `MONO items=449 bad=0`，字节与第21轮一致。
+- 说明：下文 §2–§12 保留第21轮正文（其中“QNC3”字样、旧头文件 SHA 与旧结果哈希为历史记录；506 项字节/载荷统计在 QNC4 下仍成立）；§1 表已更新为第22轮当前 SHA。第22轮未修改 `exp19_yuv/`、`c99ref16/`、`qnc3-spec21/` 等历史目录。
+
 ## 1. 交付文件与 SHA-256
 
 | 文件 | 说明 | SHA-256 |
 |---|---|---|
-| `qoi_yuv.h` | **单头**：4:2:0/4:2:2 共用 16 样本 SWAR 块核 + 采样 trait + QNC3 容器/API（API 已从 exp19 的 `qoi_yuv_api.h` 合入） | `7b226b677cf36720010e69f5dabf3383b211a169de6bdccda7b560b15458b426` |
-| `tests_c99ref21_yuv.c` | 合成/边界/块/alpha/grammar 负向/240 随机回环测试（5950 checks） | `6ffd4d2f2500716cee96af24f554a55f904a3a330cbea89cb29d9015cc54753d` |
+| `qoi_yuv.h` | **单头**：4:2:0/4:2:2 共用 16 样本 SWAR 块核 + 采样 trait + QNC4 容器/API（API 已从 exp19 的 `qoi_yuv_api.h` 合入） | `553f4bb6d868e0b4013e16e4effb256e24ff257289cf1784df06066c5cf250b3` |
+| `tests_c99ref21_yuv.c` | 合成/边界/块/alpha/grammar 负向/240 随机回环测试（5950 checks；第22轮断言 QNC4 并拒绝旧 QNC3） | `53ca9c0c551b546f1d9526ba3fbb213b8eaf156cfe1abc9967f82f2f9d9bd3b5` |
 | `real_check.c` | manifest 逐项编码→解码回环（I420/YUVA420P/I422/YUVA422P） | `c45f298a1d4f4abf6ceb0ada305da44c8eca1f059404066a4a576de4655ceb3c` |
 | `derive422.c` / `derive_422.py` | 从 bin/data 292 rgb24 + 157 rgba32 确定性派生 4 布局（含 4:2:2）与 SHA/清单/抽样 | `3f4c4b18…cdbb6d9` / `2f969e04…e7939e` |
-| `bench_yuv.c` / `bench.py` | 422 吞吐短筛（public API + LZ4 Fast 参考）；420 perf14 短筛脚本 | `c34aa0ff…79ac35` / `31ce84c6…542f469` |
+| `bench_yuv.c` / `bench.py` | 422 吞吐短筛（public API + LZ4 Fast 参考）；420 perf14 短筛脚本 | `1fb373d9…ac53059` / `31ce84c6…542f469` |
 | `monotonic444.c` | 同源 I420<I422<I444（YUVA 同）单调检查（I444 由只读 exp20_unified 统一核编码） | `8885f1b3…506c64` |
 | `c99ref21_plugin.c` | perf14 ABI 插件（仅暴露 I420/YUVA420P，bench-only） | `3054e516…d559e4b` |
-| `verify_420.py` / `build.sh` / `check.sh` | 420 逐字节/交叉/字节汇总；构建与复现 | `afcde3a7…e7073be` / `cab783d9…4843336` / `58a6c5ab…a3c5e0a` |
+| `verify_420.py` / `build.sh` / `check.sh` | 420 `stream[4:]` 逐字节/魔数断言/双向交叉/字节汇总；构建与复现 | `3893ec65…89bd93` / `551f4b2e…f9735d` / `58a6c5ab…a3c5e0a` |
+| `xdec_qnc3.c` / `xdec_qnc4.c` | 第22轮新增 verify-only 交叉解码包装插件：仅重标流首 4 字节 QNC4↔QNC3，载荷不触碰（420 双向交叉用） | `3d9f60f37938f7aaff86be069ca6851fd011f6b6d7e00f944f6eb0039cee7261` / `6f0129679c24ef4a617b8d662854d28b4fbe4bcca517905e2cc15b034546e613` |
 
 完整源码 SHA 见 `results/sha256_inputs.txt`；派生 raw 的 1,796 行 SHA-256 见 `results/derived_422_sha256.txt`。
 
@@ -66,6 +79,8 @@
 
 `verify_420.py` 对 8 个 YUV manifest（14 个 perf14 manifests 中全部 506 个 YUV 项；其余 256 个 RGB/RGBA 项本 Track 不涉及）逐项 dump `ref21yuv` 与 `exp19yuv` 流并比较：
 
+> 第22轮 QNC4 复核：506 项总字节仍 **713,096,861 B**，payload `stream[4:]` **diffs=0**，首 4 字节 ref21=`QNC4`、exp19=`QNC3`；payload 排序流 SHA-256 双方 `c71bf7ee…a5a010`（`results/verify_420.json`，由第22轮重跑覆盖）。下表为第21轮 QNC3 记录的逐 manifest 字节（字节数不变）。
+
 | manifest | items | ref21 B | exp19 B | Δ | stream diffs | QOY B | LZ4 B |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | i420_full320 | 320 | 657,297,114 | 657,297,114 | 0 | 0 | 782,840,259 | 1,131,201,503 |
@@ -83,6 +98,8 @@
 - 说明：本轮对 420 解码器仅新增 am=2 头 bits 22..23 必须为 0 的保留位校验，不改变合法流编码/解码结果（已由 506 项 diffs=0 与反向交叉证明）。
 
 ### 5.1 420 短筛（非最终；CPU9 public 3×80ms，20ms warmup，seed 1607，hw_ok 全 1）
+
+> 第22轮 `check.sh` 已重跑并覆盖 `results/timing_i420_strat.json` / `timing_yuva_strat.json`：ref21/exp19 = I420 0.996×/0.990×、YUVA 0.973×/1.006×（loadavg≈1.08）。下表为第21轮历史短筛值。
 
 来源：`results/timing_i420_strat.json`、`timing_yuva_strat.json`（loadavg i420 0.38→0.48；yuva 0.48→0.52）。
 
@@ -146,6 +163,8 @@
 - **逐项单调并非普适**（如实报告）：`i420<i422` **436/449**、`i422<i444` **333/449**、联合 **323/449**；`yuva420p<yuva422p` **442/449**、`yuva422p<yuva444p` **326/449**、联合 **321/449**。熵编码字节数不随采样数单调（部分高纹理图像 I444 的垂直相关/预测收益更大），逐项明细见 `results/monotonic.csv`；验收口径为**同源聚合严格单调**成立。
 
 ## 9. 4:2:2 吞吐短筛（非最终；CPU9 public 3×80ms + 20ms warmup）
+
+> 第22轮 `check.sh` 已重跑并覆盖 `results/timing_422_*.json`：I422/I420 = 1.1066×/1.0417×，YUVA422P/YUVA420P = 0.9264×/0.9393×（loadavg≈1.08）。下表为第21轮历史短筛值。
 
 `bench.py 422` 使用 `bench_yuv.c`（public API，按 raw 字节计 MB/s）与系统 liblz4 `LZ4_compress_fast(accel=1)` / `LZ4_decompress_safe` 参考；在 449 项派生集中按 30 个类别 round-robin 选 **102 项**（全部 30 类、i422 raw 80,804,225 B、像素 40,399,915）做短筛；同窗对比 I420/I422/YUVA420P/YUVA422P 与 LZ4 Fast。清单 `results/timing_422_subset_ids.txt`、`timing_422_subset.json`；详细 `timing_422_*.json/txt`、`timing_422_summary.json`。
 

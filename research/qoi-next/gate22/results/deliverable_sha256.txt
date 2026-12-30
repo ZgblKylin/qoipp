@@ -1,0 +1,5 @@
+3362f03d715fdee5dbc761156918b2aef1e7b44d50de11fe589bd1a51b3a313a  research/qoi-next/gate22/PREREGISTRATION.md
+ad5a583f9f4619d91a40a657238cf689913ac9e12a161184f712820a1cd2eee0  research/qoi-next/gate22/PREREGISTRATION.json
+2a4eb2551bf5a35361c7ab9dd1ee9bee960ca8ff9b60125d123d2e0ac450a3c6  research/qoi-next/gate22/REPORT.md
+5b031a00d3a5d2c3f14a4d9adc08115df13ea3acb1a5479562f82cc2addcc94d  research/qoi-next/gate22/run_gate22.py
+c4a3c5e94f81e228d35b8af862a95ecbd7214f2152e50449c8df88454429f976  research/qoi-next/gate22/analyze_gate22_capped.py

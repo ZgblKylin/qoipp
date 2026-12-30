@@ -120,13 +120,21 @@ static void api_negative(void) {
     d.height = 1;
     d.format = QOI_NEXT_I422;
     r = qoi_next_encode(raw, &d, &stream, &sn);
-    CHECK(r == QOI_NEXT_OK && stream[4] == 0x41u, "api encode i422 r=%d flag=%u", r, stream ? stream[4] : 0u);
+    CHECK(r == QOI_NEXT_OK && sn >= 14u && stream && memcmp(stream, "QNC4", 4) == 0 && stream[4] == 0x41u,
+          "api encode i422 r=%d flag=%u magic=%02x%02x%02x%02x", r, stream ? stream[4] : 0u,
+          stream ? stream[0] : 0u, stream ? stream[1] : 0u, stream ? stream[2] : 0u, stream ? stream[3] : 0u);
     bad = (uint8_t *)malloc(sn + 32u);
     for (i = 0; i < sn; i++) {
         memcpy(bad, stream, sn);
         bad[0] = bad[0] == 'Q' ? 'X' : bad[0];
         r = qoi_next_decode(bad, sn, &dd, QOI_NEXT_KEEP, &p);
-        CHECK(r == QOI_NEXT_ERR_MAGIC, "bad magic r=%d", r);
+        if (r == QOI_NEXT_ERR_MAGIC) {
+            free(p);
+            p = 0;
+            memcpy(bad, "QNC3", 4);
+            r = qoi_next_decode(bad, sn, &dd, QOI_NEXT_KEEP, &p);
+        }
+        CHECK(r == QOI_NEXT_ERR_MAGIC, "bad magic X/old QNC3 r=%d", r);
         free(p);
         p = 0;
         memcpy(bad, stream, sn);

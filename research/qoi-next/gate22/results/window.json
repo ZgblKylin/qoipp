@@ -1,0 +1,23 @@
+{
+ "started": "2026-12-30T18:19:42+08:00",
+ "quiet_checks_before": 1,
+ "cpu": 6,
+ "suites_order": [
+  "rgb_strat",
+  "rgb_full59",
+  "rgba_strat",
+  "rgba_full148",
+  "i420_strat",
+  "i420_full320",
+  "yuva_strat",
+  "yuva_full119"
+ ],
+ "finished": "2026-12-30T18:36:04+08:00",
+ "quiet_after": {
+  "file": "bin/qoi-next-research/build-gate22/quiet/window_after_try0_20261230T183604.txt",
+  "load1": 0.26,
+  "cpu6_busy_pct": 0.0,
+  "quiet": true,
+  "foreign_processes": []
+ }
+}

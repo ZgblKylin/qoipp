@@ -1,0 +1,806 @@
+{
+ "schema": "qoi-next-gate22-preregistration-v1",
+ "tree": "tree-f98d717a2e44818d",
+ "task_board": "task-119",
+ "agent": "gate22",
+ "worktree": "E:/Git/qoipp/.agents/worktrees/feat-qoi-next",
+ "frozen_at": "2026-12-30T18:16:00+08:00",
+ "frozen_at_tz": "Asia/Shanghai",
+ "frozen_before_any_gate22_timing": true,
+ "statement": "本文件在任何 gate22 计时样本产生之前写就并冻结。冻结后不得修改套件成员、阈值、统计方法、seed、轮数、复跑规则或静默判据；仅结果文件与 REPORT 可后写。",
+ "write_scope": [
+  "research/qoi-next/gate22/",
+  "bin/qoi-next-research/build-gate22/ (ignored)"
+ ],
+ "prohibitions": [
+  "no implementation/spec/data edits",
+  "no git add/commit/stage",
+  "no heavy parallel CPU work during quiet window"
+ ],
+ "roles": {
+  "qpu21": {
+   "role": "QP core candidate",
+   "headers": [
+    "research/qoi-next/c99ref21_core/qoi_unified.h",
+    "research/qoi-next/c99ref21_core/qoi_unified_core.h"
+   ],
+   "sha256": {
+    "qoi_unified.h": "b4933bdc24a73e71baed0b68a8f722fe75281a287ea9e5399c4c5b74844bcd3f",
+    "qoi_unified_core.h": "a46cbe006f32d72173c02282c1fa67a15aef0ee64c5eaa4a3d73a0eb385d231c"
+   },
+   "plugin_source": "research/qoi-next/c99ref21_core/qpu_plugin.c",
+   "counted": 750
+  },
+  "ref21yuv": {
+   "role": "QNC4 extension core candidate",
+   "header": "research/qoi-next/c99ref21_yuv/qoi_yuv.h",
+   "sha256": "553f4bb6d868e0b4013e16e4effb256e24ff257289cf1784df06066c5cf250b3",
+   "plugin_source": "research/qoi-next/c99ref21_yuv/c99ref21_plugin.c"
+  },
+  "qoi_c": {
+   "role": "upstream QOI C baseline (RGB/RGBA)",
+   "header": "third_party/qoi.h",
+   "sha256": "34e75142624c233469a08a2b30e5549cce07f03c6b44bb0d4b74f06fcacf12ac"
+  },
+  "qoi_plus19": {
+   "role": "prior-round baseline (RGB/RGBA)",
+   "header": "research/qoi-next/exp19_rgb/qoi_plus.h",
+   "sha256": "e6dc7c2772562679c0917b35c08516bcdee229f88d92d0f9e29cf35dc619048c"
+  },
+  "qoy_e2e": {
+   "role": "upstream QOY3/QOY4 e2e baseline (I420/YUVA420P; planar<->native conversion inside timed call)",
+   "header": "third_party/qoy.h",
+   "sha256": "be5bd3225fc4670ed5f3436895cc3793b718024932bfd84fd8f3b8b6e1ebdb53"
+  },
+  "exp19yuv": {
+   "role": "prior-round YUV baseline",
+   "headers": [
+    "research/qoi-next/exp19_yuv/qoi_yuv.h",
+    "research/qoi-next/exp19_yuv/qoi_yuv_api.h"
+   ],
+   "sha256": {
+    "qoi_yuv.h": "6565ca366241eeddb267df4a9928a3af6ccd95ae29ab7a4e372e0259831b6200",
+    "qoi_yuv_api.h": "eee6fac37d7d12d40475c73056b536aacd8e41ead49e7d2ada09a9863e127cfb"
+   }
+  },
+  "lz4_fast": {
+   "role": "record-only LZ4 raw block accel=1 reference (not gated)",
+   "liblz4": "1.11.1"
+  }
+ },
+ "input_audit": {
+  "file": "research/qoi-next/gate22/results/inputs_audit.json",
+  "ok": true,
+  "captured": "2026-12-30T18:13:46+0800",
+  "elapsed_s": 72.3,
+  "note": "all manifest raw files (8 suites + 4x102 subset items) re-hashed SHA-256 and size-checked against manifest; 0 failures; 422 subset IDs and raw_bytes match timing_422_subset.json/ids.txt",
+  "suite_items_raw_bytes": {
+   "rgb_strat": {
+    "items": 12,
+    "raw_bytes": 203866488,
+    "layout": "rgb24"
+   },
+   "rgb_full59": {
+    "items": 59,
+    "raw_bytes": 1161307146,
+    "layout": "rgb24"
+   },
+   "rgba_strat": {
+    "items": 32,
+    "raw_bytes": 51220004,
+    "layout": "rgba32"
+   },
+   "rgba_full148": {
+    "items": 148,
+    "raw_bytes": 318129564,
+    "layout": "rgba32"
+   },
+   "i420_strat": {
+    "items": 25,
+    "raw_bytes": 95595682,
+    "layout": "i420"
+   },
+   "i420_full320": {
+    "items": 320,
+    "raw_bytes": 2078679780,
+    "layout": "i420"
+   },
+   "yuva_strat": {
+    "items": 32,
+    "raw_bytes": 52126010,
+    "layout": "yuva420p"
+   },
+   "yuva_full119": {
+    "items": 119,
+    "raw_bytes": 187906340,
+    "layout": "yuva420p"
+   }
+  },
+  "subset": {
+   "subset_items": 102,
+   "subset_categories": 30,
+   "subset_pixels": 40399915,
+   "subset_i422_raw_bytes": 80804225,
+   "subset_raw_bytes": {
+    "i420": 60605445,
+    "yuva420p": 101005360,
+    "i422": 80804225,
+    "yuva422p": 121204140
+   }
+  }
+ },
+ "suites": {
+  "rgb_strat": {
+   "format": "rgb24",
+   "kind": "strat",
+   "candidate": "qpu21",
+   "baselines": [
+    "qoi_c",
+    "qoi_plus19"
+   ],
+   "samples": 7,
+   "target_ms": 120,
+   "warmup_ms": 30,
+   "seed": 2201,
+   "manifest": "research/qoi-next/perf14/manifests/rgb_strat.tsv",
+   "manifest_sha256": "b0a63ed727a72aa81d2ec4089dfbc4df5d28d13ef828c7d9df94f9a27b2cf6c3",
+   "items": 12,
+   "raw_bytes": 203866488,
+   "comparisons": [
+    [
+     "qoi_c",
+     "encode",
+     ">",
+     1.05
+    ],
+    [
+     "qoi_c",
+     "decode",
+     ">",
+     1.05
+    ],
+    [
+     "qoi_plus19",
+     "encode",
+     ">=",
+     0.97
+    ],
+    [
+     "qoi_plus19",
+     "decode",
+     ">=",
+     0.97
+    ]
+   ],
+   "plugins_public": [
+    "qoi_c",
+    "qoi_plus19",
+    "qpu21"
+   ]
+  },
+  "rgb_full59": {
+   "format": "rgb24",
+   "kind": "full",
+   "candidate": "qpu21",
+   "baselines": [
+    "qoi_c",
+    "qoi_plus19"
+   ],
+   "samples": 5,
+   "target_ms": 1,
+   "warmup_ms": 0,
+   "seed": 2202,
+   "manifest": "research/qoi-next/perf14/manifests/rgb_full59.tsv",
+   "manifest_sha256": "a27de0b39c72b1d610a19d9ca3f0ecbe0a7e0668b3e938cfa3d2cefbb28fed8c",
+   "items": 59,
+   "raw_bytes": 1161307146,
+   "comparisons": [
+    [
+     "qoi_c",
+     "encode",
+     ">",
+     1.05
+    ],
+    [
+     "qoi_c",
+     "decode",
+     ">",
+     1.05
+    ],
+    [
+     "qoi_plus19",
+     "encode",
+     ">=",
+     0.97
+    ],
+    [
+     "qoi_plus19",
+     "decode",
+     ">=",
+     0.97
+    ]
+   ],
+   "plugins_public": [
+    "qoi_c",
+    "qoi_plus19",
+    "qpu21"
+   ]
+  },
+  "rgba_strat": {
+   "format": "rgba32",
+   "kind": "strat",
+   "candidate": "qpu21",
+   "baselines": [
+    "qoi_c",
+    "qoi_plus19"
+   ],
+   "samples": 7,
+   "target_ms": 120,
+   "warmup_ms": 30,
+   "seed": 2203,
+   "manifest": "research/qoi-next/perf14/manifests/rgba_strat.tsv",
+   "manifest_sha256": "327a7eed01d6cfe3268436ebc14a3f756d420ca124dc377c7f5a3f889b18fde1",
+   "items": 32,
+   "raw_bytes": 51220004,
+   "comparisons": [
+    [
+     "qoi_c",
+     "encode",
+     ">",
+     1.7
+    ],
+    [
+     "qoi_c",
+     "decode",
+     ">",
+     1.45
+    ],
+    [
+     "qoi_plus19",
+     "encode",
+     ">=",
+     0.97
+    ],
+    [
+     "qoi_plus19",
+     "decode",
+     ">=",
+     0.97
+    ]
+   ],
+   "plugins_public": [
+    "qoi_c",
+    "qoi_plus19",
+    "qpu21"
+   ]
+  },
+  "rgba_full148": {
+   "format": "rgba32",
+   "kind": "full",
+   "candidate": "qpu21",
+   "baselines": [
+    "qoi_c",
+    "qoi_plus19"
+   ],
+   "samples": 5,
+   "target_ms": 1,
+   "warmup_ms": 0,
+   "seed": 2204,
+   "manifest": "research/qoi-next/perf14/manifests/rgba_full148.tsv",
+   "manifest_sha256": "b51d046ffe34ca8906932cbecc41260dcf2741050c91866b98b246284ca6d09e",
+   "items": 148,
+   "raw_bytes": 318129564,
+   "comparisons": [
+    [
+     "qoi_c",
+     "encode",
+     ">",
+     1.7
+    ],
+    [
+     "qoi_c",
+     "decode",
+     ">",
+     1.45
+    ],
+    [
+     "qoi_plus19",
+     "encode",
+     ">=",
+     0.97
+    ],
+    [
+     "qoi_plus19",
+     "decode",
+     ">=",
+     0.97
+    ]
+   ],
+   "plugins_public": [
+    "qoi_c",
+    "qoi_plus19",
+    "qpu21"
+   ]
+  },
+  "i420_strat": {
+   "format": "i420",
+   "kind": "strat",
+   "candidate": "ref21yuv",
+   "baselines": [
+    "qoy_e2e",
+    "exp19yuv"
+   ],
+   "record": [
+    "lz4_fast"
+   ],
+   "samples": 7,
+   "target_ms": 120,
+   "warmup_ms": 30,
+   "seed": 2205,
+   "manifest": "research/qoi-next/perf14/manifests/i420_strat.tsv",
+   "manifest_sha256": "6c5886aa3530c161d599ea7d3f3b3dfb0d010306fb123548a867afc7b3e279ec",
+   "items": 25,
+   "raw_bytes": 95595682,
+   "comparisons": [
+    [
+     "qoy_e2e",
+     "encode",
+     ">=",
+     1.05
+    ],
+    [
+     "qoy_e2e",
+     "decode",
+     ">=",
+     1.35
+    ],
+    [
+     "exp19yuv",
+     "encode",
+     ">=",
+     0.98
+    ],
+    [
+     "exp19yuv",
+     "decode",
+     ">=",
+     0.98
+    ]
+   ],
+   "plugins_public": [
+    "ref21yuv",
+    "exp19yuv",
+    "qoy_e2e",
+    "lz4_fast"
+   ]
+  },
+  "i420_full320": {
+   "format": "i420",
+   "kind": "full",
+   "candidate": "ref21yuv",
+   "baselines": [
+    "qoy_e2e",
+    "exp19yuv"
+   ],
+   "record": [
+    "lz4_fast"
+   ],
+   "samples": 5,
+   "target_ms": 1,
+   "warmup_ms": 0,
+   "seed": 2206,
+   "manifest": "research/qoi-next/perf14/manifests/i420_full320.tsv",
+   "manifest_sha256": "fa5fd0325cce336b85635cc5c6a69bd5c2f80d8e9f146a1ac4dbdd43ee54f531",
+   "items": 320,
+   "raw_bytes": 2078679780,
+   "comparisons": [
+    [
+     "qoy_e2e",
+     "encode",
+     ">=",
+     1.05
+    ],
+    [
+     "qoy_e2e",
+     "decode",
+     ">=",
+     1.35
+    ],
+    [
+     "exp19yuv",
+     "encode",
+     ">=",
+     0.98
+    ],
+    [
+     "exp19yuv",
+     "decode",
+     ">=",
+     0.98
+    ]
+   ],
+   "plugins_public": [
+    "ref21yuv",
+    "exp19yuv",
+    "qoy_e2e",
+    "lz4_fast"
+   ]
+  },
+  "yuva_strat": {
+   "format": "yuva420p",
+   "kind": "strat",
+   "candidate": "ref21yuv",
+   "baselines": [
+    "qoy_e2e",
+    "exp19yuv"
+   ],
+   "record": [
+    "lz4_fast"
+   ],
+   "samples": 7,
+   "target_ms": 120,
+   "warmup_ms": 30,
+   "seed": 2207,
+   "manifest": "research/qoi-next/perf14/manifests/yuva_strat.tsv",
+   "manifest_sha256": "0cb8cb5ea1d16d48ecbc0668c05636ba85be24b9ecdff765da444fe1c60cde0c",
+   "items": 32,
+   "raw_bytes": 52126010,
+   "comparisons": [
+    [
+     "qoy_e2e",
+     "encode",
+     ">=",
+     1.1
+    ],
+    [
+     "qoy_e2e",
+     "decode",
+     ">=",
+     1.75
+    ],
+    [
+     "exp19yuv",
+     "encode",
+     ">=",
+     0.98
+    ],
+    [
+     "exp19yuv",
+     "decode",
+     ">=",
+     0.98
+    ]
+   ],
+   "plugins_public": [
+    "ref21yuv",
+    "exp19yuv",
+    "qoy_e2e",
+    "lz4_fast"
+   ]
+  },
+  "yuva_full119": {
+   "format": "yuva420p",
+   "kind": "full",
+   "candidate": "ref21yuv",
+   "baselines": [
+    "qoy_e2e",
+    "exp19yuv"
+   ],
+   "record": [
+    "lz4_fast"
+   ],
+   "samples": 5,
+   "target_ms": 1,
+   "warmup_ms": 0,
+   "seed": 2208,
+   "manifest": "research/qoi-next/perf14/manifests/yuva_full119.tsv",
+   "manifest_sha256": "2b517f22a67c41cf70840b7c983a06a92c534815335b90ba6494f54131ad358f",
+   "items": 119,
+   "raw_bytes": 187906340,
+   "comparisons": [
+    [
+     "qoy_e2e",
+     "encode",
+     ">=",
+     1.1
+    ],
+    [
+     "qoy_e2e",
+     "decode",
+     ">=",
+     1.75
+    ],
+    [
+     "exp19yuv",
+     "encode",
+     ">=",
+     0.98
+    ],
+    [
+     "exp19yuv",
+     "decode",
+     ">=",
+     0.98
+    ]
+   ],
+   "plugins_public": [
+    "ref21yuv",
+    "exp19yuv",
+    "qoy_e2e",
+    "lz4_fast"
+   ]
+  }
+ },
+ "gate422": {
+  "driver": "research/qoi-next/gate22/bench_gate422.c",
+  "driver_sha256": "6e55f54542b905ea1fc6d36b651c907fdd72eb60dbfcda2145886bbdcd044509",
+  "manifest_dir": "bin/qoi-next-research/build-c99ref21-yuv/subset_manifests",
+  "subset": {
+   "subset_items": 102,
+   "subset_categories": 30,
+   "subset_pixels": 40399915,
+   "subset_i422_raw_bytes": 80804225,
+   "subset_raw_bytes": {
+    "i420": 60605445,
+    "yuva420p": 101005360,
+    "i422": 80804225,
+    "yuva422p": 121204140
+   }
+  },
+  "subset_raw_bytes": {
+   "i420": 60605445,
+   "i422": 80804225,
+   "yuva420p": 101005360,
+   "yuva422p": 121204140
+  },
+  "formats": {
+   "i420": "QNC4 flags 0x01",
+   "i422": "QNC4 flags 0x41",
+   "yuva420p": "QNC4 flags 0x15",
+   "yuva422p": "QNC4 flags 0x55"
+  },
+  "candidate_label": "ref21yuv",
+  "record_label": "lz4_fast",
+  "samples": 7,
+  "target_ms": 120,
+  "warmup_ms": 30,
+  "seed": 2209,
+  "cpu": 6,
+  "jobs": "16 = 4 layouts x {codec encode, codec decode, LZ4 encode, LZ4 decode}; xorshift64* Fisher-Yates random interleaving per round; public qoi_next_encode/decode per-call alloc; LZ4 per-call alloc; raw-byte MB/s",
+  "gated_pairs": [
+   {
+    "id": "i422/i420 encode",
+    "candidate": "i422",
+    "baseline": "i420",
+    "op": "encode",
+    "op_cmp": ">=",
+    "threshold": 0.85
+   },
+   {
+    "id": "i422/i420 decode",
+    "candidate": "i422",
+    "baseline": "i420",
+    "op": "decode",
+    "op_cmp": ">=",
+    "threshold": 0.85
+   },
+   {
+    "id": "yuva422p/yuva420p encode",
+    "candidate": "yuva422p",
+    "baseline": "yuva420p",
+    "op": "encode",
+    "op_cmp": ">=",
+    "threshold": 0.85
+   },
+   {
+    "id": "yuva422p/yuva420p decode",
+    "candidate": "yuva422p",
+    "baseline": "yuva420p",
+    "op": "decode",
+    "op_cmp": ">=",
+    "threshold": 0.85
+   }
+  ],
+  "lz4_pairs_record_only": true,
+  "rerun": "if any gated pair CI_CROSS_RETRY after initial n=7: rerun +5 rounds seed=3209, merge (max 12 rounds)"
+ },
+ "gate444": {
+  "tool": "bin/qoi-next-research/build-gate22/yuvbench (from research/qoi-next/c99ref21_core/tests/yuvbench.c)",
+  "tool_source_sha256": "731afccf65b9485fcd99495642b1ed22a3376d7c1e914790c6ea6417a784579f",
+  "fixtures": {
+   "i444": {
+    "path": "bin/qoi-next-research/build-c99ref21-core/yuv_i444.raw",
+    "sha256": "05b9db1c0715628208adec582b4c158542681ffefcd4241c6c12e2451fc7fe0b",
+    "width": 3840,
+    "height": 2160,
+    "channels": 3,
+    "source_item": "auto_cam00_f00"
+   },
+   "yuva444p": {
+    "path": "bin/qoi-next-research/build-c99ref21-core/yuv_yuva444p.raw",
+    "sha256": "36db9bfe858b8d411502d7d5b45d6c2467090e12818c4857c8f0fcf0172dcfb6",
+    "width": 2700,
+    "height": 1800,
+    "channels": 4,
+    "source_item": "r14n05"
+   }
+  },
+  "mode": "yuvbench time <raw> <w> <h> <ch> <out.csv> 7 120 30 6",
+  "rounds": 7,
+  "target_ms": 120,
+  "warmup_ms": 30,
+  "cpu": 6,
+  "note": "QP I444/YUVA444P reference record only, NO hard threshold (550 MB/s not blocking). yuvbench uses public qpu_encode_planar444/decode_planar444 (caller-owned buffers as API requires) + QOI per-call alloc reference; jobs run sequentially (not randomized) — disclosed limitation; hw counters recorded."
+ },
+ "protocol": {
+  "runtime": "WSL2 Linux 6.18.58.1-microsoft-standard-WSL2, x86-64, Intel i9-9900K, 16 logical CPUs",
+  "threading": "single-threaded",
+  "cpu_pinning": "sched_setaffinity logical CPU6 (--cpu 6); actual CPU recorded per sample (sched_getcpu)",
+  "cflags": "driver g++ -O2 -std=c++14; plugins gcc -O2 -std=c99; bench_gate422/yuvbench gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror; NO -march=native, NO SIMD flags",
+  "api": "public whole-image API only for timed code: qpu_encode/qpu_decode (qpu21), qoi_encode/qoi_decode (qoi_c), qoi_plus_encode/decode (qoi_plus19), qoi_next_encode/decode (ref21yuv, exp19yuv, qoy_e2e), LZ4_compress_fast/LZ4_decompress_safe raw block accel=1; per-call output allocation; QOY e2e planar<->native conversion inside timed call",
+  "timer": "CLOCK_MONOTONIC_RAW",
+  "interleaving": "within each suite all candidate/baseline jobs randomly shuffled per round (perf_driver std::mt19937_64 seeded; bench_gate422 xorshift64* seeded); paired ratios use same-round samples",
+  "hw_counters": "perf_event_open PERF_COUNT_HW_INSTRUCTIONS + PERF_COUNT_HW_CPU_CYCLES, exclude_kernel=1, exclude_hv=1; every timed sample must have hw_ok=1; instr/B=(instructions/total_bytes) and cycles/B=(cycles/total_bytes) reported per round; instr/B relative range=(max-min)/median flagged if >2% (disclosure)",
+  "full_suites": "target_ms=1 with warmup_ms=0 => exactly 1 warmup pass per job then each round times >=1 complete pass over the whole manifest (n=5)",
+  "strat_suites": "target_ms=120, warmup_ms=30 (per-job warmup), n=7",
+  "zero_sample_removal": true,
+  "invalid_run_rule": "an attempt is valid only if rc==0 and quiet snapshots immediately before and after it satisfy the quiet criteria (below); invalid attempts are moved to raw_samples/invalid/ and preserved, suite retried up to 3 attempts; a suite without a valid quiet run => INCOMPLETE, never PASS"
+ },
+ "quiet": {
+  "script": "research/qoi-next/gate22/check_quiet.sh (based on perf14/check_quiet.sh; adds pgrep foreign process check)",
+  "script_sha256": "1f84753ce425dcdcdc1636e6639e205f07282c090f9abf6aada2ede56923f9d0",
+  "criteria": {
+   "loadavg_1m_lt": 0.3,
+   "cpu6_busy_pct_lt": 5.0,
+   "foreign_processes": "none matching perf_driver|bench_gate422|bench_yuv|yuvbench|gcc|cc1 (pgrep -af, excluding pgrep)"
+  },
+  "snapshots": "before and after every suite / 422 run / 444 run and at window start/end; every check appended to results/quiet_checks.jsonl with full text in build-gate22/quiet/; window start waits up to 24 attempts x 5s, before each suite up to 24 attempts x 5s",
+  "abort_rule": "if quiet cannot be achieved, stop and report INCOMPLETE; busy-host data never counts as formal quiet evidence"
+ },
+ "statistics": {
+  "paired_ratio": "R_i = mbps(candidate, round i) / mbps(baseline, round i), same suite, same source (initial/rerun), same round index, same op; mbps = total_bytes*1000/elapsed_ns (raw-byte MB/s, perf_driver convention)",
+  "point_estimate": "median of all paired R_i (statistics.median), zero sample removal",
+  "bootstrap": {
+   "method": "percentile bootstrap of the median",
+   "B": 10000,
+   "seed": 20261230,
+   "rng": "Python random.Random(20261230), freshly initialized per comparison unit; each resample draws n indices with randrange(n) with replacement from R_i; median via statistics.median",
+   "ci": "sort the 10000 resampled medians ascending; 95% CI = [sorted[249], sorted[9749]] (nearest-rank 2.5% / 97.5%); upper bound reported"
+  },
+  "pass_rule": "unit = (suite, op, comparison). point estimate must be on the pass side of the threshold; if point fails => FAIL_POINT (final FAIL, no rerun). if point passes but CI lower bound is NOT on the pass side => CI_CROSS_RETRY. if point passes and CI lower bound passes => PASS. strictness: '>' strict for both point and CI lower; '>=' non-strict.",
+  "rerun_rule": "only for CI_CROSS_RETRY units: rerun the entire suite with same conditions (same CPU/modes/samples config) with seed = base seed + 1000 and +5 rounds (strat 7->12, full 5->10, 422 7->12), merge all samples from initial+rerun, recompute paired ratios and bootstrap; at most ONE rerun per suite; merged total <=12 rounds; if CI lower still fails => FAIL_CI (final FAIL); else PASS. All initial samples retained.",
+  "overall": "PASS iff every gated unit PASS and all 8 suites + 422 measured from valid quiet runs and 444 reference recorded; any FAIL_POINT/FAIL_CI => FAIL; any required suite/422/444 missing => INCOMPLETE. Thresholds are not changed after seeing results; implementation is not modified by gate22.",
+  "reporting": "per suite/label/op: MB/s median/min/max, instr/B median + relative range, cycles/B median, all hw_ok, CPUs; per comparison: R_i list, median, CI, threshold, verdict; per suite raw CSV retained in raw_samples/"
+ },
+ "thresholds": {
+  "rgb (rgb_strat + rgb_full59) vs qoi_c": {
+   "encode": "> 1.05",
+   "decode": "> 1.05"
+  },
+  "rgb (rgb_strat + rgb_full59) vs qoi_plus19": {
+   "encode": ">= 0.97",
+   "decode": ">= 0.97"
+  },
+  "rgba (rgba_strat + rgba_full148) vs qoi_c": {
+   "encode": "> 1.70",
+   "decode": "> 1.45"
+  },
+  "rgba (rgba_strat + rgba_full148) vs qoi_plus19": {
+   "encode": ">= 0.97",
+   "decode": ">= 0.97"
+  },
+  "i420 (i420_strat + i420_full320) vs qoy_e2e": {
+   "encode": ">= 1.05",
+   "decode": ">= 1.35"
+  },
+  "i420 (i420_strat + i420_full320) vs exp19yuv": {
+   "encode": ">= 0.98",
+   "decode": ">= 0.98"
+  },
+  "yuva420p (yuva_strat + yuva_full119) vs qoy_e2e": {
+   "encode": ">= 1.10",
+   "decode": ">= 1.75"
+  },
+  "yuva420p (yuva_strat + yuva_full119) vs exp19yuv": {
+   "encode": ">= 0.98",
+   "decode": ">= 0.98"
+  },
+  "422/420 (I422/I420, YUVA422P/YUVA420P, ref21yuv)": {
+   "encode": ">= 0.85",
+   "decode": ">= 0.85"
+  },
+  "444": "RECORD ONLY (no threshold)",
+  "lz4_fast": "RECORD ONLY (not gated)",
+  "note": "both strat and full suites are independently gating for their layout"
+ },
+ "runner_sha256": {
+  "run_gate22.py": "652e5f298877c5ec6da5f257134778eb08ae978b1d1794fa2b7d8783b2d20624",
+  "analyze_gate22.py": "fcd302a71fabd3332f53c5f02fa82868f03de386f7b75450c507b8f7cc824150",
+  "build_gate22.sh": "5fcf3084e04970bd83c5d8919f9beaccebd31d6e8fd5137b05b512521ecd3339",
+  "audit_inputs.py": "f058cc7d6a883d65c731613eff5298bf502e322fc5ea6b15bd3f2c51e981052e"
+ },
+ "binaries_sha256": {
+  "research/qoi-next/c99ref21_core/qoi_unified.h": "b4933bdc24a73e71baed0b68a8f722fe75281a287ea9e5399c4c5b74844bcd3f",
+  "research/qoi-next/c99ref21_core/qoi_unified_core.h": "a46cbe006f32d72173c02282c1fa67a15aef0ee64c5eaa4a3d73a0eb385d231c",
+  "research/qoi-next/c99ref21_yuv/qoi_yuv.h": "553f4bb6d868e0b4013e16e4effb256e24ff257289cf1784df06066c5cf250b3",
+  "research/qoi-next/exp19_rgb/qoi_plus.h": "e6dc7c2772562679c0917b35c08516bcdee229f88d92d0f9e29cf35dc619048c",
+  "research/qoi-next/exp19_yuv/qoi_yuv.h": "6565ca366241eeddb267df4a9928a3af6ccd95ae29ab7a4e372e0259831b6200",
+  "research/qoi-next/exp19_yuv/qoi_yuv_api.h": "eee6fac37d7d12d40475c73056b536aacd8e41ead49e7d2ada09a9863e127cfb",
+  "third_party/qoi.h": "34e75142624c233469a08a2b30e5549cce07f03c6b44bb0d4b74f06fcacf12ac",
+  "third_party/qoy.h": "be5bd3225fc4670ed5f3436895cc3793b718024932bfd84fd8f3b8b6e1ebdb53",
+  "research/qoi-next/gate22/bench_gate422.c": "6e55f54542b905ea1fc6d36b651c907fdd72eb60dbfcda2145886bbdcd044509",
+  "research/qoi-next/gate22/build_gate22.sh": "5fcf3084e04970bd83c5d8919f9beaccebd31d6e8fd5137b05b512521ecd3339",
+  "research/qoi-next/gate22/run_gate22.py": "652e5f298877c5ec6da5f257134778eb08ae978b1d1794fa2b7d8783b2d20624",
+  "research/qoi-next/gate22/analyze_gate22.py": "fcd302a71fabd3332f53c5f02fa82868f03de386f7b75450c507b8f7cc824150",
+  "research/qoi-next/gate22/audit_inputs.py": "f058cc7d6a883d65c731613eff5298bf502e322fc5ea6b15bd3f2c51e981052e",
+  "research/qoi-next/gate22/check_quiet.sh": "1f84753ce425dcdcdc1636e6639e205f07282c090f9abf6aada2ede56923f9d0",
+  "bin/qoi-next-research/build-gate22/perf_driver": "b55ec7893f3948430488b8d0dec185fb167983f30e4fab542fbff5f540fc70bf",
+  "bin/qoi-next-research/build-gate22/bench_gate422": "037b081a797d919f48a6a9b9c18a9988f607f293e0468b2e250497c93cf51e1d",
+  "bin/qoi-next-research/build-gate22/yuvbench": "d5033cf4f66b0d84349b59647d2be9bde0808aef1b2e3c999940c98f2de0c84f",
+  "bin/qoi-next-research/build-gate22/plugins/qoi_c.so": "7f67becf775d0bf15d4067d5682f7c76a56f12044481e4322452b6d2318b2975",
+  "bin/qoi-next-research/build-gate22/plugins/qoi_plus19.so": "7927b80829377bb938dca51b5c14928c2fd140bbbba4f4034d04f81daa7ae79d",
+  "bin/qoi-next-research/build-gate22/plugins/qpu21.so": "25ec3e933ece3ef643d53771c5df16377b28751ac1f5406f198a400bbd3ce0ae",
+  "bin/qoi-next-research/build-gate22/plugins/exp19yuv.so": "c57b95630f3189e8f8421049691379a616491ec7c8d4c9384bf3ff5eb47de463",
+  "bin/qoi-next-research/build-gate22/plugins/ref21yuv.so": "2b62f26446b235a59fa19b3a9a3fa726916ed1ff675d1f57b39ad146887d75a4",
+  "bin/qoi-next-research/build-gate22/plugins/qoy_e2e.so": "979012cc6a6ea0582d29978273e350c7bf17bc5b4c4f25f6ed215fd929fcd90e",
+  "bin/qoi-next-research/build-gate22/plugins/lz4_fast.so": "fd85f82a63280ad62e3494d2d802e1d8c397420386142b8de9d0360d5dca7707"
+ },
+ "commands": [
+  "bash research/qoi-next/gate22/build_gate22.sh",
+  "python3 -B research/qoi-next/gate22/audit_inputs.py",
+  "python3 -B research/qoi-next/gate22/run_gate22.py --stage initial",
+  "python3 -B research/qoi-next/gate22/run_gate22.py --stage rerun",
+  "python3 -B research/qoi-next/gate22/analyze_gate22.py final"
+ ],
+ "deliverables": [
+  "PREREGISTRATION.md",
+  "PREREGISTRATION.json",
+  "raw_samples/*.csv (+invalid/)",
+  "results/*.json/*.csv",
+  "REPORT.md",
+  "scripts (bench_gate422.c, build_gate22.sh, audit_inputs.py, run_gate22.py, analyze_gate22.py, check_quiet.sh)"
+ ],
+ "frozen_inputs_sha256": {
+  "research/qoi-next/c99ref21_core/qoi_unified.h": "b4933bdc24a73e71baed0b68a8f722fe75281a287ea9e5399c4c5b74844bcd3f",
+  "research/qoi-next/c99ref21_core/qoi_unified_core.h": "a46cbe006f32d72173c02282c1fa67a15aef0ee64c5eaa4a3d73a0eb385d231c",
+  "research/qoi-next/c99ref21_yuv/qoi_yuv.h": "553f4bb6d868e0b4013e16e4effb256e24ff257289cf1784df06066c5cf250b3",
+  "research/qoi-next/exp19_rgb/qoi_plus.h": "e6dc7c2772562679c0917b35c08516bcdee229f88d92d0f9e29cf35dc619048c",
+  "research/qoi-next/exp19_rgb/qoi_plus_plugin.c": "05d7290523225de2d631b66c51e7f6dfa3477646a95c446cae49b2800c8e6c2c",
+  "research/qoi-next/exp19_yuv/qoi_yuv.h": "6565ca366241eeddb267df4a9928a3af6ccd95ae29ab7a4e372e0259831b6200",
+  "research/qoi-next/exp19_yuv/qoi_yuv_api.h": "eee6fac37d7d12d40475c73056b536aacd8e41ead49e7d2ada09a9863e127cfb",
+  "research/qoi-next/exp19_yuv/exp19_plugin.c": "9449f93cadca9f89a177bb8d5c9b84d6c8c40c326917efb944b5ae42b6b13b9d",
+  "research/qoi-next/c99ref21_core/qpu_plugin.c": "4a4c26d5468ee1481ee79c70fafa2f8fe9e31a20410f75c8cee486b794ee76bd",
+  "research/qoi-next/c99ref21_core/tests/yuvbench.c": "731afccf65b9485fcd99495642b1ed22a3376d7c1e914790c6ea6417a784579f",
+  "research/qoi-next/c99ref21_yuv/c99ref21_plugin.c": "3054e516c950b7380858bc3d3eaff58a6f22af4efc49ab265f4c35d67d559e4b",
+  "third_party/qoi.h": "34e75142624c233469a08a2b30e5549cce07f03c6b44bb0d4b74f06fcacf12ac",
+  "third_party/qoy.h": "be5bd3225fc4670ed5f3436895cc3793b718024932bfd84fd8f3b8b6e1ebdb53",
+  "research/qoi-next/perf14/perf_driver.cpp": "0704431459b26eac2430ea097a1ca8f310e465590b2d08a1915525a40f16aad6",
+  "research/qoi-next/perf14/check_quiet.sh": "b818bcc231a9ce3868ebd1305bc2486a122e4495239b8efffe2870ea29c268ca",
+  "research/qoi-next/perf14/plugins/perf_plugin.h": "c907edfa84740e4396f7273e48bb63b769fad107f60e585ff172b8d92e627ba2",
+  "research/qoi-next/perf14/plugins/perf_qoi_plugin.c": "2c3cbd43671773d431f02fc4aefadb83d2477f1a14fc43c2b7f2fbc22ff0eb0a",
+  "research/qoi-next/perf14/plugins/perf_qoy_plugin.c": "c1d556a649f0cc182c9b8c3330645b123731d8b56b88a895d550c1d672ce46d8",
+  "research/qoi-next/perf14/plugins/perf_lz4_plugin.c": "c6490691d5f75ad4534cf45c8a6405ac0b8ff21dbf4759d06c3c6473cd49690a",
+  "research/qoi-next/gate22/bench_gate422.c": "6e55f54542b905ea1fc6d36b651c907fdd72eb60dbfcda2145886bbdcd044509",
+  "research/qoi-next/gate22/build_gate22.sh": "5fcf3084e04970bd83c5d8919f9beaccebd31d6e8fd5137b05b512521ecd3339",
+  "research/qoi-next/gate22/check_quiet.sh": "1f84753ce425dcdcdc1636e6639e205f07282c090f9abf6aada2ede56923f9d0",
+  "research/qoi-next/gate22/audit_inputs.py": "f058cc7d6a883d65c731613eff5298bf502e322fc5ea6b15bd3f2c51e981052e",
+  "research/qoi-next/gate22/analyze_gate22.py": "fcd302a71fabd3332f53c5f02fa82868f03de386f7b75450c507b8f7cc824150",
+  "research/qoi-next/gate22/run_gate22.py": "652e5f298877c5ec6da5f257134778eb08ae978b1d1794fa2b7d8783b2d20624",
+  "research/qoi-next/c99ref21_yuv/results/timing_422_subset_ids.txt": "f2f6168bbcba2a5dac8d50ce30c2ea943c209f6e4fa83c6ac2f0202407f67202",
+  "research/qoi-next/c99ref21_yuv/results/timing_422_subset.json": "fe912053ebdf7b481ddbdc9ae8e8d40d3a6bce7f3b1f00b92cc5a27041f10c11",
+  "bin/qoi-next-research/build-c99ref21-core/yuv_i444.raw": "05b9db1c0715628208adec582b4c158542681ffefcd4241c6c12e2451fc7fe0b",
+  "bin/qoi-next-research/build-c99ref21-core/yuv_yuva444p.raw": "36db9bfe858b8d411502d7d5b45d6c2467090e12818c4857c8f0fcf0172dcfb6",
+  "research/qoi-next/perf14/manifests/rgb_strat.tsv": "b0a63ed727a72aa81d2ec4089dfbc4df5d28d13ef828c7d9df94f9a27b2cf6c3",
+  "research/qoi-next/perf14/manifests/rgb_full59.tsv": "a27de0b39c72b1d610a19d9ca3f0ecbe0a7e0668b3e938cfa3d2cefbb28fed8c",
+  "research/qoi-next/perf14/manifests/rgba_strat.tsv": "327a7eed01d6cfe3268436ebc14a3f756d420ca124dc377c7f5a3f889b18fde1",
+  "research/qoi-next/perf14/manifests/rgba_full148.tsv": "b51d046ffe34ca8906932cbecc41260dcf2741050c91866b98b246284ca6d09e",
+  "research/qoi-next/perf14/manifests/i420_strat.tsv": "6c5886aa3530c161d599ea7d3f3b3dfb0d010306fb123548a867afc7b3e279ec",
+  "research/qoi-next/perf14/manifests/i420_full320.tsv": "fa5fd0325cce336b85635cc5c6a69bd5c2f80d8e9f146a1ac4dbdd43ee54f531",
+  "research/qoi-next/perf14/manifests/yuva_strat.tsv": "0cb8cb5ea1d16d48ecbc0668c05636ba85be24b9ecdff765da444fe1c60cde0c",
+  "research/qoi-next/perf14/manifests/yuva_full119.tsv": "2b517f22a67c41cf70840b7c983a06a92c534815335b90ba6494f54131ad358f",
+  "bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/i420.tsv": "b2d3957bd8eef253b7fb7960f62bb4e8ad30182ad975b7141f2bdd383d984948",
+  "bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/i422.tsv": "6bc9adef0e25ef2485b87385bb32cd3b270ebe39a183aae89f0ac6c06f286f46",
+  "bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/yuva420p.tsv": "6f24a262fc91c7feb014225cfa603af4b198903a91ffa57df36379585e346ca0",
+  "bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/yuva422p.tsv": "42e1320cc17ab4435fc312a27c55de57c6a4c4a2d6a40179b855815236e63bb5"
+ }
+}

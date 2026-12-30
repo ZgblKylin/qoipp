@@ -1,0 +1,19 @@
+items 506
+ref21 total 713096861
+exp19 total 713096861
+qoy total 851656896
+ref16 total 717305207
+lz4 total 1223558105
+mismatch ref21 vs exp19 0
+i420 350 yuva 156
+i420 wins/ties/loss vs QOY3 350 0 0
+yuva wins/ties/loss vs QOY4 144 0 12
+i420_full320 320 657297114
+i420_strat 25 28747082
+new4_i420 4 536744
+bear_i420 1 169002
+yuva_full119 119 21705875
+yuva_strat 32 3697133
+new4_yuva 4 722601
+bear_yuva 1 221310
+verify_420.json: {'stream_bytes_total': 713096861, 'payload_bytes_total': 713094837, 'magic_ref21yuv': 'QNC4', 'magic_exp19yuv': 'QNC3', 'stream_diffs': 0, 'payload_diffs': 0, 'header_diffs': 0, 'cross_decode_failures': [], 'payload_sha_ref21yuv': 'c71bf7ee3389422f38831007e2bd2672d7ef92c32db29c9a675f2150c0a5a010', 'payload_sha_exp19yuv': 'c71bf7ee3389422f38831007e2bd2672d7ef92c32db29c9a675f2150c0a5a010', 'stream_sha_ref21yuv': '8c783cac072c56f4833b04f9284a3e5e30cdf27d1bdb7f31f6842cd097463cb5', 'stream_sha_exp19yuv': 'dad23a7c86992d4ddf2b3b8e947852b659e32d95d674b0c907e907cd7aa9255d'}

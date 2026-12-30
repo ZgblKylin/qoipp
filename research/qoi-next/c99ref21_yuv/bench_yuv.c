@@ -1,6 +1,6 @@
 /* Non-final short-screen throughput for c99ref21 420/422 public API + LZ4 Fast raw-block reference.
  * Usage: bench_yuv MANIFEST FLAG OUT_JSON [samples=3] [target_ms=80] [warmup_ms=20] [cpu=9]
- * FLAG is the QNC3 flags byte: 0x01 I420, 0x15 YUVA420P, 0x41 I422, 0x55 YUVA422P. */
+ * FLAG is the QNC4 flags byte: 0x01 I420, 0x15 YUVA420P, 0x41 I422, 0x55 YUVA422P. */
 #define _GNU_SOURCE
 #define QOI_NEXT_IMPLEMENTATION
 #include "qoi_yuv.h"

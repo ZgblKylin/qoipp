@@ -1,7 +1,7 @@
-[422 i420] 2.5s BENCH /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/i420.tsv items=102 raw=60605445 qenc=631.19 qdec=988.84 lenc=976.14 ldec=4066.29 loadavg=0.29 0.62 0.87 1/777 646774
-[422 i422] 3.5s BENCH /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/i422.tsv items=102 raw=80804225 qenc=617.84 qdec=1067.39 lenc=1007.75 ldec=4259.00 loadavg=0.34 0.63 0.87 1/777 646783
-[422 yuva420p] 3.7s BENCH /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/yuva420p.tsv items=102 raw=101005360 qenc=892.79 qdec=1485.66 lenc=1374.35 ldec=5516.86 loadavg=0.40 0.64 0.87 1/777 646792
-[422 yuva422p] 3.7s BENCH /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/yuva422p.tsv items=102 raw=121204140 qenc=845.98 qdec=1478.59 lenc=1384.97 ldec=5655.39 loadavg=0.44 0.64 0.87 1/777 646793
+[422 i420] 3.1s BENCH /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/i420.tsv items=102 raw=60605445 qenc=536.72 qdec=933.88 lenc=879.05 ldec=3928.26 loadavg=1.09 0.96 0.72 2/781 665289
+[422 i422] 3.6s BENCH /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/i422.tsv items=102 raw=80804225 qenc=593.93 qdec=972.79 lenc=985.59 ldec=4247.13 loadavg=1.08 0.97 0.72 1/777 665290
+[422 yuva420p] 3.6s BENCH /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/yuva420p.tsv items=102 raw=101005360 qenc=858.21 qdec=1554.93 lenc=1290.03 ldec=5825.80 loadavg=1.08 0.97 0.72 1/781 665303
+[422 yuva422p] 3.6s BENCH /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/yuva422p.tsv items=102 raw=121204140 qenc=795.08 qdec=1460.47 lenc=1358.90 ldec=5511.01 loadavg=1.08 0.97 0.73 1/781 665312
 {
  "subset": {
   "subset_items": 102,
@@ -18,28 +18,28 @@
  },
  "medians_mbps": {
   "i420": {
-   "codec_encode": 631.195,
-   "codec_decode": 988.841,
-   "lz4_encode": 976.144,
-   "lz4_decode": 4066.288
+   "codec_encode": 536.721,
+   "codec_decode": 933.88,
+   "lz4_encode": 879.049,
+   "lz4_decode": 3928.263
   },
   "i422": {
-   "codec_encode": 617.844,
-   "codec_decode": 1067.389,
-   "lz4_encode": 1007.746,
-   "lz4_decode": 4259.005
+   "codec_encode": 593.933,
+   "codec_decode": 972.792,
+   "lz4_encode": 985.589,
+   "lz4_decode": 4247.127
   },
   "yuva420p": {
-   "codec_encode": 892.79,
-   "codec_decode": 1485.662,
-   "lz4_encode": 1374.349,
-   "lz4_decode": 5516.856
+   "codec_encode": 858.213,
+   "codec_decode": 1554.926,
+   "lz4_encode": 1290.033,
+   "lz4_decode": 5825.805
   },
   "yuva422p": {
-   "codec_encode": 845.978,
-   "codec_decode": 1478.593,
-   "lz4_encode": 1384.967,
-   "lz4_decode": 5655.387
+   "codec_encode": 795.08,
+   "codec_decode": 1460.469,
+   "lz4_encode": 1358.904,
+   "lz4_decode": 5511.008
   }
  },
  "bpp_subset": {
@@ -61,12 +61,12 @@
   "yuva422p": 38.74
  },
  "ratios": {
-  "i422_vs_i420_encode": 0.9788,
-  "i422_vs_i420_decode": 1.0794,
-  "yuva422p_vs_yuva420p_encode": 0.9476,
-  "yuva422p_vs_yuva420p_decode": 0.9952,
-  "i422_vs_lz4_encode": 0.6131,
-  "i422_vs_lz4_decode": 0.2506
+  "i422_vs_i420_encode": 1.1066,
+  "i422_vs_i420_decode": 1.0417,
+  "yuva422p_vs_yuva420p_encode": 0.9264,
+  "yuva422p_vs_yuva420p_decode": 0.9393,
+  "i422_vs_lz4_encode": 0.6026,
+  "i422_vs_lz4_decode": 0.229
  },
  "accept_i422_encode_ge_0_85x_i420": true
 }

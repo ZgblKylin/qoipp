@@ -1,0 +1,11 @@
+plugins: b'ref21yuv' b'exp19yuv'
+i420_full320/auto_cam00_f00: len=3806373 ref_magic=b'QNC4' exp_magic=b'QNC3' len_equal=True payload_equal=True
+i420_full320/auto_cam00_f01: len=3794422 ref_magic=b'QNC4' exp_magic=b'QNC3' len_equal=True payload_equal=True
+i420_full320/auto_cam00_f02: len=3763303 ref_magic=b'QNC4' exp_magic=b'QNC3' len_equal=True payload_equal=True
+yuva_full119/real_icon_answer: len=3853 ref_magic=b'QNC4' exp_magic=b'QNC3' len_equal=True payload_equal=True
+yuva_full119/real_icon_ignore: len=4484 ref_magic=b'QNC4' exp_magic=b'QNC3' len_equal=True payload_equal=True
+yuva_full119/real_icon_ribbon: len=12341 ref_magic=b'QNC4' exp_magic=b'QNC3' len_equal=True payload_equal=True
+i420_strat/photo06: len=450783 ref_magic=b'QNC4' exp_magic=b'QNC3' len_equal=True payload_equal=True
+i420_strat/hphoto01: len=72666 ref_magic=b'QNC4' exp_magic=b'QNC3' len_equal=True payload_equal=True
+i420_strat/win02: len=55314 ref_magic=b'QNC4' exp_magic=b'QNC3' len_equal=True payload_equal=True
+checked 9 items; problems: NONE

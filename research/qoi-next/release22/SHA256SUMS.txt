@@ -1,0 +1,14 @@
+9b3b186b93c2f586926359084ed57310f14055f191e2ba2dc9c32adb6caf094c  ./README.md
+3f84124bb7fec984a7843f38339055265fe9caa2aaa704ddb660b9ebeb641687  ./RELEASE_INFO.json
+3aeda570b15ad01ecce6010206401df0065119152d9c6d3c421ba7cbc951ddb9  ./REPORT.md
+a1e525cc7be4652f5d3af6e8acb05ec6d2becd0f85ef3c40f9438441d2e2bef5  ./core/QP-spec.md
+3dbae3a97ae7092a049eed48310ba7de48fcb27180cb7e929bd179a65c1755bf  ./core/QP-spec.pdf
+3ff8fbf6f5f8a731f5792831034055719fd5cddf2654c655e7bad621ad099daf  ./core/README.md
+b4933bdc24a73e71baed0b68a8f722fe75281a287ea9e5399c4c5b74844bcd3f  ./core/qoi_unified.h
+a46cbe006f32d72173c02282c1fa67a15aef0ee64c5eaa4a3d73a0eb385d231c  ./core/qoi_unified_core.h
+da7fa196331e3e0dedb50400c56373f6fb7c59eb6f58a2e75ccb5e41545cf558  ./core/qp_decode.py
+25ef48005032ec6b09216ded90363d4a7e0aa8196987fc6b9d71a7dca5a735f5  ./ext_yuv/QNC4-spec.md
+0eb18d0891b85d31b47962eb2c31bab8cbe2148f97ac1f60ab2bf79c026c2dfd  ./ext_yuv/QNC4-spec.pdf
+8cdaf5aabf646df1933d3fe5a9bea5ff4a8cd74ece2efc6892bf3432553ce8a0  ./ext_yuv/README.md
+00e66d10fb191ddf8ca1be451866d36fbae3f5630b5ee576c48070c859c8b209  ./ext_yuv/qnc4_decode.py
+553f4bb6d868e0b4013e16e4effb256e24ff257289cf1784df06066c5cf250b3  ./ext_yuv/qoi_yuv.h

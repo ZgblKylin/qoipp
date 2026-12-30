@@ -1,0 +1,114 @@
+max diff vs pairs_final: median=4.76e-07 ci=4.98e-07
+gated status counts: {'PASS': 22, 'FAIL_CI': 8, 'FAIL_POINT': 6} total 36
+FAIL UNITS:
+   ('rgba_strat', 'qoi_plus19', 'encode', 0.9899, 0.9637, 1.0586, 'FAIL_CI')
+   ('rgba_full148', 'qoi_c', 'encode', 1.4458, 1.4039, 1.5293, 'FAIL_POINT')
+   ('rgba_full148', 'qoi_c', 'decode', 1.2634, 1.2291, 1.3152, 'FAIL_POINT')
+   ('i420_strat', 'qoy_e2e', 'decode', 1.4312, 1.3457, 1.455, 'FAIL_CI')
+   ('i420_strat', 'exp19yuv', 'encode', 1.0098, 0.973, 1.0506, 'FAIL_CI')
+   ('i420_strat', 'exp19yuv', 'decode', 1.0272, 0.9759, 1.0519, 'FAIL_CI')
+   ('i420_full320', 'qoy_e2e', 'encode', 1.0664, 1.0457, 1.0837, 'FAIL_CI')
+   ('i420_full320', 'exp19yuv', 'encode', 0.9947, 0.9668, 1.0291, 'FAIL_CI')
+   ('i420_full320', 'exp19yuv', 'decode', 0.9574, 0.9464, 0.9773, 'FAIL_POINT')
+   ('yuva_strat', 'exp19yuv', 'encode', 0.9865, 0.9621, 1.0079, 'FAIL_CI')
+   ('yuva_strat', 'exp19yuv', 'decode', 0.9644, 0.9419, 1.0293, 'FAIL_POINT')
+   ('yuva_full119', 'qoy_e2e', 'encode', 1.069, 1.047, 1.1065, 'FAIL_POINT')
+   ('yuva_full119', 'qoy_e2e', 'decode', 1.6782, 1.638, 1.7787, 'FAIL_POINT')
+   ('yuva_full119', 'exp19yuv', 'decode', 1.0251, 0.9701, 1.0515, 'FAIL_CI')
+gated units point estimate <= 1.0: 7
+   ('rgba_strat', 'qoi_plus19', 'encode', 0.9899, 'FAIL_CI')
+   ('i420_full320', 'exp19yuv', 'encode', 0.9947, 'FAIL_CI')
+   ('i420_full320', 'exp19yuv', 'decode', 0.9574, 'FAIL_POINT')
+   ('yuva_strat', 'exp19yuv', 'encode', 0.9865, 'FAIL_CI')
+   ('yuva_strat', 'exp19yuv', 'decode', 0.9644, 'FAIL_POINT')
+   ('422_subset:yuva422p/yuva420p', 'yuva420p', 'encode', 0.9915, 'PASS')
+   ('422_subset:yuva422p/yuva420p', 'yuva420p', 'decode', 0.9557, 'PASS')
+gated units point estimate < 1.02:
+   rgb_full59 qoi_plus19 decode 1.0167
+   rgba_strat qoi_plus19 encode 0.9899
+   rgba_strat qoi_plus19 decode 1.0125
+   rgba_full148 qoi_plus19 encode 1.0062
+   i420_strat exp19yuv encode 1.0098
+   i420_full320 exp19yuv encode 0.9947
+   i420_full320 exp19yuv decode 0.9574
+   yuva_strat exp19yuv encode 0.9865
+   yuva_strat exp19yuv decode 0.9644
+   yuva_full119 exp19yuv encode 1.0129
+   422_subset:i422/i420 i420 decode 1.0119
+   422_subset:yuva422p/yuva420p yuva420p encode 0.9915
+   422_subset:yuva422p/yuva420p yuva420p decode 0.9557
+ALL GATED:
+  rgb_strat                        qpu21    /qoi_c      encode n= 7 med=1.1330 CI=[1.0985,1.1612] thr=>1.05 PASS
+  rgb_strat                        qpu21    /qoi_c      decode n= 7 med=1.1942 CI=[1.1614,1.2481] thr=>1.05 PASS
+  rgb_strat                        qpu21    /qoi_plus19 encode n= 7 med=1.0775 CI=[1.0000,1.1163] thr=>=0.97 PASS
+  rgb_strat                        qpu21    /qoi_plus19 decode n= 7 med=1.0221 CI=[0.9826,1.0477] thr=>=0.97 PASS
+  rgb_full59                       qpu21    /qoi_c      encode n= 5 med=1.0686 CI=[1.0560,1.0701] thr=>1.05 PASS
+  rgb_full59                       qpu21    /qoi_c      decode n= 5 med=1.1878 CI=[1.1679,1.1906] thr=>1.05 PASS
+  rgb_full59                       qpu21    /qoi_plus19 encode n= 5 med=1.0339 CI=[1.0221,1.0462] thr=>=0.97 PASS
+  rgb_full59                       qpu21    /qoi_plus19 decode n= 5 med=1.0167 CI=[0.9979,1.0287] thr=>=0.97 PASS
+  rgba_strat                       qpu21    /qoi_c      encode n=12 med=1.8546 CI=[1.8217,1.9749] thr=>1.7 PASS
+  rgba_strat                       qpu21    /qoi_c      decode n=12 med=1.5103 CI=[1.4603,1.5519] thr=>1.45 PASS
+  rgba_strat                       qpu21    /qoi_plus19 encode n=12 med=0.9899 CI=[0.9637,1.0586] thr=>=0.97 FAIL_CI
+  rgba_strat                       qpu21    /qoi_plus19 decode n=12 med=1.0125 CI=[0.9769,1.0342] thr=>=0.97 PASS
+  rgba_full148                     qpu21    /qoi_c      encode n=10 med=1.4458 CI=[1.4039,1.5293] thr=>1.7 FAIL_POINT
+  rgba_full148                     qpu21    /qoi_c      decode n=10 med=1.2634 CI=[1.2291,1.3152] thr=>1.45 FAIL_POINT
+  rgba_full148                     qpu21    /qoi_plus19 encode n=10 med=1.0062 CI=[0.9767,1.0213] thr=>=0.97 PASS
+  rgba_full148                     qpu21    /qoi_plus19 decode n=10 med=1.0826 CI=[1.0334,1.1059] thr=>=0.97 PASS
+  i420_strat                       ref21yuv /qoy_e2e    encode n=12 med=1.1283 CI=[1.0686,1.1608] thr=>=1.05 PASS
+  i420_strat                       ref21yuv /qoy_e2e    decode n=12 med=1.4312 CI=[1.3457,1.4550] thr=>=1.35 FAIL_CI
+  i420_strat                       ref21yuv /exp19yuv   encode n=12 med=1.0098 CI=[0.9730,1.0506] thr=>=0.98 FAIL_CI
+  i420_strat                       ref21yuv /exp19yuv   decode n=12 med=1.0272 CI=[0.9759,1.0519] thr=>=0.98 FAIL_CI
+  i420_full320                     ref21yuv /qoy_e2e    encode n=10 med=1.0664 CI=[1.0457,1.0837] thr=>=1.05 FAIL_CI
+  i420_full320                     ref21yuv /qoy_e2e    decode n=10 med=1.3822 CI=[1.3688,1.4092] thr=>=1.35 PASS
+  i420_full320                     ref21yuv /exp19yuv   encode n=10 med=0.9947 CI=[0.9668,1.0291] thr=>=0.98 FAIL_CI
+  i420_full320                     ref21yuv /exp19yuv   decode n=10 med=0.9574 CI=[0.9464,0.9773] thr=>=0.98 FAIL_POINT
+  yuva_strat                       ref21yuv /qoy_e2e    encode n=12 med=1.2587 CI=[1.2033,1.3218] thr=>=1.1 PASS
+  yuva_strat                       ref21yuv /qoy_e2e    decode n=12 med=1.9562 CI=[1.9085,2.0354] thr=>=1.75 PASS
+  yuva_strat                       ref21yuv /exp19yuv   encode n=12 med=0.9865 CI=[0.9621,1.0079] thr=>=0.98 FAIL_CI
+  yuva_strat                       ref21yuv /exp19yuv   decode n=12 med=0.9644 CI=[0.9419,1.0293] thr=>=0.98 FAIL_POINT
+  yuva_full119                     ref21yuv /qoy_e2e    encode n=10 med=1.0690 CI=[1.0470,1.1065] thr=>=1.1 FAIL_POINT
+  yuva_full119                     ref21yuv /qoy_e2e    decode n=10 med=1.6782 CI=[1.6380,1.7787] thr=>=1.75 FAIL_POINT
+  yuva_full119                     ref21yuv /exp19yuv   encode n=10 med=1.0129 CI=[0.9812,1.0471] thr=>=0.98 PASS
+  yuva_full119                     ref21yuv /exp19yuv   decode n=10 med=1.0251 CI=[0.9701,1.0515] thr=>=0.98 FAIL_CI
+  422_subset:i422/i420             i422     /i420       encode n= 7 med=1.0496 CI=[1.0113,1.1408] thr=>=0.85 PASS
+  422_subset:i422/i420             i422     /i420       decode n= 7 med=1.0119 CI=[0.9639,1.0606] thr=>=0.85 PASS
+  422_subset:yuva422p/yuva420p     yuva422p /yuva420p   encode n= 7 med=0.9915 CI=[0.9489,1.0019] thr=>=0.85 PASS
+  422_subset:yuva422p/yuva420p     yuva422p /yuva420p   decode n= 7 med=0.9557 CI=[0.9482,0.9805] thr=>=0.85 PASS
+max mbps formula error: 0.0000; all hw_ok=1: True; all cpu=6: True; max instr/B relrange: 2.73e-05
+444 i444 qoi_rgb_ref encode n=7 med=375.67 hw=True cpu={'6'}
+444 i444 qoi_rgb_ref decode n=7 med=473.02 hw=True cpu={'6'}
+444 i444 qpu_i444 encode n=7 med=407.01 hw=True cpu={'6'}
+444 i444 qpu_i444 decode n=7 med=559.25 hw=True cpu={'6'}
+444 i444 qpu_rgb_ref encode n=7 med=388.17 hw=True cpu={'6'}
+444 i444 qpu_rgb_ref decode n=7 med=524.46 hw=True cpu={'6'}
+444 yuva444p qoi_rgb_ref encode n=7 med=567.49 hw=True cpu={'6'}
+444 yuva444p qoi_rgb_ref decode n=7 med=742.93 hw=True cpu={'6'}
+444 yuva444p qpu_rgb_ref encode n=7 med=735.79 hw=True cpu={'6'}
+444 yuva444p qpu_rgb_ref decode n=7 med=964.02 hw=True cpu={'6'}
+444 yuva444p qpu_yuva444p encode n=7 med=585.44 hw=True cpu={'6'}
+444 yuva444p qpu_yuva444p decode n=7 med=861.91 hw=True cpu={'6'}
+quiet snapshots: 177 {False: 136, True: 41} foreign nonempty: 0
+window snapshots:
+  window_before_try0 2026-12-30T18:16:28+08:00 load1 0.31 cpu6 0.0 quiet False foreign []
+  window_before_try1 2026-12-30T18:16:34+08:00 load1 0.29 cpu6 1.0 quiet True foreign []
+  window_before_try0 2026-12-30T18:19:42+08:00 load1 0.25 cpu6 1.0 quiet True foreign []
+  window_after_try0 2026-12-30T18:36:04+08:00 load1 0.26 cpu6 0.0 quiet True foreign []
+  rerun_window_before_try0 2026-12-30T18:36:31+08:00 load1 0.17 cpu6 0.0 quiet True foreign []
+  rerun_window_after_try0 2026-12-30T18:46:17+08:00 load1 0.24 cpu6 1.0 quiet True foreign []
+run_log entries 18 valid 17 invalid 1
+valid run before/after load1 ranges: 0.17 0.29 0.24 0.29
+PREREGISTRATION.md sha 3362f03d715fdee5dbc761156918b2aef1e7b44d50de11fe589bd1a51b3a313a
+PREREGISTRATION.json sha ad5a583f9f4619d91a40a657238cf689913ac9e12a161184f712820a1cd2eee0
+frozen_at 2026-12-30T18:16:00+08:00 first run started 2026-12-30T18:16:36+08:00 delta_s 36.0
+frozen_inputs keys/type: dict 41
+frozen checked 41 bad 1
+  FROZEN ('research/qoi-next/gate22/run_gate22.py', 'sha_mismatch', '5b031a00d3a5d2c3f14a4d9adc08115df13ea3acb1a5479562f82cc2addcc94d', '652e5f298877c5ec6da5f257134778eb08ae978b1d1794fa2b7d8783b2d20624')
+binaries checked 24 bad 1
+  BIN ('research/qoi-next/gate22/run_gate22.py', '5b031a00d3a5d2c3f14a4d9adc08115df13ea3acb1a5479562f82cc2addcc94d', '652e5f298877c5ec6da5f257134778eb08ae978b1d1794fa2b7d8783b2d20624')
+FAIL binaries_sha256 all match :: [('research/qoi-next/gate22/run_gate22.py', '5b031a00d3a5d2c3f14a4d9adc08115df13ea3acb1a5479562f82cc2addcc94d', '652e5f298877c5ec6da5f257134778eb08ae978b1d1794fa2b7d8783b2d20624')]
+run_gate22.py sha 5b031a00d3a5d2c3f14a4d9adc08115df13ea3acb1a5479562f82cc2addcc94d
+inputs_audit keys: ['captured', 'suites', '422_subset', 'frozen_sources', 'ok', '422_subset_summary', 'elapsed_s']
+inputs_audit ok: True
+problems: 1
+PROBLEM ('binaries_sha256 all match', [('research/qoi-next/gate22/run_gate22.py', '5b031a00d3a5d2c3f14a4d9adc08115df13ea3acb1a5479562f82cc2addcc94d', '652e5f298877c5ec6da5f257134778eb08ae978b1d1794fa2b7d8783b2d20624')])
+RESULT FAIL

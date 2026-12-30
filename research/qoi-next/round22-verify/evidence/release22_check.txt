@@ -1,0 +1,23 @@
+./README.md: OK
+./RELEASE_INFO.json: OK
+./REPORT.md: OK
+./core/QP-spec.md: OK
+./core/QP-spec.pdf: OK
+./core/README.md: OK
+./core/qoi_unified.h: OK
+./core/qoi_unified_core.h: OK
+./core/qp_decode.py: OK
+./ext_yuv/QNC4-spec.md: OK
+./ext_yuv/QNC4-spec.pdf: OK
+./ext_yuv/README.md: OK
+./ext_yuv/qnc4_decode.py: OK
+./ext_yuv/qoi_yuv.h: OK
+MATCH release22/core/qoi_unified.h b4933bdc24a73e71baed0b68a8f722fe75281a287ea9e5399c4c5b74844bcd3f
+MATCH release22/core/qoi_unified_core.h a46cbe006f32d72173c02282c1fa67a15aef0ee64c5eaa4a3d73a0eb385d231c
+MATCH release22/core/QP-spec.md a1e525cc7be4652f5d3af6e8acb05ec6d2becd0f85ef3c40f9438441d2e2bef5
+MATCH release22/core/QP-spec.pdf 3dbae3a97ae7092a049eed48310ba7de48fcb27180cb7e929bd179a65c1755bf
+MATCH release22/core/qp_decode.py da7fa196331e3e0dedb50400c56373f6fb7c59eb6f58a2e75ccb5e41545cf558
+MATCH release22/ext_yuv/qoi_yuv.h 553f4bb6d868e0b4013e16e4effb256e24ff257289cf1784df06066c5cf250b3
+MATCH release22/ext_yuv/QNC4-spec.md 25ef48005032ec6b09216ded90363d4a7e0aa8196987fc6b9d71a7dca5a735f5
+MATCH release22/ext_yuv/QNC4-spec.pdf 0eb18d0891b85d31b47962eb2c31bab8cbe2148f97ac1f60ab2bf79c026c2dfd
+MATCH release22/ext_yuv/qnc4_decode.py 00e66d10fb191ddf8ca1be451866d36fbae3f5630b5ee576c48070c859c8b209

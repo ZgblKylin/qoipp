@@ -1,0 +1,15 @@
+scope,layout,items,raw_bytes,pixels,candidate_label,candidate_stream_bytes,baseline_label,baseline_stream_bytes,delta,pct_vs_baseline,wins,ties,losses,bpp,failures,semantics,note
+native_qp,rgb24,292,3313719636,1104573212,qpu21,1047677910,qoi_c,1185624122,-137946212,-11.634903,291,0,1,7.5879,0,native QP (c99ref21_core packed RGB24); baseline qoi_c (third_party/qoi.h),
+native_qp,rgba32,157,489964980,122491245,qpu21,72288057,qoi_c,89498784,-17210727,-19.230124,156,0,1,4.7212,0,native QP (c99ref21_core packed RGBA32); baseline qoi_c (third_party/qoi.h),
+native_qnc4,i420,400,2197916237,1465246517,ref21yuv,679943810,qoy_e2e,808374815,-128431005,-15.887556,392,0,8,3.7124,0,native QNC4 (c99ref21_yuv QNC4); baseline qoy_e2e (QOY3),
+native_qnc4,yuva420p,157,306238072,122491245,ref21yuv,37215207,qoy_e2e,44247267,-7032060,-15.892643,149,0,8,2.4306,0,native QNC4 (c99ref21_yuv QNC4); baseline qoy_e2e (QOY4),
+conversion_nv12,nv12,118,647168588,431441564,ref21yuv,179109452,qoy_e2e,221319434,-42209982,-19.071973,111,0,7,3.3211,0,"conversion semantics: NV12->I420 before encode; decoded I420->NV12 compared with original raw; stream bytes are for converted I420, not a native NV12 bitstream",
+conversion_nv12a,nv12a,15,17098740,6839496,ref21yuv,755884,qoy_e2e,1291191,-535307,-41.45839,12,0,3,0.8841,0,"conversion semantics: NV12A->YUVA420P before encode; decoded YUVA420P->NV12A compared with original raw; stream bytes are for converted YUVA420P, not a native NV12A bitstream",
+native_qp_449,TOTAL,449,3803684616,1227064457,qpu21,1119965967,qoi_c,1275122906,-155156939,-12.167999,447,0,2,7.3018,0,,sum of layouts
+native_qnc4_557,TOTAL,557,2504154309,1587737762,ref21yuv,717159017,qoy_e2e,852622082,-135463065,-15.88782,541,0,16,3.6135,0,,sum of layouts
+native_total_1006,TOTAL,1006,6307838925,2814802219,qpu21+ref21yuv,1837124984,qoi_c+qoy_e2e,2127744988,-290620004,-13.658592,988,0,18,5.2213,0,,sum of layouts
+conversion_133,TOTAL,133,664267328,438281060,ref21yuv,179865336,qoy_e2e,222610625,-42745289,-19.201819,123,0,10,3.2831,0,,sum of layouts
+wide16_total_1139,TOTAL,1139,6972106253,3253083279,qpu21+ref21yuv,2016990320,qoi_c+qoy_e2e,2350355613,-333365293,-14.183611,1111,0,28,4.9602,0,,sum of layouts
+derived_422,i422,449,2454160053,1227064457,ref21yuv,627084216,,,,,,,,4.0884,0,RGB->YUV BT.601 deterministic derivation (horizontal 2x1 chroma box); non-native 4:2:2; QNC4 bitstream; no QOY 4:2:2 baseline,non-native; no QOY 4:2:2 baseline
+derived_422,yuva422p,449,3681224510,1227064457,ref21yuv,631860561,,,,,,,,4.1195,0,RGB->YUV BT.601 deterministic derivation (horizontal 2x1 chroma box); non-native 4:2:2; QNC4 bitstream; no QOY 4:2:2 baseline,non-native; no QOY 4:2:2 baseline
+derived_422,TOTAL,898,6135384563,2454128914,ref21yuv,1258944777,,,,,,,,4.1039,0,RGB-derived i422+yuva422p; non-native; no QOY 4:2:2 baseline,sum of layouts

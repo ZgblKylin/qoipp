@@ -1,20 +1,20 @@
-SCREENING (NON-FINAL) i420_strat loadavg 0.38 0.83 0.96 1/777 646390 -> 0.48 0.84 0.96 1/777 646407
+SCREENING (NON-FINAL) i420_strat loadavg 1.08 0.97 0.73 1/776 665313 -> 1.06 0.97 0.73 1/776 665326
 label        op       MB/s   instr/B cyc/B  hw_ok
-ref16        encode   291.76    31.47  13.77  True
-ref16        decode   597.72    16.27   6.75  True
-exp19yuv     encode   440.76    18.23   9.22  True
-exp19yuv     decode   697.10    10.78   5.49  True
-ref21yuv     encode   445.24    18.38   9.28  True
-ref21yuv     decode   759.91    10.85   5.28  True
-qoy_e2e      encode   396.15    19.33  10.32  True
-qoy_e2e      decode   524.75    17.00   7.86  True
-lz4_fast     encode   750.13     9.47   5.32  True
-lz4_fast     decode  3348.07     2.33   1.23  True
-paired i420_strat encode ref21yuv/exp19yuv: 1.010x  instr 18.38 vs 18.23
-paired i420_strat decode ref21yuv/exp19yuv: 1.090x  instr 10.85 vs 10.78
-paired i420_strat encode ref21yuv/qoy_e2e: 1.124x  instr 18.38 vs 19.33
-paired i420_strat decode ref21yuv/qoy_e2e: 1.448x  instr 10.85 vs 17.00
-paired i420_strat encode ref21yuv/ref16: 1.526x  instr 18.38 vs 31.47
-paired i420_strat decode ref21yuv/ref16: 1.271x  instr 10.85 vs 16.27
-paired i420_strat encode ref21yuv/lz4_fast: 0.594x  instr 18.38 vs 9.47
-paired i420_strat decode ref21yuv/lz4_fast: 0.227x  instr 10.85 vs 2.33
+ref16        encode   295.48    31.47  13.92  True
+ref16        decode   617.25    16.27   6.47  True
+exp19yuv     encode   439.12    18.23   8.98  True
+exp19yuv     decode   766.69    10.78   5.21  True
+ref21yuv     encode   437.24    18.38   9.44  True
+ref21yuv     decode   759.06    10.85   5.35  True
+qoy_e2e      encode   394.27    19.33  10.11  True
+qoy_e2e      decode   544.54    17.00   7.56  True
+lz4_fast     encode   731.08     9.47   5.42  True
+lz4_fast     decode  3323.66     2.33   1.23  True
+paired i420_strat encode ref21yuv/exp19yuv: 0.996x  instr 18.38 vs 18.23
+paired i420_strat decode ref21yuv/exp19yuv: 0.990x  instr 10.85 vs 10.78
+paired i420_strat encode ref21yuv/qoy_e2e: 1.109x  instr 18.38 vs 19.33
+paired i420_strat decode ref21yuv/qoy_e2e: 1.394x  instr 10.85 vs 17.00
+paired i420_strat encode ref21yuv/ref16: 1.480x  instr 18.38 vs 31.47
+paired i420_strat decode ref21yuv/ref16: 1.230x  instr 10.85 vs 16.27
+paired i420_strat encode ref21yuv/lz4_fast: 0.598x  instr 18.38 vs 9.47
+paired i420_strat decode ref21yuv/lz4_fast: 0.228x  instr 10.85 vs 2.33

@@ -1,2 +1,10 @@
+processed 50
+processed 100
+processed 150
+processed 200
+processed 250
+processed 300
+processed 350
+processed 400
 MONO items=449 bad=0 i420=522141951 i422=627084216 i444=958362300 yuva420p=526627097 yuva422p=631860561 yuva444p=965086381
 MONO_COUNTS i420<i422=436 i422<i444=333 yuva420p<yuva422p=442 yuva422p<yuva444p=326 joint=323 joint_a=321

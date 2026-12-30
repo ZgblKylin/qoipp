@@ -26,10 +26,14 @@ gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -I"$E" "$E/real_check.c" -o "$
 gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -I"$E" "$E/bench_yuv.c" -llz4 -o "$B/bench_yuv"
 gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -I"$E" -I"$U" "$E/monotonic444.c" -o "$B/monotonic444"
 gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -I"$E" -I"$P/plugins" -fPIC -shared "$E/c99ref21_plugin.c" -o "$B/plugins/ref21yuv.so"
+gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -I"$E" -I"$P/plugins" -I"$E19" -fPIC -shared "$E/xdec_qnc3.c" -o "$B/plugins/xdec_qnc3.so"
+gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -I"$E" -I"$P/plugins" -fPIC -shared "$E/xdec_qnc4.c" -o "$B/plugins/xdec_qnc4.so"
 echo '[strict compile transcripts x86]'
 gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -I"$E" -c "$E/tests_c99ref21_yuv.c" -o /dev/null > "$E/results/logs/strict_compile_x86_tests.txt" 2>&1
 gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -I"$E" -c "$E/real_check.c" -o /dev/null > "$E/results/logs/strict_compile_x86_real.txt" 2>&1
 gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -I"$E" -I"$P/plugins" -fPIC -c "$E/c99ref21_plugin.c" -o /dev/null > "$E/results/logs/strict_compile_x86_plugin.txt" 2>&1
+gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -I"$E" -I"$P/plugins" -I"$E19" -fPIC -c "$E/xdec_qnc3.c" -o /dev/null > "$E/results/logs/strict_compile_x86_xdec_qnc3.txt" 2>&1
+gcc -std=c99 -O2 -Wall -Wextra -Wpedantic -Werror -I"$E" -I"$P/plugins" -fPIC -c "$E/xdec_qnc4.c" -o /dev/null > "$E/results/logs/strict_compile_x86_xdec_qnc4.txt" 2>&1
 echo '[tests O2]'
 "$B/tests_c99ref21_yuv" | tee "$E/results/tests_o2.txt"
 echo '[perf driver + reference plugins]'

@@ -1,0 +1,333 @@
+{
+  "schema": "qoi-next-release22-v1",
+  "release": "E+ (QP 4:4:4 unified trait core + optional QNC4 4:2:0/4:2:2 extension)",
+  "round": 22,
+  "tree": "tree-f98d717a2e44818d",
+  "task_board": "task-120",
+  "agent": "release22",
+  "worktree": "E:/Git/qoipp/.agents/worktrees/feat-qoi-next",
+  "write_scope": "research/qoi-next/release22/",
+  "frozen_at_utc": "2026-12-30T10:53:28Z",
+  "provenance": "Byte-identical copies of frozen artifacts from c99ref21_core/, qp-spec21/, c99ref21_yuv/ and qnc4-spec22/; no implementation/spec/data edits; no git add/commit/stage.",
+  "core": {
+    "name": "QP v1",
+    "role": "main standard (4:4:4 unified trait core)",
+    "files": [
+      {
+        "path": "core/qoi_unified.h",
+        "source": "research/qoi-next/c99ref21_core/qoi_unified.h",
+        "sha256": "b4933bdc24a73e71baed0b68a8f722fe75281a287ea9e5399c4c5b74844bcd3f",
+        "bytes": 22677,
+        "counted_lines": 503,
+        "physical_lines": 525
+      },
+      {
+        "path": "core/qoi_unified_core.h",
+        "source": "research/qoi-next/c99ref21_core/qoi_unified_core.h",
+        "sha256": "a46cbe006f32d72173c02282c1fa67a15aef0ee64c5eaa4a3d73a0eb385d231c",
+        "bytes": 9875,
+        "counted_lines": 247,
+        "physical_lines": 256
+      },
+      {
+        "path": "core/QP-spec.md",
+        "source": "research/qoi-next/qp-spec21/QP-spec.md",
+        "sha256": "a1e525cc7be4652f5d3af6e8acb05ec6d2becd0f85ef3c40f9438441d2e2bef5",
+        "bytes": 13624,
+        "pages": null
+      },
+      {
+        "path": "core/QP-spec.pdf",
+        "source": "research/qoi-next/qp-spec21/QP-spec.pdf",
+        "sha256": "3dbae3a97ae7092a049eed48310ba7de48fcb27180cb7e929bd179a65c1755bf",
+        "bytes": 460831,
+        "pages": 2,
+        "page_size": "A4"
+      },
+      {
+        "path": "core/qp_decode.py",
+        "source": "research/qoi-next/qp-spec21/qp_decode.py",
+        "sha256": "da7fa196331e3e0dedb50400c56373f6fb7c59eb6f58a2e75ccb5e41545cf558",
+        "bytes": 8767,
+        "role": "independent Python decoder",
+        "crosscheck_in_source": "research/qoi-next/qp-spec21/crosscheck_qp.py",
+        "fuzz_cases": 10500,
+        "fuzz_errors": []
+      },
+      {
+        "path": "core/README.md",
+        "source": "release22 authored minimal usage/provenance (not counted)",
+        "lines": 33
+      }
+    ],
+    "container": {
+      "magic": "QP",
+      "magic_hex": "51 50",
+      "header_bytes": 12,
+      "models": {
+        "0": "RGB (RGB24/RGBA32)",
+        "1": "YUV 4:4:4 (I444/YUVA444P)"
+      },
+      "channels": [
+        3,
+        4
+      ],
+      "rejects_strip64": true,
+      "trailing_or_crc": "exact payload consumption; no CRC/length/terminator"
+    },
+    "line_budget": {
+      "counted_lines": 750,
+      "physical_lines": 781,
+      "semicolons": 357,
+      "bytes": 32552,
+      "counted_limit": 800,
+      "counted_target": 750,
+      "semicolon_limit": 800,
+      "bytes_limit": 45056,
+      "tools18_hard_pass": true,
+      "tools18_checks": "7/7 PASS per header"
+    },
+    "spec_pages": 2,
+    "spec_page_size": "A4",
+    "spec_pdf_sha256": "3dbae3a97ae7092a049eed48310ba7de48fcb27180cb7e929bd179a65c1755bf",
+    "spec_validation_source": "research/qoi-next/qp-spec21/validation.json"
+  },
+  "ext_yuv": {
+    "name": "QNC4 v1",
+    "role": "optional independent extension (4:2:0 / 4:2:2 shared sampling-trait block core); not part of the 800-line main standard",
+    "files": [
+      {
+        "path": "ext_yuv/qoi_yuv.h",
+        "source": "research/qoi-next/c99ref21_yuv/qoi_yuv.h",
+        "sha256": "553f4bb6d868e0b4013e16e4effb256e24ff257289cf1784df06066c5cf250b3",
+        "bytes": 58033,
+        "counted_lines": 1382,
+        "physical_lines": 1425
+      },
+      {
+        "path": "ext_yuv/QNC4-spec.md",
+        "source": "research/qoi-next/qnc4-spec22/QNC4-spec.md",
+        "sha256": "25ef48005032ec6b09216ded90363d4a7e0aa8196987fc6b9d71a7dca5a735f5",
+        "bytes": 20016
+      },
+      {
+        "path": "ext_yuv/QNC4-spec.pdf",
+        "source": "research/qoi-next/qnc4-spec22/QNC4-spec.pdf",
+        "sha256": "0eb18d0891b85d31b47962eb2c31bab8cbe2148f97ac1f60ab2bf79c026c2dfd",
+        "bytes": 561628,
+        "pages": 2,
+        "page_size": "A4"
+      },
+      {
+        "path": "ext_yuv/qnc4_decode.py",
+        "source": "research/qoi-next/qnc4-spec22/qnc4_decode.py",
+        "sha256": "00e66d10fb191ddf8ca1be451866d36fbae3f5630b5ee576c48070c859c8b209",
+        "bytes": 18863,
+        "role": "independent Python decoder",
+        "crosscheck_in_source": "research/qoi-next/qnc4-spec22/crosscheck_qnc4.py",
+        "fuzz_cases": 10500,
+        "fuzz_errors": []
+      },
+      {
+        "path": "ext_yuv/README.md",
+        "source": "release22 authored minimal usage/provenance (not counted)",
+        "lines": 35
+      }
+    ],
+    "container": {
+      "magic": "QNC4",
+      "magic_hex": "51 4e 43 34",
+      "header_bytes": 14,
+      "hflags": 0,
+      "profiles": {
+        "0x01": "I420",
+        "0x15": "YUVA420P",
+        "0x41": "I422",
+        "0x55": "YUVA422P"
+      },
+      "legacy_qnc3": "rejected with MAGIC error",
+      "strips64": "not defined"
+    },
+    "line_budget": {
+      "counted_lines": 1382,
+      "physical_lines": 1425,
+      "semicolons": 916,
+      "bytes": 58033,
+      "extension_target": 1350,
+      "extension_stop_loss": 1400,
+      "main_standard_limit": 800,
+      "main_standard_bytes_limit": 45056,
+      "exceeds_main_standard": [
+        "counted_lines",
+        "semicolons",
+        "bytes"
+      ],
+      "tools18_hard_pass": false,
+      "tools18_checks": "4/7 PASS; 3/7 FAIL are main-standard budget items (counted 1382, semicolons 916, bytes 58033); >120 chars lines=1, >140=0, comma chains=0, packed statements=0"
+    },
+    "spec_pages": 2,
+    "spec_page_size": "A4",
+    "spec_pdf_sha256": "0eb18d0891b85d31b47962eb2c31bab8cbe2148f97ac1f60ab2bf79c026c2dfd",
+    "spec_validation_source": "research/qoi-next/qnc4-spec22/validation.json"
+  },
+  "documents": [
+    {
+      "path": "README.md",
+      "lines": 100,
+      "role": "E+ structure, boundaries/trade-offs, usage entry, gate/wide status, quick verification"
+    },
+    {
+      "path": "REPORT.md",
+      "role": "packaging scope, SHA verification, line/page checks, exclusions"
+    },
+    {
+      "path": "RELEASE_INFO.json",
+      "role": "this machine-readable freeze record (not self-hashed; listed in SHA256SUMS.txt)"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "role": "sha256sum -c manifest for all files in release22 except itself"
+    },
+    {
+      "path": "core/README.md",
+      "lines": 33,
+      "role": "QP minimal usage/provenance"
+    },
+    {
+      "path": "ext_yuv/README.md",
+      "lines": 35,
+      "role": "QNC4 minimal usage/provenance"
+    }
+  ],
+  "verification": {
+    "copied_files_sha_match_source": true,
+    "sha256sums_scope": "all files under research/qoi-next/release22/ except SHA256SUMS.txt",
+    "sha256sum_check": "passed (see REPORT.md)"
+  },
+  "gate22": {
+    "verdict": "FAIL_POINT",
+    "passed": false,
+    "report": "research/qoi-next/gate22/REPORT.md",
+    "gated_units": 36,
+    "counts": {
+      "PASS": 22,
+      "FAIL_POINT": 6,
+      "FAIL_CI": 8,
+      "UNMEASURED": 0
+    },
+    "suite_verdicts": {
+      "rgb_strat": "PASS",
+      "rgb_full59": "PASS",
+      "rgba_strat": "FAIL",
+      "rgba_full148": "FAIL",
+      "i420_strat": "FAIL",
+      "i420_full320": "FAIL",
+      "yuva_strat": "FAIL",
+      "yuva_full119": "FAIL",
+      "422_subset": "PASS",
+      "444_reference": "RECORD_ONLY"
+    },
+    "upstream_8_directions": {
+      "claim": "all 8 upstream comparisons (RGB/RGBA vs QOI, I420/YUVA vs QOY3/QOY4; encode+decode) have point estimates >1.0 in strat and full suites",
+      "min_point_estimate": 1.0664,
+      "min_cell": "i420_full320 ref21yuv/qoy_e2e encode",
+      "note": "several cells are below pre-registered pass thresholds; overall gate verdict remains FAIL_POINT"
+    },
+    "evidence_quality": {
+      "hw_ok_all_rows": 72,
+      "all_samples_cpu": 6,
+      "max_instr_per_byte_relative_range": 0.000027,
+      "own_public_ok_failures": 0
+    },
+    "preregistration_frozen_at": "2026-12-30T18:16:00+08:00",
+    "report_generated_after_measurement": true
+  },
+  "wide22": {
+    "report": "research/qoi-next/wide22/REPORT.md",
+    "wide16_items": 1139,
+    "codec_roundtrips": 2278,
+    "roundtrip_failures": 0,
+    "nv12_nv12a_conversion_items": 133,
+    "conversion_reversible": 133,
+    "bytes": {
+      "candidate": 2016990320,
+      "upstream": 2350355613,
+      "delta": -333365293,
+      "delta_pct": -14.184
+    },
+    "win_tie_loss": {
+      "win": 1111,
+      "tie": 0,
+      "loss": 28
+    },
+    "negative_items_note": "28 byte negatives are compression-ratio differences on small icons, not correctness failures",
+    "native_items": 1006,
+    "native_split": {
+      "QP": 449,
+      "QNC4": 557
+    },
+    "native_bytes": {
+      "candidate": 1837124984,
+      "upstream": 2127744988,
+      "delta_pct": -13.659,
+      "win": 988,
+      "tie": 0,
+      "loss": 18
+    },
+    "derived_422": {
+      "items": 898,
+      "i422_bytes": 627084216,
+      "i422_bpp": 4.0884,
+      "yuva422p_bytes": 631860561,
+      "yuva422p_bpp": 4.1195,
+      "total_bytes": 1258944777,
+      "bpp": 4.1039,
+      "roundtrip_failures": 0,
+      "magic_flags_ok": "898/898",
+      "native": false,
+      "upstream_baseline": "none (no QOY 4:2:2)",
+      "note": "deterministically derived from RGB inputs; byte-identical to round21"
+    },
+    "monotonic444": {
+      "items": 449,
+      "bad": 0,
+      "i420_bytes": 522141951,
+      "i422_bytes": 627084216,
+      "i444_bytes": 958362300,
+      "yuva420p_bytes": 526627097,
+      "yuva422p_bytes": 631860561,
+      "yuva444p_bytes": 965086381,
+      "i444_core": "frozen c99ref21_core; 6 fields byte-identical to round21 exp20_unified output",
+      "note": "strict aggregation ordering on both I and YUVA ladders"
+    },
+    "fixed_set_crosscheck": "14/14 sets match"
+  },
+  "external_evidence": {
+    "gate22_report": {
+      "path": "research/qoi-next/gate22/REPORT.md",
+      "present_at_packaging": true
+    },
+    "wide22_report": {
+      "path": "research/qoi-next/wide22/REPORT.md",
+      "present_at_packaging": true
+    },
+    "round22_verify_report": {
+      "path": "research/qoi-next/round22-verify/REPORT.md",
+      "present_at_packaging": false
+    },
+    "validation_22_doc": {
+      "path": "docs/qoi-next-validation-22.md",
+      "present_at_packaging": false
+    },
+    "note": "External evidence is referenced, not copied into release22; packaging does not alter any verdict."
+  },
+  "not_included": [
+    "tests/build scripts/benchmarks/plugins/REPORT.md of c99ref21_core and c99ref21_yuv",
+    "qp-spec21 and qnc4-spec22 crosscheck scripts/results, BUILD_INFO.json, validation.json, build_print.py, validate_pdf.py, print HTML, REPORT.md (remain in source dirs)",
+    "gate22/wide22 raw CSVs/JSONs, preregistration, scripts and reports",
+    "round22-verify and docs/qoi-next-validation-22.md (owned by other agents)",
+    "old QNC3 drafts (qnc3-spec16, qnc3-spec21) and superseded implementations (c99ref16, exp19, etc.)",
+    "upstream baselines third_party/qoi.h and third_party/qoy.h",
+    "bin/ build artifacts and generated corpora"
+  ]
+}

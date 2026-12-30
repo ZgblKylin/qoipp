@@ -1,0 +1,143 @@
+PASS rgb24 rows=2x292
+PASS rgb24 ids
+PASS rgb24 all codec roundtrip/conversion ok
+PASS rgb24 candidate total
+PASS rgb24 upstream total
+PASS rgb24 wins/ties/losses
+PASS rgb24 raw total
+PASS rgb24 candidate size hash
+PASS rgb24 upstream size hash
+PASS rgb24 loss list matches summary
+PASS rgba32 rows=2x157
+PASS rgba32 ids
+PASS rgba32 all codec roundtrip/conversion ok
+PASS rgba32 candidate total
+PASS rgba32 upstream total
+PASS rgba32 wins/ties/losses
+PASS rgba32 raw total
+PASS rgba32 candidate size hash
+PASS rgba32 upstream size hash
+PASS rgba32 loss list matches summary
+PASS i420 rows=2x400
+PASS i420 ids
+PASS i420 all codec roundtrip/conversion ok
+PASS i420 candidate total
+PASS i420 upstream total
+PASS i420 wins/ties/losses
+PASS i420 raw total
+PASS i420 candidate size hash
+PASS i420 upstream size hash
+PASS i420 loss list matches summary
+PASS yuva420p rows=2x157
+PASS yuva420p ids
+PASS yuva420p all codec roundtrip/conversion ok
+PASS yuva420p candidate total
+PASS yuva420p upstream total
+PASS yuva420p wins/ties/losses
+PASS yuva420p raw total
+PASS yuva420p candidate size hash
+PASS yuva420p upstream size hash
+PASS yuva420p loss list matches summary
+PASS nv12 rows=2x118
+PASS nv12 ids
+PASS nv12 all codec roundtrip/conversion ok
+PASS nv12 candidate total
+PASS nv12 upstream total
+PASS nv12 wins/ties/losses
+PASS nv12 raw total
+PASS nv12 candidate size hash
+PASS nv12 upstream size hash
+PASS nv12 loss list matches summary
+PASS nv12a rows=2x15
+PASS nv12a ids
+PASS nv12a all codec roundtrip/conversion ok
+PASS nv12a candidate total
+PASS nv12a upstream total
+PASS nv12a wins/ties/losses
+PASS nv12a raw total
+PASS nv12a candidate size hash
+PASS nv12a upstream size hash
+PASS nv12a loss list matches summary
+PASS wide16 total items 1139
+PASS wide16 candidate total 2016990320
+PASS wide16 upstream total 2350355613
+PASS wide16 wins/losses 1111/28
+RECOMPUTED wide: cand=2016990320 up=2350355613 delta=-333365293 pct=-14.183611% wins=1111 losses=28
+PASS wide16 -14.184%
+PASS 28 loss items
+LOSS ITEMS:
+   ('i420', 'syn_icon_antialiased', 24562, 21269, 3293)
+   ('nv12', 'syn_icon_antialiased', 24562, 21269, 3293)
+   ('yuva420p', 'r10a52', 9104, 8629, 475)
+   ('yuva420p', 'r10a37', 11180, 10876, 304)
+   ('yuva420p', 'r10a44', 12450, 12196, 254)
+   ('i420', 'r11a02', 12310, 12092, 218)
+   ('yuva420p', 'r10a42', 13454, 13244, 210)
+   ('i420', 'real_icon_family', 10391, 10182, 209)
+   ('nv12', 'real_icon_family', 10391, 10182, 209)
+   ('yuva420p', 'r10a41', 8467, 8264, 203)
+   ('nv12a', 'real_icon_family', 16029, 15913, 116)
+   ('yuva420p', 'real_icon_family', 16029, 15913, 116)
+   ('rgba32', 'r10a50', 21740, 21668, 72)
+   ('i420', 'r9a05', 331, 306, 25)
+   ('nv12', 'r9a05', 331, 306, 25)
+   ('rgb24', 'real_icon_ignore', 1522, 1508, 14)
+   ('i420', 'syn_flat_semitransparent', 39, 32, 7)
+   ('i420', 'syn_flat_transparent', 39, 32, 7)
+   ('nv12', 'syn_flat_semitransparent', 39, 32, 7)
+   ('nv12', 'syn_flat_transparent', 39, 32, 7)
+   ('nv12a', 'syn_flat_semitransparent', 41, 34, 7)
+   ('yuva420p', 'syn_flat_semitransparent', 41, 34, 7)
+   ('nv12a', 'syn_flat_transparent', 39, 34, 5)
+   ('yuva420p', 'syn_flat_transparent', 39, 34, 5)
+   ('i420', 'r9a09', 408, 405, 3)
+   ('i420', 'r9a18', 35, 32, 3)
+   ('nv12', 'r9a09', 408, 405, 3)
+   ('nv12', 'r9a18', 35, 32, 3)
+PASS group native_qp_449 items
+PASS group native_qp_449 cand
+PASS group native_qp_449 up
+PASS group native_qp_449 wins/losses
+PASS group native_qnc4_557 items
+PASS group native_qnc4_557 cand
+PASS group native_qnc4_557 up
+PASS group native_qnc4_557 wins/losses
+PASS group native_total_1006 items
+PASS group native_total_1006 cand
+PASS group native_total_1006 up
+PASS group native_total_1006 wins/losses
+PASS group conversion_133 items
+PASS group conversion_133 cand
+PASS group conversion_133 up
+PASS group conversion_133 wins/losses
+PASS group wide16_total_1139 items
+PASS group wide16_total_1139 cand
+PASS group wide16_total_1139 up
+PASS group wide16_total_1139 wins/losses
+PASS derived i422 449 rows
+PASS derived i422 all ok/magic QNC4/flags 0x41
+PASS derived i422 stream total
+PASS derived i422 raw total
+derived i422: items=449 stream=627084216 raw=2454160053 bpp=6.1325
+PASS derived yuva422p 449 rows
+PASS derived yuva422p all ok/magic QNC4/flags 0x55
+PASS derived yuva422p stream total
+PASS derived yuva422p raw total
+derived yuva422p: items=449 stream=631860561 raw=3681224510 bpp=5.4926
+PASS derived 898 total stream 1258944777
+PASS derived raw 6135384563
+PASS derived total items 898
+round21 bytes_422 keys: ['i422', 'yuva422p']
+round21 i422 total: 627084216 yuva422p: 631860561
+monotonic rows 449
+monotonic sums: {'i420': 522141951, 'i422': 627084216, 'i444': 958362300, 'yuva420p': 526627097, 'yuva422p': 631860561, 'yuva444p': 965086381}
+summary round21_comparison: {"sums": {"items": 449, "bad": 0, "i420": 522141951, "i422": 627084216, "i444": 958362300, "yuva420p": 526627097, "yuva422p": 631860561, "yuva444p": 965086381}, "counts": {"i420<i422": 436, "i422<i444": 333, "yuva420p<yuva422p": 442, "yuva422p<yuva444p": 326, "joint": 323, "joint_a": 321}, "per_item_diffs": {"i420": 0, "i422": 0, "i444": 0, "yuva420p": 0, "yuva422p": 0, "yuva444p": 0}, "items_missing_in_round21": [], "i444_delta_vs_round21": 0, "yuva444p_delta_vs_round21": 0, "qnc4_fields_equal_to_round21": true, "i444_fields_equal_to_round21": true, "note": "round21 monotonic444 encoded I444/YUVA444P with exp20_unified; wide22 uses frozen c99ref21_core. QNC4 fields must match round21 exactly.", "sums_match_stdout": true, "counts_match_stdout": true}
+PASS monotonic 449 rows
+PASS i444 958362300
+PASS yuva444p 965086381
+PASS aggregate strict
+monotonic counts: 436 333 323 442 326 321
+PASS monotonic counts match 436/333/323/442/326/321
+PASS monotonic 6 fields x 449 identical to round21
+problems: 0
+RESULT PASS
