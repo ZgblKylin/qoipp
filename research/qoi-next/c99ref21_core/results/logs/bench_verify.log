@@ -1,0 +1,32 @@
+[verify] rgb_full59 items=59 raw=1161307146 failures=0 cross_failures=0
+   qoi_c         total= 445288855 vs_qoi=       +0 (+0.000%) wins=0/59 ties=59 worse=0
+   qoi_plus19    total= 399878127 vs_qoi=-45410728 (-10.198%) wins=59/59 ties=0 worse=0
+   qpu21         total= 399878127 vs_qoi=-45410728 (-10.198%) wins=59/59 ties=0 worse=0
+[verify] rgb_strat items=12 raw=203866488 failures=0 cross_failures=0
+   qoi_c         total=  67372146 vs_qoi=       +0 (+0.000%) wins=0/12 ties=12 worse=0
+   qoi_plus19    total=  57400706 vs_qoi= -9971440 (-14.800%) wins=12/12 ties=0 worse=0
+   qpu21         total=  57400706 vs_qoi= -9971440 (-14.800%) wins=12/12 ties=0 worse=0
+[verify] rgba_full148 items=148 raw=318129564 failures=0 cross_failures=0
+   qoi_c         total=  54569269 vs_qoi=       +0 (+0.000%) wins=0/148 ties=148 worse=0
+   qoi_plus19    total=  41389261 vs_qoi=-13180008 (-24.153%) wins=147/148 ties=0 worse=1
+   qpu21         total=  41389261 vs_qoi=-13180008 (-24.153%) wins=147/148 ties=0 worse=1
+[verify] rgba_strat items=32 raw=51220004 failures=0 cross_failures=0
+   qoi_c         total=   5891328 vs_qoi=       +0 (+0.000%) wins=0/32 ties=32 worse=0
+   qoi_plus19    total=   3593152 vs_qoi= -2298176 (-39.010%) wins=32/32 ties=0 worse=0
+   qpu21         total=   3593152 vs_qoi= -2298176 (-39.010%) wins=32/32 ties=0 worse=0
+[verify] bear_rgba items=1 raw=8388608 failures=0 cross_failures=0
+   qoi_c         total=    287187 vs_qoi=       +0 (+0.000%) wins=0/1 ties=1 worse=0
+   qoi_plus19    total=    245956 vs_qoi=   -41231 (-14.357%) wins=1/1 ties=0 worse=0
+   qpu21         total=    245956 vs_qoi=   -41231 (-14.357%) wins=1/1 ties=0 worse=0
+[verify] new4_rgba items=4 raw=4724304 failures=0 cross_failures=0
+   qoi_c         total=   2343840 vs_qoi=       +0 (+0.000%) wins=0/4 ties=4 worse=0
+   qoi_plus19    total=   1610472 vs_qoi=  -733368 (-31.289%) wins=4/4 ties=0 worse=0
+   qpu21         total=   1610472 vs_qoi=  -733368 (-31.289%) wins=4/4 ties=0 worse=0
+[verify] TOTAL rgb items=71 raw=1365173634
+   qoi_c         total= 512661001 vs_qoi=        +0 (+0.000%) wins=0/71 ties=71 worse=0
+   qoi_plus19    total= 457278833 vs_qoi= -55382168 (-10.803%) wins=71/71 ties=0 worse=0
+   qpu21         total= 457278833 vs_qoi= -55382168 (-10.803%) wins=71/71 ties=0 worse=0
+[verify] TOTAL rgba items=185 raw=382462480
+   qoi_c         total=  63091624 vs_qoi=        +0 (+0.000%) wins=0/185 ties=185 worse=0
+   qoi_plus19    total=  46838841 vs_qoi= -16252783 (-25.761%) wins=184/185 ties=0 worse=1
+   qpu21         total=  46838841 vs_qoi= -16252783 (-25.761%) wins=184/185 ties=0 worse=1

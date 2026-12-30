@@ -1,0 +1,2 @@
+/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref21-yuv/bench_yuv /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/i422.tsv 65 /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/c99ref21_yuv/results/timing_422_i422.json 3 80 20 9
+BENCH /mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/i422.tsv items=102 raw=80804225 qenc=617.84 qdec=1067.39 lenc=1007.75 ldec=4259.00 loadavg=0.34 0.63 0.87 1/777 646783

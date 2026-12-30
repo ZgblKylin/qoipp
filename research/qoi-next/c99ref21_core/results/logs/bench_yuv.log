@@ -1,0 +1,15 @@
+[yuv] timing I444 item=auto_cam00_f00 3840x2160; YUVA444P item=r14n05 2700x1800
+[yuv-time] i444     qpu_i444        encode MB/s=  387.88 instr/B=  19.40 cyc/B= 10.09 stream=7568870 raw=24883200 hw_ok=True cpu=[11]
+[yuv-time] i444     qpu_i444        decode MB/s=  511.05 instr/B=  13.04 cyc/B=  7.53 stream=24883200 raw=24883200 hw_ok=True cpu=[11]
+[yuv-time] i444     qpu_rgb_ref     encode MB/s=  388.01 instr/B=  18.35 cyc/B= 10.25 stream=8484384 raw=24883200 hw_ok=True cpu=[11]
+[yuv-time] i444     qpu_rgb_ref     decode MB/s=  467.05 instr/B=  12.01 cyc/B=  8.13 stream=24883200 raw=24883200 hw_ok=True cpu=[11]
+[yuv-time] i444     qoi_rgb_ref     encode MB/s=  343.80 instr/B=  19.49 cyc/B= 11.03 stream=10950028 raw=24883200 hw_ok=True cpu=[11]
+[yuv-time] i444     qoi_rgb_ref     decode MB/s=  459.88 instr/B=  13.54 cyc/B=  8.57 stream=24883200 raw=24883200 hw_ok=True cpu=[11]
+[yuv-time] yuva444p qpu_yuva444p    encode MB/s=  539.54 instr/B=  14.88 cyc/B=  7.25 stream=3511067 raw=19440000 hw_ok=True cpu=[11]
+[yuv-time] yuva444p qpu_yuva444p    decode MB/s=  732.80 instr/B=  10.00 cyc/B=  5.02 stream=19440000 raw=19440000 hw_ok=True cpu=[11]
+[yuv-time] yuva444p qpu_rgb_ref     encode MB/s=  716.25 instr/B=  10.20 cyc/B=  5.47 stream=3579890 raw=19440000 hw_ok=True cpu=[11]
+[yuv-time] yuva444p qpu_rgb_ref     decode MB/s=  870.85 instr/B=   7.38 cyc/B=  4.70 stream=19440000 raw=19440000 hw_ok=True cpu=[11]
+[yuv-time] yuva444p qoi_rgb_ref     encode MB/s=  506.29 instr/B=  14.92 cyc/B=  7.52 stream=4246943 raw=19440000 hw_ok=True cpu=[11]
+[yuv-time] yuva444p qoi_rgb_ref     decode MB/s=  745.29 instr/B=   9.65 cyc/B=  5.39 stream=19440000 raw=19440000 hw_ok=True cpu=[11]
+[yuv-real] I444 items=39 raw444=294709665 stream=69716832 (0.7097 B/px) qoi_rgb_ref=92591356 qpu_rgb_ref=74607892
+[yuv-real] YUVA444P items=35 raw444=132049124 stream=18328572 (0.5552 B/px) qoi_rgb_ref=26728546 qpu_rgb_ref=19617798

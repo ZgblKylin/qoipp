@@ -1,0 +1,9 @@
+[bytes] rgb_full59   items= 59 diffs=0 decode_failures=0 ref=399878127 main=399878127
+[bytes] rgb_strat    items= 12 diffs=0 decode_failures=0 ref=57400706 main=57400706
+[bytes] rgba_full148 items=148 diffs=0 decode_failures=0 ref=41389261 main=41389261
+[bytes] rgba_strat   items= 32 diffs=0 decode_failures=0 ref=3593152 main=3593152
+[bytes] bear_rgba    items=  1 diffs=0 decode_failures=0 ref=245956 main=245956
+[bytes] new4_rgba    items=  4 diffs=0 decode_failures=0 ref=1610472 main=1610472
+[bytes] TOTAL rgb  items=71 diffs=0 ref=457278833 main=457278833 decode_failures=0
+[bytes] TOTAL rgba items=185 diffs=0 ref=46838841 main=46838841 decode_failures=0
+[bytes] ALL items=256 diffs=0 ref=504117674 main=504117674

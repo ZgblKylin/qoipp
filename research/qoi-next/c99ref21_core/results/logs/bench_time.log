@@ -1,0 +1,14 @@
+[time] rgb_strat (CPU11, 3x80ms, seed 1607)
+   qpu21         encode MB/s=  411.32 instr/B=  16.70 cyc/B=  8.94 hw_ok=True vs_qoi=1.122 vs_exp19=1.071
+   qpu21         decode MB/s=  628.81 instr/B=  10.33 cyc/B=  6.46 hw_ok=True vs_qoi=1.238 vs_exp19=1.018
+   qoi_plus19    encode MB/s=  392.96 instr/B=  16.68 cyc/B=  9.39 hw_ok=True vs_qoi=1.089 vs_exp19=-
+   qoi_plus19    decode MB/s=  613.50 instr/B=  10.87 cyc/B=  6.26 hw_ok=True vs_qoi=1.232 vs_exp19=-
+   qoi_c         encode MB/s=  366.65 instr/B=  18.31 cyc/B= 10.45 hw_ok=True vs_qoi=- vs_exp19=0.919
+   qoi_c         decode MB/s=  507.81 instr/B=  12.77 cyc/B=  7.58 hw_ok=True vs_qoi=- vs_exp19=0.812
+[time] rgba_strat (CPU11, 3x80ms, seed 1607)
+   qpu21         encode MB/s= 1753.66 instr/B=   4.15 cyc/B=  2.27 hw_ok=True vs_qoi=1.987 vs_exp19=0.984
+   qpu21         decode MB/s= 2308.92 instr/B=   2.52 cyc/B=  1.67 hw_ok=True vs_qoi=1.585 vs_exp19=1.101
+   qoi_plus19    encode MB/s= 1605.13 instr/B=   4.15 cyc/B=  2.22 hw_ok=True vs_qoi=1.910 vs_exp19=-
+   qoi_plus19    decode MB/s= 2096.35 instr/B=   2.67 cyc/B=  1.78 hw_ok=True vs_qoi=1.457 vs_exp19=-
+   qoi_c         encode MB/s=  852.62 instr/B=   9.48 cyc/B=  4.23 hw_ok=True vs_qoi=- vs_exp19=0.524
+   qoi_c         decode MB/s= 1438.63 instr/B=   5.29 cyc/B=  2.62 hw_ok=True vs_qoi=- vs_exp19=0.686

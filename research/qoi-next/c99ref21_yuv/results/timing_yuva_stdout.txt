@@ -1,0 +1,20 @@
+SCREENING (NON-FINAL) yuva_strat loadavg 0.48 0.84 0.96 1/777 646408 -> 0.52 0.84 0.96 1/777 646417
+label        op       MB/s   instr/B cyc/B  hw_ok
+ref16        encode   763.59    12.12   5.35  True
+ref16        decode  1382.86     6.81   2.99  True
+exp19yuv     encode   951.61     8.31   4.23  True
+exp19yuv     decode  1722.48     4.49   2.31  True
+ref21yuv     encode   903.92     8.17   4.18  True
+ref21yuv     decode  1650.31     4.52   2.38  True
+qoy_e2e      encode   776.24    12.25   5.37  True
+qoy_e2e      decode   828.51     9.50   4.82  True
+lz4_fast     encode  1474.00     3.24   2.63  True
+lz4_fast     decode  4661.30     1.47   0.84  True
+paired yuva_strat encode ref21yuv/exp19yuv: 0.950x  instr 8.17 vs 8.31
+paired yuva_strat decode ref21yuv/exp19yuv: 0.958x  instr 4.52 vs 4.49
+paired yuva_strat encode ref21yuv/qoy_e2e: 1.164x  instr 8.17 vs 12.25
+paired yuva_strat decode ref21yuv/qoy_e2e: 1.992x  instr 4.52 vs 9.50
+paired yuva_strat encode ref21yuv/ref16: 1.184x  instr 8.17 vs 12.12
+paired yuva_strat decode ref21yuv/ref16: 1.193x  instr 4.52 vs 6.81
+paired yuva_strat encode ref21yuv/lz4_fast: 0.613x  instr 8.17 vs 3.24
+paired yuva_strat decode ref21yuv/lz4_fast: 0.354x  instr 4.52 vs 1.47

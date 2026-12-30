@@ -1,0 +1,25 @@
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a04__rgb24,i422,30,30,1800,633
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a04__rgba32,i422,30,30,1800,633
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a05__rgb24,i422,30,30,1800,383
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a05__rgba32,i422,30,30,1800,383
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a06__rgb24,i422,30,30,1800,403
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a06__rgba32,i422,30,30,1800,403
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a07__rgb24,i422,30,30,1800,591
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a07__rgba32,i422,30,30,1800,591
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a08__rgb24,i422,30,30,1800,627
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a08__rgba32,i422,30,30,1800,627
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a09__rgb24,i422,30,30,1800,493
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a09__rgba32,i422,30,30,1800,493
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a04__rgb24,yuva422p,30,30,2700,659
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a04__rgba32,yuva422p,30,30,2700,858
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a05__rgb24,yuva422p,30,30,2700,405
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a05__rgba32,yuva422p,30,30,2700,594
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a06__rgb24,yuva422p,30,30,2700,424
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a06__rgba32,yuva422p,30,30,2700,612
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a07__rgb24,yuva422p,30,30,2700,613
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a07__rgba32,yuva422p,30,30,2700,818
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a08__rgb24,yuva422p,30,30,2700,655
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a08__rgba32,yuva422p,30,30,2700,857
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a09__rgb24,yuva422p,30,30,2700,519
+ROW,research/qoi-next/c99ref21_yuv/results/qemu_422_sample.tsv,r9a09__rgba32,yuva422p,30,30,2700,730
+SUMMARY items=24 failures=0 stream_bytes=14004

@@ -1,0 +1,18 @@
+{
+ "i422": {
+  "items": 449,
+  "pixels": 1227064457,
+  "raw_bytes": 2454160053,
+  "stream_bytes": 627084216,
+  "bpp": 4.0884,
+  "raw_bpp": 16.0002
+ },
+ "yuva422p": {
+  "items": 449,
+  "pixels": 1227064457,
+  "raw_bytes": 3681224510,
+  "stream_bytes": 631860561,
+  "bpp": 4.1195,
+  "raw_bpp": 24.0002
+ }
+}

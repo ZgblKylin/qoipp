@@ -1,0 +1,30 @@
+[
+ {
+  "stage": "time",
+  "manifest": "rgb_strat",
+  "samples": 3,
+  "target_ms": 80,
+  "warmup_ms": 20,
+  "seed": 1607,
+  "cpu": 11,
+  "loadavg_before": "2.07 1.68 1.09 2/792 644649",
+  "other_driver": "",
+  "start": "2026-12-30T16:46:05+0800",
+  "elapsed_s": 14.42,
+  "loadavg_after": "1.98 1.68 1.10 2/792 644719"
+ },
+ {
+  "stage": "time",
+  "manifest": "rgba_strat",
+  "samples": 3,
+  "target_ms": 80,
+  "warmup_ms": 20,
+  "seed": 1607,
+  "cpu": 11,
+  "loadavg_before": "1.98 1.68 1.10 2/792 644719",
+  "other_driver": "",
+  "start": "2026-12-30T16:46:20+0800",
+  "elapsed_s": 2.65,
+  "loadavg_after": "1.98 1.68 1.10 3/789 644738"
+ }
+]

@@ -1,0 +1,19 @@
+{
+  "manifest": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/i420.tsv",
+  "format": "i420",
+  "flag": 1,
+  "items": 102,
+  "raw_bytes": 60605445,
+  "stream_bytes": 11097103,
+  "lz4_stream_bytes": 17919801,
+  "cpu": 9,
+  "samples": 3,
+  "target_ms": 80,
+  "warmup_ms": 20,
+  "loadavg_before": "0.29 0.62 0.87 1/781 646774",
+  "loadavg_after": "0.29 0.62 0.87 1/777 646774",
+  "codec": {"encode_mbps": [631.195, 651.365, 603.581], "decode_mbps": [970.385, 988.841, 1027.146]},
+  "lz4_fast": {"encode_mbps": [932.978, 976.144, 1007.359], "decode_mbps": [3980.383, 4066.288, 4325.773]},
+  "note": "SHORT SCREENING NOT FINAL; public API; raw-byte MB/s",
+  "medians": {"codec_encode": 631.195, "codec_decode": 988.841, "lz4_encode": 976.144, "lz4_decode": 4066.288}
+}

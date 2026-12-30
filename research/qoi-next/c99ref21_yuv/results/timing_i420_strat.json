@@ -1,0 +1,177 @@
+{
+ "tag": "i420_strat",
+ "manifest": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/research/qoi-next/perf14/manifests/i420_strat.tsv",
+ "format": "i420",
+ "samples": 3,
+ "target_ms": 80,
+ "warmup_ms": 20,
+ "seed": 1607,
+ "cpu": 9,
+ "start": "2026-12-30T16:55:20+0800",
+ "loadavg_before": "0.38 0.83 0.96 1/777 646390",
+ "elapsed_s": 10.16,
+ "loadavg_after": "0.48 0.84 0.96 1/777 646407",
+ "data": {
+  "ref16": {
+   "encode": {
+    "rounds": 3,
+    "mbps_median": 291.759088,
+    "instr_per_B_median": 31.47141377159692,
+    "cycles_per_B_median": 13.769595858942667,
+    "mbps_all": [
+     295.288186,
+     291.759088,
+     285.565767
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   },
+   "decode": {
+    "rounds": 3,
+    "mbps_median": 597.721067,
+    "instr_per_B_median": 16.270378425669897,
+    "cycles_per_B_median": 6.749461183822089,
+    "mbps_all": [
+     600.445593,
+     592.405355,
+     597.721067
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   }
+  },
+  "exp19yuv": {
+   "encode": {
+    "rounds": 3,
+    "mbps_median": 440.759773,
+    "instr_per_B_median": 18.22758531080933,
+    "cycles_per_B_median": 9.222861938471238,
+    "mbps_all": [
+     445.119261,
+     434.49956,
+     440.759773
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   },
+   "decode": {
+    "rounds": 3,
+    "mbps_median": 697.100935,
+    "instr_per_B_median": 10.777799357088115,
+    "cycles_per_B_median": 5.485326774487576,
+    "mbps_all": [
+     672.897221,
+     697.100935,
+     754.060214
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   }
+  },
+  "ref21yuv": {
+   "encode": {
+    "rounds": 3,
+    "mbps_median": 445.237223,
+    "instr_per_B_median": 18.375634926690516,
+    "cycles_per_B_median": 9.27720201839242,
+    "mbps_all": [
+     445.765189,
+     445.237223,
+     424.464099
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   },
+   "decode": {
+    "rounds": 3,
+    "mbps_median": 759.908123,
+    "instr_per_B_median": 10.850718016740547,
+    "cycles_per_B_median": 5.281191382681908,
+    "mbps_all": [
+     751.548425,
+     817.105299,
+     759.908123
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   }
+  },
+  "qoy_e2e": {
+   "encode": {
+    "rounds": 3,
+    "mbps_median": 396.14841,
+    "instr_per_B_median": 19.330730994732587,
+    "cycles_per_B_median": 10.317173698284824,
+    "mbps_all": [
+     386.217871,
+     402.967433,
+     396.14841
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   },
+   "decode": {
+    "rounds": 3,
+    "mbps_median": 524.750181,
+    "instr_per_B_median": 17.000922688118905,
+    "cycles_per_B_median": 7.861106456670292,
+    "mbps_all": [
+     538.377956,
+     520.076241,
+     524.750181
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   }
+  },
+  "lz4_fast": {
+   "encode": {
+    "rounds": 3,
+    "mbps_median": 750.134238,
+    "instr_per_B_median": 9.47229230500181,
+    "cycles_per_B_median": 5.323417327573436,
+    "mbps_all": [
+     683.507855,
+     750.134238,
+     795.292604
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   },
+   "decode": {
+    "rounds": 3,
+    "mbps_median": 3348.074782,
+    "instr_per_B_median": 2.325086953195229,
+    "cycles_per_B_median": 1.2278552846490842,
+    "mbps_all": [
+     3348.074782,
+     3087.931929,
+     3448.509859
+    ],
+    "all_hw_ok": true,
+    "cpu": [
+     "9"
+    ]
+   }
+  }
+ },
+ "note": "SHORT SCREENING NOT FINAL; CPU-pinned public API"
+}

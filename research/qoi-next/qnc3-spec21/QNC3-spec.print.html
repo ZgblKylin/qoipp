@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QNC3 v1 扩展规范：4:2:0/4:2:2 采样 Trait 块核</title>
+<style>
+@page { size: A4; margin: 4.5mm 5.5mm 4.5mm 5.5mm; }
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 7.6pt; }
+body { font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif; color: #10151b;
+       font-size: 7.6pt; line-height: 1.12; margin: 0; text-align: justify; }
+h1 { font-size: 13.6pt; line-height: 1.10; margin: 0 0 1.6pt; color: #123b5c; letter-spacing: .1pt; }
+h2 { font-size: 9.1pt; line-height: 1.12; margin: 2.9pt 0 0.9pt; padding: 0 0 0.7pt; color: #123b5c;
+     border-bottom: 0.55pt solid #86a3bd; break-after: avoid; }
+p { margin: 0.55pt 0; }
+ul, ol { margin: 1pt 0; padding-left: 12pt; }
+li { margin: 0.3pt 0; }
+strong { font-weight: 700; color: #0b1420; }
+code { font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+       font-size: 0.875em; background: #f0f3f6; padding: 0 0.7pt; border-radius: 1.1pt;
+       overflow-wrap: anywhere; word-break: break-word; }
+pre { font-family: "Cascadia Mono", "Consolas", monospace; font-size: 0.80em;
+      line-height: 1.18; background: #f5f7f9; border-left: 1.8pt solid #7d9ab5;
+      padding: 1.6pt 3.2pt; margin: 1.7pt 0 2pt; white-space: pre-wrap;
+      overflow-wrap: anywhere; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; font-size: 6.9pt; line-height: 1.10;
+        margin: 1.2pt 0 1.6pt; table-layout: auto; }
+th, td { border: 0.34pt solid #a3b3c2; padding: 0.45pt 1.05pt; vertical-align: top;
+         text-align: left; overflow-wrap: anywhere; word-break: break-word; }
+th { background: #e8eef4; font-weight: 700; }
+tbody tr:nth-child(even) { background: #fafbfd; }
+tr { break-inside: avoid; }
+@media screen { body { width: 192mm; margin: 9mm auto; padding: 4mm; background: #fff; box-shadow: 0 0 8px #bbb; } }
+</style></head><body>
+<h1>QNC3 v1 扩展规范：4:2:0/4:2:2 采样 Trait 块核（第21轮可选扩展标准）</h1>
+<p><strong>范围与标记。</strong> 本规范定义 <code>QNC3</code> 外封与四个子采样 profile：I420 <code>0x01</code>、YUVA420P <code>0x15</code>、I422 <code>0x41</code>、YUVA422P <code>0x55</code>；参考实现为 <code>c99ref21_yuv/qoi_yuv.h</code>（SHA-256 <code>7b226b677cf36720010e69f5dabf3383b211a169de6bdccda7b560b15458b426</code>）。本扩展<strong>不含 RGB/RGBA QNC3 profile，也不含 4:4:4</strong>（4:4:4 只用 <code>QP</code> 核心规范）。未标 E 的规则均为 D：解码器必须遵守并接受所有语法合法流（含非最短 tag/预测选择），不得按编码代价或最小性拒绝。§6 为 E。所有多字节整数小端；位字段 LSB-first（样本 i 位于位偏移 i·w）；残差算术 mod 256。Alpha 为全分辨率（straight，无预乘），<code>A=0</code> 的隐藏 YUV 样本必须原样保留。无 CRC、无长度字段、无颜色空间语义。<strong>strip64 未定义；无独立 rowzero 算子</strong>（kind 10 的 LEFT 填充在行首即补零，见 §4）；容器 hflags 字节必须为 0；参考 API 的 <code>QOI_NEXT_ROW_RUN</code>(1) 仅作描述符提示、只对带 Alpha 的 420/422 接受，不改变码流任何字节。</p>
+<h2>1 容器、raw 布局、API 与错误（D）</h2>
+<table>
+<thead>
+<tr>
+<th>偏移</th>
+<th>0..3</th>
+<th>4</th>
+<th>5</th>
+<th>6..9</th>
+<th>10..13</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字段</td>
+<td><code>QNC3</code></td>
+<td>format flag</td>
+<td>hflags=0</td>
+<td>W u32le</td>
+<td>H u32le</td>
+</tr>
+</tbody>
+</table>
+<p>头固定 <strong>14 B</strong>；载荷自偏移 14 至流末，长度只能由语法推出。<code>cw=ceil(W/2)=(W+1)/2</code>；420 的 <code>ch=ceil(H/2)=(H+1)/2</code>，422 的 <code>ch=H</code>。</p>
+<table>
+<thead>
+<tr>
+<th>format flag</th>
+<th>profile（API enum）</th>
+<th>raw 布局（平面连续，无行/平面填充）</th>
+<th>raw 字节数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x01</code></td>
+<td>I420 (2)</td>
+<td>Y=<code>W×H</code>，U、V=<code>cw×ch</code></td>
+<td><code>WH+2cwch</code></td>
+</tr>
+<tr>
+<td><code>0x15</code></td>
+<td>YUVA420P (3)</td>
+<td>同上，末平面 A=<code>W×H</code>（全分辨率）</td>
+<td><code>2WH+2cwch</code></td>
+</tr>
+<tr>
+<td><code>0x41</code></td>
+<td>I422 (4)</td>
+<td>Y=<code>W×H</code>，U、V=<code>cw×H</code></td>
+<td><code>WH+2cwH</code></td>
+</tr>
+<tr>
+<td><code>0x55</code></td>
+<td>YUVA422P (5)</td>
+<td>同上，末平面 A=<code>W×H</code></td>
+<td><code>2WH+2cwH</code></td>
+</tr>
+</tbody>
+</table>
+<p>API enum：RGB=0, RGBA=1, I420=2, YUVA420P=3, I422=4, YUVA422P=5；本扩展只接受 2..5。错误码 enum：OK=0, ARG=1, MAGIC=2, LEGACY=3, FLAGS=4, UNSUPPORTED=5, GRAMMAR=6, LIMIT=7, DIMENSIONS=8, TRUNCATED=9, TRAILING=10, PADDING=11, CRC=12, BITS=13, PREFIX=14, RUN=15, CAPACITY=16；参考解码器从不返回 LEGACY/UNSUPPORTED/PADDING/CRC/BITS/PREFIX/RUN。<strong>头校验顺序（先报先得）</strong>：<code>stream</code>/<code>h</code> 空→ARG；<code>size&lt;4</code>→TRUNCATED；<strong>先验 magic</strong>，<code>≠QNC3</code>→MAGIC（4≤size≤13 亦然）；magic 对后 <code>size&lt;14</code>→TRUNCATED；<code>byte5≠0</code> 或 format flag∉{0x01,0x15,0x41,0x55}→FLAGS；<code>W==0∨H==0</code>→DIMENSIONS；<code>W&gt;65535∨H&gt;65535</code>→LIMIT；raw 字节数 &gt; SIZE_MAX−32→LIMIT。<code>qoi_next_parse_header</code> 成功时返回 W、H、format、flags=0、header_size=14。</p>
+<p><code>qoi_next_encode</code>：参数空→ARG；W 或 H 为 0→DIMENSIONS；&gt;65535→LIMIT；<code>format∉[2,5]</code>→FLAGS；<code>d-&gt;flags</code> 必须为 0，或（format 为 YUVA420P/YUVA422P 且 flags==QOI_NEXT_ROW_RUN(1)），否则 FLAGS；raw 溢出→LIMIT；分配失败→CAPACITY；输出 <code>QNC3</code>、byte4=<code>qy_flags[format]</code>（0x01/0x15/0x41/0x55）、byte5=0、LE32 W/H；<code>colorspace</code> 忽略；成功返回 OK 并给出 malloc 缓冲与长度。<code>qoi_next_decode</code>：三个参数空→ARG；先把 <code>*d</code> 清零、<code>*out_pixels=NULL</code>；头错误原样返回；<code>out_format</code> 必须为 <code>KEEP=0xFFFFFFFF</code> 或等于头 format，否则 ARG；raw 溢出→LIMIT；malloc 失败→CAPACITY；载荷结果 0=成功、2→TRAILING、其余→GRAMMAR；<strong>任何失败后 <code>d</code> 保持全零且 <code>*out_pixels=NULL</code></strong>；成功填 W、H、format、colorspace=0、flags=0 并返回 raw 缓冲。<strong>必须恰好消费全部载荷字节</strong>：解码完所有宏组后仍有剩余→TRAILING；载荷内任何截断/非法语法→GRAMMAR（不是 TRUNCATED）；游程未在图像内走完（结束时还剩 run）→GRAMMAR。</p>
+<h2>2 共享 16 样本残差块（D）</h2>
+<p>每块 n 个样本（n=1..16；n=0 槽无载荷且字段整 5-bit 忽略，<strong>不校验 pred/tag/up</strong>），调用方给定块首 LEFT 基值 <code>blk_prev</code> 与可选 UP 指针。残差 <code>d[i]=(s[i]−pred[i]) mod 256</code>；LEFT：<code>pred[0]=blk_prev</code>，<code>pred[i]=s[i−1]</code>（前缀和）；UP：<code>pred[i]=up[i]</code>（up 必须存在，否则 n&gt;0 时 GRAMMAR）。重建 <code>s[i]=(pred[i]+d[i]) mod 256</code>。n=16 走定长路径，n&lt;16 为尾块路径；两路径对固定宽/ESCAPE/HALF 末字节未用高位都<strong>宽松</strong>（任意值），对位图越界位/稀疏位置<strong>严格</strong>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">tag</th>
+<th>语义</th>
+<th>载荷（D）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td>ZERO</td>
+<td>无字节；全部 d=0（LEFT 全填 blk_prev；UP 复制 up）。</td>
+</tr>
+<tr>
+<td style="text-align:right">1..8</td>
+<td>FIXED，w=tag</td>
+<td>每样本 w bit 偏移二进制码 c（<code>d=(c−2^(w−1)) mod 256</code>），LSB-first 紧排，共 <code>ceil(n·w/8)</code> B（n=16 恰 2w B）；末字节高位忽略。</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>SPARSE1</td>
+<td>1 B：低 nibble=pos，高 nibble=4-bit 有符号补码 c（bit3 符号，值 −8..7，<code>d=c mod 256</code>）；要求 pos&lt;n（n=16 自动）；其余 d=0。</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>SPARSE-SMALL</td>
+<td>位图 <code>B=ceil(n/8)</code> B（LSB-first：样本 i 在字节 i&gt;&gt;3 的 bit i&amp;7；<strong>1=非零</strong>）；必须位图非零且 bits n..8B−1 全 0（否则 GRAMMAR）；随后按索引升序对置位样本写 c 个 4-bit 有符号补码残差，每字节两个（低 nibble 在前）；c 奇数时末字节高 nibble 忽略。</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>SPARSE8</td>
+<td>与 tag10 相同位图及同样检查；随后按索引升序每个置位样本 1 个原始 8-bit 残差字节（无符号字节即 mod 256 差值）。</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td>SPARSE2</td>
+<td>3 B：byte0 低 nibble=p0、高 nibble=p1，byte1=d[p0]，byte2=d[p1]；必须 <code>p1&gt;p0</code> 且 <code>p1&lt;n</code>；其余 d=0。</td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td>ESCAPE2</td>
+<td>k=2，bias=2，esc=3；先 <code>ceil(n·k/8)</code> B 的 k-bit 码（样本 i 在位偏移 i·k，LSB-first；n=16 恰 4 B），再按索引升序每个 c=esc 的位置 1 个原始 8-bit 残差字节；c≠esc→<code>d=(c−bias) mod 256</code>，c=esc→下一异常字节；末字节高位忽略。</td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td>ESCAPE4</td>
+<td>k=4，bias=8，esc=15；码段 <code>ceil(n·4/8)</code> B（n=16 恰 8 B），其余同 tag13。</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td>HALF_FIXED</td>
+<td>要求 n&gt;8（n=16 或尾块 9..15；n≤8→GRAMMAR）。1 B：<code>w0=b&amp;15</code>，<code>w1=b&gt;&gt;4</code>，必须 w0≤8 且 w1≤8。前 8 样本用 w0-bit 偏移二进制码（bias=2^(w0−1)），恰 w0 B；后 n−8 样本用 w1-bit 码，恰 <code>ceil((n−8)·w1/8)</code> B；w0=0 或 w1=0 表示该段全零残差；末字节高位忽略。仅 n=16 时 w1 恰 8 样本→w1 B。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>n 的路径差异与严格点。</strong> n=16：tag9 的 pos nibble 0..15 恒合法；tag10/11 位图恰 2 B 且必须非零（无越界位域）；tag12 只要求 p1&gt;p0；tag15 读 <code>1+w0+w1</code> B；FIXED 每块读 2w B。n=1..15：tag1..8 读 <code>ceil(nw/8)</code> B；tag9 要求 pos&lt;n；tag10/11 位图 B 字节必须非零且 <code>bm&gt;&gt;n==0</code>；tag12 要求 p1&lt;n；tag13/14 读 <code>ceil(nk/8)</code> B；tag15 要求 n&gt;8 读 <code>1+w0+ceil((n−8)w1/8)</code> B；任何载荷不足→GRAMMAR。n=16 的 FIXED/ESCAPE/HALF 与 n&lt;16 的同名 tag 语义一致，只有字节数按上表。tag 15 在本版为 <strong>HALF_FIXED</strong>（不是 ESCAPE3）；ESCAPE 只有 tag13/14。</p>
+<h2>3 几何与采样 Trait（D）</h2>
+<p><code>cw=(W+1)/2</code>，<code>ngx=(W+31)/32</code>；<code>gy=0..ngy−1</code> 外层、<code>gx=0..ngx−1</code> 内层按光栅序。<strong>420</strong>：<code>sy=2</code>，<code>ch=ngy=(H+1)/2</code>，<code>y0=2·gy</code>，<code>rows=(y0+1&lt;H)?2:1</code>。<strong>422</strong>：<code>sy=1</code>，<code>ch=ngy=H</code>，<code>y0=gy</code>，<code>rows=1</code>。每组：<code>x0=32·gx</code>，<code>pw=min(32,W−x0)</code>，<code>n0=min(pw,16)</code>，<code>n1=max(pw−16,0)</code>，<code>xc=16·gx</code>，<code>nc=min(16,cw−xc)</code>（nc 恒 ≥1）；<code>have_up=(gy&gt;0)</code>。每组覆盖 Y 行 y0 的 <code>(x0,n0)</code> 与（n1&gt;0）<code>(x0+16,n1)</code>；420 的 rows=2 时 Y 行 y0+1 同样两块；U、V 各一块于色度行 gy、列 xc 起 nc 样本；YUVA 的 A 在行 y0（rows=2 时 y0+1）与 Y 同宽。</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>4:2:0（0x01/0x15）</th>
+<th>4:2:2（0x41/0x55）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sy / ch / ngy</td>
+<td>2 / ceil(H/2) / ceil(H/2)</td>
+<td>1 / H / H</td>
+</tr>
+<tr>
+<td>rows / y0</td>
+<td><code>(2gy+1&lt;H)?2:1</code> / <code>2·gy</code></td>
+<td>恒 1 / <code>gy</code></td>
+</tr>
+<tr>
+<td>普通组头（kind 0/3）</td>
+<td><strong>4 B</strong>：6 个 5-bit 字段位于位 2,7,12,17,22,27 = Y0,Y1,Y2,Y3,U,V</td>
+<td><strong>3 B</strong>：4 个 5-bit 字段位于位 2,7,12,17 = Y0,Y1,U,V；<strong>bits22..23 必须 0，否则 GRAMMAR</strong></td>
+</tr>
+<tr>
+<td>满组块数（含 Alpha）</td>
+<td>6（Y0..Y3,U,V）+ 4 A = 10</td>
+<td>4（Y0,Y1,U,V）+ 2 A = 8</td>
+</tr>
+<tr>
+<td>kind 3（11）</td>
+<td>仅 YUVA；I420→GRAMMAR</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>Alpha 子头码</td>
+<td>am=0(1B UP)/1(2B CONST)/2(3B 四块)/3(2B 掩码+1..2 块)</td>
+<td>am=0(1B UP)/1(2B CONST)/2(2B 两块字段)/3(1B 单槽)</td>
+</tr>
+<tr>
+<td>raw 平面</td>
+<td>Y=WH, U/V=cw·ch, [A=WH]</td>
+<td>Y=WH, U/V=cw·H, [A=WH]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>字段 f=5 bit：<code>pred=f&amp;1</code>，<code>tag=f&gt;&gt;1</code>（0..15）。</strong> 所有 LEFT 基值只依赖 gx：<strong>行首（gx=0）恒为 0</strong>，不含“y0&gt;0 继承上一行末像素”。上游基值（UP）除特别说明都是“紧邻的上一行”指针，<code>have_up=gy&gt;0</code> 时存在。</p>
+<p><strong>正常组（kind 0 或 3）块顺序与基值</strong>：按 Y0,Y1,(Y2,Y3),U,V 顺序解码。n=0 槽跳过（字段忽略）。n&gt;0 时 pred=1 → UP，需要 up 指针非空否则 GRAMMAR；pred=0 → LEFT。字段从组头取出。</p>
+<table>
+<thead>
+<tr>
+<th>块</th>
+<th>n</th>
+<th>LEFT 基值（prev）</th>
+<th>UP 指针（pred=1 时）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y0（行 y0，x0）</td>
+<td>n0</td>
+<td>gx&gt;0 ? Y[y0·W+x0−1] : 0</td>
+<td>gy&gt;0 ? Y[(y0−1)·W+x0] : 无</td>
+</tr>
+<tr>
+<td>Y1（行 y0，x0+16）</td>
+<td>n1</td>
+<td>n1&gt;0 ? Y[y0·W+x0+15] : 0</td>
+<td>gy&gt;0 且 n1&gt;0 ? Y[(y0−1)·W+x0+16] : 无</td>
+</tr>
+<tr>
+<td>Y2（行 y0+1，x0；仅420 rows=2）</td>
+<td>rows=2 ? n0 : 0</td>
+<td>rows=2 且 gx&gt;0 ? Y[(y0+1)·W+x0−1] : 0</td>
+<td>rows=2 且 gy&gt;0 ? Y[y0·W+x0] : 无</td>
+</tr>
+<tr>
+<td>Y3（行 y0+1，x0+16；仅420 rows=2）</td>
+<td>rows=2 ? n1 : 0</td>
+<td>rows=2 且 n1&gt;0 ? Y[(y0+1)·W+x0+15] : 0</td>
+<td>rows=2 且 gy&gt;0 且 n1&gt;0 ? Y[y0·W+x0+16] : 无</td>
+</tr>
+<tr>
+<td>U（行 gy，xc）</td>
+<td>nc</td>
+<td>gx&gt;0 ? U[gy·cw+xc−1] : 0</td>
+<td>gy&gt;0 ? U[(gy−1)·cw+xc] : 无</td>
+</tr>
+<tr>
+<td>V（行 gy，xc）</td>
+<td>nc</td>
+<td>gx&gt;0 ? V[gy·cw+xc−1] : 0</td>
+<td>gy&gt;0 ? V[(gy−1)·cw+xc] : 无</td>
+</tr>
+</tbody>
+</table>
+<p>注意 Y2/Y3 的 UP 是<strong>本组已解码的行 y0</strong>，但仍要求 gy&gt;0（首组行 <code>have_up=0</code> 时 pred=1 一律 GRAMMAR）。kind 0 的 YUVA：解完 YUV 后，A 行 y0 全填 <code>pa0=(gx&gt;0 ? A[y0·W+x0−1] : 0)</code>（pw 字节），rows=2 时行 y0+1 全填 <code>pa1=(gx&gt;0 ? A[(y0+1)·W+x0−1] : 0)</code>（pw 字节）。kind 0 的 I420 到此结束。kind 3 的 YUVA 在此后接 A 子头（§4）。</p>
+<h2>4 组 token、游程与 Alpha 子头（D）</h2>
+<p>组首字节 <code>tok</code>，<code>kind=tok&amp;3</code>。</p>
+<ul>
+<li><strong>kind 0（00）正常组</strong>：见 §3；I420 与 YUVA 均可。<strong>kind 3（11）</strong>：普通组 + A 子头，仅 YUVA；I420→GRAMMAR。两者组头分别为 4 B（420）/3 B（422）；不足字节→GRAMMAR。</li>
+<li><strong>kind 1（01）跨行零游程</strong>：<code>dir=(tok&gt;&gt;2)&amp;1</code>（0=LEFT，1=UP），<code>count5=tok&gt;&gt;3</code>；count5=0→GRAMMAR；count5=31 时读 1 扩展字节 ext，<code>cnt=31+ext</code>（31..286），否则 <code>cnt=count5</code>（1..30）；缺少扩展字节→GRAMMAR。游程含当前组，覆盖 <code>cnt</code> 个连续宏组（可跨行）；<code>run=cnt−1</code> 在后续组逐个消耗。dir=UP 要求填充的每个组 <code>gy&gt;0</code>（当前 gy=0→GRAMMAR）；计数超出图像末（循环结束仍 run&gt;0）→GRAMMAR。<strong>LEFT 填充</strong>：每个宏组内 Y 行 y0 全填其行首 LEFT 值 <code>gx&gt;0 ? Y[y0·W+x0−1] : 0</code>（pw 字节），rows=2 时行 y0+1 全填 <code>gx&gt;0 ? Y[(y0+1)·W+x0−1] : 0</code>；U/V 各填 <code>gx&gt;0 ? U/V[gy·cw+xc−1] : 0</code>（nc 字节）；YUVA 的 A 行 y0 填 <code>gx&gt;0 ? A[y0·W+x0−1] : 0</code>，行 y0+1 填 <code>gx&gt;0 ? A[(y0+1)·W+x0−1] : 0</code>。行首值按当时已填充数据现算，因此沿光栅传播。<strong>UP 填充</strong>（gy&gt;0）：Y 行 y0 ← 上一行 y0−1 同 x0 的 pw 字节；rows=2 时行 y0+1 ← 新行 y0（两者都等于上一行 y0−1）；U/V ← 上一色度行 <code>(gy−1)</code> 同 xc 的 nc 字节；YUVA A 行 y0 ← 上一行 y0−1，行 y0+1 ← 新行 y0。填充是语义复制，不校验数据是否真等左/上。</li>
+<li><strong>kind 2（10）短组</strong>：<code>tok = 2 | (yup&lt;&lt;4) | (achg&lt;&lt;3)</code>；bits 2 与 5..7 必须 0（<code>tok&amp;0xE4!=0</code>→GRAMMAR）；<code>achg=1</code> 仅 YUVA（I420→GRAMMAR）；<code>yup=1</code> 要求 gy&gt;0（否则 GRAMMAR）。无 yconst 载荷（本版 bit2 恒 0，旧 6 字节 yconst 形式不在本扩展）。<code>yup=1</code>：Y/U/V 按上述 UP 语义填（不含 A）；<code>yup=0</code>：Y/U/V 按 LEFT 语义填（每行行首值，<strong>行首即补 0 = rowzero</strong>）。YUVA 的 A：<code>achg=1</code> 时随后读 A 子头；<code>achg=0</code> 时 A 行 y0 全填 <code>pa0=(gx&gt;0 ? A[y0·W+x0−1] : 0)</code>，rows=2 时行 y0+1 全填 <code>pa1=(gx&gt;0 ? A[(y0+1)·W+x0−1] : 0)</code>（<strong>即使 yup=1，A 也按 LEFT 行首值填，不复制上行</strong>）。</li>
+</ul>
+<p><strong>A 子头</strong>（仅在 YUVA 的 kind 3，或 kind 2 且 achg=1 时出现；块按 §2 的 YUV tag 语义解码，tag13/14/15 即 ESCAPE2/ESCAPE4/HALF_FIXED，<strong>没有 CONST</strong>）。首字节 a0，<code>am=a0&amp;3</code>；不足字节→GRAMMAR。<code>pa0=(gx&gt;0 ? A[y0·W+x0−1] : 0)</code>，<code>pa1=(rows=2 且 gx&gt;0 ? A[(y0+1)·W+x0−1] : 0)</code>。</p>
+<p><strong>4:2:0 Alpha 子头（四码）</strong></p>
+<ul>
+<li><code>am=0</code>：要求 <code>a0==0</code> 且 <code>have_up</code>（gy&gt;0），否则 GRAMMAR；A 行 y0 ← 上一行 y0−1 的 pw 字节，rows=2 时行 y0+1 ← 新行 y0；无更多字节。</li>
+<li><code>am=1</code>：要求 <code>a0==1</code> 后读 1 字节 v，否则 GRAMMAR；A 行 y0（rows=2 时含 y0+1）全填 v（各 pw 字节）。</li>
+<li><code>am=2</code>：再读 2 字节，<code>ah=a0|b1&lt;&lt;8|b2&lt;&lt;16</code>；<strong>bits22..23 必须 0</strong>，否则 GRAMMAR。四槽 5-bit 字段位于 bits 2,7,12,17 = 槽 0..3；按槽序解码：槽0=A 行 y0 前 n0（LEFT=pa0，UP=gy&gt;0 ? A[y0−1][x0]）；槽1=行 y0 后 n1（LEFT=n1&gt;0 ? A[y0][x0+15] : 0，UP=gy&gt;0 且 n1&gt;0 ? A[y0−1][x0+16]）；槽2=行 y0+1 前 n0（仅 rows=2；LEFT=rows=2 且 gx&gt;0 ? pa1 : 0，UP=rows=2 且 gy&gt;0 ? A[y0][x0]）；槽3=行 y0+1 后 n1（仅 rows=2；LEFT=rows=2 且 n1&gt;0 ? A[y0+1][x0+15] : 0，UP=rows=2 且 gy&gt;0 且 n1&gt;0 ? A[y0][x0+16]）。n=0 槽无载荷且字段忽略。</li>
+<li><code>am=3</code>：<code>mask=(a0&gt;&gt;2)&amp;15</code>，<code>k=popcount(mask)</code>；要求 <code>mask!=0</code>、<code>k≤2</code> 且 read b1 存在，否则 GRAMMAR；<code>ah=a0|b1&lt;&lt;8</code>；<strong>k=1 时要求 <code>ah&gt;&gt;11==0</code></strong>（bits11..15 为 0），否则 GRAMMAR。<code>j=0</code>；对槽 0..3：mask 置位则取 <code>field=(ah&gt;&gt;(6+5·j))&amp;31</code> 并 <code>j++</code>，否则 field=0。槽几何同 am=2；field=0 即 tag0/pred0，按 LEFT 把该槽填成其 LEFT 起始值（槽0=pa0；槽1 在槽0之后=n1&gt;0?A[y0][x0+15]:0；槽2=(rows=2 且 gx&gt;0)?pa1:0；槽3 在槽2之后=rows=2 且 n1&gt;0?A[y0+1][x0+15]:0；n=0 槽不写无载荷）。n=0 槽即使 mask 置位也消耗其 5-bit 字段并 j++（字段忽略）。</li>
+</ul>
+<p><strong>4:2:2 Alpha 子头（三码；rows 恒 1）</strong></p>
+<ul>
+<li><code>am=0</code>：要求 <code>a0==0</code> 且 gy&gt;0，否则 GRAMMAR；A 行 y0（行号=gy）← 上一行 y0−1 的 pw 字节。</li>
+<li><code>am=1</code>：要求 <code>a0==1</code> 后读 v；A 行 y0 全填 v（pw 字节）。</li>
+<li><code>am=2</code>：再读 1 字节，<code>ah=a0|b1&lt;&lt;8</code>；<strong>bits12..15 必须 0</strong>；且若 <code>n1==0</code> 则字段 1（bits7..11）必须为 0，否则 GRAMMAR。槽0=行 y0 前 n0：LEFT=pa0，UP=gy&gt;0 ? A[y0−1][x0]；槽1=行 y0 后 n1：LEFT=n1&gt;0 ? A[y0][x0+15] : 0，UP=gy&gt;0 且 n1&gt;0 ? A[y0−1][x0+16]。字段 <code>(ah&gt;&gt;2)&amp;31</code>、<code>(ah&gt;&gt;7)&amp;31</code>；n=0 槽无载荷且字段忽略（但 n1=0 的非零右字段仍按上行拒绝）。</li>
+<li><code>am=3</code>：仅 1 B（不再读字节）：<code>slot=(a0&gt;&gt;2)&amp;1</code>，<code>field=a0&gt;&gt;3</code>（bits3..7，5 bit）；若 <code>slot==1</code> 且 <code>n1==0</code> → GRAMMAR。槽0 用字段 <code>slot?0:field</code>，槽1 用字段 <code>slot?field:0</code>；基值同 am=2。未选槽 field=0 → tag0/pred0，按 LEFT 填其起始值（slot0=pa0；slot1 在 slot0 后=n1&gt;0?A[y0][x0+15]:0）。</li>
+</ul>
+<h2>5 校验汇总与宽松点（D）</h2>
+<p><strong>严格失败→GRAMMAR</strong>（容器码与 TRAILING 除外）：§1 的头/载荷/尾随规则；块载荷不足、n&gt;0 且 pred=1 无 UP 指针、SPARSE1 pos≥n、SPARSE2 p1≤p0 或 p1≥n、SPARSE-SMALL/8 位图全 0 或 bits≥n 非零、HALF_FIXED n≤8 或 w0/w1&gt;8、tag 缺失；组头不足；422 普通头 bits22..23 非零；kind1 count5=0/缺扩展字节/UP 于 gy=0/计数越过图像末；kind2 保留位 bits2,5..7 非零/achg 于 I420/yup 于 gy=0；kind3 于 I420；A 子头 am0 非零或 gy=0、am1 非 1 或缺 v、420 am2 缺字节或 bits22..23 非零、420 am3 mask=0 或 k&gt;2 或缺 b1 或 k=1 且 bits11..15 非零、422 am2 缺字节或 bits12..15 非零或 n1=0 且字段1非零、422 am3 slot=1 且 n1=0；<code>A</code> 块越界与截断。<strong>宽松/必须接受</strong>：固定宽、ESCAPE、HALF_FIXED 末字节未用高位任意；SPARSE-SMALL 奇数残差末高 nibble 任意；SPARSE-SMALL/8 位图（n&lt;16）越界位必须为 0（属严格）；HALF_FIXED w0=0/w1=0；n=0 槽的 pred/tag/字段任意（含无上行时 pred=1）；422 am2 在 n1=0 时只要求字段1=0（其余 bits 已由 bits12..15 约束）；kind1 count=1；kind2 无 yconst；任何合法 tag/预测选择与非最短表示（不按代价/最小性拒绝）；游程/短组/UP 语义复制不校验被填数据是否真等于左/上；<code>am=0</code> 的 COPY 与 <code>kind1/2</code> 的 UP 均按几何复制不验证；YUVA kind0 的 A 填充不验证；colorspace 忽略、hflags=0；descriptor <code>flags=1</code> 对 YUVA 接受但不写码流。</p>
+<h2>6 参考编码选择（E，仅参考编码器）</h2>
+<p>块：每个 n 样本块对 LEFT（基值=块首 LEFT）与 UP（仅当 up 存在）分别求残差；先查全等 LEFT→tag0/pred0，再查全等 UP→tag0/pred1（n=16 快路径同样），否则各自计算最小位宽 w（符号折叠后）与非零计数 c，按代价选 tag（并列保留先出现者）：ZERO、FIXED(w)、SPARSE1（w≤4 且 c=1）、SPARSE-SMALL（w≤4）、SPARSE2（c=2 且 3&lt;best）、SPARSE8、ESCAPE2/4（仅 w≥5 且 c≥4 等门限）、HALF_FIXED（n&gt;8 且条件满足，w0/w1 各段最小位宽）；再按计划选择 UP 仅在估计代价严格更小时使用。组级：整组 YUV 全等 LEFT（且 A 全等左）→kind1 LEFT 游程；整组全等 UP（且无 Alpha 变化或 A 全等上）→kind1 UP 游程；否则未被游程吸收时，若 YUV 全等左/全等上/全等常数→kind2 短组（按需 yup/achg；本版无 yconst；A 全等左→achg=0，否则 A 子头），否则 kind0 或（YUVA 且 A 行不恒等 LEFT）kind3 + A 子头；A 子头按 am0（上行为同）/am1（全等常数）/am3（420 仅 1..2 槽偏离左，422 仅 1 槽偏离左）/am2（其余）选择。游程每 token 最多 286 组（420/422 共用），可跨行。编码器在所有保留/未用位写 0（422 头 bits22..23、am2 保留位、am3 未用位、n=0 字段、HALF 未用高位、位图越界位、SPARSE-SMALL 奇数高 nibble），但解码器按 §5 对约定宽松位不得拒绝。编码器不写 strip64/rowzero 标志。</p>
+<h2>7 锚点向量（C99 + Python 双解码对账）</h2>
+<p>每行均以参考 C99 解码器（<code>qoi_yuv.h</code>）与独立 Python 解码器（<code>qnc3_decode.py</code>）逐字节对账一致；完整清单与哈希见 <code>crosscheck_results.json</code>。流列为完整十六进制（含 14 B 头）；raw 为 Y|U|V[|A] 平面串接。</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>流 hex</th>
+<th>解码 raw（hex 或说明）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I420 1×1 kind0 全 tag0</td>
+<td><code>514e43330100010000000100000000000000</code></td>
+<td><code>000000</code></td>
+</tr>
+<tr>
+<td>I420 16×1 Y0 tag2(FIXED w=2)，U,V tag0</td>
+<td><code>514e4333010010000000010000001000000000000000</code></td>
+<td><code>fefcfaf8f6f4f2f0eeeceae8e6e4e2e000000000000000000000000000000000</code></td>
+</tr>
+<tr>
+<td>I422 25×1 Y1 n=9 tag1(FIXED w=1)</td>
+<td><code>514e4333410019000000010000000001000000</code></td>
+<td><code>00000000000000000000000000000000fffefdfcfbfaf9f8f70000000000000000000000000000000000000000000000000000</code></td>
+</tr>
+<tr>
+<td>YUVA420P 1×1 kind3 A 子头 am=1 v=7</td>
+<td><code>514e433315000100000001000000030000000107</code></td>
+<td><code>00000007</code></td>
+</tr>
+<tr>
+<td>I420 64×1 kind1 LEFT 游程 cnt=2</td>
+<td><code>514e43330100400000000100000011</code></td>
+<td>128 B 全 00</td>
+</tr>
+<tr>
+<td>I420 32×1 kind2 LEFT 短组（行首补 0）</td>
+<td><code>514e43330100200000000100000002</code></td>
+<td>64 B 全 00</td>
+</tr>
+<tr>
+<td>I420 16×1 Y0 tag15(HALF_FIXED w0=w1=1)</td>
+<td><code>514e43330100100000000100000078000000110000</code></td>
+<td><code>fffefdfcfbfaf9f8f7f6f5f4f3f2f1f000000000000000000000000000000000</code></td>
+</tr>
+<tr>
+<td>YUVA422P 1×1 kind3 A 子头 am=2 两字段 0</td>
+<td><code>514e4333550001000000010000000300000200</code></td>
+<td><code>00000000</code></td>
+</tr>
+</tbody>
+</table>
+<p>说明：第 3 行 Y1 的 9 个样本同一 <code>d=−1</code>，LEFT 前缀和得到 <code>ff fe … f7</code>（起始左值 0）；这验证了尾块路径与 FIXED 偏移二进制。第 7 行 Y0 为 n=16 的 HALF_FIXED，<code>w0=w1=1</code> 给出 <code>d=−1</code> 前缀和 <code>ff fe … f0</code>。所有向量经 <code>crosscheck_qnc3.py</code> 的手工向量用例运行 C99/Python 双解码对账；<code>crosscheck_results.json</code> 的 <code>handcraft_valid</code> 列出用例名。</p>
+
+</body></html>

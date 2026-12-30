@@ -1,0 +1,87 @@
+{
+ "note": "SHORT SCREENING NOT FINAL; CPU9 public 3x80ms warmup 20ms; derived data not native 4:2:2",
+ "subset": {
+  "subset_items": 102,
+  "subset_categories": 30,
+  "subset_pixels": 40399915,
+  "subset_i422_raw_bytes": 80804225,
+  "subset_raw_bytes": {
+   "i420": 60605445,
+   "yuva420p": 101005360,
+   "i422": 80804225,
+   "yuva422p": 121204140
+  },
+  "selection": "round-robin across all 30 derived categories, sorted by i422 raw size, items <= 4 MB, until >= 80 MB i422 raw"
+ },
+ "medians_mbps": {
+  "i420": {
+   "codec_encode": 631.195,
+   "codec_decode": 988.841,
+   "lz4_encode": 976.144,
+   "lz4_decode": 4066.288
+  },
+  "i422": {
+   "codec_encode": 617.844,
+   "codec_decode": 1067.389,
+   "lz4_encode": 1007.746,
+   "lz4_decode": 4259.005
+  },
+  "yuva420p": {
+   "codec_encode": 892.79,
+   "codec_decode": 1485.662,
+   "lz4_encode": 1374.349,
+   "lz4_decode": 5516.856
+  },
+  "yuva422p": {
+   "codec_encode": 845.978,
+   "codec_decode": 1478.593,
+   "lz4_encode": 1384.967,
+   "lz4_decode": 5655.387
+  }
+ },
+ "stream_bytes_subset": {
+  "i420": 11097103,
+  "i422": 13529941,
+  "yuva420p": 11794294,
+  "yuva422p": 14259634
+ },
+ "lz4_stream_bytes_subset": {
+  "i420": 17919801,
+  "i422": 22356522,
+  "yuva420p": 18841830,
+  "yuva422p": 23278542
+ },
+ "raw_bytes_subset": {
+  "i420": 60605445,
+  "i422": 80804225,
+  "yuva420p": 101005360,
+  "yuva422p": 121204140
+ },
+ "bpp_subset": {
+  "i420": 2.1975,
+  "i422": 2.6792,
+  "yuva420p": 2.3355,
+  "yuva422p": 2.8237
+ },
+ "lz4_bpp_subset": {
+  "i420": 3.5485,
+  "i422": 4.427,
+  "yuva420p": 3.7311,
+  "yuva422p": 4.6096
+ },
+ "savings_vs_lz4_pct_subset": {
+  "i420": 38.07,
+  "i422": 39.48,
+  "yuva420p": 37.4,
+  "yuva422p": 38.74
+ },
+ "ratios": {
+  "i422_vs_i420_encode": 0.9788,
+  "i422_vs_i420_decode": 1.0794,
+  "yuva422p_vs_yuva420p_encode": 0.9476,
+  "yuva422p_vs_yuva420p_decode": 0.9952,
+  "i422_vs_lz4_encode": 0.6131,
+  "i422_vs_lz4_decode": 0.2506
+ },
+ "accept_i422_encode_ge_0_85x_i420": true
+}

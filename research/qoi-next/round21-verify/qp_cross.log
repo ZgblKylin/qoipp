@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "encode_cases": 384,
+    "decode_ok": 384,
+    "roundtrip_ok": 384,
+    "view_encode_cases": 385,
+    "view_decode_cases": 385,
+    "view_pad_ok": 385,
+    "handcraft_ok": 19,
+    "handcraft_cases": 46,
+    "fuzz_cases": 10500,
+    "fuzz_skipped": 197,
+    "fuzz_accept": 738,
+    "fuzz_reject": 9565
+  },
+  "op_coverage_encoded": {
+    "RGB": 9350,
+    "LUMA": 5721,
+    "RUN": 583,
+    "WIDE_LUMA": 893,
+    "UP_RUN": 137,
+    "DIFF": 688,
+    "INDEX": 1373,
+    "RGBA": 7189,
+    "LUMA_A": 3100,
+    "OP_A": 16
+  },
+  "errors": [],
+  "ok": true
+}

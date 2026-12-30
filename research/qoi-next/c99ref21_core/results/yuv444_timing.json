@@ -1,0 +1,291 @@
+{
+ "cpu": 11,
+ "rounds": 3,
+ "target_ms": 80,
+ "warmup_ms": 20,
+ "note": "short screening, NOT final quiet-window evidence; QPU jobs use caller-owned buffers; QOI reference is upstream qoi.h with its per-call allocation on the same bytes as RGB/RGBA",
+ "i444": {
+  "item": "auto_cam00_f00",
+  "width": 3840,
+  "height": 2160,
+  "channels": 3,
+  "raw_bytes": 24883200,
+  "labels": {
+   "qpu_i444": {
+    "encode": {
+     "mbps_median": 387.880299,
+     "instr_per_B_median": 19.398209072788067,
+     "cycles_per_B_median": 10.094730058834877,
+     "mbps_rounds": [
+      387.880299,
+      387.552565,
+      400.104515
+     ],
+     "instr_rounds": [
+      19.398210338702416,
+      19.398209072788067,
+      19.398209052694188
+     ],
+     "stream_bytes": 7568870,
+     "raw_bytes": 24883200,
+     "hw_ok": true,
+     "cpus": [
+      11
+     ]
+    },
+    "decode": {
+     "mbps_median": 511.053604,
+     "instr_per_B_median": 13.037506771637089,
+     "cycles_per_B_median": 7.533421284239969,
+     "mbps_rounds": [
+      468.338516,
+      511.459074,
+      511.053604
+     ],
+     "instr_rounds": [
+      13.037506791730967,
+      13.037506771637089,
+      13.03750675154321
+     ],
+     "stream_bytes": 24883200,
+     "raw_bytes": 24883200,
+     "hw_ok": true,
+     "cpus": [
+      11
+     ]
+    }
+   },
+   "qpu_rgb_ref": {
+    "encode": {
+     "mbps_median": 388.009431,
+     "instr_per_B_median": 18.34504927019033,
+     "cycles_per_B_median": 10.253739872685186,
+     "mbps_rounds": [
+      350.622176,
+      388.009431,
+      404.078918
+     ],
+     "instr_rounds": [
+      18.345049350565844,
+      18.34504927019033,
+      18.34504925009645
+     ],
+     "stream_bytes": 8484384,
+     "raw_bytes": 24883200,
+     "hw_ok": true,
+     "cpus": [
+      11
+     ]
+    },
+    "decode": {
+     "mbps_median": 467.052448,
+     "instr_per_B_median": 12.014994634934414,
+     "cycles_per_B_median": 8.12713909384645,
+     "mbps_rounds": [
+      467.052448,
+      517.305575,
+      463.769845
+     ],
+     "instr_rounds": [
+      12.014994634934414,
+      12.014994574652778,
+      12.014994634934414
+     ],
+     "stream_bytes": 24883200,
+     "raw_bytes": 24883200,
+     "hw_ok": true,
+     "cpus": [
+      11
+     ]
+    }
+   },
+   "qoi_rgb_ref": {
+    "encode": {
+     "mbps_median": 343.804101,
+     "instr_per_B_median": 19.49097903404707,
+     "cycles_per_B_median": 11.034125172807355,
+     "mbps_rounds": [
+      344.035832,
+      337.846425,
+      343.804101
+     ],
+     "instr_rounds": [
+      19.491035638503085,
+      19.49097903404707,
+      19.49097901395319
+     ],
+     "stream_bytes": 10950028,
+     "raw_bytes": 24883200,
+     "hw_ok": true,
+     "cpus": [
+      11
+     ]
+    },
+    "decode": {
+     "mbps_median": 459.87769,
+     "instr_per_B_median": 13.53990809059928,
+     "cycles_per_B_median": 8.571022055041153,
+     "mbps_rounds": [
+      474.588103,
+      459.87769,
+      418.109123
+     ],
+     "instr_rounds": [
+      13.539908050411523,
+      13.53990809059928,
+      13.539908110693158
+     ],
+     "stream_bytes": 24883200,
+     "raw_bytes": 24883200,
+     "hw_ok": true,
+     "cpus": [
+      11
+     ]
+    }
+   }
+  },
+  "streams_line": "streams: planar=7568870 packed_rgb=8484384 qoi_rgb=10950028 raw=24883200 (n=8294400)"
+ },
+ "yuva444p": {
+  "item": "r14n05",
+  "width": 2700,
+  "height": 1800,
+  "channels": 4,
+  "raw_bytes": 19440000,
+  "labels": {
+   "qpu_yuva444p": {
+    "encode": {
+     "mbps_median": 539.536897,
+     "instr_per_B_median": 14.877596416323732,
+     "cycles_per_B_median": 7.247483967764061,
+     "mbps_rounds": [
+      515.436128,
+      539.536897,
+      552.719195
+     ],
+     "instr_rounds": [
+      14.877597479423867,
+      14.877596416323732,
+      14.877596416323732
+     ],
+     "stream_bytes": 3511067,
+     "raw_bytes": 19440000,
+     "hw_ok": true,
+     "cpus": [
+      11
+     ]
+    },
+    "decode": {
+     "mbps_median": 732.803019,
+     "instr_per_B_median": 9.995445923353909,
+     "cycles_per_B_median": 5.020558607681756,
+     "mbps_rounds": [
+      732.803019,
+      727.396092,
+      737.742712
+     ],
+     "instr_rounds": [
+      9.995445923353909,
+      9.9954466563786,
+      9.995445910493828
+     ],
+     "stream_bytes": 19440000,
+     "raw_bytes": 19440000,
+     "hw_ok": true,
+     "cpus": [
+      11
+     ]
+    }
+   },
+   "qpu_rgb_ref": {
+    "encode": {
+     "mbps_median": 716.245459,
+     "instr_per_B_median": 10.20032489711934,
+     "cycles_per_B_median": 5.468455928497942,
+     "mbps_rounds": [
+      692.492653,
+      748.237658,
+      716.245459
+     ],
+     "instr_rounds": [
+      10.200324914266117,
+      10.200324151234568,
+      10.20032489711934
+     ],
+     "stream_bytes": 3579890,
+     "raw_bytes": 19440000,
+     "hw_ok": true,
+     "cpus": [
+      11
+     ]
+    },
+    "decode": {
+     "mbps_median": 870.854593,
+     "instr_per_B_median": 7.378620138888889,
+     "cycles_per_B_median": 4.703746476337448,
+     "mbps_rounds": [
+      872.480511,
+      870.854593,
+      868.107111
+     ],
+     "instr_rounds": [
+      7.378620151748971,
+      7.378620138888889,
+      7.378620138888889
+     ],
+     "stream_bytes": 19440000,
+     "raw_bytes": 19440000,
+     "hw_ok": true,
+     "cpus": [
+      11
+     ]
+    }
+   },
+   "qoi_rgb_ref": {
+    "encode": {
+     "mbps_median": 506.290433,
+     "instr_per_B_median": 14.924675565843621,
+     "cycles_per_B_median": 7.520148422496571,
+     "mbps_rounds": [
+      500.36163,
+      506.290433,
+      509.408599
+     ],
+     "instr_rounds": [
+      14.924695867626886,
+      14.924675548696845,
+      14.924675565843621
+     ],
+     "stream_bytes": 4246943,
+     "raw_bytes": 19440000,
+     "hw_ok": true,
+     "cpus": [
+      11
+     ]
+    },
+    "decode": {
+     "mbps_median": 745.290894,
+     "instr_per_B_median": 9.647255169753086,
+     "cycles_per_B_median": 5.393375771604938,
+     "mbps_rounds": [
+      794.672749,
+      727.090479,
+      745.290894
+     ],
+     "instr_rounds": [
+      9.647255144032922,
+      9.64725591563786,
+      9.647255169753086
+     ],
+     "stream_bytes": 19440000,
+     "raw_bytes": 19440000,
+     "hw_ok": true,
+     "cpus": [
+      11
+     ]
+    }
+   }
+  },
+  "streams_line": "streams: planar=3511067 packed_rgb=3579890 qoi_rgb=4246943 raw=19440000 (n=4860000)"
+ }
+}

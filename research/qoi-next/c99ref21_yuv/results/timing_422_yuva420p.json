@@ -1,0 +1,19 @@
+{
+  "manifest": "/mnt/e/Git/qoipp/.agents/worktrees/feat-qoi-next/bin/qoi-next-research/build-c99ref21-yuv/subset_manifests/yuva420p.tsv",
+  "format": "yuva420p",
+  "flag": 21,
+  "items": 102,
+  "raw_bytes": 101005360,
+  "stream_bytes": 11794294,
+  "lz4_stream_bytes": 18841830,
+  "cpu": 9,
+  "samples": 3,
+  "target_ms": 80,
+  "warmup_ms": 20,
+  "loadavg_before": "0.34 0.63 0.87 1/777 646784",
+  "loadavg_after": "0.40 0.64 0.87 1/777 646792",
+  "codec": {"encode_mbps": [897.203, 880.224, 892.790], "decode_mbps": [1485.662, 1438.373, 1492.112]},
+  "lz4_fast": {"encode_mbps": [1374.349, 1429.640, 1347.823], "decode_mbps": [5516.856, 5864.658, 5408.228]},
+  "note": "SHORT SCREENING NOT FINAL; public API; raw-byte MB/s",
+  "medians": {"codec_encode": 892.790, "codec_decode": 1485.662, "lz4_encode": 1374.349, "lz4_decode": 5516.856}
+}
