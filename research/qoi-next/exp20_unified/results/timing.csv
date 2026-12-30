@@ -1,0 +1,13 @@
+manifest,label,op,rounds,mbps_median,instr_per_B_median,cycles_per_B_median,hw_ok,cpus,paired_mbps_vs_qoi,paired_mbps_vs_exp19,instr_ratio_vs_qoi,instr_ratio_vs_exp19
+rgb_strat,qpu_unified,encode,3,437.1097,16.7855,8.8785,1,11,1.08999,1.03627,0.91668,1.00616
+rgb_strat,qpu_unified,decode,3,626.3911,10.7246,6.3603,1,11,1.1508,0.97096,0.83978,0.98685
+rgb_strat,qoi_plus19,encode,3,425.7513,16.6829,9.2772,1,11,1.04067,,0.91107,0.0
+rgb_strat,qoi_plus19,decode,3,652.0652,10.8674,6.2621,1,11,1.18522,,0.85097,0.0
+rgb_strat,qoi_c,encode,3,405.3282,18.3112,9.6616,1,11,,0.96092,1.0,1.09761
+rgb_strat,qoi_c,decode,3,553.9796,12.7707,7.3319,1,11,,0.84372,1.0,1.17513
+rgba_strat,qpu_unified,encode,3,1802.2267,4.1474,2.229,1,11,1.79289,0.9654,0.43768,1.0
+rgba_strat,qpu_unified,decode,3,2273.4134,2.6289,1.7822,1,11,1.46684,1.01496,0.49677,0.98621
+rgba_strat,qoi_plus19,encode,3,1839.09,4.1474,2.2668,1,11,1.85716,,0.43768,0.0
+rgba_strat,qoi_plus19,decode,3,2172.0257,2.6657,1.8521,1,11,1.44522,,0.50372,0.0
+rgba_strat,qoi_c,encode,3,1005.2057,9.4759,4.1555,1,11,,0.53846,1.0,2.28477
+rgba_strat,qoi_c,decode,3,1549.8748,5.292,2.624,1,11,,0.69194,1.0,1.98525

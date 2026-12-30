@@ -1,0 +1,5 @@
+manifest,label,op,rounds,mbps_median,instr_per_B_median,cycles_per_B_median,hw_ok,paired_mbps_vs_qoy
+i420_strat,exp20pack2x2,encode,3,421.4908,24.6742,10.0185,1,1.03455
+i420_strat,exp20pack2x2,decode,3,474.7737,16.9605,8.5764,1,0.89747
+i420_strat,qoy_e2e,encode,3,410.066,19.3307,10.19,1,
+i420_strat,qoy_e2e,decode,3,511.4585,17.0009,8.0746,1,

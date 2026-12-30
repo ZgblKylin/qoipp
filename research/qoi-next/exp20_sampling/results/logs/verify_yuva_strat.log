@@ -1,0 +1,5 @@
+manifest=research/qoi-next/perf14/manifests/yuva_strat.tsv fmt=yuva420p items=32 raw_bytes=52126010 cpu=9 modes=public
+validated label=exp20qoi444 plugin=exp20qoi444 items=32 stream_bytes=5310164
+validated label=exp19yuv plugin=exp19yuv items=32 stream_bytes=3697133
+validated label=qoy_e2e plugin=qoy_e2e items=32 stream_bytes=5573189
+verification-only run (samples=0)

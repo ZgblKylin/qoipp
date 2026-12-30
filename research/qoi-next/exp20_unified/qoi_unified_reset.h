@@ -1,0 +1,23 @@
+/* qoi_unified_reset.h - clears the core template hooks after one instantiation. */
+#undef QPU_ENC_FN
+#undef QPU_DEC_FN
+#undef QPU_ENC_SIG
+#undef QPU_DEC_SIG
+#undef QPU_CH
+#undef QPU_YUV
+#undef QPU_INIT
+#undef QPU_ENC_LOAD_AT
+#undef QPU_ENC_LOAD_POS
+#undef QPU_DEC_UP_VALUE
+#undef QPU_DEC_STATE
+#undef QPU_DEC_ADVANCE
+#undef QPU_DEC_MORE
+#undef QPU_DEC_HAS_UP
+#undef QPU_DEC_RUN_OK
+#undef QPU_DEC_STORE
+#undef QPU_DEC_RUN
+#undef QPU_DEC_UPCOPY
+#undef QPU_DEC_AFTER_UP
+#undef QPU_DD_LUMA
+#undef QPU_DD_WIDE
+#undef QPU_DD_LUMA_A

@@ -1,0 +1,4 @@
+manifest=research/qoi-next/perf14/manifests/bear_i420.tsv fmt=i420 items=1 raw_bytes=3145728 cpu=9 modes=public
+validated label=exp20pack2x2 plugin=exp20pack2x2 items=1 stream_bytes=178283
+validated label=qoy_e2e plugin=qoy_e2e items=1 stream_bytes=170480
+verification-only run (samples=0)

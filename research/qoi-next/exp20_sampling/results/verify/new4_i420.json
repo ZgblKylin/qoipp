@@ -1,0 +1,74 @@
+{
+ "manifest": "new4_i420",
+ "fmt": "i420",
+ "items": [
+  {
+   "item": "r12n00",
+   "category": "qt_leaf_photo_cutouts",
+   "width": 110,
+   "height": 110,
+   "raw_bytes": 18150,
+   "pixels": 12100,
+   "bytes": {
+    "exp20qoi444": 15463,
+    "exp19yuv": 9795,
+    "qoy_e2e": 10260
+   }
+  },
+  {
+   "item": "r12n01",
+   "category": "qt_photographic_object_cutouts",
+   "width": 400,
+   "height": 301,
+   "raw_bytes": 180800,
+   "pixels": 120400,
+   "bytes": {
+    "exp20qoi444": 92147,
+    "exp19yuv": 54580,
+    "qoy_e2e": 79200
+   }
+  },
+  {
+   "item": "r12n02",
+   "category": "qt3d_solarsystemscope_texture_maps",
+   "width": 1024,
+   "height": 512,
+   "raw_bytes": 786432,
+   "pixels": 524288,
+   "bytes": {
+    "exp20qoi444": 382957,
+    "exp19yuv": 215445,
+    "qoy_e2e": 251935
+   }
+  },
+  {
+   "item": "r12n03",
+   "category": "qt3d_nasa_uranus_ring",
+   "width": 1024,
+   "height": 512,
+   "raw_bytes": 786432,
+   "pixels": 524288,
+   "bytes": {
+    "exp20qoi444": 479395,
+    "exp19yuv": 256924,
+    "qoy_e2e": 302808
+   }
+  }
+ ],
+ "failures": [],
+ "run": {
+  "tag": "verify",
+  "manifest": "new4_i420",
+  "fmt": "i420",
+  "samples": 0,
+  "target_ms": 80,
+  "warmup_ms": 20,
+  "seed": 0,
+  "cpu": 9,
+  "loadavg_before": "0.87 0.56 0.28 1/783 601044",
+  "start": "2026-12-30T09:51:58+0800",
+  "elapsed_s": 0.1,
+  "loadavg_after": "0.87 0.56 0.28 1/783 601045",
+  "returncode": 0
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "manifest": "i420_strat",
+ "items": [
+  {
+   "item": "auto_cam02_f00",
+   "width": 1920,
+   "height": 1536,
+   "raw_bytes": 4423680,
+   "pixels": 2949120,
+   "bytes": {
+    "exp20pack2x2": 3671388,
+    "qoy_e2e": 1807738
+   }
+  },
+  {
+   "item": "auto_cam02_f05",
+   "width": 1920,
+   "height": 1536,
+   "raw_bytes": 4423680,
+   "pixels": 2949120,
+   "bytes": {
+    "exp20pack2x2": 2458381,
+    "qoy_e2e": 1541582
+   }
+  },
+  {
+   "item": "auto_cam03_f00",
+   "width": 1920,
+   "height": 1536,
+   "raw_bytes": 4423680,
+   "pixels": 2949120,
+   "bytes": {
+    "exp20pack2x2": 4588263,
+    "qoy_e2e": 3006487
+   }
+  },
+  {
+   "item": "game01",
+   "width": 1350,
+   "height": 2925,
+   "raw_bytes": 5923800,
+   "pixels": 3948750,
+   "bytes": {
+    "exp20pack2x2": 4735458,
+    "qoy_e2e": 2309005
+   }
+  },
+  {
+   "item": "game11",
+   "width": 1500,
+   "height": 1981,
+   "raw_bytes": 4458000,
+   "pixels": 2971500,
+   "bytes": {
+    "exp20pack2x2": 4387212,
+    "qoy_e2e": 2130317
+   }
+  },
+  {
+   "item": "hgame07",
+   "width": 2560,
+   "height": 1440,
+   "raw_bytes": 5529600,
+   "pixels": 3686400,
+   "bytes": {
+    "exp20pack2x2": 1437459,
+    "qoy_e2e": 871930
+   }
+  },
+  {
+   "item": "hgame11",
+   "width": 1152,
+   "height": 1440,
+   "raw_bytes": 2488320,
+   "pixels": 1658880,
+   "bytes": {
+    "exp20pack2x2": 2599796,
+    "qoy_e2e": 1141586
+   }
+  },
+  {
+   "item": "hphoto01",
+   "width": 1920,
+   "height": 1200,
+   "raw_bytes": 3456000,
+   "pixels": 2304000,
+   "bytes": {
+    "exp20pack2x2": 127307,
+    "qoy_e2e": 74142
+   }
+  },
+  {
+   "item": "hscreen07",
+   "width": 1685,
+   "height": 904,
+   "raw_bytes": 2285312,
+   "pixels": 1523240,
+   "bytes": {
+    "exp20pack2x2": 262677,
+    "qoy_e2e": 205365
+   }
+  },
+  {
+   "item": "photo06",
+   "width": 1024,
+   "height": 768,
+   "raw_bytes": 1179648,
+   "pixels": 786432,
+   "bytes": {
+    "exp20pack2x2": 966503,
+    "qoy_e2e": 498333
+   }
+  },
+  {
+   "item": "photo08",
+   "width": 2976,
+   "height": 1984,
+   "raw_bytes": 8856576,
+   "pixels": 5904384,
+   "bytes": {
+    "exp20pack2x2": 9735207,
+    "qoy_e2e": 5925906
+   }
+  },
+  {
+   "item": "r8photo08",
+   "width": 1024,
+   "height": 1280,
+   "raw_bytes": 1966080,
+   "pixels": 1310720,
+   "bytes": {
+    "exp20pack2x2": 2290928,
+    "qoy_e2e": 1393843
+   }
+  },
+  {
+   "item": "r8photo23",
+   "width": 4160,
+   "height": 2336,
+   "raw_bytes": 14576640,
+   "pixels": 9717760,
+   "bytes": {
+    "exp20pack2x2": 5655749,
+    "qoy_e2e": 3549737
+   }
+  },
+  {
+   "item": "r8screen05",
+   "width": 2458,
+   "height": 1032,
+   "raw_bytes": 3804984,
+   "pixels": 2536656,
+   "bytes": {
+    "exp20pack2x2": 3362775,
+    "qoy_e2e": 1800473
+   }
+  },
+  {
+   "item": "r8screen07",
+   "width": 1294,
+   "height": 1082,
+   "raw_bytes": 2100162,
+   "pixels": 1400108,
+   "bytes": {
+    "exp20pack2x2": 1863845,
+    "qoy_e2e": 949370
+   }
+  },
+  {
+   "item": "r9v00",
+   "width": 842,
+   "height": 1050,
+   "raw_bytes": 1326150,
+   "pixels": 884100,
+   "bytes": {
+    "exp20pack2x2": 228154,
+    "qoy_e2e": 135374
+   }
+  },
+  {
+   "item": "r9v11",
+   "width": 3840,
+   "height": 2160,
+   "raw_bytes": 12441600,
+   "pixels": 8294400,
+   "bytes": {
+    "exp20pack2x2": 10324473,
+    "qoy_e2e": 4924880
+   }
+  },
+  {
+   "item": "uic000",
+   "width": 1280,
+   "height": 800,
+   "raw_bytes": 1536000,
+   "pixels": 1024000,
+   "bytes": {
+    "exp20pack2x2": 52144,
+    "qoy_e2e": 77957
+   }
+  },
+  {
+   "item": "uic002",
+   "width": 1280,
+   "height": 800,
+   "raw_bytes": 1536000,
+   "pixels": 1024000,
+   "bytes": {
+    "exp20pack2x2": 122707,
+    "qoy_e2e": 116286
+   }
+  },
+  {
+   "item": "uic024",
+   "width": 1280,
+   "height": 800,
+   "raw_bytes": 1536000,
+   "pixels": 1024000,
+   "bytes": {
+    "exp20pack2x2": 56486,
+    "qoy_e2e": 81840
+   }
+  },
+  {
+   "item": "uic053",
+   "width": 1280,
+   "height": 800,
+   "raw_bytes": 1536000,
+   "pixels": 1024000,
+   "bytes": {
+    "exp20pack2x2": 353068,
+    "qoy_e2e": 292936
+   }
+  },
+  {
+   "item": "win02",
+   "width": 800,
+   "height": 548,
+   "raw_bytes": 657600,
+   "pixels": 438400,
+   "bytes": {
+    "exp20pack2x2": 90668,
+    "qoy_e2e": 76138
+   }
+  },
+  {
+   "item": "win03",
+   "width": 1282,
+   "height": 721,
+   "raw_bytes": 1387124,
+   "pixels": 924322,
+   "bytes": {
+    "exp20pack2x2": 1128972,
+    "qoy_e2e": 609473
+   }
+  },
+  {
+   "item": "win08",
+   "width": 1118,
+   "height": 698,
+   "raw_bytes": 1170546,
+   "pixels": 780364,
+   "bytes": {
+    "exp20pack2x2": 66047,
+    "qoy_e2e": 51024
+   }
+  },
+  {
+   "item": "win14",
+   "width": 2058,
+   "height": 833,
+   "raw_bytes": 2572500,
+   "pixels": 1714314,
+   "bytes": {
+    "exp20pack2x2": 268347,
+    "qoy_e2e": 177475
+   }
+  }
+ ],
+ "failures": [],
+ "run": {
+  "tag": "verify",
+  "manifest": "i420_strat",
+  "samples": 0,
+  "loadavg_before": "0.62 0.66 0.38 1/783 601627",
+  "start": "2026-12-30T09:54:54+0800",
+  "elapsed_s": 1.78,
+  "loadavg_after": "0.65 0.66 0.38 1/783 601636"
+ }
+}

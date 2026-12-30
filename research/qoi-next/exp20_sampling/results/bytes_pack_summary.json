@@ -1,0 +1,2091 @@
+{
+ "note": "path-B I420 2x2 packing; QOY3 e2e from this run; NOT final",
+ "manifests": {
+  "i420_strat": {
+   "items": 25,
+   "pixels": 63728090,
+   "raw_bytes": 95595682,
+   "labels": {
+    "exp20pack2x2": {
+     "bytes": 60834014,
+     "bpp": 7.6367,
+     "bytes_per_pixel": 0.95459,
+     "vs_qoy_pct": 80.2532
+    },
+    "qoy_e2e": {
+     "bytes": 33749197,
+     "bpp": 4.2366,
+     "bytes_per_pixel": 0.52958,
+     "vs_qoy_pct": 0.0
+    }
+   }
+  },
+  "bear_i420": {
+   "items": 1,
+   "pixels": 2097152,
+   "raw_bytes": 3145728,
+   "labels": {
+    "exp20pack2x2": {
+     "bytes": 178283,
+     "bpp": 0.6801,
+     "bytes_per_pixel": 0.08501,
+     "vs_qoy_pct": 4.5771
+    },
+    "qoy_e2e": {
+     "bytes": 170480,
+     "bpp": 0.6503,
+     "bytes_per_pixel": 0.08129,
+     "vs_qoy_pct": 0.0
+    }
+   }
+  },
+  "new4_i420": {
+   "items": 4,
+   "pixels": 1181076,
+   "raw_bytes": 1771814,
+   "labels": {
+    "exp20pack2x2": {
+     "bytes": 1125429,
+     "bpp": 7.6231,
+     "bytes_per_pixel": 0.95288,
+     "vs_qoy_pct": 74.701
+    },
+    "qoy_e2e": {
+     "bytes": 644203,
+     "bpp": 4.3635,
+     "bytes_per_pixel": 0.54544,
+     "vs_qoy_pct": 0.0
+    }
+   }
+  },
+  "i420_full320": {
+   "items": 320,
+   "pixels": 1385761192,
+   "raw_bytes": 2078679780,
+   "labels": {
+    "exp20pack2x2": {
+     "bytes": 1456853867,
+     "bpp": 8.4104,
+     "bytes_per_pixel": 1.0513,
+     "vs_qoy_pct": 86.0985
+    },
+    "qoy_e2e": {
+     "bytes": 782840259,
+     "bpp": 4.5193,
+     "bytes_per_pixel": 0.56492,
+     "vs_qoy_pct": 0.0
+    }
+   }
+  }
+ },
+ "groups": {
+  "i420": {
+   "items": 350,
+   "pixels": 1452767510,
+   "raw_bytes": 2179193004,
+   "labels": {
+    "exp20pack2x2": {
+     "bytes": 1518991593,
+     "bpp": 8.3647,
+     "bytes_per_pixel": 1.04558,
+     "vs_qoy_delta": 701587454,
+     "vs_qoy_pct": 85.8312
+    },
+    "qoy_e2e": {
+     "bytes": 817404139,
+     "bpp": 4.5012,
+     "bytes_per_pixel": 0.56265,
+     "vs_qoy_delta": 0,
+     "vs_qoy_pct": 0.0
+    }
+   },
+   "vs_qoy": {
+    "wins": 20,
+    "ties": 0,
+    "losses": 330,
+    "worse": [
+     {
+      "item": "r8photo22",
+      "mine": 29521980,
+      "base": 14211341,
+      "delta": 15310639
+     },
+     {
+      "item": "r8photo19",
+      "mine": 25681523,
+      "base": 15745607,
+      "delta": 9935916
+     },
+     {
+      "item": "r8photo15",
+      "mine": 16282553,
+      "base": 6483336,
+      "delta": 9799217
+     },
+     {
+      "item": "r8photo07",
+      "mine": 15710390,
+      "base": 6229773,
+      "delta": 9480617
+     },
+     {
+      "item": "hphoto17",
+      "mine": 16365257,
+      "base": 7183898,
+      "delta": 9181359
+     },
+     {
+      "item": "r8photo17",
+      "mine": 15252262,
+      "base": 6163933,
+      "delta": 9088329
+     },
+     {
+      "item": "hphoto23",
+      "mine": 15126522,
+      "base": 6342914,
+      "delta": 8783608
+     },
+     {
+      "item": "r8photo13",
+      "mine": 14992998,
+      "base": 6574789,
+      "delta": 8418209
+     },
+     {
+      "item": "hphoto11",
+      "mine": 14528732,
+      "base": 6159501,
+      "delta": 8369231
+     },
+     {
+      "item": "r8photo10",
+      "mine": 16551056,
+      "base": 8542304,
+      "delta": 8008752
+     },
+     {
+      "item": "photo03",
+      "mine": 15137112,
+      "base": 7128871,
+      "delta": 8008241
+     },
+     {
+      "item": "hphoto14",
+      "mine": 15430642,
+      "base": 7504369,
+      "delta": 7926273
+     },
+     {
+      "item": "hphoto03",
+      "mine": 13991014,
+      "base": 6128653,
+      "delta": 7862361
+     },
+     {
+      "item": "hphoto16",
+      "mine": 15556997,
+      "base": 7752930,
+      "delta": 7804067
+     },
+     {
+      "item": "hphoto21",
+      "mine": 15221017,
+      "base": 7513194,
+      "delta": 7707823
+     },
+     {
+      "item": "r8photo12",
+      "mine": 15030349,
+      "base": 7397617,
+      "delta": 7632732
+     },
+     {
+      "item": "photo14",
+      "mine": 15076120,
+      "base": 7481548,
+      "delta": 7594572
+     },
+     {
+      "item": "r8photo16",
+      "mine": 16703543,
+      "base": 9120434,
+      "delta": 7583109
+     },
+     {
+      "item": "hphoto02",
+      "mine": 14028479,
+      "base": 6880989,
+      "delta": 7147490
+     },
+     {
+      "item": "photo04",
+      "mine": 13763581,
+      "base": 6646603,
+      "delta": 7116978
+     },
+     {
+      "item": "r8photo01",
+      "mine": 16858335,
+      "base": 9847991,
+      "delta": 7010344
+     },
+     {
+      "item": "photo02",
+      "mine": 14966554,
+      "base": 7985042,
+      "delta": 6981512
+     },
+     {
+      "item": "photo10",
+      "mine": 14565740,
+      "base": 7592693,
+      "delta": 6973047
+     },
+     {
+      "item": "r8photo00",
+      "mine": 11870356,
+      "base": 4990568,
+      "delta": 6879788
+     },
+     {
+      "item": "hphoto05",
+      "mine": 13549771,
+      "base": 6816780,
+      "delta": 6732991
+     },
+     {
+      "item": "hphoto22",
+      "mine": 13356475,
+      "base": 7086447,
+      "delta": 6270028
+     },
+     {
+      "item": "hphoto04",
+      "mine": 12820828,
+      "base": 6676957,
+      "delta": 6143871
+     },
+     {
+      "item": "hphoto19",
+      "mine": 11146032,
+      "base": 5264503,
+      "delta": 5881529
+     },
+     {
+      "item": "r8photo06",
+      "mine": 12108559,
+      "base": 6333116,
+      "delta": 5775443
+     },
+     {
+      "item": "game13",
+      "mine": 10427850,
+      "base": 4697337,
+      "delta": 5730513
+     },
+     {
+      "item": "photo05",
+      "mine": 11250529,
+      "base": 5522947,
+      "delta": 5727582
+     },
+     {
+      "item": "hphoto10",
+      "mine": 11681091,
+      "base": 5980162,
+      "delta": 5700929
+     },
+     {
+      "item": "hgame15",
+      "mine": 10391894,
+      "base": 4698585,
+      "delta": 5693309
+     },
+     {
+      "item": "r8game06",
+      "mine": 10344790,
+      "base": 4938479,
+      "delta": 5406311
+     },
+     {
+      "item": "r9v11",
+      "mine": 10324473,
+      "base": 4924880,
+      "delta": 5399593
+     },
+     {
+      "item": "r9v11",
+      "mine": 10324473,
+      "base": 4924880,
+      "delta": 5399593
+     },
+     {
+      "item": "game14",
+      "mine": 10081416,
+      "base": 4735785,
+      "delta": 5345631
+     },
+     {
+      "item": "game12",
+      "mine": 10161959,
+      "base": 4817226,
+      "delta": 5344733
+     },
+     {
+      "item": "r8game12",
+      "mine": 10032045,
+      "base": 4715893,
+      "delta": 5316152
+     },
+     {
+      "item": "r8game13",
+      "mine": 10011269,
+      "base": 4715649,
+      "delta": 5295620
+     },
+     {
+      "item": "game15",
+      "mine": 9991386,
+      "base": 4717290,
+      "delta": 5274096
+     },
+     {
+      "item": "hgame13",
+      "mine": 10037005,
+      "base": 4798951,
+      "delta": 5238054
+     },
+     {
+      "item": "photo11",
+      "mine": 13349022,
+      "base": 8135239,
+      "delta": 5213783
+     },
+     {
+      "item": "r8game15",
+      "mine": 9872145,
+      "base": 4659439,
+      "delta": 5212706
+     },
+     {
+      "item": "hgame14",
+      "mine": 9871391,
+      "base": 4663293,
+      "delta": 5208098
+     },
+     {
+      "item": "r8game14",
+      "mine": 9792743,
+      "base": 4661709,
+      "delta": 5131034
+     },
+     {
+      "item": "r8photo02",
+      "mine": 12428995,
+      "base": 7518729,
+      "delta": 4910266
+     },
+     {
+      "item": "hphoto08",
+      "mine": 9032197,
+      "base": 4243916,
+      "delta": 4788281
+     },
+     {
+      "item": "hscreen12",
+      "mine": 9594187,
+      "base": 4878244,
+      "delta": 4715943
+     },
+     {
+      "item": "hgame12",
+      "mine": 9072727,
+      "base": 4419834,
+      "delta": 4652893
+     },
+     {
+      "item": "r8photo05",
+      "mine": 8929565,
+      "base": 4278367,
+      "delta": 4651198
+     },
+     {
+      "item": "hgame06",
+      "mine": 8170007,
+      "base": 3912778,
+      "delta": 4257229
+     },
+     {
+      "item": "game06",
+      "mine": 8193876,
+      "base": 3968078,
+      "delta": 4225798
+     },
+     {
+      "item": "r8photo20",
+      "mine": 8950753,
+      "base": 4748683,
+      "delta": 4202070
+     },
+     {
+      "item": "r9v08",
+      "mine": 8356673,
+      "base": 4413897,
+      "delta": 3942776
+     },
+     {
+      "item": "auto_cam01_f01",
+      "mine": 8965117,
+      "base": 5057380,
+      "delta": 3907737
+     },
+     {
+      "item": "auto_cam01_f00",
+      "mine": 8810306,
+      "base": 4906682,
+      "delta": 3903624
+     },
+     {
+      "item": "auto_cam00_f08",
+      "mine": 8818656,
+      "base": 4957385,
+      "delta": 3861271
+     },
+     {
+      "item": "auto_cam01_f06",
+      "mine": 9465365,
+      "base": 5621469,
+      "delta": 3843896
+     },
+     {
+      "item": "photo00",
+      "mine": 8506502,
+      "base": 4663516,
+      "delta": 3842986
+     },
+     {
+      "item": "auto_cam01_f02",
+      "mine": 9046568,
+      "base": 5220363,
+      "delta": 3826205
+     },
+     {
+      "item": "auto_cam01_f04",
+      "mine": 9348435,
+      "base": 5529953,
+      "delta": 3818482
+     },
+     {
+      "item": "auto_cam01_f05",
+      "mine": 9446060,
+      "base": 5629320,
+      "delta": 3816740
+     },
+     {
+      "item": "photo08",
+      "mine": 9735207,
+      "base": 5925906,
+      "delta": 3809301
+     },
+     {
+      "item": "photo08",
+      "mine": 9735207,
+      "base": 5925906,
+      "delta": 3809301
+     },
+     {
+      "item": "auto_cam00_f09",
+      "mine": 8718935,
+      "base": 4913945,
+      "delta": 3804990
+     },
+     {
+      "item": "auto_cam00_f07",
+      "mine": 8743707,
+      "base": 4948642,
+      "delta": 3795065
+     },
+     {
+      "item": "auto_cam01_f03",
+      "mine": 9162743,
+      "base": 5375928,
+      "delta": 3786815
+     },
+     {
+      "item": "hphoto09",
+      "mine": 8966151,
+      "base": 5185407,
+      "delta": 3780744
+     },
+     {
+      "item": "auto_cam01_f07",
+      "mine": 9365157,
+      "base": 5585808,
+      "delta": 3779349
+     },
+     {
+      "item": "auto_cam00_f05",
+      "mine": 8627036,
+      "base": 4868124,
+      "delta": 3758912
+     },
+     {
+      "item": "auto_cam00_f06",
+      "mine": 8666643,
+      "base": 4909448,
+      "delta": 3757195
+     },
+     {
+      "item": "photo09",
+      "mine": 9232918,
+      "base": 5501895,
+      "delta": 3731023
+     },
+     {
+      "item": "auto_cam01_f08",
+      "mine": 9309818,
+      "base": 5582596,
+      "delta": 3727222
+     },
+     {
+      "item": "auto_cam00_f00",
+      "mine": 8545351,
+      "base": 4860526,
+      "delta": 3684825
+     },
+     {
+      "item": "auto_cam00_f04",
+      "mine": 8510131,
+      "base": 4828104,
+      "delta": 3682027
+     },
+     {
+      "item": "auto_cam01_f09",
+      "mine": 9287958,
+      "base": 5608040,
+      "delta": 3679918
+     },
+     {
+      "item": "auto_cam00_f01",
+      "mine": 8491719,
+      "base": 4847799,
+      "delta": 3643920
+     },
+     {
+      "item": "auto_cam00_f03",
+      "mine": 8484125,
+      "base": 4854794,
+      "delta": 3629331
+     },
+     {
+      "item": "game09",
+      "mine": 6759862,
+      "base": 3167236,
+      "delta": 3592626
+     },
+     {
+      "item": "auto_cam00_f02",
+      "mine": 8427352,
+      "base": 4839703,
+      "delta": 3587649
+     },
+     {
+      "item": "r8photo14",
+      "mine": 5958217,
+      "base": 2524252,
+      "delta": 3433965
+     },
+     {
+      "item": "r8screen01",
+      "mine": 6797568,
+      "base": 3376510,
+      "delta": 3421058
+     },
+     {
+      "item": "hgame04",
+      "mine": 6393982,
+      "base": 3023943,
+      "delta": 3370039
+     },
+     {
+      "item": "r8photo21",
+      "mine": 5450933,
+      "base": 2106393,
+      "delta": 3344540
+     },
+     {
+      "item": "r8game02",
+      "mine": 7798693,
+      "base": 4574837,
+      "delta": 3223856
+     },
+     {
+      "item": "r8game00",
+      "mine": 6383664,
+      "base": 3205534,
+      "delta": 3178130
+     },
+     {
+      "item": "photo01",
+      "mine": 5876956,
+      "base": 2715555,
+      "delta": 3161401
+     },
+     {
+      "item": "r8game05",
+      "mine": 5806868,
+      "base": 2693467,
+      "delta": 3113401
+     },
+     {
+      "item": "r8game08",
+      "mine": 6071849,
+      "base": 2995913,
+      "delta": 3075936
+     },
+     {
+      "item": "r8photo18",
+      "mine": 5049404,
+      "base": 2157095,
+      "delta": 2892309
+     },
+     {
+      "item": "hgame10",
+      "mine": 5718450,
+      "base": 2862982,
+      "delta": 2855468
+     },
+     {
+      "item": "game10",
+      "mine": 5797946,
+      "base": 2956290,
+      "delta": 2841656
+     },
+     {
+      "item": "r9v10",
+      "mine": 6386309,
+      "base": 3565703,
+      "delta": 2820606
+     },
+     {
+      "item": "hgame00",
+      "mine": 5591171,
+      "base": 2853964,
+      "delta": 2737207
+     },
+     {
+      "item": "hgame01",
+      "mine": 5065483,
+      "base": 2350425,
+      "delta": 2715058
+     },
+     {
+      "item": "r9v13",
+      "mine": 6741645,
+      "base": 4048778,
+      "delta": 2692867
+     },
+     {
+      "item": "r8game11",
+      "mine": 5253091,
+      "base": 2765532,
+      "delta": 2487559
+     },
+     {
+      "item": "hphoto15",
+      "mine": 4742535,
+      "base": 2261986,
+      "delta": 2480549
+     },
+     {
+      "item": "photo15",
+      "mine": 5404444,
+      "base": 2926033,
+      "delta": 2478411
+     },
+     {
+      "item": "hgame03",
+      "mine": 4806717,
+      "base": 2356972,
+      "delta": 2449745
+     },
+     {
+      "item": "hgame09",
+      "mine": 4605905,
+      "base": 2168198,
+      "delta": 2437707
+     },
+     {
+      "item": "game01",
+      "mine": 4735458,
+      "base": 2309005,
+      "delta": 2426453
+     },
+     {
+      "item": "game01",
+      "mine": 4735458,
+      "base": 2309005,
+      "delta": 2426453
+     },
+     {
+      "item": "hgame08",
+      "mine": 5167772,
+      "base": 2761363,
+      "delta": 2406409
+     },
+     {
+      "item": "game07",
+      "mine": 4614434,
+      "base": 2294810,
+      "delta": 2319624
+     },
+     {
+      "item": "game02",
+      "mine": 4733970,
+      "base": 2451923,
+      "delta": 2282047
+     },
+     {
+      "item": "game00",
+      "mine": 4833883,
+      "base": 2564210,
+      "delta": 2269673
+     },
+     {
+      "item": "game11",
+      "mine": 4387212,
+      "base": 2130317,
+      "delta": 2256895
+     },
+     {
+      "item": "game11",
+      "mine": 4387212,
+      "base": 2130317,
+      "delta": 2256895
+     },
+     {
+      "item": "r8game10",
+      "mine": 4724429,
+      "base": 2523010,
+      "delta": 2201419
+     },
+     {
+      "item": "r9v09",
+      "mine": 5463501,
+      "base": 3270516,
+      "delta": 2192985
+     },
+     {
+      "item": "r8game04",
+      "mine": 4096062,
+      "base": 1907586,
+      "delta": 2188476
+     },
+     {
+      "item": "r8photo11",
+      "mine": 5148566,
+      "base": 2990204,
+      "delta": 2158362
+     },
+     {
+      "item": "r8photo23",
+      "mine": 5655749,
+      "base": 3549737,
+      "delta": 2106012
+     },
+     {
+      "item": "r8photo23",
+      "mine": 5655749,
+      "base": 3549737,
+      "delta": 2106012
+     },
+     {
+      "item": "game08",
+      "mine": 4270265,
+      "base": 2237150,
+      "delta": 2033115
+     },
+     {
+      "item": "r8screen14",
+      "mine": 5265876,
+      "base": 3252492,
+      "delta": 2013384
+     },
+     {
+      "item": "hscreen11",
+      "mine": 5264298,
+      "base": 3252890,
+      "delta": 2011408
+     },
+     {
+      "item": "r8screen12",
+      "mine": 5269156,
+      "base": 3259492,
+      "delta": 2009664
+     },
+     {
+      "item": "r8game01",
+      "mine": 3899910,
+      "base": 1998520,
+      "delta": 1901390
+     },
+     {
+      "item": "r8game07",
+      "mine": 3782825,
+      "base": 1907631,
+      "delta": 1875194
+     },
+     {
+      "item": "r8game03",
+      "mine": 4349542,
+      "base": 2485492,
+      "delta": 1864050
+     },
+     {
+      "item": "auto_cam02_f00",
+      "mine": 3671388,
+      "base": 1807738,
+      "delta": 1863650
+     },
+     {
+      "item": "auto_cam02_f00",
+      "mine": 3671388,
+      "base": 1807738,
+      "delta": 1863650
+     },
+     {
+      "item": "hscreen08",
+      "mine": 5404264,
+      "base": 3552160,
+      "delta": 1852104
+     },
+     {
+      "item": "auto_cam02_f01",
+      "mine": 3733484,
+      "base": 1886498,
+      "delta": 1846986
+     },
+     {
+      "item": "auto_cam02_f03",
+      "mine": 3712217,
+      "base": 1958880,
+      "delta": 1753337
+     },
+     {
+      "item": "auto_cam05_f00",
+      "mine": 3584184,
+      "base": 1843784,
+      "delta": 1740400
+     },
+     {
+      "item": "auto_cam02_f02",
+      "mine": 3599276,
+      "base": 1874071,
+      "delta": 1725205
+     },
+     {
+      "item": "r8game09",
+      "mine": 4129109,
+      "base": 2404744,
+      "delta": 1724365
+     },
+     {
+      "item": "auto_cam04_f04",
+      "mine": 4140631,
+      "base": 2438762,
+      "delta": 1701869
+     },
+     {
+      "item": "auto_cam04_f05",
+      "mine": 4165371,
+      "base": 2469737,
+      "delta": 1695634
+     },
+     {
+      "item": "r9v12",
+      "mine": 3900656,
+      "base": 2220098,
+      "delta": 1680558
+     },
+     {
+      "item": "auto_cam06_f01",
+      "mine": 4128183,
+      "base": 2470831,
+      "delta": 1657352
+     },
+     {
+      "item": "auto_cam06_f00",
+      "mine": 4161795,
+      "base": 2514040,
+      "delta": 1647755
+     },
+     {
+      "item": "auto_cam06_f09",
+      "mine": 4560411,
+      "base": 2930157,
+      "delta": 1630254
+     },
+     {
+      "item": "auto_cam04_f06",
+      "mine": 4120440,
+      "base": 2497106,
+      "delta": 1623334
+     },
+     {
+      "item": "auto_cam06_f08",
+      "mine": 4493732,
+      "base": 2886155,
+      "delta": 1607577
+     },
+     {
+      "item": "auto_cam06_f02",
+      "mine": 4083459,
+      "base": 2480433,
+      "delta": 1603026
+     },
+     {
+      "item": "auto_cam05_f01",
+      "mine": 3528120,
+      "base": 1935258,
+      "delta": 1592862
+     },
+     {
+      "item": "auto_cam04_f03",
+      "mine": 4118589,
+      "base": 2533365,
+      "delta": 1585224
+     },
+     {
+      "item": "auto_cam06_f07",
+      "mine": 4390454,
+      "base": 2806264,
+      "delta": 1584190
+     },
+     {
+      "item": "auto_cam03_f00",
+      "mine": 4588263,
+      "base": 3006487,
+      "delta": 1581776
+     },
+     {
+      "item": "auto_cam03_f00",
+      "mine": 4588263,
+      "base": 3006487,
+      "delta": 1581776
+     },
+     {
+      "item": "auto_cam06_f03",
+      "mine": 4090709,
+      "base": 2522066,
+      "delta": 1568643
+     },
+     {
+      "item": "auto_cam06_f04",
+      "mine": 4131802,
+      "base": 2565958,
+      "delta": 1565844
+     },
+     {
+      "item": "auto_cam03_f01",
+      "mine": 4551408,
+      "base": 2986154,
+      "delta": 1565254
+     },
+     {
+      "item": "r8screen05",
+      "mine": 3362775,
+      "base": 1800473,
+      "delta": 1562302
+     },
+     {
+      "item": "r8screen05",
+      "mine": 3362775,
+      "base": 1800473,
+      "delta": 1562302
+     },
+     {
+      "item": "auto_cam03_f02",
+      "mine": 4482873,
+      "base": 2922120,
+      "delta": 1560753
+     },
+     {
+      "item": "auto_cam04_f00",
+      "mine": 4048927,
+      "base": 2491208,
+      "delta": 1557719
+     },
+     {
+      "item": "auto_cam03_f03",
+      "mine": 4357283,
+      "base": 2813383,
+      "delta": 1543900
+     },
+     {
+      "item": "auto_cam06_f06",
+      "mine": 4246458,
+      "base": 2704517,
+      "delta": 1541941
+     },
+     {
+      "item": "auto_cam06_f05",
+      "mine": 4160763,
+      "base": 2621832,
+      "delta": 1538931
+     },
+     {
+      "item": "auto_cam03_f04",
+      "mine": 4241798,
+      "base": 2714302,
+      "delta": 1527496
+     },
+     {
+      "item": "auto_cam03_f09",
+      "mine": 4248174,
+      "base": 2734698,
+      "delta": 1513476
+     },
+     {
+      "item": "auto_cam03_f05",
+      "mine": 4123407,
+      "base": 2619471,
+      "delta": 1503936
+     },
+     {
+      "item": "auto_cam04_f02",
+      "mine": 4116919,
+      "base": 2616873,
+      "delta": 1500046
+     },
+     {
+      "item": "auto_cam04_f07",
+      "mine": 3980961,
+      "base": 2486515,
+      "delta": 1494446
+     },
+     {
+      "item": "hgame02",
+      "mine": 2766127,
+      "base": 1279867,
+      "delta": 1486260
+     },
+     {
+      "item": "auto_cam04_f01",
+      "mine": 4048088,
+      "base": 2573341,
+      "delta": 1474747
+     },
+     {
+      "item": "auto_cam03_f08",
+      "mine": 4119367,
+      "base": 2646143,
+      "delta": 1473224
+     },
+     {
+      "item": "auto_cam03_f06",
+      "mine": 4042358,
+      "base": 2569208,
+      "delta": 1473150
+     },
+     {
+      "item": "r8screen02",
+      "mine": 2998788,
+      "base": 1526075,
+      "delta": 1472713
+     },
+     {
+      "item": "hgame11",
+      "mine": 2599796,
+      "base": 1141586,
+      "delta": 1458210
+     },
+     {
+      "item": "hgame11",
+      "mine": 2599796,
+      "base": 1141586,
+      "delta": 1458210
+     },
+     {
+      "item": "auto_cam03_f07",
+      "mine": 4030528,
+      "base": 2579930,
+      "delta": 1450598
+     },
+     {
+      "item": "auto_cam05_f02",
+      "mine": 3408512,
+      "base": 1958214,
+      "delta": 1450298
+     },
+     {
+      "item": "auto_cam04_f08",
+      "mine": 3851057,
+      "base": 2489670,
+      "delta": 1361387
+     },
+     {
+      "item": "auto_cam05_f03",
+      "mine": 3345944,
+      "base": 2027039,
+      "delta": 1318905
+     },
+     {
+      "item": "hphoto20",
+      "mine": 3659260,
+      "base": 2351985,
+      "delta": 1307275
+     },
+     {
+      "item": "hphoto18",
+      "mine": 2888884,
+      "base": 1589626,
+      "delta": 1299258
+     },
+     {
+      "item": "auto_cam05_f09",
+      "mine": 3271528,
+      "base": 1978138,
+      "delta": 1293390
+     },
+     {
+      "item": "auto_cam04_f09",
+      "mine": 3794751,
+      "base": 2520533,
+      "delta": 1274218
+     },
+     {
+      "item": "auto_cam05_f08",
+      "mine": 3269195,
+      "base": 1996125,
+      "delta": 1273070
+     },
+     {
+      "item": "auto_cam05_f07",
+      "mine": 3243469,
+      "base": 1992219,
+      "delta": 1251250
+     },
+     {
+      "item": "auto_cam02_f09",
+      "mine": 3125999,
+      "base": 1884435,
+      "delta": 1241564
+     },
+     {
+      "item": "auto_cam05_f06",
+      "mine": 3253312,
+      "base": 2013754,
+      "delta": 1239558
+     },
+     {
+      "item": "hscreen01",
+      "mine": 2437075,
+      "base": 1216520,
+      "delta": 1220555
+     },
+     {
+      "item": "auto_cam05_f05",
+      "mine": 3174846,
+      "base": 1969470,
+      "delta": 1205376
+     },
+     {
+      "item": "game05",
+      "mine": 2605289,
+      "base": 1408875,
+      "delta": 1196414
+     },
+     {
+      "item": "hscreen05",
+      "mine": 2542800,
+      "base": 1370907,
+      "delta": 1171893
+     },
+     {
+      "item": "auto_cam02_f08",
+      "mine": 2996831,
+      "base": 1831119,
+      "delta": 1165712
+     },
+     {
+      "item": "auto_cam05_f04",
+      "mine": 3226563,
+      "base": 2061241,
+      "delta": 1165322
+     },
+     {
+      "item": "auto_cam02_f04",
+      "mine": 2976616,
+      "base": 1869217,
+      "delta": 1107399
+     },
+     {
+      "item": "auto_cam02_f07",
+      "mine": 2789441,
+      "base": 1701157,
+      "delta": 1088284
+     },
+     {
+      "item": "hphoto12",
+      "mine": 1932025,
+      "base": 896065,
+      "delta": 1035960
+     },
+     {
+      "item": "r8photo09",
+      "mine": 1946976,
+      "base": 937164,
+      "delta": 1009812
+     },
+     {
+      "item": "hscreen06",
+      "mine": 2398496,
+      "base": 1396634,
+      "delta": 1001862
+     },
+     {
+      "item": "photo12",
+      "mine": 1966547,
+      "base": 980530,
+      "delta": 986017
+     },
+     {
+      "item": "photo13",
+      "mine": 1938816,
+      "base": 981105,
+      "delta": 957711
+     },
+     {
+      "item": "auto_cam02_f06",
+      "mine": 2559407,
+      "base": 1612167,
+      "delta": 947240
+     },
+     {
+      "item": "game03",
+      "mine": 1846836,
+      "base": 914678,
+      "delta": 932158
+     },
+     {
+      "item": "auto_cam02_f05",
+      "mine": 2458381,
+      "base": 1541582,
+      "delta": 916799
+     },
+     {
+      "item": "auto_cam02_f05",
+      "mine": 2458381,
+      "base": 1541582,
+      "delta": 916799
+     },
+     {
+      "item": "r8screen07",
+      "mine": 1863845,
+      "base": 949370,
+      "delta": 914475
+     },
+     {
+      "item": "r8screen07",
+      "mine": 1863845,
+      "base": 949370,
+      "delta": 914475
+     },
+     {
+      "item": "hphoto13",
+      "mine": 2167181,
+      "base": 1255018,
+      "delta": 912163
+     },
+     {
+      "item": "r8photo08",
+      "mine": 2290928,
+      "base": 1393843,
+      "delta": 897085
+     },
+     {
+      "item": "r8photo08",
+      "mine": 2290928,
+      "base": 1393843,
+      "delta": 897085
+     },
+     {
+      "item": "win15",
+      "mine": 1995018,
+      "base": 1134512,
+      "delta": 860506
+     },
+     {
+      "item": "hscreen00",
+      "mine": 2114413,
+      "base": 1288048,
+      "delta": 826365
+     },
+     {
+      "item": "photo07",
+      "mine": 1359540,
+      "base": 548376,
+      "delta": 811164
+     },
+     {
+      "item": "win11",
+      "mine": 1638891,
+      "base": 839431,
+      "delta": 799460
+     },
+     {
+      "item": "hscreen03",
+      "mine": 1613835,
+      "base": 820829,
+      "delta": 793006
+     },
+     {
+      "item": "r8photo04",
+      "mine": 1340321,
+      "base": 606690,
+      "delta": 733631
+     },
+     {
+      "item": "hphoto07",
+      "mine": 1255329,
+      "base": 531653,
+      "delta": 723676
+     },
+     {
+      "item": "hwin00",
+      "mine": 1475870,
+      "base": 779644,
+      "delta": 696226
+     },
+     {
+      "item": "hphoto00",
+      "mine": 1346304,
+      "base": 680651,
+      "delta": 665653
+     },
+     {
+      "item": "r8win02",
+      "mine": 1794524,
+      "base": 1141610,
+      "delta": 652914
+     },
+     {
+      "item": "r8screen00",
+      "mine": 3647016,
+      "base": 2997478,
+      "delta": 649538
+     },
+     {
+      "item": "win05",
+      "mine": 1787692,
+      "base": 1140134,
+      "delta": 647558
+     },
+     {
+      "item": "hgame05",
+      "mine": 1774078,
+      "base": 1128401,
+      "delta": 645677
+     },
+     {
+      "item": "game04",
+      "mine": 1497012,
+      "base": 895675,
+      "delta": 601337
+     },
+     {
+      "item": "hgame07",
+      "mine": 1437459,
+      "base": 871930,
+      "delta": 565529
+     },
+     {
+      "item": "hgame07",
+      "mine": 1437459,
+      "base": 871930,
+      "delta": 565529
+     },
+     {
+      "item": "r8screen04",
+      "mine": 1064430,
+      "base": 538450,
+      "delta": 525980
+     },
+     {
+      "item": "win03",
+      "mine": 1128972,
+      "base": 609473,
+      "delta": 519499
+     },
+     {
+      "item": "win03",
+      "mine": 1128972,
+      "base": 609473,
+      "delta": 519499
+     },
+     {
+      "item": "r8photo03",
+      "mine": 1253030,
+      "base": 734925,
+      "delta": 518105
+     },
+     {
+      "item": "hphoto06",
+      "mine": 1079898,
+      "base": 565239,
+      "delta": 514659
+     },
+     {
+      "item": "r8win00",
+      "mine": 1089671,
+      "base": 587382,
+      "delta": 502289
+     },
+     {
+      "item": "photo06",
+      "mine": 966503,
+      "base": 498333,
+      "delta": 468170
+     },
+     {
+      "item": "photo06",
+      "mine": 966503,
+      "base": 498333,
+      "delta": 468170
+     },
+     {
+      "item": "win01",
+      "mine": 1221142,
+      "base": 777129,
+      "delta": 444013
+     },
+     {
+      "item": "r8screen06",
+      "mine": 737145,
+      "base": 367458,
+      "delta": 369687
+     },
+     {
+      "item": "hscreen04",
+      "mine": 953998,
+      "base": 588153,
+      "delta": 365845
+     },
+     {
+      "item": "win06",
+      "mine": 734405,
+      "base": 433851,
+      "delta": 300554
+     },
+     {
+      "item": "hscreen10",
+      "mine": 1762543,
+      "base": 1474997,
+      "delta": 287546
+     },
+     {
+      "item": "hscreen09",
+      "mine": 1762424,
+      "base": 1482114,
+      "delta": 280310
+     },
+     {
+      "item": "r8screen13",
+      "mine": 1761837,
+      "base": 1482420,
+      "delta": 279417
+     },
+     {
+      "item": "hscreen13",
+      "mine": 1775977,
+      "base": 1532771,
+      "delta": 243206
+     },
+     {
+      "item": "r12n03",
+      "mine": 540843,
+      "base": 302808,
+      "delta": 238035
+     },
+     {
+      "item": "win13",
+      "mine": 701199,
+      "base": 491327,
+      "delta": 209872
+     },
+     {
+      "item": "uic047",
+      "mine": 472042,
+      "base": 263693,
+      "delta": 208349
+     },
+     {
+      "item": "r12n02",
+      "mine": 460268,
+      "base": 251935,
+      "delta": 208333
+     },
+     {
+      "item": "uic039",
+      "mine": 466034,
+      "base": 262032,
+      "delta": 204002
+     },
+     {
+      "item": "uic031",
+      "mine": 461245,
+      "base": 263191,
+      "delta": 198054
+     },
+     {
+      "item": "uic023",
+      "mine": 463358,
+      "base": 276354,
+      "delta": 187004
+     },
+     {
+      "item": "hscreen02",
+      "mine": 559057,
+      "base": 374493,
+      "delta": 184564
+     },
+     {
+      "item": "uic015",
+      "mine": 458536,
+      "base": 275014,
+      "delta": 183522
+     },
+     {
+      "item": "uic007",
+      "mine": 454890,
+      "base": 276533,
+      "delta": 178357
+     },
+     {
+      "item": "uic043",
+      "mine": 408383,
+      "base": 247625,
+      "delta": 160758
+     },
+     {
+      "item": "win00",
+      "mine": 500803,
+      "base": 345004,
+      "delta": 155799
+     },
+     {
+      "item": "uic035",
+      "mine": 399805,
+      "base": 244253,
+      "delta": 155552
+     },
+     {
+      "item": "r8win01",
+      "mine": 370068,
+      "base": 221054,
+      "delta": 149014
+     },
+     {
+      "item": "uic019",
+      "mine": 409154,
+      "base": 266326,
+      "delta": 142828
+     },
+     {
+      "item": "uic011",
+      "mine": 401007,
+      "base": 261635,
+      "delta": 139372
+     },
+     {
+      "item": "uic071",
+      "mine": 451099,
+      "base": 313677,
+      "delta": 137422
+     },
+     {
+      "item": "uic063",
+      "mine": 449687,
+      "base": 313092,
+      "delta": 136595
+     },
+     {
+      "item": "uic067",
+      "mine": 402428,
+      "base": 270650,
+      "delta": 131778
+     },
+     {
+      "item": "uic055",
+      "mine": 445984,
+      "base": 314414,
+      "delta": 131570
+     },
+     {
+      "item": "uic021",
+      "mine": 392338,
+      "base": 261424,
+      "delta": 130914
+     },
+     {
+      "item": "win04",
+      "mine": 327004,
+      "base": 197199,
+      "delta": 129805
+     },
+     {
+      "item": "uic027",
+      "mine": 367064,
+      "base": 237751,
+      "delta": 129313
+     },
+     {
+      "item": "uic059",
+      "mine": 398323,
+      "base": 269303,
+      "delta": 129020
+     },
+     {
+      "item": "uic013",
+      "mine": 387930,
+      "base": 259908,
+      "delta": 128022
+     },
+     {
+      "item": "uic045",
+      "mine": 372187,
+      "base": 246362,
+      "delta": 125825
+     },
+     {
+      "item": "r9v07",
+      "mine": 281991,
+      "base": 156973,
+      "delta": 125018
+     },
+     {
+      "item": "uic005",
+      "mine": 383756,
+      "base": 261399,
+      "delta": 122357
+     },
+     {
+      "item": "uic037",
+      "mine": 365798,
+      "base": 244556,
+      "delta": 121242
+     },
+     {
+      "item": "r9v06",
+      "mine": 272532,
+      "base": 151824,
+      "delta": 120708
+     },
+     {
+      "item": "r9v02",
+      "mine": 275361,
+      "base": 156762,
+      "delta": 118599
+     },
+     {
+      "item": "uic029",
+      "mine": 361069,
+      "base": 245818,
+      "delta": 115251
+     },
+     {
+      "item": "uic003",
+      "mine": 369938,
+      "base": 255312,
+      "delta": 114626
+     },
+     {
+      "item": "r9v01",
+      "mine": 260282,
+      "base": 146120,
+      "delta": 114162
+     },
+     {
+      "item": "r9v04",
+      "mine": 268543,
+      "base": 155031,
+      "delta": 113512
+     },
+     {
+      "item": "uic051",
+      "mine": 371168,
+      "base": 261615,
+      "delta": 109553
+     },
+     {
+      "item": "r9v03",
+      "mine": 255455,
+      "base": 146692,
+      "delta": 108763
+     },
+     {
+      "item": "r9v05",
+      "mine": 248430,
+      "base": 143341,
+      "delta": 105089
+     },
+     {
+      "item": "uic046",
+      "mine": 252511,
+      "base": 152161,
+      "delta": 100350
+     },
+     {
+      "item": "uic038",
+      "mine": 245532,
+      "base": 150151,
+      "delta": 95381
+     },
+     {
+      "item": "r9v00",
+      "mine": 228154,
+      "base": 135374,
+      "delta": 92780
+     },
+     {
+      "item": "r9v00",
+      "mine": 228154,
+      "base": 135374,
+      "delta": 92780
+     },
+     {
+      "item": "win14",
+      "mine": 268347,
+      "base": 177475,
+      "delta": 90872
+     },
+     {
+      "item": "win14",
+      "mine": 268347,
+      "base": 177475,
+      "delta": 90872
+     },
+     {
+      "item": "uic030",
+      "mine": 239220,
+      "base": 151360,
+      "delta": 87860
+     },
+     {
+      "item": "uic022",
+      "mine": 227968,
+      "base": 145316,
+      "delta": 82652
+     },
+     {
+      "item": "uic017",
+      "mine": 329918,
+      "base": 247897,
+      "delta": 82021
+     },
+     {
+      "item": "uic014",
+      "mine": 222290,
+      "base": 143458,
+      "delta": 78832
+     },
+     {
+      "item": "uic009",
+      "mine": 320896,
+      "base": 242969,
+      "delta": 77927
+     },
+     {
+      "item": "uic041",
+      "mine": 297746,
+      "base": 225863,
+      "delta": 71883
+     },
+     {
+      "item": "uic006",
+      "mine": 215923,
+      "base": 144911,
+      "delta": 71012
+     },
+     {
+      "item": "uic044",
+      "mine": 187857,
+      "base": 118127,
+      "delta": 69730
+     },
+     {
+      "item": "uic033",
+      "mine": 288865,
+      "base": 222417,
+      "delta": 66448
+     },
+     {
+      "item": "uic069",
+      "mine": 358390,
+      "base": 292471,
+      "delta": 65919
+     },
+     {
+      "item": "uic036",
+      "mine": 180987,
+      "base": 116117,
+      "delta": 64870
+     },
+     {
+      "item": "uic061",
+      "mine": 356531,
+      "base": 291850,
+      "delta": 64681
+     },
+     {
+      "item": "uic053",
+      "mine": 353068,
+      "base": 292936,
+      "delta": 60132
+     },
+     {
+      "item": "uic053",
+      "mine": 353068,
+      "base": 292936,
+      "delta": 60132
+     },
+     {
+      "item": "hscreen07",
+      "mine": 262677,
+      "base": 205365,
+      "delta": 57312
+     },
+     {
+      "item": "hscreen07",
+      "mine": 262677,
+      "base": 205365,
+      "delta": 57312
+     },
+     {
+      "item": "uic028",
+      "mine": 174630,
+      "base": 117326,
+      "delta": 57304
+     },
+     {
+      "item": "uic020",
+      "mine": 164744,
+      "base": 109163,
+      "delta": 55581
+     },
+     {
+      "item": "hphoto01",
+      "mine": 127307,
+      "base": 74142,
+      "delta": 53165
+     },
+     {
+      "item": "hphoto01",
+      "mine": 127307,
+      "base": 74142,
+      "delta": 53165
+     },
+     {
+      "item": "uic012",
+      "mine": 159087,
+      "base": 107305,
+      "delta": 51782
+     },
+     {
+      "item": "uic001",
+      "mine": 287874,
+      "base": 236550,
+      "delta": 51324
+     },
+     {
+      "item": "uic042",
+      "mine": 180121,
+      "base": 130180,
+      "delta": 49941
+     },
+     {
+      "item": "uic065",
+      "mine": 294149,
+      "base": 245724,
+      "delta": 48425
+     },
+     {
+      "item": "uic057",
+      "mine": 290056,
+      "base": 244348,
+      "delta": 45708
+     },
+     {
+      "item": "uic004",
+      "mine": 152751,
+      "base": 108758,
+      "delta": 43993
+     },
+     {
+      "item": "uic034",
+      "mine": 169029,
+      "base": 126552,
+      "delta": 42477
+     },
+     {
+      "item": "uic018",
+      "mine": 166775,
+      "base": 128373,
+      "delta": 38402
+     },
+     {
+      "item": "uic025",
+      "mine": 253126,
+      "base": 215890,
+      "delta": 37236
+     },
+     {
+      "item": "uic010",
+      "mine": 157146,
+      "base": 123047,
+      "delta": 34099
+     },
+     {
+      "item": "r12n01",
+      "mine": 109969,
+      "base": 79200,
+      "delta": 30769
+     },
+     {
+      "item": "uic070",
+      "mine": 228755,
+      "base": 201186,
+      "delta": 27569
+     },
+     {
+      "item": "uic062",
+      "mine": 226212,
+      "base": 200493,
+      "delta": 25719
+     },
+     {
+      "item": "uic049",
+      "mine": 260420,
+      "base": 236462,
+      "delta": 23958
+     },
+     {
+      "item": "uic054",
+      "mine": 222133,
+      "base": 201581,
+      "delta": 20552
+     },
+     {
+      "item": "uic066",
+      "mine": 172236,
+      "base": 151743,
+      "delta": 20493
+     },
+     {
+      "item": "r8screen03",
+      "mine": 175762,
+      "base": 156387,
+      "delta": 19375
+     },
+     {
+      "item": "uic058",
+      "mine": 167473,
+      "base": 150249,
+      "delta": 17224
+     },
+     {
+      "item": "win07",
+      "mine": 161730,
+      "base": 146026,
+      "delta": 15704
+     },
+     {
+      "item": "win08",
+      "mine": 66047,
+      "base": 51024,
+      "delta": 15023
+     },
+     {
+      "item": "win08",
+      "mine": 66047,
+      "base": 51024,
+      "delta": 15023
+     },
+     {
+      "item": "win02",
+      "mine": 90668,
+      "base": 76138,
+      "delta": 14530
+     },
+     {
+      "item": "win02",
+      "mine": 90668,
+      "base": 76138,
+      "delta": 14530
+     },
+     {
+      "item": "uic026",
+      "mine": 134105,
+      "base": 119874,
+      "delta": 14231
+     },
+     {
+      "item": "uic040",
+      "mine": 102614,
+      "base": 92146,
+      "delta": 10468
+     },
+     {
+      "item": "r13n00",
+      "mine": 178283,
+      "base": 170480,
+      "delta": 7803
+     },
+     {
+      "item": "uic002",
+      "mine": 122707,
+      "base": 116286,
+      "delta": 6421
+     },
+     {
+      "item": "uic002",
+      "mine": 122707,
+      "base": 116286,
+      "delta": 6421
+     },
+     {
+      "item": "uic016",
+      "mine": 95933,
+      "base": 90044,
+      "delta": 5889
+     },
+     {
+      "item": "r12n00",
+      "mine": 14349,
+      "base": 10260,
+      "delta": 4089
+     },
+     {
+      "item": "uic032",
+      "mine": 91546,
+      "base": 88518,
+      "delta": 3028
+     },
+     {
+      "item": "win09",
+      "mine": 79530,
+      "base": 77348,
+      "delta": 2182
+     },
+     {
+      "item": "uic008",
+      "mine": 86442,
+      "base": 84718,
+      "delta": 1724
+     }
+    ]
+   }
+  }
+ }
+}

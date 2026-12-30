@@ -1,0 +1,4 @@
+manifest=research/qoi-next/perf14/manifests/i420_strat.tsv fmt=i420 items=25 raw_bytes=95595682 cpu=9 modes=public
+validated label=exp20pack2x2 plugin=exp20pack2x2 items=25 stream_bytes=60834014
+validated label=qoy_e2e plugin=qoy_e2e items=25 stream_bytes=33749197
+verification-only run (samples=0)

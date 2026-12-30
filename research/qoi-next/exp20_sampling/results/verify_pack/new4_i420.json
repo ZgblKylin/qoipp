@@ -1,0 +1,59 @@
+{
+ "manifest": "new4_i420",
+ "items": [
+  {
+   "item": "r12n00",
+   "width": 110,
+   "height": 110,
+   "raw_bytes": 18150,
+   "pixels": 12100,
+   "bytes": {
+    "exp20pack2x2": 14349,
+    "qoy_e2e": 10260
+   }
+  },
+  {
+   "item": "r12n01",
+   "width": 400,
+   "height": 301,
+   "raw_bytes": 180800,
+   "pixels": 120400,
+   "bytes": {
+    "exp20pack2x2": 109969,
+    "qoy_e2e": 79200
+   }
+  },
+  {
+   "item": "r12n02",
+   "width": 1024,
+   "height": 512,
+   "raw_bytes": 786432,
+   "pixels": 524288,
+   "bytes": {
+    "exp20pack2x2": 460268,
+    "qoy_e2e": 251935
+   }
+  },
+  {
+   "item": "r12n03",
+   "width": 1024,
+   "height": 512,
+   "raw_bytes": 786432,
+   "pixels": 524288,
+   "bytes": {
+    "exp20pack2x2": 540843,
+    "qoy_e2e": 302808
+   }
+  }
+ ],
+ "failures": [],
+ "run": {
+  "tag": "verify",
+  "manifest": "new4_i420",
+  "samples": 0,
+  "loadavg_before": "0.65 0.66 0.38 1/783 601637",
+  "start": "2026-12-30T09:54:56+0800",
+  "elapsed_s": 0.07,
+  "loadavg_after": "0.65 0.66 0.38 1/783 601638"
+ }
+}

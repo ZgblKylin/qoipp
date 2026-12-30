@@ -1,0 +1,47 @@
+[
+ {
+  "tag": "time",
+  "manifest": "i420_strat",
+  "fmt": "i420",
+  "samples": 3,
+  "target_ms": 80,
+  "warmup_ms": 20,
+  "seed": 1607,
+  "cpu": 9,
+  "loadavg_before": "0.77 0.50 0.26 1/783 600932",
+  "start": "2026-12-30T09:51:31+0800",
+  "elapsed_s": 8.92,
+  "loadavg_after": "1.03 0.57 0.28 2/788 600970",
+  "returncode": 0
+ },
+ {
+  "tag": "time",
+  "manifest": "bear_i420",
+  "fmt": "i420",
+  "samples": 3,
+  "target_ms": 80,
+  "warmup_ms": 20,
+  "seed": 1607,
+  "cpu": 9,
+  "loadavg_before": "1.03 0.57 0.28 2/790 600973",
+  "start": "2026-12-30T09:51:40+0800",
+  "elapsed_s": 1.7,
+  "loadavg_after": "1.03 0.57 0.28 1/784 600974",
+  "returncode": 0
+ },
+ {
+  "tag": "time",
+  "manifest": "yuva_strat",
+  "fmt": "yuva",
+  "samples": 3,
+  "target_ms": 80,
+  "warmup_ms": 20,
+  "seed": 1607,
+  "cpu": 9,
+  "loadavg_before": "1.03 0.57 0.28 1/784 600974",
+  "start": "2026-12-30T09:51:42+0800",
+  "elapsed_s": 3.38,
+  "loadavg_after": "1.03 0.58 0.29 1/780 600983",
+  "returncode": 0
+ }
+]

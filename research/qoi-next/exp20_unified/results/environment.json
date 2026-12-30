@@ -1,0 +1,21 @@
+{
+ "time": "2026-12-30T10:16:15+0800",
+ "uname": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.44",
+ "gcc": [
+  "gcc (GCC) 16.2.1 20260810"
+ ],
+ "cpu_model": "Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz",
+ "nproc": "16",
+ "loadavg_before": "0.78 0.68 0.56 1/778 605677",
+ "other_driver": "",
+ "header_sha256": "a8e8e52590e61c4a579c815c10274a38218d7297d33d8cecfe5c739665a3013e",
+ "core_sha256": "8611012d12c5f6370df7b2847ffa2ff4670fd6f383b1568d62b854de111bca65",
+ "reset_sha256": "95952744b239ffaaae8dcb9d9f9146a690ea92a0b88337591267eee94c83490f",
+ "packed_hooks_sha256": "728ef095a513778de3304da38cb56d20eba6a348e1b43fe27ce8526cce75d345",
+ "pos_hooks_sha256": "a87de9ba5dc45076bb2a51bee663ba454525a6e6cc820358987ce00ec5195ab1",
+ "count_wrapper_sha256": "e3546c4f47adcae0630278876ee8ac091ccf0818e88b51e05558eb0f5600a4d9",
+ "plugin_sha256": "029e1098c62728afc06a737fb521f4ebde32fa33db1d073e15b939f2139ef6fd",
+ "tests_sha256": "b7cce46124523e41c5fed9641f793567af7b9e56ef0111b14e36278fe813f555",
+ "yuvbench_sha256": "731afccf65b9485fcd99495642b1ed22a3376d7c1e914790c6ea6417a784579f",
+ "loadavg_after": "0.78 0.68 0.56 1/778 605687"
+}

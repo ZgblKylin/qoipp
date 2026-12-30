@@ -1,0 +1,262 @@
+{
+ "note": "SHORT SCREENING (NOT final): CPU9, public API, 3x80ms, 20ms warmup, seed 1607",
+ "cpu": 9,
+ "samples": 3,
+ "target_ms": 80,
+ "warmup_ms": 20,
+ "seed": 1607,
+ "manifests": {
+  "i420_strat": {
+   "labels": {
+    "exp20qoi444": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 199.067634,
+      "instr_per_B_median": 36.50052571412169,
+      "cycles_per_B_median": 19.92440760033492,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_qoy_paired": 0.5135665595103458,
+      "ratio_vs_exp19_paired": 0.4439958507228106,
+      "instr_ratio_vs_qoy": 1.8882167715430531
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 268.475839,
+      "instr_per_B_median": 26.76642327840707,
+      "cycles_per_B_median": 14.900011969159863,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_qoy_paired": 0.5100708932117353,
+      "ratio_vs_exp19_paired": 0.3389177517386972,
+      "instr_ratio_vs_qoy": 1.5744141895808932
+     }
+    },
+    "exp19yuv": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 448.354717,
+      "instr_per_B_median": 18.227559587890173,
+      "cycles_per_B_median": 9.082092170230032,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_qoy_paired": 1.1630260826098324,
+      "instr_ratio_vs_qoy": 0.9429339179309076
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 792.15632,
+      "instr_per_B_median": 10.777769523104611,
+      "cycles_per_B_median": 5.252157738672757,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_qoy_paired": 1.5150723662713488,
+      "instr_ratio_vs_qoy": 0.6339537073261975
+     }
+    },
+    "qoy_e2e": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 388.413547,
+      "instr_per_B_median": 19.33068610776792,
+      "cycles_per_B_median": 10.403210262153891,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_exp19_paired": 0.8598259445359973,
+      "instr_ratio_vs_qoy": 1.0
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 538.417982,
+      "instr_per_B_median": 17.000877822075687,
+      "cycles_per_B_median": 7.738660999353506,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_exp19_paired": 0.6600344790533262,
+      "instr_ratio_vs_qoy": 1.0
+     }
+    }
+   }
+  },
+  "bear_i420": {
+   "labels": {
+    "exp20qoi444": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 489.575233,
+      "instr_per_B_median": 17.33040293669089,
+      "cycles_per_B_median": 8.221316190866323,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_qoy_paired": 0.6948758749782679,
+      "ratio_vs_exp19_paired": 0.3771694876638973,
+      "instr_ratio_vs_qoy": 1.180291131775002
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 861.430273,
+      "instr_per_B_median": 8.805416598464504,
+      "cycles_per_B_median": 4.420409679412842,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_qoy_paired": 1.2146788567834688,
+      "ratio_vs_exp19_paired": 0.3936405245015429,
+      "instr_ratio_vs_qoy": 0.7686397898334907
+     }
+    },
+    "exp19yuv": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 1298.024493,
+      "instr_per_B_median": 6.125044794643626,
+      "cycles_per_B_median": 2.9884350814071357,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_qoy_paired": 1.8854296661992702,
+      "instr_ratio_vs_qoy": 0.417147603506494
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 2132.371015,
+      "instr_per_B_median": 3.5980631510416665,
+      "cycles_per_B_median": 1.8746071728793057,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_qoy_paired": 3.1096640439634426,
+      "instr_ratio_vs_qoy": 0.31408105150942706
+     }
+    },
+    "qoy_e2e": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 701.713714,
+      "instr_per_B_median": 14.683159493563467,
+      "cycles_per_B_median": 5.547471079910011,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_exp19_paired": 0.5303830834569623,
+      "instr_ratio_vs_qoy": 1.0
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 692.743282,
+      "instr_per_B_median": 11.455842795195403,
+      "cycles_per_B_median": 5.500591225094265,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_exp19_paired": 0.32157814666224954,
+      "instr_ratio_vs_qoy": 1.0
+     }
+    }
+   }
+  },
+  "yuva_strat": {
+   "labels": {
+    "exp20qoi444": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 610.174767,
+      "instr_per_B_median": 10.259288079022353,
+      "cycles_per_B_median": 6.157809450598655,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_qoy_paired": 0.8281289505959775,
+      "ratio_vs_exp19_paired": 0.6201551826609106,
+      "instr_ratio_vs_qoy": 0.8373952532208667
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 709.01799,
+      "instr_per_B_median": 8.581770799261252,
+      "cycles_per_B_median": 5.524739319199762,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_qoy_paired": 0.9008162560353158,
+      "ratio_vs_exp19_paired": 0.4347430445367239,
+      "instr_ratio_vs_qoy": 0.9029546260605162
+     }
+    },
+    "exp19yuv": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 1007.851129,
+      "instr_per_B_median": 8.308461553071107,
+      "cycles_per_B_median": 4.142606953802909,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_qoy_paired": 1.3270929756605656,
+      "instr_ratio_vs_qoy": 0.6781626768368141
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 1599.104519,
+      "instr_per_B_median": 4.486134356597279,
+      "cycles_per_B_median": 2.4197291460955226,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_qoy_paired": 1.9742568340359703,
+      "instr_ratio_vs_qoy": 0.4720209692348385
+     }
+    },
+    "qoy_e2e": {
+     "encode": {
+      "rounds": 3,
+      "mbps_median": 736.811298,
+      "instr_per_B_median": 12.25142850949075,
+      "cycles_per_B_median": 5.275743242193292,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_exp19_paired": 0.7535267071263384,
+      "instr_ratio_vs_qoy": 1.0
+     },
+     "decode": {
+      "rounds": 3,
+      "mbps_median": 809.977958,
+      "instr_per_B_median": 9.504099709530808,
+      "cycles_per_B_median": 4.928669890521066,
+      "hw_ok": true,
+      "cpus": [
+       9
+      ],
+      "ratio_vs_exp19_paired": 0.5065197104855408,
+      "instr_ratio_vs_qoy": 1.0
+     }
+    }
+   }
+  }
+ }
+}

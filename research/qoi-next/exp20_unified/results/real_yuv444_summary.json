@@ -1,0 +1,45 @@
+{
+ "items": 74,
+ "failures": 0,
+ "nv_view_failures": 0,
+ "groups": {
+  "I444": {
+   "items": 39,
+   "src_bytes": 147359883,
+   "raw444_bytes": 294709665,
+   "stream_bytes": 69716832,
+   "bytes_per_px": 0.70968,
+   "qoi_rgb_ref_bytes": 92591356,
+   "qpu_rgb_ref_bytes": 74607892,
+   "bpp_vs_qoi_rgb_ref_pct": -24.7048,
+   "roundtrip_failures": 0,
+   "nv_view_failures": 0
+  },
+  "YUVA444P": {
+   "items": 35,
+   "src_bytes": 82534336,
+   "raw444_bytes": 132049124,
+   "stream_bytes": 18328572,
+   "bytes_per_px": 0.5552,
+   "qoi_rgb_ref_bytes": 26728546,
+   "qpu_rgb_ref_bytes": 19617798,
+   "bpp_vs_qoi_rgb_ref_pct": -31.427,
+   "roundtrip_failures": 0,
+   "nv_view_failures": 0
+  }
+ },
+ "total_row": {
+  "item": "TOTAL",
+  "layout": "",
+  "w": "0",
+  "h": "0",
+  "src_bytes": "229894219",
+  "raw444_bytes": "426758789",
+  "stream_bytes": "88045404",
+  "bytes_per_px": "0",
+  "qoi_bytes": "0",
+  "qpu_rgb_bytes": "0",
+  "roundtrip_ok": "0",
+  "nv_view_ok": "0"
+ }
+}

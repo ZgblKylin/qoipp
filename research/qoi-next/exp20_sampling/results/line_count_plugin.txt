@@ -1,0 +1,17 @@
+== research/qoi-next/exp20_sampling/exp20_plugin.c ==
+  physical lines : 73
+  counted lines  : 72  (non-blank, non-comment; limit 800)
+  bytes          : 2849  (limit 45056 = 44*1024)
+  semicolons     : 58  (limit 800)
+  line width     : max=98, >120=0 (limit 10), >140=0 (limit 0)
+  comma chains   : 0 statement(s), 0 top-level comma operator(s)
+  packing audit  : 14 line(s) with 2+ statement semicolons, 0 with 3+; hidden extra statements if one per line = 14 (comma clauses 0 + extra semicolon-packed 14)
+  hard checks:
+    [PASS] counted lines <= 800                       72 (limit 800)
+    [PASS] semicolons <= 800                          58 (limit 800)
+    [PASS] file bytes <= 44*1024                      2849 (limit 45056)
+    [PASS] zero comma-chained statements              0 (limit 0)
+    [PASS] lines > 140 chars == 0                     0 (limit 0)
+    [PASS] lines > 120 chars <= 10                    0 (limit 10)
+    [PASS] lines with >=3 statements/semicolons == 0  0 (limit 0)
+  RESULT: PASS (0/7 checks failed)

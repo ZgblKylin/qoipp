@@ -1,0 +1,35 @@
+{
+ "manifest": "bear_i420",
+ "fmt": "i420",
+ "items": [
+  {
+   "item": "r13n00",
+   "category": "character_sheet",
+   "width": 1024,
+   "height": 2048,
+   "raw_bytes": 3145728,
+   "pixels": 2097152,
+   "bytes": {
+    "exp20qoi444": 205669,
+    "exp19yuv": 169002,
+    "qoy_e2e": 170480
+   }
+  }
+ ],
+ "failures": [],
+ "run": {
+  "tag": "verify",
+  "manifest": "bear_i420",
+  "fmt": "i420",
+  "samples": 0,
+  "target_ms": 80,
+  "warmup_ms": 20,
+  "seed": 0,
+  "cpu": 9,
+  "loadavg_before": "0.48 0.23 0.14 1/780 600446",
+  "start": "2026-12-30T09:49:06+0800",
+  "elapsed_s": 0.11,
+  "loadavg_after": "0.48 0.23 0.14 1/780 600447",
+  "returncode": 0
+ }
+}

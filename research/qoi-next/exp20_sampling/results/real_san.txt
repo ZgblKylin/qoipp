@@ -1,0 +1,13 @@
+[real ASan/UBSan sample: I420 strat/bear/full320, YUVA strat]
+item w=1024 h=768 yuva=0 raw=1179648 stream=898390 OK
+item w=1118 h=698 yuva=0 raw=1170546 stream=43646 OK
+item w=1920 h=1536 yuva=0 raw=4423680 stream=2660224 OK
+item w=4160 h=2336 yuva=0 raw=14576640 stream=3613040 OK
+item w=1024 h=2048 yuva=0 raw=3145728 stream=205669 OK
+item w=3840 h=2160 yuva=0 raw=12441600 stream=7568870 OK
+item w=2976 h=1984 yuva=0 raw=8856576 stream=7764429 OK
+item w=96 h=96 yuva=1 raw=23040 stream=2609 OK
+item w=608 h=920 yuva=1 raw=1398400 stream=314141 OK
+item w=120 h=120 yuva=1 raw=36000 stream=21900 OK
+item w=1080 h=1080 yuva=1 raw=2916000 stream=248559 OK
+[real ASan/UBSan sample complete]

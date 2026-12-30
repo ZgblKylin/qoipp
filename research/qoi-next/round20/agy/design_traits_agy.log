@@ -1,0 +1,187 @@
+I1230 09:38:55.351283       1 resolver.go:87] Model ID gemini-4-neon-xhigh not in local config, defaulting to CCPA
+I1230 09:38:55.393594       1 resolver.go:115] Model resolved via default
+I1230 09:38:55.396780      31 server.go:4855] Starting language server process with pid 34972
+I1230 09:38:55.401552      31 workflow_python.go:21] run_workflow Python: interpreter "", embedded true
+I1230 09:38:55.402598      31 server.go:1764] Setting GOMAXPROCS to 4
+I1230 09:38:55.405244      31 server.go:4932] Language server version: 1.6.5
+I1230 09:38:55.405946      31 server.go:1861] Language server will attempt to listen on host localhost
+I1230 09:38:55.450155      31 server.go:1888] Language server listening on random port at 50973 for HTTP
+W1230 09:38:55.466532      82 cache.go:303] Cache(userInfo): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+I1230 09:38:55.466000      31 plugin_admin_controls.go:120] [Plugin Policy] Starting from none policy 0685a361e98c4b33b9c0c09aa674a3a2dc6b47e4b9f242d519262b776f2b9069; plugins start disabled: false (0 startup markers)
+W1230 09:38:55.521636      85 cache.go:303] Cache(peopleInfo): Singleflight refresh failed: error getting token source: You are not logged into Antigravity.
+E1230 09:38:55.521636      85 errorreport.go:271] error getting token source: You are not logged into Antigravity.
+W1230 09:38:55.528326      31 defaults.go:699] failed to get cs path: cs path E:\usr\bin\cs invalid
+I1230 09:38:55.528860      31 manager.go:193] Creating trajectory store manager with proto store and SQLite store
+I1230 09:38:55.545466     132 manager.go:98] Migration [MIGRATION_ID_SANITY_CHECK_PROJECT_URIS] is enabled
+I1230 09:38:55.547097     132 manager.go:107] Migration [MIGRATION_ID_SANITY_CHECK_PROJECT_URIS] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1230 09:38:55.547097     132 manager.go:98] Migration [MIGRATION_ID_PLUGIN_ENABLEMENT] is enabled
+I1230 09:38:55.547613     132 manager.go:107] Migration [MIGRATION_ID_PLUGIN_ENABLEMENT] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1230 09:38:55.547613     132 manager.go:98] Migration [MIGRATION_ID_BUILTIN_SIDECARS_TO_PLUGINS] is enabled
+I1230 09:38:55.548162     132 manager.go:107] Migration [MIGRATION_ID_BUILTIN_SIDECARS_TO_PLUGINS] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1230 09:38:55.548162     132 manager.go:95] Migration [MIGRATION_ID_LIN_BUILTIN_TO_MARKETPLACE] is disabled, skipping entirely
+I1230 09:38:55.548162     132 manager.go:95] Migration [MIGRATION_ID_ADOPT_BWG_INSTALLS] is disabled, skipping entirely
+I1230 09:38:55.548162     132 manager.go:95] Migration [MIGRATION_ID_GDRIVE_BUILTIN_PLUGIN] is disabled, skipping entirely
+I1230 09:38:55.548162     132 manager.go:98] Migration [MIGRATION_ID_RESET_MAGIC_WORKSPACE_VCS] is enabled
+I1230 09:38:55.548681     132 manager.go:107] Migration [MIGRATION_ID_RESET_MAGIC_WORKSPACE_VCS] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1230 09:38:55.548681     132 manager.go:95] Migration [MIGRATION_ID_SPLIT_SCIENCE_PLUGIN] is disabled, skipping entirely
+I1230 09:38:55.548681     132 manager.go:95] Migration [MIGRATION_ID_SPLIT_ROBOTICS_PLUGIN] is disabled, skipping entirely
+I1230 09:38:55.548681     132 manager.go:95] Migration [MIGRATION_ID_PERMISSION_GRANTS_V2] is disabled, skipping entirely
+I1230 09:38:55.548681     132 manager.go:95] Migration [MIGRATION_ID_PERMISSION_GRANTS_V2_GE_CLEANUP] is disabled, skipping entirely
+I1230 09:38:55.583974      31 server.go:6869] initialized server successfully in 184.843ms
+I1230 09:38:55.583974     135 server.go:8459] Auth succeeded, refreshing features and managers
+W1230 09:38:55.583974      94 rpcs_plugin_auth.go:133] Not reloading plugin MCP servers: cannot get the signed-in user: error getting token source: You are not logged into Antigravity.
+I1230 09:38:55.587538     135 server.go:8510] State refresh took 3ms
+I1230 09:38:55.588072     135 server.go:8535] [RemoteControl] Subscription callback triggered.
+I1230 09:38:55.588072     164 server.go:9692] [RemoteControl] Mendel flags or policy changed (remote-control-setting-enabled=false, remote-control-enterprise-enabled=false, remote-control-proxy-server-url="", enable-desktop-remote-control-federation=false, remote-control-webrtc-mesh=false, enable-remote-control-cache=false, admin_disabled=false, admin_unknown=false, mendel_stale=true, mendel_unknown=false), re-evaluating the connection
+I1230 09:38:55.588606     135 server.go:10845] [RemoteControl] RemoteControlEnabled value: false
+I1230 09:38:55.588606     135 server.go:12649] [RemoteControl] Session toggle is off, staying disconnected
+I1230 09:38:55.588714     135 server.go:10948] [RemoteControl] Resolved target URL: "" (enterprise=false)
+I1230 09:38:55.589857     164 server.go:10845] [RemoteControl] RemoteControlEnabled value: false
+I1230 09:38:55.589857     164 server.go:12649] [RemoteControl] Session toggle is off, staying disconnected
+I1230 09:38:55.589857     164 server.go:10948] [RemoteControl] Resolved target URL: "" (enterprise=false)
+I1230 09:38:55.589298     135 profiler.go:261] Continuous pprof profiling is disabled.
+I1230 09:38:55.590365     175 manager.go:98] Migration [MIGRATION_ID_SANITY_CHECK_PROJECT_URIS] is enabled
+I1230 09:38:55.590365     168 reconcile_summaries.go:127] [Summaries] reconcile checked 64 conversations, restored 0, cached 64, skipped 0, dropped 0, pruned 0, cancelled false in 1ms (resident: 0 -> 0)
+I1230 09:38:55.590906     175 manager.go:107] Migration [MIGRATION_ID_SANITY_CHECK_PROJECT_URIS] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1230 09:38:55.590906     175 manager.go:98] Migration [MIGRATION_ID_PLUGIN_ENABLEMENT] is enabled
+I1230 09:38:55.591439     175 manager.go:107] Migration [MIGRATION_ID_PLUGIN_ENABLEMENT] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1230 09:38:55.591439     175 manager.go:98] Migration [MIGRATION_ID_BUILTIN_SIDECARS_TO_PLUGINS] is enabled
+I1230 09:38:55.592003     175 manager.go:107] Migration [MIGRATION_ID_BUILTIN_SIDECARS_TO_PLUGINS] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1230 09:38:55.592003     175 manager.go:95] Migration [MIGRATION_ID_LIN_BUILTIN_TO_MARKETPLACE] is disabled, skipping entirely
+I1230 09:38:55.592003     175 manager.go:95] Migration [MIGRATION_ID_ADOPT_BWG_INSTALLS] is disabled, skipping entirely
+I1230 09:38:55.592003     175 manager.go:95] Migration [MIGRATION_ID_GDRIVE_BUILTIN_PLUGIN] is disabled, skipping entirely
+I1230 09:38:55.592003     175 manager.go:98] Migration [MIGRATION_ID_RESET_MAGIC_WORKSPACE_VCS] is enabled
+I1230 09:38:55.592566     175 manager.go:107] Migration [MIGRATION_ID_RESET_MAGIC_WORKSPACE_VCS] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1230 09:38:55.592566     175 manager.go:95] Migration [MIGRATION_ID_SPLIT_SCIENCE_PLUGIN] is disabled, skipping entirely
+I1230 09:38:55.592566     175 manager.go:95] Migration [MIGRATION_ID_SPLIT_ROBOTICS_PLUGIN] is disabled, skipping entirely
+I1230 09:38:55.592566     175 manager.go:95] Migration [MIGRATION_ID_PERMISSION_GRANTS_V2] is disabled, skipping entirely
+I1230 09:38:55.592566     175 manager.go:95] Migration [MIGRATION_ID_PERMISSION_GRANTS_V2_GE_CLEANUP] is disabled, skipping entirely
+I1230 09:38:55.634230       1 auto_updater.go:349] Spawned background update process with PID 90736
+I1230 09:38:55.635458       1 common.go:170] Launching CLI mode
+E1230 09:38:55.635996       1 launchsteps.go:182] Failed to resolve GeminiDir ".gemini": .gemini must be an absolute path: path is not absolute, falling back to default
+I1230 09:38:55.635996       1 common.go:192] CLI app data directory: C:\Users\zgblc\.gemini\antigravity-cli
+I1230 09:38:55.635996       1 server.go:407] Creating CLI server backend: product=antigravity workspaceDirs=[E:\Git\qoipp\.agents\worktrees\feat-qoi-next] appDataDir=C:\Users\zgblc\.gemini\antigravity-cli languageServer=true codeAssist=true
+I1230 09:38:55.637611       1 auth_provider.go:1944] [AuthProvider] SetEnableBusinessLogin called with enable: true
+I1230 09:38:55.645107       1 server.go:2898] Backend project ID updated dynamically to: default-cli-project
+I1230 09:38:55.645623       1 analytics.go:259] CLI startup completed (took 308.4862ms, phases [main_entered=3ms ls_start=58ms ls_ready=247ms launch_cli=299ms backend_created=306ms project_resolved=308ms])
+I1230 09:38:55.646162       1 printmode.go:226] Print mode: starting (promptLength=5144, model="gemini-4-neon-xhigh", conversationID="")
+I1230 09:38:55.646704       1 manager.go:883] Initializing CLI store manager for workspace E:\Git\qoipp\.agents\worktrees\feat-qoi-next
+I1230 09:38:55.655496       1 cli_setting_manager.go:190] applyUserSettings: no shared config permissions from C:\Users\zgblc\.gemini\config\config.json
+I1230 09:38:55.656662       1 cli_setting_manager.go:114] CLI settings initialized: permissions=<nil>, toolPermission=proceed-in-sandbox
+I1230 09:38:55.676228       1 manager.go:1103] CLI store manager initialized successfully
+I1230 09:38:55.676228     213 manager.go:2181] Reloading system slash commands
+I1230 09:38:55.677230     203 model_configs.go:279] Auth mode is unspecified, skipping fetchAvailableModels and returning empty response
+I1230 09:38:55.677230       1 cli_setting_manager.go:260] ApplyProjectPermissionGrants: no grants for project "CLI Project", cleared project permissions
+I1230 09:38:55.677230     213 manager.go:2199] Slash commands unchanged, skipping update
+I1230 09:38:55.677230       1 printmode.go:442] Print mode: not authenticated, trying silent auth
+I1230 09:38:55.680246     204 keyring.go:60] keyringAuth: loaded unified token (scopeSet=consumer), expiry=2026-12-30 05:06:49.1659179 +0800 CST expired=true
+I1230 09:38:55.688576     202 hooks_manager.go:151] loaded 0 named hooks from 0 hooks.json file(s)
+I1230 09:38:57.125872     204 browser.go:414] token refreshed, new expiry=2026-12-30 10:38:56.125872 +0800 CST m=+3601.490718301
+I1230 09:38:57.132155       1 auth.go:187] ChainedAuth: authenticated via keyring (effective: keyring)
+I1230 09:38:57.132691       1 server_oauth.go:390] applyAuthResult: email=zgbl.cn@gmail.com, authMethod=consumer, quotaProject=
+I1230 09:38:57.133256       1 server_oauth.go:408] OAuth: authenticated successfully as zgbl.cn@gmail.com
+I1230 09:38:57.133256       1 server_oauth.go:417] b.codeAssistClient.AuthProvider (0x113d955b3400) is same as b.cliAuth (0x113d955b3400)
+I1230 09:38:58.746176     188 http_helpers.go:974] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x4608f045df11252e
+I1230 09:38:59.853876     190 http_helpers.go:974] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels Trace: 0x1f11c63759d106dd
+I1230 09:39:00.180249       1 model_resolver.go:107] Resolving model gemini-4-neon-xhigh
+I1230 09:39:00.181345       1 model_config_manager.go:522] Propagating selected model override to backend: label="Gemini Neon (XHigh)"
+I1230 09:39:00.252934     212 experiment_manager.go:113] Starting experiment refresh after login
+I1230 09:39:00.253474       1 printmode.go:444] Print mode: silent auth succeeded
+I1230 09:39:00.996604     287 http_helpers.go:974] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x8a639a9835c4712e
+I1230 09:39:01.465049     267 model_config_manager.go:522] Propagating selected model override to backend: label="Gemini Neon (XHigh)"
+I1230 09:39:01.473054     273 model_config_manager.go:522] Propagating selected model override to backend: label="Gemini Neon (XHigh)"
+W1230 09:39:01.753652     256 aicode_fallback.go:117] AICode request for fetch_config failed (failed to make AI Code FetchConfig request: Get "https://aicode.googleapis.com/v1alpha:fetchConfig": context deadline exceeded); falling back to CCPA
+I1230 09:39:01.755747     212 code_assist_client.go:1570] UseAICodeMendel routing switch changed: false -> true
+I1230 09:39:01.756330     212 gzip.go:49] GzipRequestMinBytes changed: 0 -> 1024
+I1230 09:39:01.757471     314 server.go:9692] [RemoteControl] Mendel flags or policy changed (remote-control-setting-enabled=true, remote-control-enterprise-enabled=false, remote-control-proxy-server-url="jetski-webchannel.googleapis.com:443", enable-desktop-remote-control-federation=false, remote-control-webrtc-mesh=false, enable-remote-control-cache=false, admin_disabled=false, admin_unknown=false, mendel_stale=false, mendel_unknown=false), re-evaluating the connection
+I1230 09:39:01.757980     317 plugin_policy_holder.go:622] [Plugin Policy] starting (none) -> unmanaged (none), policy 0685a361e98c4b33b9c0c09aa674a3a2dc6b47e4b9f242d519262b776f2b9069
+I1230 09:39:01.757980     212 server.go:10845] [RemoteControl] RemoteControlEnabled value: false
+I1230 09:39:01.757980     212 server.go:12649] [RemoteControl] Session toggle is off, staying disconnected
+I1230 09:39:01.757980     212 server.go:10948] [RemoteControl] Resolved target URL: "" (enterprise=false)
+I1230 09:39:01.757980     212 experiment_manager.go:118] Experiments refreshed after login
+I1230 09:39:01.758632     314 server.go:10845] [RemoteControl] RemoteControlEnabled value: false
+I1230 09:39:01.758632     314 server.go:12649] [RemoteControl] Session toggle is off, staying disconnected
+I1230 09:39:01.758632     314 server.go:10948] [RemoteControl] Resolved target URL: "" (enterprise=false)
+I1230 09:39:01.763728     212 admin_controls_manager.go:157] SetCycleMode called: auto
+I1230 09:39:01.764260     213 manager.go:2181] Reloading system slash commands
+I1230 09:39:01.764260       1 model_resolver.go:107] Resolving model gemini-4-neon-xhigh
+I1230 09:39:01.764791       1 conversation_manager.go:1563] Starting new conversation (agent=false, agentView=false)
+I1230 09:39:01.765343       1 server.go:1511] Creating new cascade trajectory (agentScript=false)
+I1230 09:39:01.765343       1 server.go:1541] Conversation using project ID: default-cli-project
+I1230 09:39:01.769387     212 hooks_manager.go:151] loaded 0 named hooks from 0 hooks.json file(s)
+I1230 09:39:01.769387     212 experiment_manager.go:113] Starting experiment refresh after login
+I1230 09:39:01.822068       1 server.go:1563] Created conversation d906c727-c194-424e-b509-30d8e8441976 (backend=BACKEND_TYPE_UNSPECIFIED)
+I1230 09:39:01.823300       1 server.go:4536] GetConversationDetail: found conversation d906c727-c194-424e-b509-30d8e8441976 (active=true)
+I1230 09:39:01.824504       1 conversation_manager.go:1857] project: switching to conversation belonging to project ID: default-cli-project
+I1230 09:39:01.825022       1 server.go:2898] Backend project ID updated dynamically to: default-cli-project
+I1230 09:39:01.825022       1 cli_setting_manager.go:260] ApplyProjectPermissionGrants: no grants for project "CLI Project", cleared project permissions
+I1230 09:39:01.825022       1 conversation_manager.go:1873] project: synced active project to "CLI Project" (id=default-cli-project) from conversation switch
+I1230 09:39:01.825022       1 conversation_manager.go:2490] Streaming conversation d906c727-c194-424e-b509-30d8e8441976
+I1230 09:39:01.825022     445 manager.go:2235] Reloading system slash commands and skills
+I1230 09:39:01.825022     445 manager.go:2181] Reloading system slash commands
+I1230 09:39:01.827184       1 server.go:1588] Starting conversation update stream for d906c727-c194-424e-b509-30d8e8441976
+I1230 09:39:01.827719       1 session.go:298] Print mode: conversation=d906c727-c194-424e-b509-30d8e8441976, sending message
+I1230 09:39:01.827719       1 manager.go:2181] Reloading system slash commands
+I1230 09:39:01.839263     445 manager.go:2199] Slash commands unchanged, skipping update
+I1230 09:39:01.856859       1 manager.go:2199] Slash commands unchanged, skipping update
+I1230 09:39:01.856859       1 conversation_manager.go:2133] Forwarding user message to conversation d906c727-c194-424e-b509-30d8e8441976 (items=1, media=0)
+I1230 09:39:01.856859       1 server.go:2325] Sending user message to conversation d906c727-c194-424e-b509-30d8e8441976 (items=1, media=0, tags=0)
+I1230 09:39:01.885989       1 latency_breakdown.go:168] SEND_USER_CASCADE_MESSAGE_LATENCY latency breakdown: map[active_user_state_latency_ms:0 blocking:false cascade_id:d906c727-c194-424e-b509-30d8e8441976 cascade_send_latency_ms:1 hydrate_slash_commands_latency_ms:0 load_trajectory_latency_ms:0 media_count:0 media_summaries_latency_ms:0 message_origin:AGENT_MESSAGE_ORIGIN_UNSPECIFIED resolve_agent_config_latency_ms:0 save_media_latency_ms:0 saved_media_count:0 status:OK total_latency_ms:20 trajectory_id:5ed0b7f2-342a-4195-a4ed-7e61cd8875cc user_prompt_submit_hooks_latency_ms:18]
+I1230 09:39:01.961230     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:39:02.206380     272 http_helpers.go:974] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist Trace: 0x4b918f690a7c954a
+I1230 09:39:02.613755     212 server.go:10845] [RemoteControl] RemoteControlEnabled value: false
+I1230 09:39:02.613755     212 server.go:12649] [RemoteControl] Session toggle is off, staying disconnected
+I1230 09:39:02.613755     212 server.go:10948] [RemoteControl] Resolved target URL: "" (enterprise=false)
+I1230 09:39:02.613755     212 experiment_manager.go:118] Experiments refreshed after login
+I1230 09:39:02.616261     213 manager.go:2181] Reloading system slash commands
+I1230 09:39:02.624779     212 hooks_manager.go:151] loaded 0 named hooks from 0 hooks.json file(s)
+I1230 09:39:02.629301     213 manager.go:2199] Slash commands unchanged, skipping update
+W1230 09:39:04.405953     464 path_utils.go:327] omitting MergeBaseHeadPatchString and HeadWorkingPatchString for E:\Git\qoipp\.agents\worktrees\feat-qoi-next: merge base to HEAD diff exceeded 67108864 bytes
+I1230 09:39:06.601338     465 http_helpers.go:974] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse Trace: 0x7dcc3eb57818cac6 ResponseID: tmA0a_vyHs3hytMPqf-MyQ8
+I1230 09:39:08.064645     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:39:09.841103     970 trusted_escape.go:182] [trusted-cli-escape] escapable binaries=[]
+I1230 09:39:09.841653     970 trusted_escape.go:184] [trusted-cli-escape] no escapable binaries; escape wiring skipped
+I1230 09:39:15.174003     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:39:19.167152     465 http_helpers.go:974] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse Trace: 0xea84792c94124027 ResponseID: w2A0a9irLvPNytMPybfz-Ao
+I1230 09:39:20.208973     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:39:26.750465     465 http_helpers.go:974] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse Trace: 0xc41b61e8e1cc2dc1 ResponseID: yGA0a_XpOcyiytMPlY7wWA
+I1230 09:39:26.750970     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:39:33.335851     465 http_helpers.go:974] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse Trace: 0xac48a9ff0070d394 ResponseID: 0WA0a_6oB6_hytMPvcDsyQo
+I1230 09:39:33.340691     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:39:41.811208     465 http_helpers.go:974] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse Trace: 0x76999b0e068dca56 ResponseID: 1mA0a8CKK_C5wbUPpNHgGA
+I1230 09:39:41.812345     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:39:43.788307    1315 trusted_escape.go:182] [trusted-cli-escape] escapable binaries=[]
+I1230 09:39:43.788307    1315 trusted_escape.go:184] [trusted-cli-escape] no escapable binaries; escape wiring skipped
+I1230 09:39:51.908683     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:39:57.299529     465 http_helpers.go:974] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse Trace: 0x79892a4c5c2b7e3c ResponseID: 6GA0a5CjCbnv5NoPpdr8wAU
+I1230 09:39:57.299754     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:39:58.001777    1373 trusted_escape.go:182] [trusted-cli-escape] escapable binaries=[]
+I1230 09:39:58.001777    1373 trusted_escape.go:184] [trusted-cli-escape] no escapable binaries; escape wiring skipped
+I1230 09:40:03.036534     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:40:06.949244     465 http_helpers.go:974] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse Trace: 0xbcb32d21e383cf3c ResponseID: 82A0a8WaEe2l5NoPlLKqmAY
+I1230 09:40:11.688758     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:40:14.503122    1390 trusted_escape.go:182] [trusted-cli-escape] escapable binaries=[]
+I1230 09:40:14.503122    1390 trusted_escape.go:184] [trusted-cli-escape] no escapable binaries; escape wiring skipped
+I1230 09:40:19.770532     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:40:24.644366     465 http_helpers.go:974] URL: https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse Trace: 0x56f5558d54895823 ResponseID: BGE0a-6mBayho_UPk4aGuAM
+I1230 09:40:28.890248     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:40:36.975825     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:40:45.329970     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:40:52.023122     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:41:00.890710     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:41:09.634238     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:41:18.480195     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:41:26.376896     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:41:34.095698     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:41:42.602576     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:41:49.808746     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:41:54.823578     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:41:59.885945     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:42:04.964674     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:42:10.041292     159 server.go:4863] GetG1Credits: starting fetch
+I1230 09:42:14.179556       1 manager.go:1378] CLI store manager shutting down
+I1230 09:42:14.184335       1 conversation_manager.go:2340] Stopping conversation stream
+I1230 09:42:14.184335     448 server.go:1653] Stream goroutine exited for d906c727-c194-424e-b509-30d8e8441976, sending completion signal
+I1230 09:42:14.197020    1670 server.go:7738] Language server shutting down
+I1230 09:42:14.198779    1670 server.go:7816] Waiting for migrations to complete to prevent partial migration state...
+E1230 09:42:14.223127     116 file_watcher.go:194] skipping empty or temp file: 

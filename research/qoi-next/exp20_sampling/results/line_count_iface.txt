@@ -1,0 +1,17 @@
+== research/qoi-next/exp20_sampling/qoi_420_iface.h ==
+  physical lines : 140
+  counted lines  : 130  (non-blank, non-comment; limit 800)
+  bytes          : 5509  (limit 45056 = 44*1024)
+  semicolons     : 103  (limit 800)
+  line width     : max=96, >120=0 (limit 10), >140=0 (limit 0)
+  comma chains   : 0 statement(s), 0 top-level comma operator(s)
+  packing audit  : 11 line(s) with 2+ statement semicolons, 0 with 3+; hidden extra statements if one per line = 11 (comma clauses 0 + extra semicolon-packed 11)
+  hard checks:
+    [PASS] counted lines <= 800                       130 (limit 800)
+    [PASS] semicolons <= 800                          103 (limit 800)
+    [PASS] file bytes <= 44*1024                      5509 (limit 45056)
+    [PASS] zero comma-chained statements              0 (limit 0)
+    [PASS] lines > 140 chars == 0                     0 (limit 0)
+    [PASS] lines > 120 chars <= 10                    0 (limit 10)
+    [PASS] lines with >=3 statements/semicolons == 0  0 (limit 0)
+  RESULT: PASS (0/7 checks failed)
