@@ -374,4 +374,4 @@
 - 工作树当前改动（本轮相关）：`research/qoi-next/c99ref21_yuv/` 下 `REPORT.md`、`qoi_yuv.h`、`tests_c99ref21_yuv.c`、`verify_420.py`、`bench_yuv.c`、`build.sh`、`results/` 下 timing/verify/monotonic/sha 等更新、新增 `xdec_qnc3.c`/`xdec_qnc4.c` 与两份 strict_compile 日志；未跟踪 `research/qoi-next/round22/`、`qnc4-spec22/`、`wide22/`、`gate22/`、`round22-verify/`、`release22/`；本报告 `docs/qoi-next-validation-22.md`（新增）与 `research/qoi-next/README.md`（修改）为本任务写入。另有未跟踪 `research/bin/qoi-next-research/build-verify22/qnc4/qnc4_harness_build.log`（复核产物落在错误的相对路径下），**不应纳入提交**，建议 lead 清理或移入 ignored 目录。
 - 按约定**未执行 `git add`/`commit`/`stage`**。
 - 提交将包含：本报告、`research/qoi-next/README.md` 更新、`research/qoi-next/{round22,c99ref21_yuv（更新）,qnc4-spec22,wide22,gate22,round22-verify,release22}`。
-- **§Commit**：待 lead 补记。
+- **§Commit**：`b579e2c` `docs: add twenty-second-round E+ conditional seal, QNC4, quiet gate and full validation`（205 files changed, 98,033 insertions(+), 336 deletions(-)）；提交内容为本报告、`research/qoi-next/README.md` 更新、`research/qoi-next/c99ref21_yuv` 更新、`research/qoi-next/{round22,qnc4-spec22,wide22,gate22,round22-verify,release22}`；另有补提交记录本 hash。复核产物误落路径 `research/bin/` 已清理。
