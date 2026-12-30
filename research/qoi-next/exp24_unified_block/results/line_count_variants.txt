@@ -1,0 +1,98 @@
+exp24_full:
+== research/qoi-next/exp24_unified_block/qoi_unified_block_exp.h ==
+  physical lines : 2010
+  counted lines  : 1951  (non-blank, non-comment; limit 800)
+  bytes          : 84757  (limit 45056 = 44*1024)
+  semicolons     : 1380  (limit 800)
+  line width     : max=121, >120=1 (limit 10), >140=0 (limit 0)
+  comma chains   : 0 statement(s), 0 top-level comma operator(s)
+  packing audit  : 33 line(s) with 2+ statement semicolons, 8 with 3+; hidden extra statements if one per line = 45 (comma clauses 0 + extra semicolon-packed 45)
+  >=3 semicolon lines: 1522,1534,1539,1550,1557,1566,1579,1584
+  >120 line numbers (first 30): 917
+  hard checks:
+    [FAIL] counted lines <= 800                       1951 (limit 800)
+    [FAIL] semicolons <= 800                          1380 (limit 800)
+    [FAIL] file bytes <= 44*1024                      84757 (limit 45056)
+    [PASS] zero comma-chained statements              0 (limit 0)
+    [PASS] lines > 140 chars == 0                     0 (limit 0)
+    [PASS] lines > 120 chars <= 10                    1 (limit 10)
+    [FAIL] lines with >=3 statements/semicolons == 0  8 (limit 0)
+  RESULT: FAIL (4/7 checks failed)
+exp24_no_rgb_section:
+== bin/qoi-next-research/build-exp24/tmp_no_rgb.h ==
+  physical lines : 1615
+  counted lines  : 1566  (non-blank, non-comment; limit 800)
+  bytes          : 67021  (limit 45056 = 44*1024)
+  semicolons     : 1049  (limit 800)
+  line width     : max=121, >120=1 (limit 10), >140=0 (limit 0)
+  comma chains   : 0 statement(s), 0 top-level comma operator(s)
+  packing audit  : 2 line(s) with 2+ statement semicolons, 0 with 3+; hidden extra statements if one per line = 2 (comma clauses 0 + extra semicolon-packed 2)
+  >120 line numbers (first 30): 917
+  hard checks:
+    [FAIL] counted lines <= 800                       1566 (limit 800)
+    [FAIL] semicolons <= 800                          1049 (limit 800)
+    [FAIL] file bytes <= 44*1024                      67021 (limit 45056)
+    [PASS] zero comma-chained statements              0 (limit 0)
+    [PASS] lines > 140 chars == 0                     0 (limit 0)
+    [PASS] lines > 120 chars <= 10                    1 (limit 10)
+    [PASS] lines with >=3 statements/semicolons == 0  0 (limit 0)
+  RESULT: FAIL (3/7 checks failed)
+frozen QNC4:
+== research/qoi-next/release22/ext_yuv/qoi_yuv.h ==
+  physical lines : 1425
+  counted lines  : 1382  (non-blank, non-comment; limit 800)
+  bytes          : 58033  (limit 45056 = 44*1024)
+  semicolons     : 916  (limit 800)
+  line width     : max=121, >120=1 (limit 10), >140=0 (limit 0)
+  comma chains   : 0 statement(s), 0 top-level comma operator(s)
+  packing audit  : 0 line(s) with 2+ statement semicolons, 0 with 3+; hidden extra statements if one per line = 0 (comma clauses 0 + extra semicolon-packed 0)
+  >120 line numbers (first 30): 913
+  hard checks:
+    [FAIL] counted lines <= 800                       1382 (limit 800)
+    [FAIL] semicolons <= 800                          916 (limit 800)
+    [FAIL] file bytes <= 44*1024                      58033 (limit 45056)
+    [PASS] zero comma-chained statements              0 (limit 0)
+    [PASS] lines > 140 chars == 0                     0 (limit 0)
+    [PASS] lines > 120 chars <= 10                    1 (limit 10)
+    [PASS] lines with >=3 statements/semicolons == 0  0 (limit 0)
+  RESULT: FAIL (3/7 checks failed)
+frozen QP unified:
+== research/qoi-next/release22/core/qoi_unified.h ==
+  physical lines : 525
+  counted lines  : 503  (non-blank, non-comment; limit 800)
+  bytes          : 22677  (limit 45056 = 44*1024)
+  semicolons     : 205  (limit 800)
+  line width     : max=116, >120=0 (limit 10), >140=0 (limit 0)
+  comma chains   : 0 statement(s), 0 top-level comma operator(s)
+  packing audit  : 0 line(s) with 2+ statement semicolons, 0 with 3+; hidden extra statements if one per line = 0 (comma clauses 0 + extra semicolon-packed 0)
+  hard checks:
+    [PASS] counted lines <= 800                       503 (limit 800)
+    [PASS] semicolons <= 800                          205 (limit 800)
+    [PASS] file bytes <= 44*1024                      22677 (limit 45056)
+    [PASS] zero comma-chained statements              0 (limit 0)
+    [PASS] lines > 140 chars == 0                     0 (limit 0)
+    [PASS] lines > 120 chars <= 10                    0 (limit 10)
+    [PASS] lines with >=3 statements/semicolons == 0  0 (limit 0)
+  RESULT: PASS (0/7 checks failed)
+frozen QP core:
+== research/qoi-next/release22/core/qoi_unified_core.h ==
+  physical lines : 256
+  counted lines  : 247  (non-blank, non-comment; limit 800)
+  bytes          : 9875  (limit 45056 = 44*1024)
+  semicolons     : 152  (limit 800)
+  line width     : max=115, >120=0 (limit 10), >140=0 (limit 0)
+  comma chains   : 0 statement(s), 0 top-level comma operator(s)
+  packing audit  : 0 line(s) with 2+ statement semicolons, 0 with 3+; hidden extra statements if one per line = 0 (comma clauses 0 + extra semicolon-packed 0)
+  hard checks:
+    [PASS] counted lines <= 800                       247 (limit 800)
+    [PASS] semicolons <= 800                          152 (limit 800)
+    [PASS] file bytes <= 44*1024                      9875 (limit 45056)
+    [PASS] zero comma-chained statements              0 (limit 0)
+    [PASS] lines > 140 chars == 0                     0 (limit 0)
+    [PASS] lines > 120 chars <= 10                    0 (limit 10)
+    [PASS] lines with >=3 statements/semicolons == 0  0 (limit 0)
+  RESULT: PASS (0/7 checks failed)
+block primitives physical lines: 807
+444 32x1 geometry physical lines: 147
+RGB section physical lines: 395
+NOTE: exp24 keeps 444 32x1 loop separate (like exp23); merging sx in {1,2} into the sy trait is estimated at ~+50-70 counted over QNC4 (design estimate, not measured).

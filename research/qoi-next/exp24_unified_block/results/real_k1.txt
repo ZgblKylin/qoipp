@@ -1,0 +1,3 @@
+SUMMARY items=449 bad=0 rt_fail=0 container_checked=57 pixels=1227064457 K1=1
+BYTES rgb24=907141527 rgba32=70842698 total=977984225
+BPP rgb24=6.5701 rgba32=4.6268 total=6.3761

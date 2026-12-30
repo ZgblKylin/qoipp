@@ -1,0 +1,18 @@
+{
+ "qemu": {
+  "name": "qemu",
+  "items": 18,
+  "rgb24": 8,
+  "rgba32": 10,
+  "pixels": 20996,
+  "raw_bytes": 76784
+ },
+ "san": {
+  "name": "san",
+  "items": 61,
+  "rgb24": 36,
+  "rgba32": 25,
+  "pixels": 144063997,
+  "raw_bytes": 452158127
+ }
+}

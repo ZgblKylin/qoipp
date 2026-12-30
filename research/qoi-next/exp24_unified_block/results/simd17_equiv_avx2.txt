@@ -1,0 +1,30 @@
+QN 16-sample kernel equivalence harness (simd=avx2)
+real rgb manifest research/qoi-next/perf14/manifests/rgb_strat.tsv: blocks=48
+real rgb manifest research/qoi-next/perf14/manifests/rgba_strat.tsv: blocks=48
+real yuv manifest research/qoi-next/perf14/manifests/i420_strat.tsv: blocks=48
+real yuv manifest research/qoi-next/perf14/manifests/yuva_strat.tsv: blocks=48
+category                       blocks   failures
+fixed_short                      4800          0
+fixed_n16                        4800          0
+half_fixed                      15552          0
+half_invalid                        4          0
+left_residual                    4096          0
+left_recon                       4096          0
+up_residual                      4096          0
+up_recon                         4096          0
+rgb_forward                      4096          0
+rgb_inverse                      4096          0
+rgba_forward                     4096          0
+rgba_inverse                     4096          0
+real_rgb_forward                   48          0
+real_rgb_inverse                   48          0
+real_left_residual                192          0
+real_left_recon                   192          0
+real_up_residual                  192          0
+real_up_recon                     192          0
+real_fixed                       1536          0
+real_half_fixed                   192          0
+real_rgba_forward                  48          0
+real_rgba_inverse                  48          0
+TOTAL blocks=60612 failures=0
+RESULT: PASS

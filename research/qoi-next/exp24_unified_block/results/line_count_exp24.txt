@@ -1,0 +1,19 @@
+== research/qoi-next/exp24_unified_block/qoi_unified_block_exp.h ==
+  physical lines : 2010
+  counted lines  : 1951  (non-blank, non-comment; limit 800)
+  bytes          : 84757  (limit 45056 = 44*1024)
+  semicolons     : 1380  (limit 800)
+  line width     : max=121, >120=1 (limit 10), >140=0 (limit 0)
+  comma chains   : 0 statement(s), 0 top-level comma operator(s)
+  packing audit  : 33 line(s) with 2+ statement semicolons, 8 with 3+; hidden extra statements if one per line = 45 (comma clauses 0 + extra semicolon-packed 45)
+  >=3 semicolon lines: 1522,1534,1539,1550,1557,1566,1579,1584
+  >120 line numbers (first 30): 917
+  hard checks:
+    [FAIL] counted lines <= 800                       1951 (limit 800)
+    [FAIL] semicolons <= 800                          1380 (limit 800)
+    [FAIL] file bytes <= 44*1024                      84757 (limit 45056)
+    [PASS] zero comma-chained statements              0 (limit 0)
+    [PASS] lines > 140 chars == 0                     0 (limit 0)
+    [PASS] lines > 120 chars <= 10                    1 (limit 10)
+    [FAIL] lines with >=3 statements/semicolons == 0  8 (limit 0)
+  RESULT: FAIL (4/7 checks failed)

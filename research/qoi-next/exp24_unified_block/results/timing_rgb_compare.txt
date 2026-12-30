@@ -1,0 +1,27 @@
+EXP24 RGB/RGBA SHORT SCREENING (NON-FINAL) CPU9 3x80ms
+rgb_strat items 12 self_fail 0 loadavg 0.82 0.81 0.57 1/782 692071 -> 0.87 0.82 0.58 1/777 692104
+  exp24_k1  encode MB/s=429.37 instr/B=22.148 cyc/B=9.694 hw_ok=True
+  exp24_k1  decode MB/s=602.72 instr/B=16.928 cyc/B=6.892 hw_ok=True
+  exp24_k0  encode MB/s=400.15 instr/B=23.632 cyc/B=10.236 hw_ok=True
+  exp24_k0  decode MB/s=592.86 instr/B=16.918 cyc/B=6.718 hw_ok=True
+  qpu21     encode MB/s=460.79 instr/B=16.697 cyc/B=8.775 hw_ok=True
+  qpu21     decode MB/s=669.17 instr/B=10.326 cyc/B=6.031 hw_ok=True
+  qoi_c     encode MB/s=415.75 instr/B=18.311 cyc/B=9.841 hw_ok=True
+  qoi_c     decode MB/s=557.39 instr/B=12.771 cyc/B=7.416 hw_ok=True
+  exp24_k1/qpu21 {'encode': {'mbps_median': 0.9318, 'instr_b_median': 1.3264, 'cycles_b_median': 1.1047}, 'decode': {'mbps_median': 0.9007, 'instr_b_median': 1.6394, 'cycles_b_median': 1.1428}}
+  exp24_k1/qoi_c {'encode': {'mbps_median': 1.0328, 'instr_b_median': 1.2095, 'cycles_b_median': 0.9851}, 'decode': {'mbps_median': 1.0813, 'instr_b_median': 1.3255, 'cycles_b_median': 0.9294}}
+  k0/k1 {'encode': {'mbps_median': 0.9319, 'instr_b_median': 1.067, 'cycles_b_median': 1.0559}, 'decode': {'mbps_median': 0.9836, 'instr_b_median': 0.9994, 'cycles_b_median': 0.9747}}
+  GO-LINE vs QOI: enc>=0.95x True dec>=1.10x False | NOGO enc<0.85x False
+rgba_strat items 32 self_fail 0 loadavg 0.87 0.82 0.58 1/777 692104 -> 0.88 0.83 0.58 1/777 692105
+  exp24_k1  encode MB/s=865.77 instr/B=11.510 cyc/B=4.790 hw_ok=True
+  exp24_k1  decode MB/s=866.29 instr/B=12.783 cyc/B=4.892 hw_ok=True
+  exp24_k0  encode MB/s=877.76 instr/B=11.306 cyc/B=4.579 hw_ok=True
+  exp24_k0  decode MB/s=953.17 instr/B=12.134 cyc/B=4.338 hw_ok=True
+  qpu21     encode MB/s=1832.35 instr/B=4.147 cyc/B=2.306 hw_ok=True
+  qpu21     decode MB/s=2438.53 instr/B=2.519 cyc/B=1.712 hw_ok=True
+  qoi_c     encode MB/s=936.45 instr/B=9.476 cyc/B=4.334 hw_ok=True
+  qoi_c     decode MB/s=1638.49 instr/B=5.292 cyc/B=2.510 hw_ok=True
+  exp24_k1/qpu21 {'encode': {'mbps_median': 0.4725, 'instr_b_median': 2.7753, 'cycles_b_median': 2.0768}, 'decode': {'mbps_median': 0.3553, 'instr_b_median': 5.0753, 'cycles_b_median': 2.8572}}
+  exp24_k1/qoi_c {'encode': {'mbps_median': 0.9245, 'instr_b_median': 1.2147, 'cycles_b_median': 1.1052}, 'decode': {'mbps_median': 0.5287, 'instr_b_median': 2.4155, 'cycles_b_median': 1.9492}}
+  k0/k1 {'encode': {'mbps_median': 1.0138, 'instr_b_median': 0.9822, 'cycles_b_median': 0.956}, 'decode': {'mbps_median': 1.1003, 'instr_b_median': 0.9492, 'cycles_b_median': 0.8866}}
+  GO-LINE vs QOI: enc>=0.95x False dec>=1.10x False | NOGO enc<0.85x False

@@ -1,0 +1,15 @@
+420 SIDE-EFFECT SHORT SCREENING (NON-FINAL)
+i420_strat items 25 stream_mismatch [] self_fail [] loadavg 0.88 0.83 0.58 1/777 692107 -> 0.97 0.85 0.59 1/775 692116
+  ref21yuv  encode MB/s=436.22 instr/B=18.376 cyc/B=9.458 hw_ok=True
+  ref21yuv  decode MB/s=741.26 instr/B=10.851 cyc/B=5.546 hw_ok=True
+  exp24yuv  encode MB/s=455.49 instr/B=18.376 cyc/B=9.158 hw_ok=True
+  exp24yuv  decode MB/s=742.44 instr/B=10.835 cyc/B=5.529 hw_ok=True
+  ratio exp24/ref21 encode: mbps=1.0442 instr/B=1.0000 cycles/B=0.9683
+  ratio exp24/ref21 decode: mbps=1.0016 instr/B=0.9986 cycles/B=0.9969
+yuva_strat items 32 stream_mismatch [] self_fail [] loadavg 0.97 0.85 0.59 1/775 692116 -> 0.97 0.85 0.59 1/775 692125
+  ref21yuv  encode MB/s=939.65 instr/B=8.173 cyc/B=4.251 hw_ok=True
+  ref21yuv  decode MB/s=1742.62 instr/B=4.519 cyc/B=2.383 hw_ok=True
+  exp24yuv  encode MB/s=983.10 instr/B=8.168 cyc/B=4.236 hw_ok=True
+  exp24yuv  decode MB/s=1799.11 instr/B=4.493 cyc/B=2.380 hw_ok=True
+  ratio exp24/ref21 encode: mbps=1.0462 instr/B=0.9994 cycles/B=0.9967
+  ratio exp24/ref21 decode: mbps=1.0324 instr/B=0.9943 cycles/B=0.9989

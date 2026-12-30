@@ -1,0 +1,62 @@
+ALL      n=449 px=1227064457 K1= 977984225B/6.3761bpp K0=1272965726B/8.2993bpp QP=1119965967B/7.3018 QOI=1275122906B/8.3133 vsQP save=12.68% W/T/L=212/0/237 vsQOI save=23.30% W/T/L=374/0/75 K0vsK1 save=23.17%
+rgb24    n=292 px=1104573212 K1= 907141527B/6.5701bpp K0=1192079826B/8.6338bpp QP=1047677910B/7.5879 QOI=1185624122B/8.5870 vsQP save=13.41% W/T/L=140/0/152 vsQOI save=23.49% W/T/L=263/0/29 K0vsK1 save=23.90%
+rgba32   n=157 px= 122491245 K1=  70842698B/4.6268bpp K0=  80885900B/5.2827bpp QP=  72288057B/4.7212 QOI=  89498784B/5.8452 vsQP save=2.00% W/T/L=72/0/85 vsQOI save=20.85% W/T/L=111/0/46 K0vsK1 save=12.42%
+BEARSHEET {"id": "r13n00", "exp24_k1_bytes": 365329, "exp24_k0_bytes": 354872, "qp_bytes": 245956, "qoi_bytes": 287187, "loss_qoi": 1}
+EXP16_B1 {"rgb_full59": {"items": 59, "exp24_k1": 338957255, "exp24_k1_wins_qoi": 58, "exp16_b1": 350207407, "exp16_b1_wins_qoi": 55, "qoi": 445288855, "exp16_b1_raw": 1161307146}, "rgba_full148": {"items": 148, "exp24_k1": 43100051, "exp24_k1_wins_qoi": 104, "exp16_b1": 45384290, "exp16_b1_wins_qoi": 91, "qoi": 54569269, "exp16_b1_raw": 318129564}, "bear_rgba": {"items": 1, "exp24_k1": 365329, "exp24_k1_wins_qoi": 0, "exp16_b1": 377435, "exp16_b1_wins_qoi": 0, "qoi": 287187, "exp16_b1_raw": 8388608}, "new4_rgba": {"items": 4, "exp24_k1": 1358851, "exp24_k1_wins_qoi": 4, "exp16_b1": 1413982, "exp16_b1_wins_qoi": 4, "qoi": 2343840, "exp16_b1_raw": 4724304}, "rgb_strat": {"items": 12, "exp24_k1": 52132701, "exp24_k1_wins_qoi": 11, "exp16_b1": 53773099, "exp16_b1_wins_qoi": 11, "qoi": 67372146, "exp16_b1_raw": 203866488}, "rgba_strat": {"items": 32, "exp24_k1": 3886695, "exp24_k1_wins_qoi": 25, "exp16_b1": 4128171, "exp16_b1_wins_qoi": 20, "qoi": 5891328, "exp16_b1_raw": 51220004}}
+GO_NOGO {"go_rgb_agg_ge_10pct_vs_qp": true, "go_rgb_item_wins_qoi_ge_98pct": false, "go_rgba_agg_not_worse_than_qp_plus_5pct": true, "go_rgba_item_wins_qoi_ge_95pct": false, "nogo_rgba_item_losses_qoi_gt_15": true, "nogo_bearsheet_loses_qoi": true, "rgba_item_losses_qoi": 46, "rgb_item_losses_qoi": 29}
+--- category x layout ---
+rgb24   alpha_new                        n= 27 K1= 15146204 QP= 16009714 QOI= 18828152 WQP= 13 LQP= 14 WQOI= 19 LQOI=  8 saveQP=5.39%
+rgb24   alpha_radial                     n=  1 K1=   230375 QP=   225824 QOI=   274887 WQP=  0 LQP=  1 WQOI=  1 LQOI=  0 saveQP=-2.02%
+rgb24   alpha_ramp                       n=  1 K1=   179032 QP=   131293 QOI=   303891 WQP=  0 LQP=  1 WQOI=  1 LQOI=  0 saveQP=-36.36%
+rgb24   antialias_text_transparent       n=  1 K1=    95015 QP=    58321 QOI=    84715 WQP=  0 LQP=  1 WQOI=  0 LQOI=  1 saveQP=-62.92%
+rgb24   antialiased_icon                 n=  1 K1=    47236 QP=    27892 QOI=    34633 WQP=  0 LQP=  1 WQOI=  0 LQOI=  1 saveQP=-69.35%
+rgb24   flat_color_sprites               n=  1 K1=    22495 QP=     9286 QOI=    18816 WQP=  0 LQP=  1 WQOI=  0 LQOI=  1 saveQP=-142.25%
+rgb24   flat_semitransparent             n=  1 K1=       44 QP=      474 QOI=     1084 WQP=  1 LQP=  0 WQOI=  1 LQOI=  0 saveQP=90.72%
+rgb24   flat_transparent                 n=  1 K1=       40 QP=      473 QOI=     1084 WQP=  1 LQP=  0 WQOI=  1 LQOI=  0 saveQP=91.54%
+rgb24   game                             n= 48 K1=280804248 QP=281792083 QOI=314176351 WQP= 24 LQP= 24 WQOI= 47 LQOI=  1 saveQP=0.35%
+rgb24   illustration_alpha               n=  1 K1=   314354 QP=   309439 QOI=   347788 WQP=  0 LQP=  1 WQOI=  1 LQOI=  0 saveQP=-1.59%
+rgb24   photo                            n= 64 K1=476930728 QP=611369559 QOI=676303717 WQP= 62 LQP=  2 WQOI= 63 LQOI=  1 saveQP=21.99%
+rgb24   screen                           n= 32 K1= 78524182 QP= 73774543 QOI= 91807290 WQP= 10 LQP= 22 WQOI= 29 LQOI=  3 saveQP=-6.44%
+rgb24   ui_card_alpha                    n=  1 K1=   106903 QP=   108274 QOI=   130630 WQP=  1 LQP=  0 WQOI=  1 LQOI=  0 saveQP=1.27%
+rgb24   ui_control                       n= 72 K1= 16536236 QP= 13753174 QOI= 20898125 WQP=  1 LQP= 71 WQOI= 67 LQOI=  5 saveQP=-20.24%
+rgb24   ui_icon_color                    n=  2 K1=    38288 QP=    25129 QOI=    28153 WQP=  0 LQP=  2 WQOI=  0 LQOI=  2 saveQP=-52.37%
+rgb24   ui_icon_line                     n=  2 K1=     8370 QP=     2925 QOI=     3254 WQP=  0 LQP=  2 WQOI=  0 LQOI=  2 saveQP=-186.15%
+rgb24   ui_icon_ribbon                   n=  1 K1=    11882 QP=     4546 QOI=     5756 WQP=  0 LQP=  1 WQOI=  0 LQOI=  1 saveQP=-161.37%
+rgb24   ui_icon_sparse                   n=  1 K1=    86688 QP=    82387 QOI=   117504 WQP=  0 LQP=  1 WQOI=  1 LQOI=  0 saveQP=-5.22%
+rgb24   video_frame                      n= 14 K1= 25554061 QP= 34871716 QOI= 44603974 WQP= 14 LQP=  0 WQOI= 14 LQOI=  0 saveQP=26.72%
+rgb24   window                           n= 20 K1= 12505146 QP= 15120858 QOI= 17654318 WQP= 13 LQP=  7 WQOI= 17 LQOI=  3 saveQP=17.30%
+rgba32  alpha_new                        n= 27 K1= 17104828 QP= 19809376 QOI= 25548046 WQP= 12 LQP= 15 WQOI= 26 LQOI=  1 saveQP=13.65%
+rgba32  alpha_radial                     n=  1 K1=   254289 QP=   446294 QOI=   978682 WQP=  1 LQP=  0 WQOI=  1 LQOI=  0 saveQP=43.02%
+rgba32  alpha_ramp                       n=  1 K1=   315427 QP=   275481 QOI=   891522 WQP=  0 LQP=  1 WQOI=  1 LQOI=  0 saveQP=-14.50%
+rgba32  antialias_text_transparent       n=  1 K1=    89176 QP=    57498 QOI=   103937 WQP=  0 LQP=  1 WQOI=  1 LQOI=  0 saveQP=-55.09%
+rgba32  antialiased_icon                 n=  1 K1=    51253 QP=    31099 QOI=    41286 WQP=  0 LQP=  1 WQOI=  0 LQOI=  1 saveQP=-64.81%
+rgba32  flat_color_sprites               n=  1 K1=    27300 QP=    10043 QOI=    21201 WQP=  0 LQP=  1 WQOI=  0 LQOI=  1 saveQP=-171.83%
+rgba32  flat_semitransparent             n=  1 K1=       46 QP=      475 QOI=     1085 WQP=  1 LQP=  0 WQOI=  1 LQOI=  0 saveQP=90.32%
+rgba32  flat_transparent                 n=  1 K1=       30 QP=      471 QOI=     1081 WQP=  1 LQP=  0 WQOI=  1 LQOI=  0 saveQP=93.63%
+rgba32  game                             n=  2 K1=  9139887 QP=  9015506 QOI= 11671619 WQP=  1 LQP=  1 WQOI=  2 LQOI=  0 saveQP=-1.38%
+rgba32  illustration_alpha               n=  1 K1=   320354 QP=   326091 QOI=   379861 WQP=  1 LQP=  0 WQOI=  1 LQOI=  0 saveQP=1.76%
+rgba32  installed_runtime_sprite_atlas   n=  1 K1=   192601 QP=    87290 QOI=   105674 WQP=  0 LQP=  1 WQOI=  0 LQOI=  1 saveQP=-120.64%
+rgba32  natural_cutout                   n= 10 K1= 27513992 QP= 30794917 QOI= 34889438 WQP=  8 LQP=  2 WQOI=  9 LQOI=  1 saveQP=10.65%
+rgba32  new_char_card                    n=  1 K1=   420733 QP=   439372 QOI=   520119 WQP=  1 LQP=  0 WQOI=  1 LQOI=  0 saveQP=4.24%
+rgba32  new_char_expressions             n= 28 K1= 11197227 QP=  6660103 QOI=  8492813 WQP=  0 LQP= 28 WQOI=  0 LQOI= 28 saveQP=-68.12%
+rgba32  new_reaction_small               n= 30 K1=   587067 QP=   599515 QOI=   652452 WQP= 22 LQP=  8 WQOI= 30 LQOI=  0 saveQP=2.08%
+rgba32  new_sysui_fresh                  n= 13 K1=   240507 QP=   266789 QOI=   502107 WQP=  9 LQP=  4 WQOI= 11 LQOI=  2 saveQP=9.85%
+rgba32  new_ui_logo                      n=  2 K1=    34114 QP=    14117 QOI=    17962 WQP=  1 LQP=  1 WQOI=  1 LQOI=  1 saveQP=-141.65%
+rgba32  open_source_app_graphics         n=  8 K1=   179009 QP=   195405 QOI=   348541 WQP=  4 LQP=  4 WQOI=  6 LQOI=  2 saveQP=8.39%
+rgba32  open_source_traffic_sign_assets  n=  5 K1=    72768 QP=    48395 QOI=    82444 WQP=  2 LQP=  3 WQOI=  4 LQOI=  1 saveQP=-50.36%
+rgba32  original_character_artwork       n=  1 K1=   365329 QP=   245956 QOI=   287187 WQP=  0 LQP=  1 WQOI=  0 LQOI=  1 saveQP=-48.53%
+rgba32  software_ui_graphics             n= 11 K1=   211624 QP=   193083 QOI=   273463 WQP=  3 LQP=  8 WQOI=  7 LQOI=  4 saveQP=-9.60%
+rgba32  texture_material                 n=  2 K1=  1222177 QP=  1468395 QOI=  2096730 WQP=  2 LQP=  0 WQOI=  2 LQOI=  0 saveQP=16.77%
+rgba32  ui_card_alpha                    n=  1 K1=   107030 QP=   108090 QOI=   130852 WQP=  1 LQP=  0 WQOI=  1 LQOI=  0 saveQP=0.98%
+rgba32  ui_icon_color                    n=  2 K1=    41902 QP=    34531 QOI=    48324 WQP=  1 LQP=  1 WQOI=  1 LQOI=  1 saveQP=-21.35%
+rgba32  ui_icon_line                     n=  2 K1=     3958 QP=     2910 QOI=     5897 WQP=  0 LQP=  2 WQOI=  2 LQOI=  0 saveQP=-36.01%
+rgba32  ui_icon_ribbon                   n=  1 K1=     8693 QP=     5254 QOI=     8370 WQP=  0 LQP=  1 WQOI=  0 LQOI=  1 saveQP=-65.45%
+rgba32  ui_icon_sparse                   n=  1 K1=    89824 QP=   106761 QOI=   180814 WQP=  1 LQP=  0 WQOI=  1 LQOI=  0 saveQP=15.86%
+rgba32  window                           n=  1 K1=  1051553 QP=  1044840 QOI=  1217277 WQP=  0 LQP=  1 WQOI=  1 LQOI=  0 saveQP=-0.64%
+--- special buckets ---
+ui_icon_text                 n=138 K1=  19525209 QP=  16703487 QOI=  25293522 saveQP=-16.89% saveQOI=22.81% WQP=30 LQP=108 WQOI=110 LQOI=28
+screen_window                n= 53 K1=  92080881 QP=  89940241 QOI= 110678885 saveQP=-2.38% saveQOI=16.80% WQP=23 LQP=30 WQOI=47 LQOI=6
+transparent_rgba_all         n=157 K1=  70842698 QP=  72288057 QOI=  89498784 saveQP=2.00% saveQOI=20.85% WQP=72 LQP=85 WQOI=111 LQOI=46
+transparent_alpha_categories n=112 K1=  61983735 QP=  68643269 QOI=  83167252 saveQP=9.70% saveQOI=25.47% WQP=48 LQP=64 WQOI=82 LQOI=30
+natural_photo_video_game     n=140 K1= 821165093 QP= 969312176 QOI=1083741829 saveQP=15.28% saveQOI=24.23% WQP=111 LQP=29 WQOI=137 LQOI=3
+natural_photo                n= 64 K1= 476930728 QP= 611369559 QOI= 676303717 saveQP=21.99% saveQOI=29.48% WQP=62 LQP=2 WQOI=63 LQOI=1
