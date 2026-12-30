@@ -151,4 +151,4 @@
 - 工作树当前：`research/qoi-next/round23/`、`research/qoi-next/exp23_yuv444/` 未跟踪；本报告 `docs/qoi-next-validation-23.md`（新增）与 `research/qoi-next/README.md`（修改）为本任务写入；冻结 E+（release22）逐字节未改，无 tracked 改动。
 - 按约定**未执行 `git add`/`commit`/`stage`**。
 - 提交将包含：本报告、`research/qoi-next/README.md` 更新、`research/qoi-next/{round23,exp23_yuv444}`（若 lead 安排订正 `exp23_yuv444/REPORT.md` 两处笔误，一并纳入）。
-- **§Commit**：待 lead 补记。
+- **§Commit**：`35c362b` `docs: add twenty-third-round isolated YUV444 block-core feasibility study`（84 files changed, 6,029 insertions(+), 2 deletions(-)）；提交内容为本报告、`research/qoi-next/README.md` 更新、`research/qoi-next/{round23,exp23_yuv444}`（含 REPORT 两处笔误订正与 raw_n 口径补注）。另有补提交记录本 hash。
