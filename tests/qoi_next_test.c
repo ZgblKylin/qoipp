@@ -259,6 +259,18 @@ static void mutations(void) {
     }
 }
 
+static void unequal_octet(void) {
+    /* Zigzag deltas 4,6,8,10,12,14,2,4 agree only at the ends. */
+    const byte gray[] = {2,5,9,14,20,27,28,30};
+    qoi_next_desc d = {8,1,QOI_NEXT_RGB,0}, result;
+    byte rgb[8*3], decoded[sizeof rgb], wire[20+6+2];
+    for (unsigned i = 0; i < 8; i++) memset(rgb+3*i, gray[i], 3);
+    CHECK(qoi_next_encode_into(wire, sizeof wire, rgb, sizeof rgb, &d) == sizeof wire);
+    CHECK(wire[21] == 4);
+    CHECK(qoi_next_decode_into(decoded, sizeof decoded, wire, sizeof wire, &result, 0));
+    CHECK(!memcmp(decoded, rgb, sizeof rgb));
+}
+
 static void initial_run(void) {
     /* Each plane can copy its virtual zero row for the full tile height. */
     qoi_next_desc d = {16,64,QOI_NEXT_I444,0}, result;
@@ -275,7 +287,7 @@ static void compact_tags(void) {
      * Only the two exceptions should appear between the mask and payload. */
     qoi_next_desc d = {256,1,QOI_NEXT_RGB,0}, result;
     byte rgb[256*3], decoded[sizeof rgb], wire[20 + 5 + 2*16 + 14*6 + 2];
-    const byte prefix[] = {71,1,1,0x88,0x88};
+    const byte prefix[] = {128+71,1,1,0x88,0x88};
     for (unsigned i = 0; i < 256; i++) {
         byte v = (i & 1) ? 0 : (i%128 < 16 ? 100 : 3);
         memset(rgb+3*i, v, 3);
@@ -286,22 +298,78 @@ static void compact_tags(void) {
     CHECK(!memcmp(decoded, rgb, sizeof rgb));
 }
 
+static void gradient_vector(void) {
+    /* G starts at 253, then adds a ramp across two octet boundaries,
+     * then subtracts one independently in every column. Ignore padding. */
+    const byte frame[] = {
+        'q','o','i','n',2,0,0,0, 17,0,0,0, 3,0,0,0, 40,0,0,0,
+        66,253, 0,0,
+        128+67,0x99,0x09,2,2,2, 0,0,
+        67,0x99,0x09,1,1,1, 0,0
+    };
+    byte rgb[17*3*3];
+    qoi_next_desc d;
+    CHECK(qoi_next_decode_into(rgb, sizeof rgb, frame, sizeof frame, &d, 0));
+    for (unsigned i = 0; i < 17*3; i++) {
+        CHECK(rgb[i] == 253);
+        CHECK(rgb[i+51] == (byte)(254+i/3));
+        CHECK(rgb[i+102] == (byte)(253+i/3));
+    }
+}
+
+static void gradient_limit(void) {
+    /* A full row of -1 deltas over white reaches 256*255+255 in the
+     * final 16-bit lane. The one-bit default supplies all 32 octets. */
+    byte wire[61] = {
+        'q','o','i','n',2,0,0,0, 0,1,0,0, 2,0,0,0, 61,0,0,0,
+        66,255,0,0, 128+69,0,0
+    };
+    byte rgb[2*256*3];
+    qoi_next_desc d;
+    memset(wire+27, 255, 32);
+    CHECK(qoi_next_decode_into(rgb, sizeof rgb, wire, sizeof wire, &d, 0));
+    for (unsigned i = 0; i < 256*3; i++) {
+        CHECK(rgb[i] == 255);
+        CHECK(rgb[256*3+i] == (byte)(254-i/3));
+    }
+}
+
+static void gradient_choice(void) {
+    /* A constant vertical delta of 37 needs only one gradient residual.
+     * The remaining octets of G and both colour differences are zero. */
+    qoi_next_desc d = {256,2,QOI_NEXT_RGB,0}, result;
+    byte rgb[256*2*3], decoded[sizeof rgb], wire[sizeof rgb+26];
+    const byte second[] = {128+68,1,0,10,1,74,0,0};
+    for (unsigned i = 0; i < 256; i++) {
+        memset(rgb+3*i, i, 3);
+        memset(rgb+3*(256+i), (byte)(i+37), 3);
+    }
+    size_t n = qoi_next_encode_into(wire, sizeof wire, rgb, sizeof rgb, &d);
+    CHECK(n >= sizeof second && !memcmp(wire+n-sizeof second, second, sizeof second));
+    CHECK(qoi_next_decode_into(decoded, sizeof decoded, wire, n, &result, 0));
+    CHECK(!memcmp(decoded, rgb, sizeof rgb));
+}
+
 static void vectors(void) {
     /* Complete 2x1 RGB stream with one packed G row, constant R-G and zero B-G. */
     byte stream[] = {
-        'q','o','i','n',1,0,0,0, 2,0,0,0, 1,0,0,0, 26,0,0,0,
-        67,1,1, 66,1, 0
+        'q','o','i','n',2,0,0,0, 2,0,0,0, 1,0,0,0, 26,0,0,0,
+        128+67,1,1, 66,1, 0
     };
     byte pixels[6];
     const byte expected[] = {0,255,255, 0,255,255};
     qoi_next_desc d;
     CHECK(qoi_next_decode_into(pixels, sizeof pixels, stream, sizeof stream, &d, 0));
     CHECK(!memcmp(pixels, expected, sizeof pixels));
+    stream[4] = 1;
+    CHECK(!qoi_next_info(stream, sizeof stream, &d));
+    stream[4] = 2;
     /* Reserved row opcode, oversized run, missing payload, mask position
      * beyond the last pair and inconsistent sparse element count. */
     static const byte bad[][6] = {
         {255,0,0,0,0,0}, {2,0,0,0,0,0}, {67,8,0,0,0,0},
-        {68,2,0,0,0,0}, {67,10,3,1,0,0}, {67,10,0,1,0,0}
+        {68,2,0,0,0,0}, {67,10,3,1,0,0}, {67,10,0,1,0,0},
+        {128+65,0,0,0,0,0}, {128+66,1,0,0,0,0}, {128+77,0,0,0,0,0}
     };
     for (unsigned i = 0; i < sizeof bad/sizeof *bad; i++) {
         memcpy(stream+20, bad[i], 6);
@@ -326,12 +394,16 @@ static void file_io(const char *path) {
 
 int main(int argc, char **argv) {
     static const unsigned widths[] = {1,2,7,8,9,15,16,17,31,63,128,255,256,257,513,514};
+    unequal_octet();
     for (unsigned i = 0; i < sizeof widths/sizeof *widths; i++)
         for (unsigned j = 0; j < 6; j++) layouts(widths[i], 1+(i+j)%6, j);
     for (unsigned j = 0; j < 6; j++) layouts(258, 62+j, j);
     failures();
     initial_run();
     compact_tags();
+    gradient_vector();
+    gradient_limit();
+    gradient_choice();
     vectors();
     mutations();
 #ifndef QOI_NEXT_NO_STDIO

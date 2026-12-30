@@ -67,9 +67,29 @@ __device__ inline void write_octet(byte *dst, word x, unsigned n) {
     for (unsigned j = 0; j < n; j++) dst[j] = byte(x >> (8*j));
 }
 
-__device__ inline unsigned pack(word z, unsigned used, unsigned mask, word &payload) {
+/* Eight independent byte lanes. The high bits prevent borrows from
+ * crossing byte boundaries, as in the C implementation. */
+__device__ inline word sub(word x, word y) {
+    return ((x | QN_HIGH) - (y & ~QN_HIGH)) ^ ((x ^ ~y) & QN_HIGH);
+}
+
+__device__ inline word add(word x, word y) {
+    return ((x & ~QN_HIGH) + (y & ~QN_HIGH)) ^ ((x ^ y) & QN_HIGH);
+}
+
+__device__ inline word zigzag(word d) {
+    return ((d & ~QN_HIGH)<<1) ^ (((d & QN_HIGH)>>7)*255);
+}
+
+__device__ inline unsigned fold(word x) {
+    unsigned v = unsigned(x | (x >> 32));
+    v |= v >> 16;
+    return (v | (v >> 8)) & 255;
+}
+
+__device__ inline unsigned pack(word z, unsigned used, unsigned mask, bool dense, word &payload) {
     unsigned k = 32u-__clz(used), count = __popc(mask);
-    if (count+1 < k) {
+    if (!dense && count+1 < k) {
         payload = mask;
         unsigned pos = 8;
         for (unsigned j = 0; j < 8; j++, z >>= 8) {
@@ -80,7 +100,7 @@ __device__ inline unsigned pack(word z, unsigned used, unsigned mask, word &payl
         }
         return count+9;
     }
-    if (k > 1 && z == byte(z)*word(QN_ONES)) {
+    if (!dense && k > 1 && z == byte(z)*word(QN_ONES)) {
         payload = byte(z);
         return 9;
     }
@@ -90,24 +110,26 @@ __device__ inline unsigned pack(word z, unsigned used, unsigned mask, word &payl
     return k;
 }
 
+/* Compare the same two sampled octets as the C encoder. Only the
+ * encoder uses this estimate. The row opcode tells the decoder. */
+__device__ inline unsigned width(word x) {
+    return 32u-__clz(fold((x ^ (x << 1)) >> 8));
+}
+
+__device__ inline bool gradient_row(word x, word up, unsigned w) {
+    word d = x-up;
+    unsigned widths = width(d) | (width(sub(d, d<<8)) << 8);
+    unsigned sum = __shfl_sync(full, widths, w/32) + __shfl_sync(full, widths, 3*(w/32));
+    return (sum & 255) > (sum >> 8)+1;
+}
+
 __device__ inline unsigned encode_row(byte *dst, word x, word up, unsigned n,
                                       unsigned w, bool first, bool rgb, bool &raw) {
     unsigned lane = threadIdx.x & 31, ref = __shfl_sync(full, unsigned(byte(x)), 0);
     unsigned last = __shfl_sync(full, unsigned(byte(x >> (8*((w-1)&7)))), (w-1)/8);
-    unsigned left = __shfl_up_sync(full, unsigned(x>>56), 1);
-    word prediction = first ? ((x<<8) | (lane ? left : 0)) : up;
-    word z = 0;
-    unsigned mask = 0, used = 0;
-    #pragma unroll
-    for (unsigned j = 0; j < 8; j++) {
-        byte v = byte((x>>(8*j)) - (prediction>>(8*j)));
-        byte u = j < n ? byte((v+v) ^ -(v>>7)) : 0;
-        z |= word(u) << (8*j);
-        used |= u;
-        if (u) mask |= 1u << j;
-    }
-    bool noisy = __all_sync(full, (lane&7) != 0 || (used&192) == 192);
-    bool literal = raw && w == QN_W && ref != last && noisy;
+    word d = sub(x, up);
+    bool literal = raw && w == QN_W && ref != last &&
+        __all_sync(full, (lane&7) != 0 || (fold(zigzag(d))&192) == 192);
     raw = false;
     if (rgb && __all_sync(full, x == up)) {
         if (!lane) dst[0] = 0;
@@ -122,15 +144,25 @@ __device__ inline unsigned encode_row(byte *dst, word x, word up, unsigned n,
         return 2;
     }
 
+    bool gradient = first || (w >= 64 && gradient_row(x, up, w));
+    if (gradient) {
+        unsigned left = __shfl_up_sync(full, unsigned(d>>56), 1);
+        d = sub(d, (d<<8) | (lane ? left : 0));
+    }
+    word z = zigzag(d) & valid;
+    word flags = ((((z & ~QN_HIGH) + ~QN_HIGH) | z) & QN_HIGH) >> 7;
+    unsigned mask = unsigned((flags*0x0102040810204080ull)>>56);
+    unsigned blocks = (w+15)/16;
+    bool dense = blocks == 16 && __all_sync(full, (lane&7) != 4 ||
+        (unsigned(z) != unsigned(z>>32) && !(z & (QN_ONES*224))));
     word payload;
-    unsigned tag = pack(z, used, mask, payload);
+    unsigned tag = pack(z, fold(z), mask, dense, payload);
     unsigned len = length(tag), end = scan(len, lane);
     unsigned total = __shfl_sync(full, end, 31);
-    unsigned blocks = (w+15)/16;
     unsigned lo = __shfl_sync(full, tag, 2*(lane&15));
     unsigned hi = __shfl_sync(full, tag, 2*(lane&15)+1);
     unsigned pair = lo | hi<<4;
-    unsigned zeros = __popc(__ballot_sync(full, lane < blocks && pair == 0));
+    unsigned zeros = dense ? 0 : __popc(__ballot_sync(full, lane < blocks && pair == 0));
     unsigned base = __shfl_sync(full, tag, 0);
     if (zeros >= 3 || base > 8) base = 0;
     unsigned present = __ballot_sync(full, lane < blocks && pair != base*17);
@@ -157,7 +189,7 @@ __device__ inline unsigned encode_row(byte *dst, word x, word up, unsigned n,
         return w+1;
     }
     if (!lane) {
-        dst[0] = compact ? byte(QN_MASK+base) : byte(QN_PACKED);
+        dst[0] = byte((compact ? QN_MASK+base : QN_PACKED) | (gradient ? 128 : 0));
         if (compact) {
             dst[1] = byte(present);
             dst[2] = byte(present>>8);
@@ -183,13 +215,17 @@ __global__ void compress(qn_image im, const byte *pixels, byte *temp, byte *fram
     for (unsigned y = 0; y < t.h; y++) {
         bool same = true; /* previous starts at the virtual zero row. */
         for (unsigned c = 0; c < t.channels; c++) {
+            const qn_plane &p = im.plane[t.plane+c];
+            unsigned col = t.x+lane*8;
             word x = 0;
-            for (unsigned j = 0; j < n; j++) {
-                unsigned px = t.x+lane*8+j;
-                byte b = pixels[address(im.plane[t.plane+c], px, t.y+y)];
-                if (c == 1 || c == 2) b -= byte(current[0]>>(8*j));
-                x |= word(b) << (8*j);
-            }
+            /* A full octet with constant stride needs one address calculation. */
+            if (n == 8 && p.step) {
+                const byte *s = pixels+address(p, col, t.y+y);
+                #pragma unroll
+                for (unsigned j = 0; j < 8; j++) x |= word(s[j*p.step]) << (8*j);
+            } else for (unsigned j = 0; j < n; j++)
+                x |= word(pixels[address(p, col+j, t.y+y)]) << (8*j);
+            if (c == 1 || c == 2) x = sub(x, current[0]);
             current[c] = x;
             same &= x == previous[c];
         }
@@ -253,7 +289,7 @@ __device__ inline word unpack(const byte *p, unsigned tag, bool &ok) {
 /* Failure is warp-uniform: no lane may return while its peers still need it
  * for a prefix sum, vote or broadcast. */
 __device__ inline unsigned decode_row(const byte *src, unsigned len, word &row,
-                                      unsigned w, unsigned n, bool first) {
+                                      unsigned w, unsigned n) {
     unsigned lane = threadIdx.x & 31, op = src[0];
     if (!op) return 1;
     if (op == QN_RAW || op == QN_FILL) {
@@ -264,6 +300,8 @@ __device__ inline unsigned decode_row(const byte *src, unsigned len, word &row,
             row |= word(src[op == QN_RAW ? 1+lane*8+j : 1]) << (8*j);
         return size;
     }
+    bool gradient = (op & 128) != 0;
+    op &= 127;
     if (op < QN_PACKED || op > QN_MASK+8) return 0;
     unsigned blocks = (w+15)/16, i = lane/2;
     unsigned prefix = 1, mask = (1u<<blocks)-1, pair = 0;
@@ -284,21 +322,18 @@ __device__ inline unsigned decode_row(const byte *src, unsigned len, word &row,
     bool ok = true;
     word z = unpack(src + head + (end-bytes), tag, ok);
     if (!__all_sync(full, ok)) return 0;
-    unsigned sum = 0;
-    #pragma unroll
-    for (unsigned j = 0; j < 8; j++) {
-        byte v = byte(z >> (j*8));
-        sum += (v>>1) ^ (0u-(v&1));
+    word d = ((z>>1) & ~QN_HIGH) ^ ((z & QN_ONES)*255);
+    if (gradient) {
+        /* Scan four pairs locally, then carry between lanes with one warp scan. */
+        constexpr word ones = QN_ONES & QN_PAIRS;
+        word b = (d>>8) & QN_PAIRS;
+        word sums = ((d & QN_PAIRS) + b)*ones;
+        unsigned total = unsigned(sums>>48);
+        word v = sums + (scan(total, lane)-total)*ones;
+        d = ((v-b) & QN_PAIRS) | ((v<<8) & ~QN_PAIRS);
     }
-    unsigned left = first ? scan(sum, lane)-sum : 0;
-    word x = 0;
-    for (unsigned j = 0; j < n; j++) {
-        byte v = byte(z >> (j*8));
-        unsigned pred = first ? left : byte(row >> (j*8));
-        left = pred + ((v>>1) ^ (0u-(v&1)));
-        x |= word(byte(left)) << (j*8);
-    }
-    row = x;
+    word valid = n == 8 ? ~word(0) : (word(1) << (8*n))-1;
+    row = add(d, row) & valid;
     return size;
 }
 
@@ -325,7 +360,7 @@ __global__ void decompress(qn_image im, const byte *frame, unsigned size,
         } else {
             for (unsigned c = 0; c < t.channels; c++) {
                 unsigned taken = pos == end ? 0 :
-                    decode_row(frame+pos, end-pos, rows[c], t.w, n, !y);
+                    decode_row(frame+pos, end-pos, rows[c], t.w, n);
                 if (!taken) {
                     if (!lane) atomicExch(error, 1u);
                     return;
@@ -334,11 +369,15 @@ __global__ void decompress(qn_image im, const byte *frame, unsigned size,
             }
         }
         for (unsigned c = 0; c < t.channels; c++) {
-            for (unsigned j = 0; j < n; j++) {
-                byte b = byte(rows[c] >> (8*j));
-                if (c == 1 || c == 2) b += byte(rows[0] >> (8*j));
-                pixels[address(im.plane[t.plane+c], t.x+lane*8+j, t.y+y)] = b;
-            }
+            const qn_plane &p = im.plane[t.plane+c];
+            unsigned col = t.x+lane*8;
+            word x = c == 1 || c == 2 ? add(rows[c], rows[0]) : rows[c];
+            if (n == 8 && p.step) {
+                byte *s = pixels+address(p, col, t.y+y);
+                #pragma unroll
+                for (unsigned j = 0; j < 8; j++) s[j*p.step] = byte(x >> (8*j));
+            } else for (unsigned j = 0; j < n; j++)
+                pixels[address(p, col+j, t.y+y)] = byte(x >> (8*j));
         }
     }
     if (!lane && (run || pos != end)) atomicExch(error, 1u);
@@ -356,7 +395,7 @@ inline cudaError_t encode_into(void *frame, size_t cap, const void *pixels, size
         len < im.bytes || cap < qoi_next_bound(desc) || scratch_size < im.bytes+im.rows)
         return cudaErrorInvalidValue;
     auto dst = static_cast<qn_byte *>(frame);
-    qn_byte header[QN_HEADER] = {'q','o','i','n',1,qn_byte(im.model),desc->colorspace,0};
+    qn_byte header[QN_HEADER] = {'q','o','i','n',2,qn_byte(im.model),desc->colorspace,0};
     qn_write32(header+8, desc->width);
     qn_write32(header+12, desc->height);
     cudaError_t code = cudaMemcpy(dst, header, sizeof header, cudaMemcpyHostToDevice);

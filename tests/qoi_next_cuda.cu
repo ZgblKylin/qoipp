@@ -32,6 +32,7 @@ static int test(unsigned w, unsigned h, unsigned fmt, unsigned kind) {
         case 2: pixels[i] = qn_byte(30 + (i/111)%12 + (rand32() & 7)); break;
         case 3: pixels[i] = i%23 ? 255 : qn_byte(rand32()); break;
         case 4: pixels[i] = qn_byte(i % w); break;
+        case 6: pixels[i] = qn_byte(i%w + 11*(i/w)); break;
         default: pixels[i] = qn_byte(rand32() % (1u << ((i/257)%9))); break;
         }
     }
@@ -81,6 +82,9 @@ int main() {
     for (unsigned f : {3, 4, 0x44, 0x88, 0x90, 0xb0, 0xc0, 0xc8, 0xd0, 0xd4})
         for (unsigned w : {1, 7, 8, 16, 17, 255, 256, 257, 514})
             for (unsigned k = 0; k < 6; k++) count += test(w, w == 1 ? 1 : 64+(k%3), f, k);
-    for (unsigned f : {3, 4, 0xb0, 0xd4}) count += test(1920, 1080, f, 5);
+    for (unsigned f : {3, 4, 0xb0, 0xd4}) {
+        count += test(1920, 1080, f, 5);
+        count += test(257, 65, f, 6);
+    }
     std::printf("CUDA: %d byte-identical streams and CPU/GPU cross-decodes passed\n", count);
 }
