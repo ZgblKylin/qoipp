@@ -348,4 +348,4 @@ python3 -B research/qoi-next/exp20_sampling/bench_pack.py time  # B 路 i420_str
 ## 9. Git 状态
 
 - 第 20 轮**尚未提交**；本报告写作时 HEAD 为 `e5cea34` `docs: record nineteenth-round commit reference`。工作树 `feat-qoi-next` 当前为：本报告 `docs/qoi-next-validation-20.md` 与 `research/qoi-next/README.md` 更新（未暂存），`research/qoi-next/{round20,exp20_unified,exp20_sampling}` 未跟踪；按约定未执行 `git add`/`commit`/`stage`。
-- **§Commit**：待 lead 提交后补记；预计提交包含本报告、README 更新与 `research/qoi-next/{round20,exp20_unified,exp20_sampling}`。
+- **§Commit**：`15b127a` `docs: add twentieth-round unified trait core and 4:2:0 adapter evidence`（102 files changed, 34,031 insertions(+), 2 deletions(-)）；提交内容为本报告、`research/qoi-next/README.md` 更新与 `research/qoi-next/{round20,exp20_unified,exp20_sampling}`。另有补提交记录本 hash。
