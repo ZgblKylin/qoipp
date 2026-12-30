@@ -478,4 +478,4 @@ python3 -B research/qoi-next/qnc3-spec21/crosscheck_qnc3.py
 
 - 第 21 轮**尚未提交**；本报告写作时 HEAD 为 `c952ee1` `docs: record twentieth-round commit reference`。工作树 `feat-qoi-next` 当前为：本报告 `docs/qoi-next-validation-21.md`（新增，未暂存）与 `research/qoi-next/README.md`（修改，未暂存）；未跟踪 `research/qoi-next/{round21,c99ref21_core,c99ref21_yuv,qp-spec21,qnc3-spec21,round21-verify}` 与 `research/qoi-next/c99ref21_core.sha256.txt`。按约定**未执行 `git add`/`commit`/`stage`**；未启动正式静默窗口。
 - 提交将包含：本报告、`research/qoi-next/README.md` 更新、`research/qoi-next/{round21,c99ref21_core,c99ref21_yuv,qp-spec21,qnc3-spec21,round21-verify}` 目录与 `research/qoi-next/c99ref21_core.sha256.txt`。
-- **§Commit**：待 lead 在第 21 轮提交后补记。
+- **§Commit**：`2d710a3` `docs: add twenty-first-round E+ core, shared 420/422 sampling trait and dual specs`（142 files changed, 24,035 insertions(+), 2 deletions(-)）；提交内容为本报告、`research/qoi-next/README.md` 更新、`research/qoi-next/{round21,c99ref21_core,c99ref21_yuv,qp-spec21,qnc3-spec21,round21-verify}` 与 `research/qoi-next/c99ref21_core.sha256.txt`。另有补提交记录本 hash。
